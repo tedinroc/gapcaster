@@ -109,8 +109,14 @@ def build(run_dir):
              (f'{m["shots"]}', "shots analysed")]
     if inj and "hard" in inj:
         kpis.append((f'{inj["easy"]["caught"]}/{inj["easy"]["planted"]} · {inj["hard"]["caught"]}/{inj["hard"]["planted"]}', "planted errors flagged (easy · hard)"))
-    elif inj:
+    elif inj and "caught" in inj:
         kpis.append((f'{inj["caught"]}/{inj["planted"]}', "planted false details flagged"))
+    elif inj and "error" in inj:
+        kpis.append(("stopped", "injected-error test (model server failed)"))
+    llm_m = m.get("llm_with_injected_test") or m.get("llm") or {}
+    if llm_m.get("degenerate_replies") or llm_m.get("server_recoveries"):
+        kpis.append((f'{llm_m.get("degenerate_replies", 0)} · {llm_m.get("server_recoveries", 0)}',
+                     "garbled model replies rejected · server recoveries"))
     import hashlib
     digest = hashlib.sha1(json.dumps([(r["id"], r["start"], r["text"]) for r in doc["lines"]]).encode()).hexdigest()[:12]
     run_id = html.escape(f'{doc["source"]["file"]}:{doc["source"]["start"]:.0f}-{doc["source"]["end"]:.0f}:{digest}')

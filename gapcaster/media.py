@@ -9,19 +9,80 @@ FFPROBE = shutil.which("ffprobe") or "ffprobe"
 
 
 def run(args):
-    subprocess.run(args, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
+    # no terminal input: ffmpeg would put the terminal in raw mode (several at once leave it without
+    # echo) and read keystrokes ("q" stops it)
+    subprocess.run(args, check=True, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
 
 def duration(path) -> float:
     out = subprocess.run([FFPROBE, "-v", "error", "-show_entries", "format=duration", "-of", "json", str(path)],
-                         check=True, capture_output=True, text=True).stdout
+                         check=True, capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout
     return float(json.loads(out)["format"]["duration"])
 
 
+def _rate(r) -> float:
+    try:
+        n, d = str(r).split("/")
+        return float(n) / float(d) if float(d) else 0.0
+    except ValueError:
+        return 0.0
+
+
+def probe(path) -> dict:
+    """Container, duration and start time; the first video stream (cover art excluded) and first audio
+    stream (codec, start time, pixel format, nominal and average frame rate); how many of each."""
+    out = json.loads(subprocess.run(
+        [FFPROBE, "-v", "error", "-show_entries",
+         "format=duration,start_time,format_name:stream=codec_type,codec_name,start_time,pix_fmt,r_frame_rate,avg_frame_rate"
+         ":stream_disposition=attached_pic", "-of", "json", str(path)],
+        check=True, capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout)
+    fmt = out["format"]
+    info = {"duration": float(fmt.get("duration") or 0), "start": float(fmt.get("start_time") or 0),
+            "format": fmt.get("format_name", ""), "n_video": 0, "n_audio": 0}
+    for st in out.get("streams", []):
+        kind = st.get("codec_type")
+        if kind == "video" and (st.get("disposition") or {}).get("attached_pic"):
+            continue
+        if kind in ("video", "audio"):
+            info["n_" + kind] += 1
+            if kind not in info:
+                info[kind] = {"codec": st.get("codec_name"), "start": float(st.get("start_time") or 0),
+                              "pix_fmt": st.get("pix_fmt"), "fps": _rate(st.get("r_frame_rate")),
+                              "avg_fps": _rate(st.get("avg_frame_rate"))}
+    return info
+
+
+# Video that can be copied into clip.mp4 unchanged: 4:2:0 H.264 plays in every browser (the review page),
+# from containers that carry presentation timestamps.
+COPY_VIDEO, COPY_PIX, COPY_FORMATS = {"h264"}, {"yuv420p", "yuvj420p"}, {"mov", "mp4", "matroska"}
+# The audio is always re-encoded exactly as before (AAC 192k). The dialogue map is sensitive to it:
+# on the Tears of Steel MP3 track, decoding the MP3 directly found 68 speech spans and 178 s of speech,
+# the AAC round trip 73 and 189 s (11/12, B70), and the thresholds were tuned on the AAC round trip.
+AUDIO = ["-c:a", "aac", "-b:a", "192k"]
+
+
+def cut_args(src, dst, start: float, end: float, info: dict) -> list:
+    """ffmpeg arguments for cut(). For the whole file with H.264 video and timestamps from zero, the
+    video is copied as is (same frames, no generation loss, no libx264 pass); any other window or codec
+    is re-encoded. The audio is re-encoded the same way in both cases."""
+    whole = start <= 0.001 and end >= info["duration"] - 0.05
+    zero = abs(info["start"]) < 0.001 and all(abs(info[k]["start"]) < 0.001 for k in ("video", "audio") if k in info)
+    v = info.get("video") or {}
+    # constant frame rate: shot detection counts frames, and a variable-rate file (screen recording,
+    # slideshow) keeps its sparse frames when copied; the re-encode makes it constant-rate
+    cfr = v.get("fps", 0) > 0 and abs(v.get("avg_fps", 0) - v["fps"]) <= 0.02 * v["fps"]
+    plain = (v.get("codec") in COPY_VIDEO and v.get("pix_fmt") in COPY_PIX and cfr
+             and bool(COPY_FORMATS & set(info.get("format", "").split(",")))
+             and info.get("n_video") == 1 and info.get("n_audio", 0) <= 1)      # same streams either way
+    if whole and zero and plain:
+        return [FFMPEG, "-v", "error", "-y", "-i", str(src), "-map", "0:v:0", "-map", "0:a:0?", "-c:v", "copy", *AUDIO, str(dst)]
+    return [FFMPEG, "-v", "error", "-y", "-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-i", str(src),
+            "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", *AUDIO, str(dst)]
+
+
 def cut(src, dst, start: float, end: float):
-    """Re-encode a time window so keyframes and timestamps start at zero."""
-    run([FFMPEG, "-v", "error", "-y", "-ss", f"{start:.3f}", "-to", f"{end:.3f}", "-i", str(src),
-         "-c:v", "libx264", "-preset", "veryfast", "-crf", "18", "-c:a", "aac", "-b:a", "192k", str(dst)])
+    """The window [start, end] as a file whose timestamps start at zero (see cut_args)."""
+    run(cut_args(src, dst, start, end, probe(src)))
 
 
 def extract_audio(src, dst, sr: int = 16000):

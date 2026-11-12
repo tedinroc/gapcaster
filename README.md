@@ -90,12 +90,16 @@ Each stage can switch runtime. For an Intel Arc Pro B70 on Linux, install the XP
 ```bash
 uv pip install torch --index-url https://download.pytorch.org/whl/xpu
 uv pip install -e ".[intel]"
-# vLLM / Intel llm-scaler serving the model as "qwen" (--served-model-name qwen)
+# vLLM (vllm/vllm-openai-xpu) serving the model as "qwen" (--served-model-name qwen)
 gapcaster run tears_of_steel_720p.mov --out runs/b70 --backend openai --base-url http://<server>:8000/v1 --model qwen \
-  --concurrency 8 --asr openvino --asr-device GPU --tts kokoro
+  --concurrency 16 --asr openvino --asr-device GPU --tts kokoro --tts-device cpu --tts-workers 4 --tts-threads 8
 ```
 
 On Linux, OpenCV (pulled in by PySceneDetect) needs `libgl1`.
+
+Silences that cannot affect each other are written at the same time (`--serial-write` writes them one by one), and Kokoro runs as several pipelines on the CPU that share one copy of the weights, so lines are voiced and timed in parallel. Models are read from the local Hugging Face cache; the Hub is contacted only to download a file that is missing.
+
+The OpenAI client checks every reply. vLLM on Intel XPU can silently start answering with a run of `!` ([vllm-project/vllm#53480](https://github.com/vllm-project/vllm/issues/53480)). GapCaster resends such a reply. If the server answers every request that way, GapCaster waits for it to be restarted, either by [`scripts/vllm-watchdog.sh`](scripts/vllm-watchdog.sh) on the Docker host or by its own `--llm-restart-cmd` (for example `docker restart <container>` when GapCaster runs on that host), and then carries on. Rejected replies and recoveries are counted in `script.json`: under `metrics.llm` for the draft, and under `metrics.llm_with_injected_test` including the injected-error test.
 
 | Stage | `mlx` (Stage I laptop) | Portable runtime | Status of the portable runtime |
 |---|---|---|---|
@@ -163,6 +167,7 @@ eval/           parity check for the portable speech path; local OpenAI-compatib
 configs/        cast sheet for the demo film
 samples/        outputs of the 140-second demo run; full-film script and metrics;
                 portable-path metrics
+scripts/        vllm-watchdog.sh: restarts a vLLM container that answers '!!!…'
 tests/          unit tests (pytest)
 ```
 

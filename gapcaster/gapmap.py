@@ -14,7 +14,9 @@ def transcribe(audio_path, model: str, lang: str | None = "en"):
     narrating over a shout is worse than leaving a silence empty. Only known
     Whisper artefacts are dropped (stock phrases over music, repetition loops)."""
     import mlx_whisper
-    res = mlx_whisper.transcribe(str(audio_path), path_or_hf_repo=model, word_timestamps=True,
+
+    from .hub import local
+    res = mlx_whisper.transcribe(str(audio_path), path_or_hf_repo=local(model), word_timestamps=True,
                                  language=lang, condition_on_previous_text=False)
     segs = res.get("segments", [])
     words = []
@@ -37,12 +39,11 @@ def transcribe(audio_path, model: str, lang: str | None = "en"):
 
 def transcribe_openvino(audio_path, model: str, device: str = "CPU", lang: str | None = "en"):
     """Same output as transcribe(), from OpenVINO GenAI's WhisperPipeline (CPU here, Arc GPU on a B70)."""
-    import os
-
     import openvino_genai as og
     import soundfile as sf
-    path = model if os.path.isdir(model) else __import__("huggingface_hub").snapshot_download(model)
-    pipe = og.WhisperPipeline(path, device, word_timestamps=True)
+
+    from .hub import local
+    pipe = og.WhisperPipeline(local(model), device, word_timestamps=True)
     cfg = pipe.get_generation_config()
     if lang:
         cfg.language = f"<|{lang}|>"

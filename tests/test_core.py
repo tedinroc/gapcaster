@@ -126,7 +126,7 @@ def test_cut_free_clip_is_one_shot(tmp_path):
     assert len(scenes.shots(clip)) == 1
 
 
-def test_export_keeps_approved_drops_rejected_and_reports_unplaced(tmp_path):
+def test_export_keeps_approved_drops_rejected_and_reports_unplaced(tmp_path, monkeypatch):
     import json
     import numpy as np
     import soundfile as sf
@@ -145,7 +145,7 @@ def test_export_keeps_approved_drops_rejected_and_reports_unplaced(tmp_path):
                                  {"id": "AD002", "status": "rejected", "text": "B."},
                                  {"id": "AD003", "status": "approved", "text": "C."}]}
     (run / "approved.json").write_text(json.dumps(subprocess_free))
-    approve.media.mux_mix = lambda *a, **k: None          # no video in this unit test
+    monkeypatch.setattr(approve.media, "mux_mix", lambda *a, **k: None)   # no video in this unit test (restored after)
     out = approve.apply(run, run / "approved.json")
     report = {r["id"]: r for r in json.loads((run / "approved" / "report.json").read_text())}
     assert out["kept"] == 1 and report["AD001"]["kept"] and not report["AD002"]["kept"]

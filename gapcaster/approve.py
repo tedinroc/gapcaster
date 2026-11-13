@@ -2,6 +2,8 @@
 
 approved -> keep the line's audio; edited -> speak the new text and re-check that it fits its
 silence (speed ladder, no rewrite: the describer's words are final); rejected or pending -> drop.
+In a zh-TW run an edit is first put in Traditional script (zh.to_tw, which leaves Traditional text as typed),
+and the approved/ exports are converted like the run's own.
 """
 import json
 from pathlib import Path
@@ -12,6 +14,7 @@ import soundfile as sf
 from . import export, media
 from .config import Settings
 from .tts import TTS
+from .zh import is_zh, to_tw
 
 
 def apply(run_dir, approved_path, settings: Settings | None = None, tts_backend: str | None = None):
@@ -43,6 +46,8 @@ def apply(run_dir, approved_path, settings: Settings | None = None, tts_backend:
         if needs_voice:
             tts = tts or TTS(s.tts_model, s.tts_voice, s.lang, backend=s.tts_backend)
             text, fit, dur = new_text or r["text"], None, 0.0
+            if is_zh(s.lang):    # the describer's words in Traditional script, as the SRT/VTT below will show them
+                text = to_tw(text)
             for sp in s.speeds:
                 a, dur = tts.synth(text, sp)
                 if dur <= r["avail"]:
@@ -68,6 +73,7 @@ def apply(run_dir, approved_path, settings: Settings | None = None, tts_backend:
     out.mkdir(exist_ok=True)
     sf.write(out / "ad_track.wav", track, sr)
     media.mux_mix(run / "clip.mp4", out / "ad_track.wav", out / "clip_with_ad.mp4")
-    export.write_all({"lines": kept}, out)
+    # the run's settings go along, so a zh-TW run's approved/ SRT, VTT and script get the same conversion (zh.to_tw)
+    export.write_all({"settings": {**(doc.get("settings") or {}), "lang": s.lang}, "lines": kept}, out)
     (out / "report.json").write_text(json.dumps(report, indent=1))
     return {"kept": len(kept), "dropped": len(report) - len(kept), "out": str(out)}

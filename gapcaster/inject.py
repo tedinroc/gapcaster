@@ -4,6 +4,10 @@ easy: absurd details appended to a finished line (a red umbrella, a white horse,
 hard: plausible in-film errors built from the film's own shot facts:
       a noun or verb borrowed from another shot, a swapped character, or the line
       written for a neighbouring silence (a timing error).
+attribute: one small detail changed in a line that is otherwise right: a colour, a count, left/right
+      or a posture (ATTRIBUTE_SWAPS, fixed word lists; the kinds are tried in a fixed rotation by line
+      index, and the new word must not appear in the shot facts). Reported as a third set, so the easy
+      and hard numbers stay comparable with earlier runs.
 Each corrupted line is checked against the facts of the shots on screen while the
 original line plays; a catch is a verdict of "not supported".
 """
@@ -51,6 +55,43 @@ def _pool(shots_by_id, exclude_ids, pos):
     return out
 
 
+COLOURS = ["red", "blue", "green", "yellow", "white", "black", "orange", "purple", "grey", "brown", "pink", "silver"]
+ATTRIBUTE_SWAPS = {
+    "count": {"one": "two", "two": "three", "three": "two", "four": "two", "five": "three", "both": "neither"},
+    "side": {"left": "right", "right": "left"},
+    "posture": {"sits": "stands", "sit": "stand", "sitting": "standing", "seated": "standing", "stands": "sits",
+                "stand": "sit", "standing": "sitting", "kneels": "stands", "kneeling": "standing", "lies": "sits",
+                "lying": "sitting", "crouches": "stands", "crouching": "standing"},
+}
+
+
+def _swap_word(text, old, new):
+    m = re.search(rf"\b{re.escape(old)}\b", text, re.I)
+    if not m:
+        return None
+    w = m.group(0)
+    new = new.capitalize() if w[0].isupper() else new
+    return text[: m.start()] + new + text[m.end():]
+
+
+def attribute(text: str, i: int, facts_words):
+    """(kind, corrupted line) with one colour, count, side or posture word changed, or None."""
+    kinds = ["colour", "count", "side", "posture"]
+    for kind in kinds[i % 4:] + kinds[: i % 4]:
+        if kind == "colour":
+            for c in COLOURS:
+                if re.search(rf"\b{c}\b", text, re.I):
+                    for k in range(1, len(COLOURS)):
+                        new = COLOURS[(COLOURS.index(c) + k + i) % len(COLOURS)]
+                        if new != c and new not in facts_words:
+                            return kind, _swap_word(text, c, new)
+        else:
+            for old, new in ATTRIBUTE_SWAPS[kind].items():
+                if new not in facts_words and re.search(rf"\b{old}\b", text, re.I):
+                    return kind, _swap_word(text, old, new)
+    return None
+
+
 def hard(rec, i, lines, shots_by_id, facts_words):
     """Return (kind, corrupted line) or None."""
     text, nlp = rec["text"], _spacy()
@@ -94,9 +135,13 @@ def injected_error_test(model, lines, shots_by_id, n: int, workers: int = 1):
     for i, r in enumerate(pool):
         f = facts_for(r)
         jobs.append(("easy", "append/swap", r, f, easy(r["text"], i)))
-        h = hard(r, i, lines, shots_by_id, set(re.findall(r"[a-z]+", f.lower())))
+        fw = set(re.findall(r"[a-z]+", f.lower()))
+        h = hard(r, i, lines, shots_by_id, fw)
         if h:
             jobs.append(("hard", h[0], r, f, h[1]))
+        at = attribute(r["text"], i, fw)
+        if at:
+            jobs.append(("attribute", at[0], r, f, at[1]))
 
     def run(job):
         level, kind, r, f, bad = job
@@ -113,13 +158,14 @@ def injected_error_test(model, lines, shots_by_id, n: int, workers: int = 1):
            "false_alarms_on_clean_lines": sum(1 for r in pool if (r.get("verify") or {}).get("supported") is False),
            "verdict_missing": sum(1 for c in cases if c["verdict_missing"]),
            "cases": cases}
-    for level in ("easy", "hard"):
+    kinds = {"hard": ("noun", "verb", "character", "neighbour"), "attribute": ("colour", "count", "side", "posture")}
+    for level in ("easy", "hard", "attribute"):
         cs = [c for c in cases if c["set"] == level]
         out[level] = {"planted": len(cs), "caught": sum(c["caught"] for c in cs),
                       "catch_rate": round(sum(c["caught"] for c in cs) / max(1, len(cs)), 2)}
-        if level == "hard":
+        if level in kinds:
             out[level]["by_kind"] = {k: f'{sum(c["caught"] for c in cs if c["kind"] == k)}/{sum(1 for c in cs if c["kind"] == k)}'
-                                     for k in ("noun", "verb", "character", "neighbour")}
+                                     for k in kinds[level]}
     # kept for older readers of metrics.json
     out["planted"], out["caught"], out["catch_rate"] = out["easy"]["planted"], out["easy"]["caught"], out["easy"]["catch_rate"]
     return out

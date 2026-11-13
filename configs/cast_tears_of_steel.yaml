@@ -2,13 +2,25 @@
 # Labels without a known name (e.g. "the sniper") are used like names in the script.
 # named_from: seconds from the start of the programme when the film first says the name;
 # before that the writer describes the person by look, as AD guidelines advise.
+# name_zh: the name said in Traditional Chinese narration (--lang zh-TW). Without it the writer
+# transliterates the name itself, possibly differently from line to line, and an English name left
+# in a line is spelled letter by letter by the Chinese voice. Names follow the film's official
+# Traditional Chinese subtitles (TOS-CH-traditional.srt: Celia 希莉亞, Thom 湯姆), so the narration
+# and the subtitles agree. The subtitles also name Barley (貝里, once, 3:17) and the Captain (隊長, once,
+# 8:26), and the end credits list Old Thom, Barley and Captain; the subtitles carry no speakers and no one
+# has checked who is who on screen, so 狙擊手 and 老人 stay the describer's visual labels, matching the
+# English ones.
 - name: Celia
+  name_zh: 希莉亞
   look: young woman, red hair tied back, blue jacket under a dark vest, a robotic hand
   named_from: 25
 - name: Thom
+  name_zh: 湯姆
   look: young man, dark hair, black leather jacket over a printed T-shirt
   named_from: 23
 - name: the sniper
+  name_zh: 狙擊手
   look: young Black man, short dark hair, dark padded jacket, futuristic rifle with a scope
 - name: the old man
+  name_zh: 老人
   look: older man, shoulder-length grey hair, dark checked jacket

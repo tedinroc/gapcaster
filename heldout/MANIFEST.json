@@ -1,0 +1,160 @@
+{
+ "schema": "gapcaster.heldout-manifest/1",
+ "protocol": "docs/heldout-protocol.md",
+ "evaluation": "docs/eval-protocol.md",
+ "freeze_tag": "stage2-rc1",
+ "rule": "Before the stage2-rc1 tag, the Elephants Dream files and the Sintel video file are only downloaded (curl -o), sized (stat) and hashed (sha256sum or shasum -a 256). Whether the Sintel video's MD5 is also computed (md5sum or md5 -r) and compared with its official MD5 is the owner's decision before the tag; the plan specifies SHA-256 only. No other program reads them. Exception: the official Sintel subtitle files were already opened on 2026-11-12 (see the sintel_en.srt entry and docs/heldout-protocol.md section 6).",
+ "sizes_checked": "2026-11-12, from HTTP HEAD responses and server directory listings; no file was downloaded for this check",
+ "sha256_status": "Filled in on 2026-11-13 from files downloaded that day with curl -o straight to a file (one attempt each, HTTP 200), sized with stat and hashed with sha256sum; no other program read them. Every size matches 'bytes'. ED_1024.avi and the mirror's ed_1024.avi have the same SHA-256, so the integrity check of docs/heldout-protocol.md section 2.4 passed. These values are not changed after this file is pushed.",
+ "storage": "outside this repository; local_path is relative to that folder",
+ "films": [
+  {
+   "id": "elephants-dream",
+   "title": "Elephants Dream",
+   "year": 2006,
+   "role": "held-out film: three runs on the stage2-rc1 tag, then the model-only baseline once",
+   "licence": "CC BY 2.5",
+   "licence_url": "https://creativecommons.org/licenses/by/2.5/",
+   "licence_source": "https://orange.blender.org/blog/creative-commons-license-2/",
+   "attribution": "(c) copyright 2006, Blender Foundation / Netherlands Media Art Institute / www.elephantsdream.org",
+   "attribution_note": "A full screening or broadcast keeps the complete end credits.",
+   "official_download_page": "https://orange.blender.org/download/",
+   "pages_not_opened_before_tag": "Every orange.blender.org page, including licence_source and official_download_page above: the five pages fetched on 2026-11-12 all show the two lead characters in their header image, and the download page opens with a plot summary. The URLs are copied here as citations only (docs/heldout-protocol.md section 2.3).",
+   "files": [
+    {
+     "role": "input",
+     "file": "ED_1024.avi",
+     "local_path": "ED/ED_1024.avi",
+     "url": "https://download.blender.org/ED/ED_1024.avi",
+     "bytes": 445866736,
+     "sha256": "c78579287cf33f1bebfceeb566280c396b1eac8ef612e530e17ef96b39d0d1e8",
+     "downloaded_utc": "2026-11-13T02:46:36Z",
+     "licence": "CC BY 2.5",
+     "expected_from_metadata": {
+      "source": "archive.org metadata ('files' field) of ed_1024.avi on the official US mirror, which has the same size in bytes; not measured here",
+      "video": "DivX, 1024 x 576",
+      "duration_s": 653.79,
+      "audio": "not stated by any official source; recorded with ffprobe at the first read on the tag"
+     },
+     "note": "The input file. It is not changed after its hash is pushed. download.blender.org publishes no checksum, so the mirror copy below is used to check the download."
+    },
+    {
+     "role": "integrity check only, never an input",
+     "file": "ed_1024.avi",
+     "local_path": "ED-mirror/ed_1024.avi",
+     "url": "https://archive.org/download/ElephantsDream/ed_1024.avi",
+     "bytes": 445866736,
+     "sha256": "c78579287cf33f1bebfceeb566280c396b1eac8ef612e530e17ef96b39d0d1e8",
+     "downloaded_utc": "2026-11-13T02:47:32Z",
+     "licence": "CC BY 2.5",
+     "note": "The official US mirror listed on the download page. Its SHA-256 must equal that of ED_1024.avi. If it does not, both are downloaded again; if they still differ, neither is used. The archive.org item labels the film CC BY 3.0 US, a setting chosen by the uploader; the official CC BY 2.5 statement applies."
+    },
+    {
+     "role": "music-and-effects track for the speech mask (conditional; see docs/eval-protocol.md section 9)",
+     "file": "ED-ME-5.1-DVD.ac3",
+     "local_path": "ED/ED-ME-5.1-DVD.ac3",
+     "url": "https://download.blender.org/ED/ED-ME-5.1-DVD.ac3",
+     "bytes": 37020928,
+     "sha256": "e78c5b5a2f09b3cf85e288d2e1d7101755250388475277bb03a3ea12e63dc22c",
+     "downloaded_utc": "2026-11-13T02:47:33Z",
+     "licence": "unconfirmed: CC BY 2.5 or CC BY-NC-ND 2.5",
+     "licence_urls": [
+      "https://creativecommons.org/licenses/by/2.5/",
+      "https://creativecommons.org/licenses/by-nc-nd/2.5/"
+     ],
+     "licence_note": "No official page names this file. Its absence from the score announcement (https://orange.blender.org/blog/complete-score-available-for-download/, published 2006-05-16; the seven score mp3 files are dated 16-May-2006 on the server) says nothing, because this file is dated 2006-05-30, two weeks later; an earlier draft of this manifest inferred CC BY 2.5 from that absence, and that inference is withdrawn. For CC BY-NC-ND 2.5: clause 5 of the official licence statement (licence_source above) says 'The additional soundtrack audio files on this website are distributed under the Creative Commons Attribution-NonCommercial-NoDerivs 2.5 license', and this file sits in the same /ED/ folder as the score mp3 files. For CC BY 2.5: a comment under the score announcement, signed Jan and dated 2006-05-17, says the NC-ND licence applies only to the isolated score and not to the movie soundtrack; it predates this file and does not name it.",
+     "use": "Internal analysis only, to derive a dialogue map for the conditional speech mask: not redistributed, not mixed into any output, and not stored in this repository; only its URL, size and hash are recorded.",
+     "decision": "The owner decides before the tag whether Elephants Dream gets a speech mask, and so whether this file is downloaded. If not, this entry becomes 'not used: licence unconfirmed'.",
+     "note": "5.1 AC-3, dated 2006-05-30 on the server. That it holds music and effects without dialogue is inferred from the file name; no official source says so. On the tag it is checked for any voice before use; if it carries a voice, it is not used."
+    }
+   ],
+   "reference_subtitles": {
+    "available": false,
+    "note": "No standalone official subtitle file exists. The official subtitles are only on the 2006 DVD, and neither download.blender.org/ED/ nor orange.blender.org has a subtitle file, so overlap with official subtitles is not measured on this film."
+   },
+   "cast_sheet": "none: writing one requires watching the film",
+   "not_used": [
+    {
+     "what": "the seven mp3 files, JanMorgenstern-ElephantsDream.zip and cover.jpg in download.blender.org/ED/",
+     "why": "released under CC BY-NC-ND 2.5"
+    },
+    {
+     "what": "the website logos and the DVD cover",
+     "why": "not under the Creative Commons licence"
+    },
+    {
+     "what": "community subtitle or description tracks, and any third-party text description of the film",
+     "why": "not official, and opening them would contaminate the held-out test; not downloaded"
+    },
+    {
+     "what": "poster.pdf and 3DW80cover.zip in download.blender.org/ED/",
+     "why": "they may show images of the film; not downloaded and not opened before the tag"
+    }
+   ],
+   "alternatives_not_planned": [
+    {
+     "file": "elephantsdream-1024-h264-st-aac.mov",
+     "url": "https://download.blender.org/ED/elephantsdream-1024-h264-st-aac.mov",
+     "bytes": 326632467,
+     "licence": "CC BY 2.5",
+     "why_not": "its height and length are not documented anywhere that can be checked without reading the file"
+    },
+    {
+     "file": "ed_hd.avi",
+     "url": "https://archive.org/download/ElephantsDream/ed_hd.avi",
+     "bytes": 854537054,
+     "licence": "CC BY 2.5",
+     "why_not": "available only on the archive.org mirror, so there is no second copy to check its hash against"
+    },
+    {
+     "file": "ED-1080-png.tar",
+     "url": "https://media.xiph.org/ED/ED-1080-png.tar",
+     "bytes": 22273863680,
+     "sha256_official": "3d697a6aac8a03586be57c147baa1956ac562a4e4b7c5ff18471fd83abca0470",
+     "licence": "CC BY 2.5",
+     "why_not": "22 GB of PNG frames that would first have to be assembled into a video, which is itself a read of the film"
+    }
+   ]
+  },
+  {
+   "id": "sintel",
+   "title": "Sintel",
+   "year": 2010,
+   "role": "second film not used in development: one run on the stage2-rc1 tag, numbers only",
+   "licence": "CC BY 3.0",
+   "licence_url": "https://creativecommons.org/licenses/by/3.0/",
+   "licence_source": "https://durian.blender.org/sharing/",
+   "attribution": "© copyright Blender Foundation | durian.blender.org",
+   "attribution_note": "A full screening or broadcast keeps the complete end credits.",
+   "official_download_page": "https://durian.blender.org/download/",
+   "files": [
+    {
+     "role": "input",
+     "file": "Sintel.2010.1080p.mkv",
+     "local_path": "Sintel/Sintel.2010.1080p.mkv",
+     "url": "https://download.blender.org/durian/movies/Sintel.2010.1080p.mkv",
+     "bytes": 1180090590,
+     "sha256": "97f1dbc66231df42ad49bd8c29aa174b8f48933058e47e7157d4ba63d93a8efa",
+     "downloaded_utc": "2026-11-13T02:47:44Z",
+     "md5_official": "89b52d27a509629dbbdf22bb69a8250f",
+     "md5_source": "the .md5 file beside this file in https://download.blender.org/durian/movies/, read on 2026-11-12",
+     "md5_check": "pending: the owner decides before the tag whether the downloaded file's MD5 is computed (md5sum or md5 -r) and compared with md5_official",
+     "licence": "CC BY 3.0",
+     "note": "Two official files share this name but differ in size: this one (download.blender.org/durian/movies/, dated 2011-04-03) and download.blender.org/demo/movies/Sintel.2010.1080p.mkv (1,172,428,172 bytes, dated 2011-04-25, official MD5 377aa3357df96a9ae085169a74d2a3bf), which is the one the official download page links to. Only this one is used. Its SHA-256 is filled in before the stage2-rc1 tag."
+    },
+    {
+     "role": "reference subtitles, used only for evaluation (--ref-srt)",
+     "file": "sintel_en.srt",
+     "local_path": "Sintel/sintel_en.srt",
+     "url": "https://durian.blender.org/wp-content/content/subtitles/sintel_en.srt",
+     "bytes": 1514,
+     "sha256": "4ed7e1f1bc5ff69fe33606960e4c048ba6766237bf33b132fef76e1a92cb64b2",
+     "downloaded_utc": "2026-11-13T02:47:45Z",
+     "licence": "CC BY 3.0 (inferred)",
+     "licence_note": "There is no separate licence statement for the subtitles. The official CC BY 3.0 statement covers the material published online.",
+     "note": "26 cues. This file and the three official Chinese subtitle files (sintel_zh.srt, sintel_cn.srt, sintel_chs.srt) were opened on 2026-11-12. Recorded from them: each file's encoding, and the cue count and the first and last cue times of this file (26 cues, 1:47.25 to 10:29.80) and of sintel_zh.srt (the same). Opening a file shows its text, so the dialogue text is not treated as unseen. No Sintel video or audio file has been read."
+    }
+   ]
+  }
+ ]
+}

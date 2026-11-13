@@ -6,7 +6,8 @@ HALLUCINATIONS = {"you", "thank you", "thanks for watching", "bye", ""}
 
 
 def _norm(t: str) -> str:
-    return re.sub(r"[^a-z0-9' ]", "", t.lower()).strip()
+    # CJK, kana and Hangul are kept, so --dialogue-lang zh/ja/ko words are not taken for punctuation and dropped
+    return re.sub(r"[^a-z0-9' ぀-ヿ㐀-䶿一-鿿豈-﫿가-힯]", "", t.lower()).strip()
 
 
 def transcribe(audio_path, model: str, lang: str | None = "en"):

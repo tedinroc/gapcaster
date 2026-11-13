@@ -329,15 +329,80 @@ def test_kokoro_on_cpu_gets_a_pool_and_matches_serial():
     assert w.tts.calls == sum(m.calls for m in w.tts.members) > 0
 
 
-def test_pool_only_for_kokoro_on_cpu():
+def test_kokoro_always_gets_a_pool_with_its_own_threads():
+    """XPU: one pipeline on its own thread; CPU with one worker: the same; serial writing: nothing shared."""
     from gapcaster.pipeline import make_writer
     from gapcaster.tts import TTSPool
     shots, _ = film()
     by_id = {sh["id"]: sh for sh in shots}
     xpu = TwinTTS()
     xpu.device = "xpu"
-    for tts, s in [(xpu, Settings(concurrency=8, tts_workers=4)),            # one XPU model: lock
-                   (TwinTTS(), Settings(concurrency=8, tts_workers=1)),      # pool of one is a lock
-                   (TwinTTS(), Settings(concurrency=1, tts_workers=4))]:     # serial writing: nothing shared
+    for tts, s, size in [(xpu, Settings(concurrency=8, tts_workers=4), 1),
+                         (TwinTTS(), Settings(concurrency=8, tts_workers=1), 1),
+                         (TwinTTS(), Settings(concurrency=8, tts_workers=3), 3)]:
         w, _ = make_writer(FakeModel(), tts, by_id, [], [], 0.0, s)
-        assert not isinstance(w.tts, TTSPool)
+        assert isinstance(w.tts, TTSPool) and len(w.tts.members) == size and w.tts_lock is None
+        w.tts.close()
+    w, _ = make_writer(FakeModel(), TwinTTS(), by_id, [], [], 0.0, Settings(concurrency=1, tts_workers=4))
+    assert not isinstance(w.tts, TTSPool)
+
+
+def test_synthesis_runs_only_on_the_pools_own_threads():
+    import threading as th
+    from gapcaster.tts import TTSPool
+    seen = set()
+
+    class Where(TwinTTS):
+        def twin(self):
+            return Where()
+
+        def synth(self, text, speed=1.0):
+            seen.add(th.current_thread().name)
+            return super().synth(text, speed)
+    pool = TTSPool(Where(), 3)
+    callers = [th.Thread(target=lambda: [pool.synth("Celia walks in") for _ in range(5)]) for _ in range(12)]
+    for c in callers:
+        c.start()
+    for c in callers:
+        c.join()
+    pool.close()
+    assert seen and seen <= {"tts-0", "tts-1", "tts-2"}
+    assert pool.calls == 60
+
+
+def test_a_pool_hands_back_the_synthesis_error():
+    from gapcaster.tts import TTSPool
+
+    class Broken(TwinTTS):
+        def synth(self, text, speed=1.0):
+            raise RuntimeError("no voice")
+    pool = TTSPool(Broken(), 1)
+    with pytest.raises(RuntimeError, match="no voice"):
+        pool.synth("x")
+    pool.close()
+
+
+def test_writing_never_runs_more_chains_than_write_workers():
+    shots, slots = film()
+    by_id = {sh["id"]: sh for sh in shots}
+    s = Settings(concurrency=32, write_workers=2)
+    model = FakeModel(delay=0.02)
+    w = Writer(model, FakeTTS(), by_id, [], [], 0.0, s, tts_lock=threading.Lock())
+    write_lines(w, slots, s, True)
+    assert model.peak <= 2
+
+
+def test_model_only_baseline_places_every_line_as_written():
+    shots, slots = film()
+    by_id = {sh["id"]: sh for sh in shots}
+    s = Settings(concurrency=8, fit=False)
+    model = FakeModel()
+    w = Writer(model, FakeTTS(), by_id, [], [], 0.0, s)
+    items, repeats, info = write_lines(w, slots, s, parallel=False)
+    texts = [r["text"] for r, _ in items]
+    assert repeats == 0 and texts.count("Celia walks in") == 1           # no repeat filter
+    long = next(r for r, a in items if r["text"].startswith("A long sentence"))
+    assert long["status"] == "overflow" and long["duration"] > long["avail"] and len(long["attempts"]) == 1
+    assert all(a is not None for _, a in items)                          # placed even when too long
+    from gapcaster.pipeline import make_writer
+    assert make_writer(FakeModel(), TwinTTS(), by_id, [], [], 0.0, s)[1] is False   # never parallel

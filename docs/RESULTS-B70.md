@@ -1,0 +1,554 @@
+# GapCaster on the Arc Pro B70: results, round by round
+
+Every measurement of GapCaster on the organizer-provided Intel Cloud B70 instance so far, in the order it was taken. Dates and times are Taipei time (UTC+8). Every number carries its round label (Smoke, X0, X2, Full-1, Soak 1–2, R3 to R15, TTS bench, CPU profile, Review); a number in a table belongs to the round of its section. The numbers are copied from the notes written right after each round. A value marked "computed here" is plain arithmetic on those numbers. How the pieces fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
+
+## How to read the numbers
+
+- **Host.** Two Intel Arc Pro B70 (32 GB each; card 0 on NUMA node 0, card 1 on NUMA node 2), two Xeon 6787P, 251 GiB of memory, Ubuntu 26.04.1.
+- **Film.** *Tears of Steel* (Blender Foundation, CC BY 3.0). "Clip" is 0:00–2:20 (140 s); "film" is the whole 734.2 s, 12.24 content minutes. It is the development film, so every number is in-sample. The only other film run on the B70 is *Spring* (Blender Foundation, CC BY 4.0; no dialogue; the 464 s Wikimedia Commons copy), for the trial drafts of R15.
+- **Seconds per content minute** are per job, with the model server resident: a fresh GapCaster process loads Whisper and Kokoro inside the run, vLLM is already serving (its start-up, 65–69 s for v0.33.0 in R4, is not counted), and the injected-error test after the draft is not counted. R15 adds one end-to-end time that does include the server's start-up, labelled as such.
+- **One card, as the evaluation protocol defines it** (section 3.4): card 0 working and no model server on card 1. R12, R13 and R15 ran their one-card films this way. R7, R9, R10, R11 and R14 had the other card's server loaded but idle during their one-card rows, and say so.
+- **Card memory peak** comes from `xpu-smi dump --metrics 18`, one sample per second per card (from X2 on). The Stage I promise of ≤ 30 GB is 28,610 MiB; we hold ourselves to 28,300 MiB, with speed and memory from the same run.
+- **Over the subtitles** is the number of seconds of placed narration that overlap the film's official subtitle cues (`TOS-en.srt`, used only for evaluation). The Stage I promise for the full film is ≤ 0.25 s per content minute, which is ≤ 3.06 s for this film.
+- **Lines** are written as placed/fitting: "67/67" means 67 lines were placed in silences and all 67 fit their silence.
+- **Injected errors** (`--inject N`) corrupt the first N placed lines after the draft (20 on the clip, 40 on the film) and ask the verifier about each corrupted line. *Easy*: an absurd detail appended, or a character swapped. *Hard*: a noun or verb borrowed from another shot, a swapped character, or the line written for a neighbouring silence. A catch is a "not supported" verdict; *missing* counts cases that got no verdict at all. On the film this is 80 verdicts. A third set, *attribute* (a colour, count, side or posture changed), has run since R14. How many attribute cases are planted depends on the draft, so it is written as caught/planted.
+- **Single-card and two-card numbers** sit in separate rows or sentences, and every two-card number says so.
+- **Run names** (s0-a, duo-b, cpu-pool-c, …) are neutral labels for the runs within a round.
+
+## Rounds at a glance
+
+| Round | When (Taipei) | What it tested | Main result |
+|---|---|---|---|
+| Smoke | 6 Nov | first end-to-end run on Intel hardware; two cards, TP=2, FP8; clip | works; 75.0 s per content minute (two cards) |
+| X0 | by 11 Nov | checks of the smoke run's logs and of the host | prefix caching was off; links are PCIe Gen5 x16 |
+| X2 | 11 Nov 22:29–22:41 | one card, INT4, clip, three runs | 56.2–57.6 s, and 49.5 s at 16 requests at once; peak 27,480 MiB |
+| Full-1 | 11 Nov 23:00–23:09 | one card, INT4, full film | 38.4 s; peak 26,930 MiB; server broke during the injected-error test |
+| Soak 1–2 | 12 Nov 00:00–04:16 | 8 server setups × 30 min of synthetic load, then one full film | synthetic load never broke the whole server; the real film did |
+| R3 | 12 Nov 11:52–13:03 | full films only: vLLM v0.26.0 against llm-scaler 1.5 | v0.26.0 broke 5 of 5 films; llm-scaler 0 of 3 |
+| R4 | 12 Nov 13:04–13:56 | content canary on a breaking server; vLLM v0.33.0 × 3 | canary recovered all 3 whole-server failures in 2 films; v0.33.0 0 of 3 broke, 34.6–35.5 s |
+| R5 | 12 Nov 18:03–18:32 | a later canary revision; v0.33.0 × 2 more | v0.33.0 0 of 5, v0.26.0 7 of 8 (p ≈ 0.005) |
+| R6 | 12 Nov 18:33–19:09 | parallel writing; models from the local cache only | quality held, only about 11% faster: the voice was the bottleneck |
+| R7 | 12 Nov from 19:10 (duo-b at 20:50) | two Stations, one per card and socket | two films in 437 s and 433 s (two cards); about 2.0–2.07 times the throughput of one Station alone, depending on which Station alone is the baseline |
+| TTS bench | 12 Nov 20:43 | Kokoro on the card against the Xeon | 1.29 s per line on the card, 0.24 s on 16 CPU threads |
+| R8 | 12 Nov 20:58–21:28 | Kokoro as a pool of CPU pipelines | 25.2–25.5 s per content minute; writing 36–39 s |
+| CPU profile | 12 Nov 21:30 | where the CPU stages spend their time | re-encoding 41.5 s, keyframes one by one 39.9 s |
+| R9 | 12 Nov 21:42 | faster CPU stages, with the audio copied as well | about 16 s on one card, but subtitle overlap 5.73–6.25 s: MP3 regression |
+| Review | 12 Nov 22:00 | independent code review of the CPU-stage changes | 4 real issues, all fixed |
+| R10 | 12 Nov 22:05–22:19 | audio re-encoded again; one card (card 1's server loaded) and two Stations | one card (s0-a, s0-b): 17.8–18.3 s; peak ≤ 25,588 MiB; overlap 1.97–2.09 s. Two Stations on two cards: both films done in 265 s |
+| R11 | 13 Nov 01:16–01:55 | Rush and TP=2, same code | Rush only 1.08–1.16 times one Station; TP=2 not ahead |
+| R12 | 13 Nov 01:55–02:20 | the wrong-socket control; the first offline check on an internal Docker network | socket binding: differences within 3%. Offline: the film failed after 62 s, because Kokoro's phonemizer tried to download a spaCy model at run time |
+| R13 | 13 Nov 02:21–02:27 | the offline check again, with a prepared image | the film finished with exit code 0; packet capture not done yet |
+| R14 | 13 Nov 02:28–02:57 | fixed-thread voice pool and writing cap; model-only baseline; attribute set; Rush; queue with a server stopped | Rush on two cards: 13.1 and 13.6 s, 1.36–1.41 times one Station. Baseline on one card: 6 lines over their silences, 3.18 s over the subtitles. Queue on two cards: 4 films, 0 failed |
+| R15 | 13 Nov 03:24–04:07 | one card isolated, parallel × 3 and serial × 3; end to end from a cold server; Traditional Chinese drafts; Bilingual | One card, parallel writing: 16.9–17.8 s (median 17.7); serial writing: 20.5–20.9 s. All six one-card runs: peak 25,644 MiB, subtitle overlap over 3.06 s in 3 of 6. End to end on one card: 287 s. Bilingual on two cards: 245 s, R ≈ 1.29 |
+
+## Where it stands
+
+**One card, as the evaluation protocol defines it** (Station 0 on card 0, no model server on card 1; R15, three full-film runs with parallel writing), against the Stage I promise for one Arc Pro B70:
+
+| Promise (Stage I proposal, page 11) | Measured (R15: runs one-par-a, one-par-b, one-par-c) |
+|---|---|
+| ≤ 60 s of processing per content minute | 17.7, 16.9 and 17.8 s; median 17.7 s |
+| ≤ 30 GB on the card | card 0 peak 25,644 MiB over all six one-card runs of R15 (these three and the three serial runs; per-run peaks are not in the round notes); card 1 at 44 MiB throughout, with no server on it |
+| ≤ 0.25 s over the official subtitles per content minute (≤ 3.06 s for this film) | 2.03, 3.48 and 1.67 s, which is 0.17, 0.28 and 0.14 s per content minute (computed here: ÷ 12.24). **Run one-par-b is over the promise.** |
+
+Setup: vLLM v0.33.0 serving Qwen3.8-27B INT4 on card 0 only; Whisper INT8 on the same card; Kokoro on the Xeon as 4 pipelines × 8 threads, each driven by a fixed thread; the job saw only card 0 (`ZE_AFFINITY_MASK=0`) and ran on socket 0; 32 requests at once for shot facts and verification, and at most 16 runs of silences written at once. Speed is per job with the model server resident. The build is R15's (the code after the second review round); it is not yet committed or tagged.
+
+What these numbers are, and what they are not:
+
+- Three runs, not the five-run medians the protocol asks for headline numbers; the development film, so in-sample.
+- **The subtitle promise was not met in every run.** Of the six one-card runs of R15, three overlapped the subtitles by more than 3.06 s: one-par-b (3.48 s) and two of the three serial runs (3.23 and 3.12 s). Over all six the range is 1.67–3.48 s, 0.14–0.28 s per content minute (computed here). Writing is sampled (temperature 0.4), so the lines change from run to run. Nothing is tuned on this film to bring the overlap down, because that would be tuning on the development film.
+- Every placed line fit its silence, and every run caught all 40 easy cases.
+- Evidence that the job used only card 0: only card 0's model server was running, and card 1 stayed at 44 MiB (R15; also X2). `ZE_AFFINITY_MASK` held for both OpenVINO and PyTorch inside the job (checked in R7, not again in R15).
+- The earlier one-card runs of R10 (18.3 and 17.8 s per content minute, 24,890 and 25,588 MiB, 2.09 and 1.97 s over the subtitles) had card 1's server loaded, so they do not meet the protocol's rule.
+
+**One card, end to end** (R15): from starting card 0's model server to the finished film, 287 s (server 65 s, film 218.5 s), about 23.4 s per content minute. One run, no server on card 1, no injected-error test.
+
+**Two cards** (every row uses both cards):
+
+| Two cards | Measured | Round |
+|---|---|---|
+| Two Stations, one full film each at the same time | both done in 265 s (17.9 and 18.9 s per content minute) | R10 |
+| Two Stations, earlier build (Kokoro on the cards) | both done in 437 s and 433 s; about 2.07 times the throughput of Station 0 alone (duo-a; about 2.0 against Station 1 alone), about 2.05 times over both pairs | R7 |
+| Rush: one film, calls spread over both servers, fixed-thread voice pool, writing capped at 16 | 13.1 and 13.6 s per content minute | R14 |
+| Rush, earlier build (no fixed threads, no cap) | 17.0 and 15.9 s per content minute | R11 |
+| Queue: 4 full films through `gapcaster queue`, card 1's model server stopped 120 s in | 4 of 4 finished, 0 failed; 488 s; 6.02 content minutes per wall-clock minute, including the interruption | R14 |
+| Bilingual: English and Traditional Chinese of the full film through `gapcaster queue` | both done in 245 s, 0 failed; R ≈ 1.29 | R15 |
+| TP=2 INT4: one model across both cards, two films at once | both done in 278 s | R11 |
+
+In R14, one Station on card 0 did the film at 18.5 s per content minute (16 requests at once) and at 17.8 s (32 at once, writing 16), with card 1's server loaded but idle. Rush is 1.36–1.41 times as fast as the first, as the round notes give it, and 1.31–1.36 times as fast as the second (computed here). TP=2 has not been run again with the fixed-thread voice pool and the writing cap.
+
+**Server stability on full films** (Qwen3.8-27B INT4 on one card; a "failure" means the whole server answered every request with `!` until restarted):
+
+| Server | Full-film runs | Whole-server failures | Rounds |
+|---|---:|---:|---|
+| vLLM v0.26.0 (upstream image), 8 or 16 requests at once | 8 | 7 | Full-1, Soak 2, R3 (3 runs), R4 (2), R5 (1) |
+| Intel llm-scaler-vllm 1.5, utilisation 0.75, 16 at once | 3 | 0 | R3 |
+| vLLM v0.33.0, utilisation 0.80, 16 at once | 5 | 0 | R4 (3), R5 (2) |
+
+Fisher's exact test: v0.26.0 5 of 5 against llm-scaler 0 of 3, p ≈ 0.018 (R3); v0.26.0 7 of 8 against v0.33.0 0 of 5, p ≈ 0.005 (R5). Rounds R6 to R15 also ran on v0.33.0; R7's duo-b records 0 watchdog restarts and R11's Rush runs record no bad replies, but a combined count over all v0.33.0 films has not been tallied.
+
+---
+
+## Smoke: first end-to-end run (6 Nov)
+
+The first GapCaster run on Intel hardware, with the same clip and settings as the Stage I laptop run so the two can be compared.
+
+- **Server:** `Qwen/Qwen3.8-27B-FP8` on vLLM 0.26.0 (`vllm/vllm-openai-xpu:v0.26.0`), `--tensor-parallel-size 2 --gpu-memory-util 0.80 --max-model-len 8192 --block-size 64 --enforce-eager --limit-mm-per-prompt.image 2`. Ready to serve after 152 s. After loading, the two cards held 25.4 and 25.1 GB as recorded in the smoke notes (about 78%).
+- **Speech:** OpenVINO GenAI Whisper large-v3-turbo INT8 on the B70. **Voice:** PyTorch Kokoro-82M on the XPU.
+- **Run:** clip 0–140 s, `--inject 20 --concurrency 8`. Code: the Stage I code (commit 9f0dd71), unchanged.
+
+| Smoke | Stage I laptop (M5 Max, MLX 8-bit) | **B70, two cards, TP=2, FP8** |
+|---|---|---|
+| Exit code | — | 0 |
+| Shots · dialogue spans · usable silence | 25 · 9 · 92.3 s | 25 · 8 · 91.6 s |
+| Lines placed/fitting | 17/17 | 16/16 (15 on the first try, 1 rescued by speeding up, 0 rewrites; 2 drafts dropped as repeats) |
+| Over detected dialogue | 0.0 s | 0.0 s |
+| Over the official subtitles | 0.4 s | 0.4 s |
+| Injected errors, easy | 17/17 | 16/16 |
+| Injected errors, hard | 15/17 | 15/16 (noun 4/4, verb 2/3, character 1/1, neighbouring line 8/8) |
+| Untouched lines flagged by the verifier | 1/17 (a real error) | 0/16 |
+| Processing time (injected-error test excluded) | 291.4 s | 175.1 s |
+| **Seconds per content minute** | **124.9** | **75.0** (two cards) |
+| Reading shots (25 model calls) | 207.9 s | 61.7 s (8 requests at once) |
+| Write + fit + verify | 36.1 s | 50.1 s |
+| Verify | 27.1 s | 5.5 s |
+| Mix | — | 4.7 s |
+| Injected-error test | 71.9 s | 16.0 s |
+| prepare / shots / dialogue map / load models | 2.5 / 2.1 / 6.1 / 8.3 s | 9.4 / 12.6 / 10.9 / 20.2 s (all on the CPU, slower than the laptop) |
+| Model calls (prompt / generated tokens) | 61 (28,264 / 3,534) | 59 (27,979 / 3,400) |
+
+GapCaster ran end to end on Intel hardware with quality on par with the laptop. The 75.0 s is a two-card number and is never used as a one-card result. The next bottlenecks were the one-line-at-a-time writing loop and about 53 s of CPU preprocessing.
+
+## X0: checks on the smoke run and the host (by 11 Nov)
+
+No new run; the smoke run's logs and the host were inspected.
+
+- The smoke run's server had prefix caching off (`enable_prefix_caching=False`, hit rate 0.0%), so its 75.0 s is clean on that point.
+- vLLM counts each card as 30.3 GiB.
+- TP=2 FP8, per card: weights 14.43 GiB, KV cache 6.49 GiB, 18.31 concurrent requests of 8,192 tokens.
+- Both cards' upstream PCIe links are Gen5 x16 (32 GT/s).
+
+## X2: one card, INT4, clip (11 Nov 22:29–22:41)
+
+The first run on one B70 alone. Same clip and command as the smoke test; code still 9f0dd71, unchanged.
+
+- **Card 0 only:** vLLM and GapCaster both with `ZE_AFFINITY_MASK=0 ZE_ENABLE_PCI_ID_DEVICE_ORDER=1`; card 1 idle throughout.
+- **Server:** upstream `vllm/vllm-openai-xpu:v0.26.0`, checkpoint `RedHatAI/Qwen3.8-27B-INT4` (revision e45c27e8f463), `--gpu-memory-util 0.80 --max-model-len 8192 --block-size 64 --enforce-eager --no-enable-prefix-caching --limit-mm-per-prompt '{"image":{"count":2,"width":768,"height":432}}'`, pinned with `--cpuset-cpus 0-15 --cpuset-mems 0,1` plus `CCL_WORKER_COUNT=1 CCL_WORKER_AFFINITY=15`.
+- Whisper (OpenVINO INT8) and Kokoro (PyTorch XPU) on the same card.
+
+Server after loading (X2): ready in 121 s; linear layers on `XPUwNa16LinearKernel`; weights 17.56 GiB; peak activation 1.1 GiB, non-torch memory 1.63 GiB; KV cache 3.95 GiB = 72,817 tokens = 8.89 concurrent requests of 8,192 tokens; attention block 1,600 tokens; FLASH_ATTN; card 0 at 24,948 MiB with only vLLM loaded.
+
+| X2, clip, one card | Run 1 (8 at once) | Run 2 (8 at once) | Run 3 (16 at once) |
+|---|---:|---:|---:|
+| **Seconds per content minute** | **57.6** | **56.2** | **49.5** |
+| Processing time | 134.3 s | 131.2 s | 115.5 s |
+| Reading shots (25) | 34.86 s | 33.99 s | 25.19 s |
+| Write + fit + verify | 48.73 s | 49.27 s | 42.56 s |
+| Verify | 5.17 s | 5.38 s | 3.84 s |
+| Mix | 4.85 s | 4.83 s | 4.83 s |
+| prepare / shots / dialogue map / load models | 9.65 / 13.1 / 8.79 / 9.17 s | 8.19 / 12.74 / 8.65 / 8.12 s | 9.16 / 13.02 / 8.76 / 8.17 s |
+| Lines placed/fitting | 17/17 | 17/17 | 16/16 |
+| First try / speed-up / rewrite | 15 / 0 / 1 | 14 / 2 / 0 | 14 / 1 / 0 |
+| Drafts dropped as repeats | 1 | 1 | 2 |
+| Over detected dialogue | 0.0 s | 0.0 s | 0.0 s |
+| Over the official subtitles | 0.4 s | **0.59 s** | 0.4 s |
+| Injected errors, easy | 17/17 | 17/17 | 16/16 |
+| Injected errors, hard | 15/17 | 15/17 | 13/16 |
+| Hard by kind (noun, verb, character, neighbouring line) | 4/4, 1/3, —, 10/10 | 4/4, 1/3, 1/1, 9/9 | 2/3, 1/3, 1/1, 9/9 |
+| Untouched lines flagged | 0/17 | 0/17 | 1/16 |
+| **Card 0 memory peak** | not measured | **27,480 MiB** | **27,477 MiB** |
+| Card 1 memory peak | 42 MiB | 44 MiB | 44 MiB |
+| vLLM error lines / most requests at once | 0 / 8 | 0 / 8 | 0 / 16 (no queueing) |
+| Model calls (prompt / generated tokens) | 62 (27,941 / 3,428) | 61 (28,207 / 3,446) | 60 (27,738 / 3,388) |
+
+- The one-card promise was met on the clip on the first try: ≤ 60 s per content minute with ≤ 30 GB, speed and memory from the same runs (runs 2 and 3). Whisper, Kokoro and the runtime added about 2,530 MiB on top of vLLM (27,480 − 24,948).
+- **Weak spots:** verb swaps were caught 1/3 in all three runs; run 2 overlapped the subtitles by 0.59 s, over our own 0.4 s line for the clip; run 3 flagged one untouched line. Load time fell from 20.2 s (Smoke) to about 8–9 s for reasons not investigated. One to two runs per setting.
+- **Pitfalls found:** under `--cpuset-cpus`, oneCCL fails to start (`failed to start worker # 0`) unless `CCL_WORKER_COUNT=1` and `CCL_WORKER_AFFINITY` point inside the cpuset, even at TP=1. The memory field of `xpu-smi stats` is cut off; `xpu-smi dump --device N --metrics 18` works, one card per process.
+
+## Full-1: one card, full film (11 Nov 23:00–23:09)
+
+Same setup as X2 (card 0 only, code 9f0dd71 unchanged), but the whole film, `--inject 40`, 16 requests at once. The same server container was restarted (ready in 56 s).
+
+| Full-1, full film | Stage I laptop (M5 Max, MLX 8-bit) | **B70, one card, INT4, 16 at once** |
+|---|---|---|
+| **Seconds per content minute** | 137.3 | **38.4** |
+| Processing time (injected-error test excluded) | 1,679.7 s | 469.6 s |
+| Shots · dialogue spans · silences · usable silence | 130 · 63 · 44 · 521.0 s | 130 · 59 · 39 · 503.1 s |
+| Lines placed/fitting | 70, 70/71 | **67/67** |
+| First try / speed-up / rewrite | 60 / 2 / 5 | 59 / 3 / 1 |
+| Drafts dropped as repeats | 2 | 2 |
+| Over detected dialogue | 0.0 s | 0.0 s |
+| Over the official subtitles | 5.75 s | **2.4 s** (0.196 s per content minute) |
+| Lines flagged | 12 | 3 |
+| **Card 0 memory peak** (522 samples) | — (MLX 33.7 GB) | **26,930 MiB**; card 1 at 44 MiB throughout |
+| Reading shots (130) | 1,333.7 s | 112.7 s |
+| Write + fit + verify | 171.3 s | 180.6 s |
+| Verify | 106.9 s | 15.4 s |
+| prepare / shots / dialogue map / load models / mix | 17.7 / 12.0 / 24.4 / 8.1 / 5.6 s | 47.7 / 63.6 / 16.7 / 8.3 / 24.6 s |
+| Model calls (prompt / generated tokens) | 296 (133,982 / 17,903) | 276 (127,925 / 16,732) |
+
+- All 67 lines and all 130 shot descriptions were checked: none contained a run of `!`.
+- The CPU stages were much slower than on the laptop: prepare, shot detection and mix took 136 s together, 29% of the time. Writing and fitting took 38%, reading shots 24%.
+
+**The server broke during the injected-error test.** The first 39 of 80 cases were normal (easy 20/20, hard 18/19, no missing verdict). From somewhere between case 39 and case 48, the remaining 35 cases got no verdict. vLLM had started answering *every* request with a run of `!` up to `max_tokens`, with HTTP 200 and nothing in its log. Tested directly afterwards: 98 of 98 requests (single and 16 at once) came back as `!`. Only a restart fixed it. It began about 8 minutes and roughly 320 requests after the server process started; the same container's previous start had served three clip runs (about 180 requests, including 16 at once) without it. KV use was not the trigger: the draft had reached 81% while healthy. This is the failure reported upstream as [vllm-project/vllm#53480](https://github.com/vllm-project/vllm/issues/53480). The run's full-film injected-error totals (23/40, 21/40) are invalid; only the first 39 cases count.
+
+## Soak 1–2: synthetic load, then one real film (12 Nov 00:00–04:16)
+
+Card 0, the same INT4 checkpoint, 30 minutes per setup, synthetic load in rotation: two-image shot reading, text-only writing, one-image verification.
+
+| Soak 1–2 setup | Decoding | Clean replies | Single `!` replies | Requests per minute | Card 0 memory (MiB) |
+|---|---|---:|---:|---:|---:|
+| v0.26.0, 16 at once | greedy | 5,018 | 0 | 167 | 24,946 |
+| llm-scaler 1.5 (util 0.80), 16 at once | greedy | 5,203 | 0 | 173 | 26,266 |
+| v0.26.0, 8 at once | greedy | 3,998 | 0 | 133 | 24,946 |
+| v0.26.0 + FP8 KV cache + TRITON_ATTN, 16 at once | greedy | 2,996 | **1** | 99 | 25,141 |
+| v0.26.0, 16 at once | sampling (0.4 / 0.8) | 4,989 | **2** | 166 | 24,947 |
+| v0.26.0, 16 at once, a seed per request | sampling | 4,959 | 0 | 165 | 24,950 |
+| llm-scaler 1.5 (util 0.80), 16 at once | sampling | 5,172 | 0 | 172 | 26,266 |
+| v0.26.0, 8 at once | sampling | 4,002 | 0 | 133 | 24,946 |
+
+Then a real full film (v0.26.0, 16 at once, planned three times): the **whole server broke on the first one**, and the run stopped there by design. Its draft was fine (38.9 s per content minute, 67/67, no bad line), but the injected-error test lost 79 of 80 verdicts.
+
+Two ways of failing:
+
+1. **A single bad reply** (seen only under synthetic load): one reply turns into `!` halfway, e.g. `{"subjects": ["older!!!!…`, until `max_tokens`; the requests around it are fine and no restart is needed. All three were two-image shot-reading requests. On v0.26.0 about one in 2,500–5,000 requests (3 in about 26,000).
+2. **The whole server** (seen only on real films): every later reply is `!` until a restart. Real films 2 of 2 so far (Full-1 and this one); synthetic load, 8 setups × 30 minutes (about 36,000 requests), 0. Both times it happened in the film's last minute or so: after the draft (which ends with 16 verifications at once), as the injected-error test's 16 simultaneous requests (text only, temperature 0, `max_tokens` 120) began or while they ran. For about 3 minutes before that, writing and fitting had sent requests almost one at a time (0–1 in flight in vLLM's 10-second log).
+
+Findings:
+
+- **Synthetic load is no substitute for real films:** it never reproduced the whole-server failure, so these rounds cannot pick a safe setup.
+- The single-failure counts are too small to compare setups: seed 0 against no seed 2; llm-scaler 0 in 10,375 against v0.26.0 3 in about 26,000. Seeing 0 when about 2 are expected has a probability of about 13%.
+- **FP8 KV cache dropped:** `kv_cache_dtype=fp8` took effect, but the KV pool did not grow (still 3.95 GiB, 8.89 concurrent requests), it ran about 40% slower and produced one single bad reply.
+- On this real film, writing and fitting took 189 s, 35% of the time, and sent its requests almost one at a time although 16 were allowed.
+- GapCaster contacted the Hugging Face Hub at run time (`You are sending unauthenticated requests to the HF Hub`). The source was Kokoro's pipeline checking for updates on load, although the model was already cached. Fixed in R6. A second run-time download, of a spaCy model, was found only in R12.
+
+## R3: real films only, v0.26.0 against llm-scaler 1.5 (12 Nov 11:52–13:03)
+
+Real full films only, a fresh server for every film, and a 24-token probe every 10 s to time any failure.
+
+| R3 server | Run | Result | Seconds per content minute | Card 0 memory peak (MiB) |
+|---|---|---|---:|---:|
+| llm-scaler 1.5, util 0.75, 16 at once | a | clean; injected errors 40/40, 38/40, 0 missing | 36.9 | 26,778 |
+| v0.26.0, 8 at once | a | **whole server broke at 196 s**, while reading shots; **0 lines for the whole film**, and GapCaster exited 0 | 62.0 (no draft) | 26,519 |
+| llm-scaler 1.5 | b | clean; 40/40, 35/40, 0 missing | 38.0 | 26,768 |
+| v0.26.0, 16 at once | c | **broke at 489 s**, in the injected-error test; draft 65/65 clean; 29 verdicts missing | 37.5 | 26,895 |
+| llm-scaler 1.5 | c | clean; 40/40, 37/40, 0 missing | 36.4 | 26,740 |
+| v0.26.0, 8 at once | b | **broke at 190 s**; **0 lines**, exit 0 | 61.1 (no draft) | 26,500 |
+
+- **v0.26.0 broke on 5 of 5 real films** (counting Full-1 and Soak 2); **llm-scaler 1.5 on 0 of 3**. Fisher's exact test p ≈ 0.018.
+- 8 requests at once was not safer: it broke earlier, while reading shots, and the Stage I code reported success for a film with no lines. That is exactly what the content canary has to stop.
+- llm-scaler 1.5 at utilisation 0.75 kept within the one-card promise: 36.4–38.0 s per content minute, peak 26,740–26,778 MiB.
+- Kernel versions in the images: v0.26.0 ships vllm-xpu-kernels 0.1.11.1 and llm-scaler 1.5 ships 0.1.11.2.dev0. (From the upstream issue, not our measurement: an Intel engineer traced #53480 to a race in the GDN chunk kernel, fixed in kernels 0.1.10, and the reporter saw 0 bad replies in 318 requests on `v0.29.0`. Our v0.26.0's kernels, 0.1.11.1, are newer than 0.1.10 and it still broke, so some later change matters as well; that is an inference.)
+
+## R4: the content canary on a breaking server, then vLLM v0.33.0 (12 Nov 13:04–13:56)
+
+**Canary (13:04 on).** v0.26.0 at 16 requests at once, the setup that had broken on every real film, with an earlier revision of the content canary in GapCaster and of the watchdog on the host (the revision after their first review round).
+
+- **canary-a:** the server broke 485 s into the film, during the injected-error test. The watchdog saw the first `!` probe, confirmed it with a second and restarted the container; it was healthy 61 s later. GapCaster rejected 32 bad replies, waited 60.5 s, recovered once and resent 16 requests, which came back clean; it gave up on none. **All 80 injected-error verdicts arrived** (easy 40/40, hard 36/40, 0 missing; without the canary the same setup had lost 29–79). Draft 63/63, no `!` in any line or shot fact. 37.4 s per content minute (the recovery fell in the injected-error test, outside the timed draft); card 0 peak 27,118 MiB.
+- **canary-b:** broke at 488 s; restarted and healthy after 61 s; **broke again 24 s later**, just as the 16 injected-error requests were resent together; restarted again, healthy after 62 s; finished. GapCaster rejected 64 replies, recovered twice in 125.7 s, resent 32 requests that came back clean and gave up on none. Injected errors 40/40, 36/40, 0 missing; draft 67/67; 38.3 s per content minute; peak 27,112 MiB.
+- **The canary and watchdog recovered all 3 whole-server failures, in 2 of 2 films** (canary-b failed twice). A freshly restarted server was broken by a burst of 16 simultaneous greedy text requests, which may be the trigger and would explain why the 16-at-once films always broke at the start of the injected-error test (inference, not verified).
+
+**vLLM v0.33.0 (13:29–13:56).** The same canary and watchdog, `vllm/vllm-openai-xpu:v0.33.0` (vllm-xpu-kernels 0.1.15.4), utilisation 0.80, 16 at once, card 0.
+
+| R4, v0.33.0 | Result | Seconds per content minute | Write and fit | Injected errors (easy, hard, missing) | Card 0 memory peak (MiB) |
+|---|---|---:|---:|---|---:|
+| v033-a | clean, 0 restarts | 34.6 | 142.4 s | 40/40, 35/40, 0 | 26,406 |
+| v033-b | clean, 0 restarts | 35.5 | 153.0 s | 40/40, 36/40, 0 | 26,420 |
+| v033-c | clean, 0 restarts | 35.0 | 148.1 s | 40/40, 38/40, 0 | 26,566 |
+
+- **v0.33.0 broke on 0 of 3 real films**, with no bad reply at all (the canary never fired). v0.26.0 in the same kind of setup: 7 of 7.
+- Faster and leaner than llm-scaler 1.5: 34.6–35.5 s per content minute against 36.4–38.0 (R3), peak 26,406–26,566 MiB against 26,740–26,778 MiB, ready in 65–69 s against 121 s for v0.26.0 (X2). KV pool 4.28 GiB, 9.67 concurrent requests of 8,192 tokens (v0.26.0: 3.95 GiB, 8.89). The speed ranges do not overlap, but the utilisation differs (0.80 against 0.75) and it is 3 films against 3.
+- One line in v033-b contains `!!!` legitimately: a printer in the film prints "ERROR!!!" and the model read it out. Three `!` is below the canary's threshold of twelve, so it passed, as it should.
+- **Decision:** the Station's server is vLLM v0.33.0, with llm-scaler 1.5 at 0.75 as the fallback.
+- Stage times (mean of the three films): prepare 46 s, shots 64 s, dialogue map 16 s, load models 9 s, reading shots 108 s, **writing and fitting 148 s**, verify 13 s, mix 25 s. Writing was the largest stage, and it went almost one line at a time.
+
+## R5: the second canary version, and two more v0.33.0 films (12 Nov 18:03–18:32)
+
+A later revision of the canary and of the watchdog, with the fixes from a second adversarial review.
+
+| R5 run | Server | Result | Seconds per content minute | Write and fit | Injected errors (easy, hard, missing) | Unsupported flags | First-try fit | Card 0 memory peak (MiB) |
+|---|---|---|---:|---:|---|---:|---|---:|
+| canary2-up | v0.26.0 | **did not break this time**, 0 restarts | 38.0 | 173.2 s | 40/40, 37/40, 0 | 4 | 59/66 | 26,937 |
+| v033-d | v0.33.0 | clean | 36.5 | 166.0 s | 40/40, 35/40, 0 | 9 | 59/67 | 26,448 |
+| v033-e | v0.33.0 | clean | 35.1 | 151.0 s | 40/40, 33/40, 0 | 6 | 60/67 (66 placed) | 26,326 |
+
+- **v0.33.0: 0 of 5 real films** (34.6–36.5 s per content minute, mean 35.3; writing and fitting 152 s on average; peak 26,326–26,566 MiB). **v0.26.0: 7 of 8.** Fisher's exact test p ≈ 0.005.
+- This revision only showed that it does not fire on a clean film (0 rejections); its rescue path has not been tested on the B70 (R4's rescues used the earlier revision). This watchdog revision also met no broken server. The rescue path of the current canary revision and the `--llm-restart-cmd` restart path are covered by unit tests only.
+
+## R6: parallel writing, models from the local cache only (12 Nov 18:33–19:09)
+
+v0.33.0, utilisation 0.80, 16 at once, card 0. GapCaster's Hugging Face endpoint pointed at an address with nothing behind it.
+
+- **Local cache only: passed.** With the Hub unreachable, Kokoro loaded and voiced a line (0.89 s of audio) and the Whisper path worked; the 4 films below all ran with the Hub unreachable and all exited 0. This is not the offline check on an isolated network. R12 later found that Kokoro's English phonemizer downloads a spaCy model at run time when it is missing; the app container of these rounds had already downloaded it days before, so R6 could not see that download (R12, R13).
+- **Parallel writing: quality held, but only a little faster.**
+
+| R6 run | Writing | Seconds per content minute | Write and fit | Lines (placed) | First-try fit | Unsupported flags | Repeats dropped | Over the subtitles | Injected, hard |
+|---|---|---:|---:|---|---:|---:|---:|---:|---|
+| par-a | parallel: 39 runs of silences, 7 rewritten with the line before them | 34.5 | 140.9 s | 67 (67) | 57 | 2 | 6 | 2.55 s | 36/40 |
+| par-b | parallel: 39 runs, 4 rewritten | 33.5 | 129.4 s | 68 (68) | 60 | 2 | 5 | 2.38 s | 36/40 |
+| par-c | parallel: 39 runs, 2 rewritten | 34.1 | 132.7 s | 71 (71) | 60 | 4 | 2 | 2.55 s | 35/40 |
+| serial-a | same code, one silence at a time | 35.1 | 148.7 s | 66 (66) | 58 | 1 | 3 | 2.45 s | 35/40 |
+| R4–R5 v0.33.0, 5 films | older code, serial | 34.6–36.5 | 142–166 s | 64–67 | 56–60 | 2–9 | 3–8 | 2.24–2.68 s | 33–38/40 |
+
+- Writing and fitting averaged 134 s in parallel against 151 s serial (6 films): only about 11% faster; 34.0 against 35.3 s per content minute. The quality figures stayed within the serial range, with slightly more lines (67–71 against 64–67); every line fit, all 80 injected-error verdicts arrived, and narration over detected dialogue stayed at 0.0 s.
+- **Why so little:** the bottleneck was the voice, not the model. Serial writing makes about 80 model calls and 74 Kokoro syntheses in about 150 s; in parallel the model calls overlapped but the time hardly changed, so most of it was the single Kokoro on the card behind a lock (estimated at about 1.5 s a line). The longest run of dependent silences is only 7 silences long.
+
+## R7: two Stations (12 Nov from 19:10; duo-b at 20:50)
+
+One v0.33.0 server per card (TP=1, utilisation 0.80): card 0 with cpuset 0-15 and memory nodes 0,1 on port 8000; card 1 with cpuset 86-101 and memory nodes 2,3 on port 8001. Both were ready in 66 s with a 4.28 GiB KV pool. Each GapCaster job saw only its own card (`ZE_AFFINITY_MASK=N`) and was bound with `numactl` to its own socket, minus the server's 16 cores and their SMT siblings. Code as in R6 (parallel writing, Kokoro on the card, Hub unreachable).
+
+| R7 run | Cards | Seconds per content minute | Processing | Wall clock | Lines | Injected errors (easy, hard, missing) | Card 0 / card 1 memory peak (MiB) |
+|---|---:|---:|---:|---:|---|---|---|
+| s0 alone (card 0, socket 0) | 1 | 34.2 | 418.0 s | 452 s | 70/70 | 40/40, 35/40, 0 | 26,452 / 24,580 (card 1's server loaded, idle) |
+| s1 alone (card 1, socket 1) | 1 | 32.9 | 402.3 s | 437 s | 67/67 | 40/40, 36/40, 0 | 24,468 / 26,398 |
+| duo-a, Station 0 | 2 | 33.0 | 404.0 s | 437 s | 67/67 | 40/40, 36/40, 0 | 26,606 / 26,594 |
+| duo-a, Station 1 | 2 | 32.9 | 402.2 s | 436 s | 66/66 | 40/40, 35/40, 0 | (same pair) |
+| duo-b, Station 0 | 2 | 31.6 | — | 420 s | 65/65 | 40/40, 36/40, 0 | 26,448 / 26,464 |
+| duo-b, Station 1 | 2 | 32.7 | — | 433 s | 68/68 | 40/40, 34/40, 0 | (same pair) |
+
+- **Two Stations at once did not slow each other down.** On one card, Station 0 alone took 452 s of wall clock for one film. On two cards, duo-a finished two full films together in 437 s: about 2.07 times the throughput of Station 0 alone, or about 2.0 times that of Station 1 alone. duo-b, also on two cards, finished both films in 433 s with 0 watchdog restarts. On two cards, both pairs did two films in about 435 s. One Station alone takes about 445 s for one film, so that is about 2.05 times the throughput.
+- On one card, reading the shots took 108 s. In the pair (two cards), each Station read its film's shots in 96–100 s, slightly faster, and the CPU stages did not slow each other.
+- Pinning to the card's socket did not slow a Station: s0 pinned ran at 34.2 s per content minute, against 33.5–34.5 unpinned in R6.
+- Card 1's first full film on its own: 32.9 s per content minute, peak 26,398 MiB, on par with card 0.
+- `ZE_AFFINITY_MASK` holds for both OpenVINO and PyTorch inside the job.
+- **Script bug:** the benchmark script waited with a bare `wait`, which also waited for the watchdogs and `xpu-smi`, so after duo-a it hung for 80 minutes (both films had finished normally). It now waits for the two job PIDs only; duo-b was run afterwards.
+
+## TTS bench: Kokoro on the card against the Xeon (12 Nov 20:43)
+
+Inside the GapCaster container, on socket 0's job cores; 40 lines from R6's films (3.12 s of audio on average).
+
+| TTS bench setup | Per line | Real-time factor | Throughput |
+|---|---:|---:|---:|
+| XPU (card 0) | 1.29 s (1.22 s when the same lengths are repeated) | 0.41 | 0.78 lines/s |
+| CPU, 8 threads | 0.34 s | 0.11 | 2.9 lines/s |
+| CPU, 16 threads | 0.24 s | 0.076 | 4.2 lines/s |
+| CPU, 32 threads | 0.23 s | 0.074 | 4.3 lines/s |
+| CPU, 4 pipelines × 4 threads | 0.59 s | — | 6.6 lines/s |
+| CPU, 8 pipelines × 2 threads | 1.13 s | — | 6.2 lines/s |
+| **CPU, 4 pipelines × 8 threads** | 0.44 s | — | **8.6 lines/s** |
+
+- **Kokoro is about 5 times slower on the card than on the CPU.** It is not recompiling for each new length (repeating the same lengths was only 5% faster); the model is simply slow on the XPU (many small kernels). Grapheme-to-phoneme conversion takes 1.6 ms.
+- **Decision:** Kokoro on the Xeon, 4 pipelines sharing one copy of the weights, 8 threads each: about 11 times the throughput of the locked XPU, and the card is freed of it.
+
+## R8: Kokoro as a CPU pool (12 Nov 20:58–21:28)
+
+v0.33.0, card 0, 16 at once, the job on socket 0, parallel writing, `--tts-device cpu --tts-workers 4 --tts-threads 8`.
+
+| R8 run | Seconds per content minute | Write and fit | Lines | Injected errors (easy, hard, missing) | Unsupported flags | Card 0 memory peak (MiB) |
+|---|---:|---:|---|---|---:|---:|
+| cpu-pool-a | **25.5** | **39.0 s** | 66/66 | 40/40, 39/40, 0 | 2 | 25,151 |
+| cpu-pool-b | **25.2** | **35.7 s** | 66/66 | 40/40, 33/40, 0 | 2 | 25,010 |
+| cpu-pool-c | **25.3** | **36.1 s** | 70/70 | 40/40, 37/40, 0 | 6 | 24,912 |
+| cpu-1-a (one CPU pipeline, 8 threads, behind a lock) | 37.2 | 184.4 s | 68/68 | 40/40, 40/40, 0 | 5 | 25,140 |
+
+- Writing and fitting went from 134 s (parallel, Kokoro on the card, R6) and 151 s (serial) to 36–39 s, and the film from about 35 to 25.3 s per content minute (about 28% faster). Card 0's peak fell from 26,326–26,566 MiB (the v0.33.0 runs of R4–R5) to 24,912–25,151 MiB. Quality stayed within the earlier ranges.
+- **Anomaly:** one CPU pipeline behind a lock was slower than the card (184.4 s). In the benchmark the same pipeline took 0.34 s a line on the main thread; in a run it is called from many writing threads. The suspected cause is that each calling thread builds its own PyTorch (OpenMP) thread team and the teams spin against each other; not verified. The pool used here was not affected at 16 runs of silences at once. In R11, writing slowed with 32 runs at once; the pool was the suspected cause. In R14, with each pipeline on a fixed thread and writing capped at 16, the slowdown was gone, which supports the suspicion without testing it directly.
+- Time per stage (mean of the cpu-pool runs): prepare 46 s, shots 58 s, dialogue map 16 s, load models 6 s, reading shots 109 s, writing 37 s, verify 14 s, mix 25 s. **The CPU stages (prepare, shots, mix) took 129 s, about 41%**, and were next in line.
+
+## CPU profile: where the CPU stages go (12 Nov 21:30)
+
+The B70 host idle, the GapCaster container on socket 0.
+
+| CPU profile | Time |
+|---|---:|
+| PySceneDetect detection (cut clip / original file) | 17.9 / 17.5 s (130 shots both) |
+| Decoding only (OpenCV grab) | 7.3 s |
+| 169 keyframes, one at a time | 39.9 s (236 ms each, mostly ffmpeg start-up and seeking) |
+| 169 keyframes, 16 at a time | **1.7 s** |
+| Re-encoding the whole film (libx264 veryfast + AAC) | 41.5 s |
+| Copying the whole film | 0.5 s |
+| Extracting 16 kHz audio | 4.8 s |
+| Mix: ffmpeg filter (ducking) | 9.6 s |
+| Mix: AAC 192k encoding | 12.1 s (`-aac_coder fast` would save about 6 s; not used, because it changes the sound of the mix) |
+
+The 58 s "shots" stage was 18 s of detection and 40 s of keyframes; the 46 s "prepare" stage was almost all re-encoding. Four changes followed: copy a whole H.264 file whose timestamps start at zero instead of re-encoding it (other cases are re-encoded as before; R9 copied its audio stream too, see below); grab keyframes 16 at a time; run shot detection and keyframes beside the dialogue map and model loading; run the mix beside the verifier.
+
+## R9: faster CPU stages, and the MP3 regression (12 Nov 21:42)
+
+| R9 run | Cards | Seconds per content minute | Wall clock | Over the subtitles | Silences |
+|---|---:|---|---|---|---:|
+| s0-a / s0-b / s1-a (the other card's server loaded, idle) | 1 each | 16.6 / 15.7 / 16.7 | 237 / 225 / 239 s | **6.08 / 6.25 / 5.73 s** | 43 |
+| two Stations at once, s0 / s1 | 2 | 15.9 / 16.3 | both done in 234 s | 4.81 / 4.93 s | 43 |
+
+- Speed: from 25.3 to about 16 s per content minute on one card. Two Stations at once (two cards) finished two full films in 234 s.
+- **But on one card the narration over the official subtitles rose from about 2.4 s to 5.73–6.25 s**, about 0.47–0.51 s per content minute (computed here), over the ≤ 0.25 promise. In the two-Station pair it was 4.81 and 4.93 s. Every run had 43 silences instead of 39, and some films had one line that did not fit.
+- **Cause** (found by re-running only the dialogue map on the B70, deterministic and repeatable): the film's soundtrack is MP3. The old prepare stage converted it to AAC, so the dialogue map had always been tuned on audio that had been through AAC once. R9 copied the audio as well, so Whisper and the VAD heard the original MP3: speech-recognition spans 73 → 68, VAD spans 59 → 57, speech 188.8 s → 178.3 s, silences 39 → 43. It was not a time shift (the spans start at the same places), and not caused by running stages side by side (the dialogue map alone gives the same result).
+- **Fix:** copy only the video and always re-encode the audio to AAC 192k. Checked: the decoded 16 kHz audio of the new clip is bit-identical to R8's (same MD5), and the dialogue map is exactly the same (73 / 59 / 188.8 s / 39 silences). The cost: prepare went from about 5 s to about 29 s (AAC encoding is single-threaded), still faster than the old 46 s.
+- **New risk:** the dialogue map is sensitive to how the audio is encoded; the same film in another encoding lost 10 s of speech. The held-out films come in other encodings, so this has to be measured there (not measured yet).
+
+## Review: independent code review of the CPU-stage changes (12 Nov 22:00)
+
+One reviewer; 4 real issues, all fixed (71 unit tests).
+
+1. **Medium:** 16 ffmpeg processes at once inherited the terminal's input, which left the terminal without echo after a run started from it (reproduced 3 of 3), and a typed "q" stopped keyframe grabbing. Every ffmpeg and ffprobe call now gets no terminal input.
+2. **Medium:** copying a variable-frame-rate file (a screen recording, a slideshow) keeps its sparse frames, and PySceneDetect counts the minimum shot length in frames, so shots merged and keyframes came from the wrong shot (reproduced: 4 shots became 2; all 3 keyframes showed the last slide). The video is now copied only at a constant frame rate (average within 2% of nominal).
+3. **Medium-low:** the background shot detection kept the program alive after the main thread failed (it failed at 0 s and exited 8 s later). Background stages now run on daemon threads.
+4. **Low:** the copy rule was too broad: AVI (no presentation timestamps), H.264 that is not 4:2:0 (not every browser plays it), several audio streams (the copy and the re-encode could pick different ones). Now only mov, mp4 and Matroska; yuv420p or yuvj420p; exactly one video stream and at most one audio stream (cover art does not count).
+
+The reviewer found no problem with B-frames, edit lists, rotation, MP3 in MP4 or AVFoundation output (the copy matches the re-encode), with MKV and MPEG-TS files that start after zero (they fall back to re-encoding), or with the shared-weights Kokoro pool (200 syntheses in parallel; length differences within the noise of serial repeats; no crash). *Tears of Steel* (H.264, yuv420p, 24 fps constant, mov, one video and one audio stream) still takes the copy path, so R10 is unaffected.
+
+## R10: audio fixed (12 Nov 22:05–22:19)
+
+The R9 code with the audio fix, before the review fixes (which do not affect this film), the fixed-thread Kokoro pool and the cap of 16 runs of silences written at once. Both model servers were up for the whole round: during s0-a and s0-b, card 1's server was loaded but got no requests.
+
+| R10 run | Cards | Seconds per content minute | Wall clock | Lines | Injected errors (easy, hard, missing) | Over the subtitles | Card 0 / card 1 memory peak (MiB) |
+|---|---:|---:|---:|---|---|---:|---|
+| s0-a | 1 | **18.3** | 258 s | 68/68 | 40/40, 34/40, 0 | **2.09 s** | **24,890** / idle (server loaded) |
+| s0-b | 1 | **17.8** | 252 s | 66/66 | 40/40, 39/40, 0 | **1.97 s** | **25,588** / idle (server loaded) |
+| two Stations at once, s0 | 2 | 17.9 | 253 s | 65/65 | 40/40, 38/40, 0 | 2.09 s | 25,726 (card 0) |
+| two Stations at once, s1 | 2 | 18.9 | 265 s | 66/66 | 40/40, 36/40, 0 | 2.43 s | 24,890 (card 1) |
+
+- **Quality is back.** On one card the narration over the official subtitles was 2.09 and 1.97 s, 0.17 and 0.16 s per content minute (computed here), within the ≤ 0.25 promise. In the two-Station pair (two cards) it was 2.09 and 2.43 s. Every run had 39 silences, every line fit, and all 80 injected-error verdicts arrived.
+- **Speed, one card:** about 18 s per content minute (35.3 in R4–R5, 25.3 in R8). **Two cards:** two full films done together in 265 s, about 24.5 content minutes in about 4.4 minutes.
+- Time per stage (Station 0, average): prepare 29 s (mostly AAC encoding), dialogue map 18 s and load models 8 s (shots, 28 s, alongside), **reading shots 103 s, now the largest stage**, writing 35 s, verify 14 s (mix, 24 s, alongside).
+
+## R11: Rush and TP=2 (13 Nov 01:16–01:55)
+
+The same GapCaster code for every row (commit 1670b51 plus `llm.Router`), the same vLLM v0.33.0 image, Kokoro on the CPU (4 × 8), the job on socket 0. The TP=2 server used the same vLLM flags as the Station servers apart from tensor-parallel size and CPU pinning: `--tensor-parallel-size 2` with `ZE_AFFINITY_MASK=0,1`, and no cpuset or oneCCL pinning. The FP8 rows also used another checkpoint, the smoke test's.
+
+| R11 setup | Cards | Seconds per content minute | Reading shots | Write and fit | Injected errors (easy, hard, missing) | Over the subtitles |
+|---|---:|---:|---:|---:|---|---:|
+| station: one Station, card 0, 16 at once (reference; card 1's server loaded, idle) | 1 | 18.4 | 107.7 s | 34.1 s | 40/40, 38/40, 0 | 1.97 s |
+| **rush-a**: both servers through the Router, 32 at once | 2 | **17.0** | 57.5 s | 66.9 s | 40/40, 38/40, 0 | 2.30 s |
+| **rush-b** | 2 | **15.9** | 51.7 s | 60.1 s | 40/40, 36/40, 0 | 2.10 s |
+| TP=2 INT4: one server across both cards (KV pool reported as 12.89 GiB; per card or in total not recorded), 16 at once | 2 | 18.4 | 97.0 s | 42.7 s | 40/40, 33/40, 0 | 2.10 s |
+| TP=2 INT4, 32 at once | 2 | 17.1 | 62.2 s | 63.4 s | 40/40, 38/40, 0 | 3.02 s |
+| TP=2 INT4, two films at once (16 each) | 2 | 18.9 / 20.3 | — | — | 40/40, 38/40 / 40/40, 37/40 | — |
+| TP=2 FP8 (the smoke test's checkpoint), 16 at once | 2 | 21.2 | 126.3 s | 50.8 s | 40/40, 37/40 | 2.50 s |
+| TP=2 FP8, 32 at once | 2 | 21.2 | 89.4 s | 87.5 s | 35/40 (only this figure was recorded) | 2.20 s |
+
+- **One film:** Rush on two cards was only 1.08–1.16 times as fast as the one-card Station of the same session, well short of the 1.3–1.6 we had estimated. It was about the same as TP=2 INT4 at 32 at once (17.1).
+- **A queue of films:** two Stations finished two full films in 265 s (R10); TP=2 INT4 finished two films at once in **278 s** (R11). Two Stations are ahead by about 5%; the two figures come from different sessions and builds. **TP=2 FP8 was the slowest setup.**
+- Router: the two servers got 171 / 124 and 151 / 131 calls; 0 calls moved, 0 bad replies.
+- **Why Rush gained so little.** The one-card Station read the shots in 107.7 s and wrote and fitted in 34.1 s. Rush on two cards halved the shot reading, to 51.7–57.5 s, but took 60.1–66.9 s to write and fit. TP=2 on two cards slowed the same way: writing and fitting took 42.7 s at 16 at once and 63.4 s at 32. Rush and TP=2 at 32 were both writing 32 runs of silences at once. Suspected, not verified: each writing thread that calls Kokoro builds its own OpenMP thread team, and with 32 of them they spin against each other (the same kind of slowdown as R8's single locked pipeline).
+- **Since then:** each Kokoro pipeline is driven by one fixed thread of its own, and writing is capped at 16 runs of silences (`--write-workers`), separate from the concurrency of reading shots and verifying. Station and Rush were measured again with both changes in R14; TP=2 was not.
+
+## R12: the wrong-socket control, and the first offline check (13 Nov 01:55–02:20)
+
+The R11 code (commit 1670b51 plus `llm.Router`), vLLM v0.33.0, 16 requests at once, Kokoro on the CPU (4 × 8). Only card 0 had a model server.
+
+**Wrong socket.** Station 0 (card 0, its server on socket 0), with the GapCaster job pinned to the card's own socket, to the other socket, or not pinned:
+
+| R12 job | Runs | Seconds per content minute |
+|---|---:|---|
+| pinned to socket 0 (the card's own) | 2 | 17.6 and 18.0 |
+| pinned to socket 1 (the wrong one) | 2 | 18.1 and 18.2 |
+| not pinned | 1 | 18.2 |
+
+- The differences are within 3%, and this round cannot tell them apart from run-to-run noise. Binding the job to its card's socket is reported as "measured, difference within 3%", not as a speed-up.
+- 2, 2 and 1 runs, not the 3 each the protocol asks for.
+
+**Offline check, first try: failed.**
+
+- The model server and the GapCaster job each ran in a container attached only to an internal Docker network, with no route out. From inside the job container, 3 of 3 test requests to outside hosts failed. GapCaster was given no offline flags.
+- **The film failed after 62 s with exit code 134.** Kokoro's English grapheme-to-phoneme library (misaki) found spaCy's `en_core_web_sm` missing and tried to download it from GitHub in the middle of the run.
+- The app container used in the earlier rounds had downloaded that model the same way, silently, days before; the image itself never contained it. So R6, which only made the Hugging Face Hub unreachable, could not catch it.
+- Fixes: `gapcaster prepare` fetches every model and data file once, including that spaCy model; a run now checks for the spaCy model before it loads Kokoro and stops with a clear message if it is missing; and a new app image adds the spaCy model and the Traditional Chinese phonemizer packages, with pinned versions.
+
+## R13: the offline check with the prepared image (13 Nov 02:21–02:27)
+
+- The new app image was built, and the same packages were installed in the app container that the other rounds use.
+- **Offline check: passed.** The model server and the job sat only on the internal network, GapCaster had no offline flag, and 3 of 3 outside requests from the job container failed. The full film finished with exit code 0: 18.3 s per content minute, 68 of 68 lines placed, injected errors 40/40 and 36/40 with 0 missing, 1.97 s over the subtitles. Only card 0 had a model server.
+- The job ran the R12 code from an image that already held the files; the `gapcaster prepare` command itself was not part of this check.
+- **Not done yet:** the packet capture of the evaluation protocol (section 3.9). Until it is done, the claim that no packet left for a non-local destination is not made.
+
+## R14: fixed-thread voice pool, writing cap, model-only baseline, Rush and the queue (13 Nov 02:28–02:57)
+
+The R14 build: each Kokoro pipeline driven by one fixed thread; writing capped at 16 runs of silences (`--write-workers`); the Router; `gapcaster queue`; `--fit off`; the attribute set; the certificate. vLLM v0.33.0 on each card. Both model servers were up for the whole round, so the one-card rows had card 1's server loaded but idle.
+
+| R14 run | Cards | Seconds per content minute | Reading shots | Writing | Injected: easy, hard, attribute | Lines over their silence | Over the subtitles |
+|---|---:|---:|---:|---:|---|---|---:|
+| station: 16 requests at once | 1 | 18.5 | 107.9 s | 37.2 s | 40/40, 38/40, 12/13 | 0 | 2.45 s |
+| station: shot facts and verifier 32 at once, writing 16 | 1 | 17.8 | 93.1 s | 41.9 s | 40/40, 39/40, 12/14 | 0 | 1.99 s |
+| **model-only baseline** (`--fit off`), 16 at once | 1 | 20.8 | 99.4 s | 76.0 s | 40/40, 34/40, 13/13 | **6, 1.45 s in all** | **3.18 s** |
+| **rush-a**: both servers, 32 at once, writing 16 | 2 | **13.1** | 56.5 s | 24.1 s | 40/40, 36/40, 13/14 | 0 | 2.30 s |
+| **rush-b** | 2 | **13.6** | 51.7 s | 33.6 s | 40/40, 37/40, 12/13 | 0 | 1.78 s |
+
+- **Rush, after the fix.** With the fixed-thread voice pool and the cap of 16, Rush's writing fell from 60.1–66.9 s (R11) to 24.1–33.6 s, and Rush on two cards ran at 13.1 and 13.6 s per content minute. The round notes put that at 1.36–1.41 times one Station at 16 requests at once; against one Station at 32 requests at once it is 1.31–1.36 times (computed here). Those two Station runs, on one card, took 18.5 and 17.8 s per content minute (table above). This supports the suspected cause of R8 and R11 (each calling thread building its own CPU thread team), without testing it directly.
+- On one card, the Station at 16 requests at once barely changed: its writing took 37.2 s (34.1 s in R11).
+- **Model-only baseline, one run on one card.** The model's first line for each silence is placed as written: 6 lines overran their silences, by 1.45 s in all; the narration overlapped detected dialogue by 0.23 s (read from its `script.json` after the round) and the subtitles by 3.18 s, over the 3.06 s promise. The two GapCaster Station runs of the same round, also on one card, had 0 lines over, 0.0 s over detected dialogue, and 2.45 and 1.99 s over the subtitles. The clear difference is the overruns and the overlap with detected dialogue. On the subtitles, the single baseline run (3.18 s) lies inside GapCaster's own range in the six one-card runs of R15 (1.67–3.48 s), so GapCaster is not claimed to do better there. The baseline always writes serially (evaluation protocol, section 6); its writing took 76.0 s.
+- **Attribute set:** 12–13 caught of 13–14 planted per film. The side kind (left and right) was planted 0 times in this round.
+- Card memory peaks are not in the R14 notes.
+
+**Queue with a model server stopped mid-queue** (two cards). `gapcaster queue` with 4 full films on two Stations, route `pin`, 16 requests at once each, no injected-error test.
+
+- 120 s in, card 1's model server was stopped with `docker stop`. Card 1's watchdog saw the stopped container and started it again 50 s later, and the server came back healthy.
+- **All 4 films finished, 0 failed**, in 488 s of wall clock: 2,936.8 content seconds, **6.02 content minutes per wall-clock minute**, including the interruption.
+- The film on card 1 (f2): 17 calls moved to card 0's server, card 1's server was benched twice, and the film's calls were split 229 and 63 between the two servers. It ran at 21.1 s per content minute, against 17.6–20.3 for the other three. The other films moved 0 calls.
+- In the protocol's words: one station taken offline mid-queue; work moved to the other; 0 jobs failed.
+
+## R15: one card isolated, end to end, Traditional Chinese drafts and Bilingual (13 Nov 03:24–04:07)
+
+The R15 build: the code after the second review round (Traditional Chinese mode, the describer page, the Router, the queue, the fixed-thread voice pool). It is not yet committed.
+
+**A. One card, isolated.** Only card 0's model server ran; card 1 had no server and stayed at 44 MiB throughout. 32 requests at once for shot facts and verification, writing capped at 16, Kokoro on the CPU (4 × 8), `--inject 40`. The same build, three runs with parallel writing and three with `--serial-write`:
+
+| R15 run | Writing | Seconds per content minute | Lines | Injected: easy, hard, attribute | Over the subtitles |
+|---|---|---:|---:|---|---:|
+| one-par-a | parallel | 17.7 | 66 | 40/40, 37/40, 12/13 | 2.03 s |
+| one-par-b | parallel | 16.9 | 66 | 40/40, 39/40, 14/15 | **3.48 s** |
+| one-par-c | parallel | 17.8 | 66 | 40/40, 35/40, 14/14 | 1.67 s |
+| one-ser-a | serial | 20.6 | 66 | 40/40, 35/40, 17/17 | **3.23 s** |
+| one-ser-b | serial | 20.5 | 63 | 40/40, 34/40, 12/13 | **3.12 s** |
+| one-ser-c | serial | 20.9 | 68 | 40/40, 35/40, 17/18 | 1.97 s |
+
+- Card 0 peaked at 25,644 MiB over the six runs (the promise is 28,610 MiB; our own line is 28,300 MiB). Every placed line fit its silence, and no line overran.
+- **Parallel writing stays the default, with every condition of section 7.3 of the protocol met.** Same build, three runs each: parallel median 17.7 s per content minute, serial median 20.6 s. The conditions, from the round notes and the six runs' `script.json` (read after the round):
+  - every placed line fit, and the overlap with detected dialogue was 0.0 s in all six runs;
+  - repeats dropped: 3, 4 and 3 with parallel writing against 4, 4 and 3 with serial writing (median 3 against 4; the limit is the serial count + 1);
+  - lines placed: 66, 66 and 66 against 66, 63 and 68;
+  - catch rates: easy 40/40 in all six; hard 35–39/40 against 34–35/40 and attribute 12/13–14/14 against 12/13–17/18, so no parallel run was below the serial spread.
+- Section 7.3 asked for catch rates "within" the serial spread when this round ran. Two parallel runs (37/40 and 39/40 on the hard set) were above it, so the condition was reworded to "not below" before the protocol was first pushed.
+- **The subtitle promise was not met in 3 of the 6 runs:** 3.48, 3.23 and 3.12 s, against at most 3.06 s. The range is 1.67–3.48 s, 0.14–0.28 s per content minute (computed here); the median is 2.03 s with parallel writing and 3.12 s with serial writing. Writing is sampled (temperature 0.4), so the lines change from run to run. The range is reported as measured, and nothing is tuned on this film to bring it down, because that would be in-sample tuning.
+
+**B. End to end from a cold server** (one card). From starting card 0's model server to the finished film: **287 s** (server 65 s, film 218.5 s), about 23.4 s per content minute. One run, no server on card 1, 32 requests at once, no injected-error test.
+
+**C. Trial drafts** (two cards at once: Traditional Chinese on card 0, English on card 1, 16 requests at once each).
+
+- Clip A (*Tears of Steel* 0–82.08 s, English dialogue): Traditional Chinese, 8 of 8 lines placed, all fitting, 1 flagged by the verifier. English, 9 of 9.
+- *Spring*, the whole film (464 s, the Wikimedia Commons copy): Traditional Chinese, 63 of 63 lines placed. English, 75 of 76.
+- **Spring has no dialogue, yet the dialogue map found 35.1 s of "speech"**: the VAD and speech recognition mistook sounds for speech. It left 20 silences. Clip B for the listener trials has to avoid those stretches or check them first.
+- The notes do not record the style-gate and Simplified-character checks of section 2.9 of the protocol for these drafts.
+
+**D. Bilingual** (two cards). `gapcaster enqueue --bilingual` and `gapcaster queue` on two Stations: English on card 0; Traditional Chinese on card 1, which reused the English job's `facts.json` after waiting 158 s for it. **Both were done in 245 s**, 0 failed.
+
+- **R ≈ 1.29.** The round notes divide 245 s by about 190 s for an English-only Rush (187 and 192 s in R14). That is above 1.15, so "about the time of one language" is not claimed; R is given as measured.
+- R is exploratory. Its denominator comes from R14, a different build, and those Rush wall clocks include the injected-error test, which the Bilingual jobs did not run. Both break the protocol's rule of the same code and flags; the second alone means a like-for-like R would be larger.
+- Against one Station: one Station did the English film alone in about 218 s (B above, one card, 32 requests at once). The round notes put the Bilingual job at about 1.12 times that, for two languages.
+
+---
+
+## Negative findings in one place
+
+- **Silent server failure (v0.26.0):** the whole server broke on 7 of 8 full films (Full-1 to R5). Twice the Stage I code finished such a film with exit code 0 and 0 lines (R3). 8 requests at once was not safer than 16 (R3).
+- **Synthetic load could not reproduce it** in 8 setups × 30 minutes (Soak 1–2), so it cannot be used to choose a setup.
+- **FP8 KV cache:** no larger pool, about 40% slower, one bad reply (Soak 1–2). Dropped.
+- **Kokoro on the card** was about 5 times slower than on the CPU (TTS bench), which is why parallel writing alone gained only about 11% (R6).
+- **One CPU Kokoro pipeline behind a lock** was slower than the card: 184.4 s of writing and fitting (R8).
+- **MP3 copy regression:** copying the audio stream raised the narration over the subtitles on one card from about 2.4 s to 5.73–6.25 s, over the promise (R9). Fixed by always re-encoding the audio (R10). The dialogue map's sensitivity to audio encoding is a risk for other films.
+- **Rush only 1.08–1.16 times one Station** (R11), against our 1.3–1.6 estimate; writing slowed when 32 runs of silences were written at once. After the fixed-thread voice pool and the writing cap, Rush was 1.36–1.41 times one Station at 16 requests at once, and 1.31–1.36 times one at 32 (R14).
+- **TP=2 was not ahead:** TP=2 INT4 took 278 s for two films (R11); two Stations on two cards took 265 s (R10), in a different session and build; FP8 the slowest setup at 21.2 s per content minute (R11). TP=2 has not been re-run with the R14 changes.
+- **Subtitle promise missed in half the isolated one-card runs:** 3 of 6 runs in R15 overlapped the official subtitles by more than 3.06 s (3.48, 3.23 and 3.12 s; range 1.67–3.48 s). One of them used parallel writing, the default.
+- **The model-only baseline differed clearly only in overruns and overlap with detected dialogue:** in one run on one card (R14), 6 lines over their silences (1.45 s in all) and 0.23 s over detected dialogue, against 0 lines and 0.0 s for GapCaster's two Station runs in the same round. Its 3.18 s over the subtitles lies inside GapCaster's own one-card range in R15 (1.67–3.48 s), so no advantage on subtitle overlap is claimed.
+- **Bilingual R ≈ 1.29** (R15), above the 1.15 that "about the time of one language" needs, and measured against a Rush of a different build that included the injected-error test.
+- **A run-time download found late:** Kokoro's English phonemizer downloaded a spaCy model mid-run when it was missing, and the first offline run failed on it after 62 s (R12). Earlier rounds never saw it because the container already had the model.
+- **Spring's dialogue map:** 35.1 s of "speech" found on a film with no dialogue (R15).
+- **Attribute set coverage:** the side kind was planted 0 times in R14.
+- **Socket binding:** no measurable effect (within 3%, R12), so no speed-up from it is claimed.
+- **Benchmark script bug:** a bare `wait` hung for 80 minutes after duo-a (R7).
+- **Clip weak spots:** verb swaps caught 1/3 in all three X2 runs; one X2 run overlapped the subtitles by 0.59 s against our 0.4 s clip line; one flagged an untouched line (X2).
+- **Unexplained:** load time fell from 20.2 s to about 8–9 s between Smoke and X2.
+- **Network at run time:** GapCaster asked the Hugging Face Hub for updates during runs (Soak 1–2); fixed and checked with the Hub unreachable (R6). R6 could not catch the spaCy download found in R12; with an image that holds every file, a full film finished on an internal network (R13).
+- **Four code-review issues** in the CPU-stage changes: terminal input, variable frame rate, a background thread blocking exit, too broad a copy rule (Review). All fixed.
+
+## Not measured yet (after R15)
+
+- The Elephants Dream held-out runs, and with them the dialogue map's sensitivity to other audio encodings.
+- The Sintel run.
+- The 24-hour two-Station run, and energy per content minute.
+- The packet capture of the offline check (R13 passed without it).
+- Decoding on the cards' media engines.
+- The trials with describers and with blind and low-vision listeners.
+- Five-run medians for the headline rows (each setup has 1–6 runs).
+- TP=2 with the fixed-thread voice pool and the writing cap; a Bilingual R against an English-only Rush of the same build and flags; the model-only baseline on the excerpt.
+- The rescue path of the later canary revisions, including the current one, and the `--llm-restart-cmd` restart path, on a breaking server (unit tests only).

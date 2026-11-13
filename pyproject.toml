@@ -17,6 +17,9 @@ dependencies = [
 [project.optional-dependencies]
 mac = ["mlx-whisper", "mlx-vlm", "mlx-audio", "misaki[en]", "spacy"]
 intel = ["openvino-genai", "kokoro", "torch", "misaki[en]", "spacy"]
+# Traditional Chinese narration (--lang zh-TW): Kokoro-82M-v1.1-zh through PyTorch kokoro on any machine.
+# misaki[zh] brings jieba, pypinyin, pypinyin-dict, cn2an (MIT); opencc is Apache-2.0. No espeak-ng.
+zh = ["kokoro>=0.8.2", "torch", "misaki[zh]>=0.8.2", "opencc"]
 dev = ["pytest"]
 
 [project.scripts]

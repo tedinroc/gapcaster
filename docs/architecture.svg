@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1559" width="1000" height="1559" role="img" aria-labelledby="arch-title arch-desc">
+<title id="arch-title">GapCaster on two Intel Arc Pro B70 cards: hardware architecture as built and measured</title>
+<desc id="arch-desc">Two columns, one per CPU socket of the host. Socket 0 (Xeon 6787P, NUMA nodes 0 and 1) holds card 0, which sits on NUMA node 0; socket 1 (Xeon 6787P, NUMA nodes 2 and 3) holds card 1, which sits on NUMA node 2. Each card is linked to its socket by PCIe Gen5 x16. Each card is one Station. On the Xeon cores of each socket: the vLLM server process, pinned to 16 cores of the card's NUMA node (cpuset 0-15 on socket 0, 86-101 on socket 1), and the GapCaster job, pinned with numactl to the rest of the socket and its memory, which runs ffmpeg (cut with the video copied and the audio re-encoded to AAC, keyframes 16 at a time, the final mix), PySceneDetect shot cuts, Silero VAD, and the Kokoro-82M voice as 4 CPU pipelines of 8 threads that share one copy of the weights. On each card: vLLM v0.33.0 with tensor parallel size 1 (port 8000 on card 0, 8001 on card 1) serving Qwen3.8-27B INT4 (W4A16) at GPU memory utilisation 0.80, with an 8,192-token context, prefix caching off and at most 2 images of 768 by 432 per request; and OpenVINO GenAI Whisper large-v3-turbo INT8. The job sees only its own card through ZE_AFFINITY_MASK. Peak card memory on one card: 25,644 MiB on card 0 over the six one-card runs of round 15, with no model server on card 1, which stayed at 44 MiB. Peak on card 1 while both Stations worked in round 10: 24,890 MiB. A host watchdog per server sends a probe every 10 seconds and restarts the container after two bad answers in a row. Between the cards there are no tensors and no oneCCL traffic, only HTTP requests from GapCaster to the two model servers. Below the sockets: the Studio queue (films wait as job files, a free Station claims one by atomic rename and runs it as its own pinned process; Queue mode gives one film per Station; Rush spreads the last film over both servers while the other Station is idle; Bilingual lets a Traditional Chinese job reuse the English job's facts.json and only write, voice, verify and mix). On two cards, the queue ran once with card 1's model server stopped mid-queue: 4 films, 0 failed (round 14). Bilingual ran once on two cards: both languages in 245 seconds, R about 1.29 (round 15). Then the Router (pin sends a Station's calls to its own server and to the other only while its own is benched; spread sends each call to the server with fewer calls in flight, 32 at once in all) and the content canary (every reply is checked for twelve exclamation marks in a row, or a reply cut at max_tokens that ends in four or more; a bad reply is resent, a 24-token probe tells a one-off from a broken server; behind the Router a broken server is benched for 30 seconds and the call moves; a job on one server waits for the watchdog's restart and resends; an earlier revision of the canary and watchdog recovered 3 whole-server failures in 2 films in round 4, and the current revision's rescue path is unit-tested only). Then a timeline of one film on one Station, with round 10's average stage times for Station 0 on the 734.2-second film (18.3 and 17.8 seconds per content minute, per job with the model server resident, with card 1's model server loaded but idle; that build predates the fixed-thread voice pool and the cap of 16 runs of silences written at once, which round 14 measured): prepare 29 s on the CPU; shots and keyframes 28 s on the CPU, side by side with the dialogue map 18 s (Whisper on the card, VAD on the CPU) and model loading 8 s; shot facts 103 s on the card; write and fit 35 s (model on the card, voice on the CPU); verify 14 s on the card, side by side with the mix 24 s on the CPU. The injected-error test runs afterwards and is not counted. With the later build and no server on card 1, round 15 measured 16.9 to 17.8 seconds per content minute on one card with parallel writing (median 17.7, three runs); in 3 of its 6 one-card runs the narration overlapped the official subtitles by more than the 3.06-second promise. Last, the TP=2 control, measured in round 11 and not used: one vLLM v0.33.0 server split across both cards, with the same image, the same INT4 checkpoint and the same vLLM flags apart from tensor-parallel size and CPU pinning (no cpuset or oneCCL pinning), and a reported KV pool of 12.89 GiB (the notes do not say whether per card or in total); on two cards one film took 18.4 seconds per content minute at 16 requests at once and 17.1 at 32, against 15.9 and 17.0 for Rush on two cards in the same round; Rush with the fixed-thread voice pool and the writing cap took 13.1 and 13.6 in round 14, and TP=2 was not re-run with them; two films at once took 278 seconds with TP=2 and 265 seconds with two Stations in round 10 (different sessions and builds). Video decoding and encoding run on the Xeon cores; the cards' media engines are not used.</desc>
+<style>
+  .bg{fill:#ffffff}
+  .frame{fill:#f4f6f3;stroke:#c3cac4;stroke-width:1.2}
+  .cpu{fill:#e8effa;stroke:#2f5f9e;stroke-width:1.2}
+  .card{fill:#fdefe5;stroke:#b4470f;stroke-width:1.2}
+  .ctrl{fill:#eef5ef;stroke:#3c6e4a;stroke-width:1.2}
+  .band{fill:none;stroke:#7d8781;stroke-width:1.2;stroke-dasharray:6 5}
+  .tp{fill:#f6f6f4;stroke:#6b7570;stroke-width:1.2;stroke-dasharray:6 5}
+  .shade{fill:#e2e7e3}
+  .link{stroke:#4c5751;stroke-width:2}
+  .axis{stroke:#7d8781;stroke-width:1}
+  .bcpu{fill:#3466ad}
+  .bcard{fill:#b5480f}
+  text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;fill:#18201b}
+  .h1{font-size:22px;font-weight:700}
+  .h2{font-size:17px;font-weight:700}
+  .h3{font-size:15px;font-weight:700}
+  .t{font-size:14px}
+  .s{font-size:13px}
+  .xs{font-size:12px}
+  .m{fill:#4c5751}
+  .ci{fill:#24518c}
+  .ki{fill:#97390a}
+  .gi{fill:#2f5c3c}
+  .bt{fill:#ffffff;font-size:13px;font-weight:600}
+  .b{font-weight:700}
+  @media (prefers-color-scheme: dark){
+    .bg{fill:#111513}
+    .frame{fill:#1a201c;stroke:#3b4540}
+    .cpu{fill:#172438;stroke:#7ea8e3}
+    .card{fill:#32200f;stroke:#f0965c}
+    .ctrl{fill:#16261b;stroke:#7cc08e}
+    .band{stroke:#8d9792}
+    .tp{fill:#181c1a;stroke:#8d9792}
+    .shade{fill:#26302a}
+    .link{stroke:#a7b1ab}
+    .axis{stroke:#8d9792}
+    .bcpu{fill:#8db4ee}
+    .bcard{fill:#f39a62}
+    text{fill:#e8ece9}
+    .m{fill:#a7b1ab}
+    .ci{fill:#a9c8f4}
+    .ki{fill:#f6b48a}
+    .gi{fill:#9fd4ad}
+    .bt{fill:#0e1210}
+  }
+</style>
+
+<rect class="bg" x="0" y="0" width="1000" height="1559"/>
+
+<!-- Title -->
+<text class="h1" x="20" y="40">GapCaster on two Intel Arc Pro B70 cards, as built</text>
+<text class="t m" x="20" y="64">One card is a Station. Two cards are two Stations on two CPU sockets: they share no tensors, only HTTP requests.</text>
+
+<!-- ===== Socket 0 ===== -->
+<rect class="frame" x="20" y="84" width="470" height="488" rx="12"/>
+<text class="h3" x="36" y="110">Socket 0 · Xeon 6787P · NUMA nodes 0 + 1</text>
+
+<rect class="cpu" x="36" y="124" width="438" height="194" rx="8"/>
+<text class="h3 ci" x="52" y="148">Xeon cores</text>
+<text class="s" x="52" y="171">vLLM server process: 16 cores of NUMA 0 (cpuset 0-15)</text>
+<text class="s" x="52" y="192">GapCaster job, pinned by numactl to the rest of socket 0</text>
+<text class="s" x="52" y="211">(its cores, NUMA 0 + 1 memory), running on the CPU:</text>
+<text class="s" x="52" y="232">• ffmpeg: cut (video copied, audio re-encoded to AAC),</text>
+<text class="s" x="64" y="251">16 keyframes at a time, the final mix</text>
+<text class="s" x="52" y="272">• PySceneDetect shot cuts · Silero VAD speech detection</text>
+<text class="s" x="52" y="293">• Kokoro-82M voice: 4 pipelines × 8 threads sharing</text>
+<text class="s" x="64" y="312">one copy of the weights</text>
+
+<line class="link" x1="255" y1="318" x2="255" y2="350"/>
+<text class="s m" x="266" y="339">PCIe Gen5 x16</text>
+
+<rect class="card" x="36" y="350" width="438" height="166" rx="8"/>
+<text class="h3 ki" x="52" y="374">Card 0 · Arc Pro B70 · 32 GB · on NUMA 0</text>
+<text class="s" x="52" y="397">vLLM v0.33.0, TP=1, port 8000, GPU memory util 0.80:</text>
+<text class="s" x="52" y="416">Qwen3.8-27B INT4 (W4A16), 8,192-token context,</text>
+<text class="s" x="52" y="435">prefix cache off, up to 2 images of 768×432 per request</text>
+<text class="s" x="52" y="456">OpenVINO GenAI Whisper large-v3-turbo INT8</text>
+<text class="s" x="52" y="475">The job sees only this card: ZE_AFFINITY_MASK=0</text>
+<text class="s m" x="52" y="494">Peak, card 0 alone: 25,644 MiB (round 15, six runs);</text>
+<text class="s m" x="52" y="511">no model server on card 1, which stayed at 44 MiB</text>
+
+<rect class="ctrl" x="36" y="526" width="438" height="32" rx="8"/>
+<text class="s" x="52" y="547">Host watchdog: probe every 10 s; 2 bad in a row → restart</text>
+
+<!-- ===== Socket 1 ===== -->
+<rect class="frame" x="510" y="84" width="470" height="488" rx="12"/>
+<text class="h3" x="526" y="110">Socket 1 · Xeon 6787P · NUMA nodes 2 + 3</text>
+
+<rect class="cpu" x="526" y="124" width="438" height="194" rx="8"/>
+<text class="h3 ci" x="542" y="148">Xeon cores</text>
+<text class="s" x="542" y="171">vLLM server process: 16 cores of NUMA 2 (cpuset 86-101)</text>
+<text class="s" x="542" y="192">GapCaster job, pinned by numactl to the rest of socket 1</text>
+<text class="s" x="542" y="211">(its cores, NUMA 2 + 3 memory), running on the CPU:</text>
+<text class="s" x="542" y="232">• ffmpeg: cut (video copied, audio re-encoded to AAC),</text>
+<text class="s" x="554" y="251">16 keyframes at a time, the final mix</text>
+<text class="s" x="542" y="272">• PySceneDetect shot cuts · Silero VAD speech detection</text>
+<text class="s" x="542" y="293">• Kokoro-82M voice: 4 pipelines × 8 threads sharing</text>
+<text class="s" x="554" y="312">one copy of the weights</text>
+
+<line class="link" x1="745" y1="318" x2="745" y2="350"/>
+<text class="s m" x="756" y="339">PCIe Gen5 x16</text>
+
+<rect class="card" x="526" y="350" width="438" height="166" rx="8"/>
+<text class="h3 ki" x="542" y="374">Card 1 · Arc Pro B70 · 32 GB · on NUMA 2</text>
+<text class="s" x="542" y="397">vLLM v0.33.0, TP=1, port 8001, GPU memory util 0.80:</text>
+<text class="s" x="542" y="416">Qwen3.8-27B INT4 (W4A16), same image, checkpoint</text>
+<text class="s" x="542" y="435">and flags as card 0</text>
+<text class="s" x="542" y="456">OpenVINO GenAI Whisper large-v3-turbo INT8</text>
+<text class="s" x="542" y="475">The job sees only this card: ZE_AFFINITY_MASK=1</text>
+<text class="s m" x="542" y="494">Peak, both Stations busy: 24,890 MiB (round 10)</text>
+
+<rect class="ctrl" x="526" y="526" width="438" height="32" rx="8"/>
+<text class="s" x="542" y="547">Host watchdog: probe every 10 s; 2 bad in a row → restart</text>
+
+<!-- ===== Between the cards ===== -->
+<rect class="band" x="20" y="586" width="960" height="46" rx="8"/>
+<text class="s" x="36" y="605"><tspan class="b">Between the cards:</tspan> no tensors and no oneCCL traffic. GapCaster reaches the two model servers over HTTP only:</text>
+<text class="s" x="36" y="623">in Queue each job uses its own card's server first; in Rush one job spreads its calls over both servers.</text>
+
+<!-- ===== Studio queue ===== -->
+<rect class="ctrl" x="20" y="646" width="470" height="244" rx="10"/>
+<text class="h3 gi" x="36" y="672">Studio queue · gapcaster queue</text>
+<text class="s" x="36" y="696">Films wait as job files in pending/. A free Station claims</text>
+<text class="s" x="36" y="715">one by atomic rename into running/, runs it as its own</text>
+<text class="s" x="36" y="734">gapcaster run process pinned to its card and socket, then</text>
+<text class="s" x="36" y="753">moves the file to done/ or failed/ (a status file every 60 s).</text>
+<text class="s" x="36" y="780"><tspan class="b">Queue:</tspan> one film per Station, on its own card and cores.</text>
+<text class="s" x="36" y="801"><tspan class="b">Rush:</tspan> the last film, while the other Station is idle;</text>
+<text class="s" x="50" y="820">its model calls are spread over both servers.</text>
+<text class="s" x="36" y="841"><tspan class="b">Bilingual:</tspan> the English job writes facts.json after the</text>
+<text class="s" x="50" y="860">shot facts; the Traditional Chinese job reuses it (--reuse)</text>
+<text class="s" x="50" y="879">and only writes, voices, verifies and mixes.</text>
+
+<!-- ===== Router and canary ===== -->
+<rect class="ctrl" x="510" y="646" width="470" height="244" rx="10"/>
+<text class="h3 gi" x="526" y="672">Router and content canary · llm.py</text>
+<text class="s" x="526" y="696"><tspan class="b">pin</tspan> (Queue): every call to the Station's own server;</text>
+<text class="s" x="540" y="715">the other server only while its own is benched.</text>
+<text class="s" x="526" y="736"><tspan class="b">spread</tspan> (Rush): each call to the server with fewer</text>
+<text class="s" x="540" y="755">calls in flight; 32 requests at once in all.</text>
+<text class="s" x="526" y="780"><tspan class="b">Canary:</tspan> every reply is checked. Twelve '!' in a row, or</text>
+<text class="s" x="540" y="799">a reply cut at max_tokens that ends in '!!!!', is rejected</text>
+<text class="s" x="540" y="818">and resent; a 24-token probe tells a one-off from a</text>
+<text class="s" x="540" y="837">broken server. Broken: the Router benches it for 30 s</text>
+<text class="s" x="540" y="856">and moves the call; a job on one server waits for the</text>
+<text class="s" x="540" y="875">watchdog's restart, then resends.</text>
+
+<!-- ===== One film on one Station ===== -->
+<text class="h2" x="20" y="930">One film on one Station: stages, and what runs side by side</text>
+<text class="s m" x="20" y="952">Seconds per stage: round 10, average for Station 0 on the full 734.2 s film (18.3 and 17.8 s per content minute; card 1's server loaded, idle).</text>
+<text class="s m" x="20" y="970">Later build, card 0 alone, no server on card 1 (round 15): parallel writing 16.9–17.8 s per content minute; subtitles over 3.06 s in 3 of 6 runs.</text>
+
+<!-- side-by-side shading: t 29-57 s over rows 2-4; t 195-219 s over rows 7-8 (x = 330 + 2.9 px per second) -->
+<rect class="shade" x="414.1" y="1016" width="81.2" height="92" rx="4"/>
+<text class="xs m" x="418" y="1010">side by side</text>
+<rect class="shade" x="895.5" y="1166" width="69.6" height="62" rx="4"/>
+<text class="xs m" x="899" y="1162">side by side</text>
+
+<!-- row 1: prepare 0-29 -->
+<text class="s" x="20" y="1006">prepare: cut, audio to AAC, 16 kHz WAV</text>
+<rect class="bcpu" x="330" y="990" width="84.1" height="22" rx="3"/>
+<text class="bt" x="372" y="1006" text-anchor="middle">29 s</text>
+
+<!-- row 2: shots 29-57 -->
+<text class="s" x="20" y="1036">shots + keyframes (PySceneDetect, ffmpeg)</text>
+<rect class="bcpu" x="414.1" y="1020" width="81.2" height="22" rx="3"/>
+<text class="bt" x="454.7" y="1036" text-anchor="middle">28 s</text>
+
+<!-- row 3: dialogue map 29-47 -->
+<text class="s" x="20" y="1066">dialogue map (Whisper on the card, VAD)</text>
+<rect class="bcard" x="414.1" y="1050" width="52.2" height="22" rx="3"/>
+<rect class="bcpu" x="414.1" y="1065" width="52.2" height="7"/>
+<text class="bt" x="440.2" y="1064" text-anchor="middle">18 s</text>
+
+<!-- row 4: load models 47-55 -->
+<text class="s" x="20" y="1096">load models (model client, Kokoro pool)</text>
+<rect class="bcpu" x="466.3" y="1080" width="23.2" height="22" rx="3"/>
+<text class="s" x="494" y="1096">8 s</text>
+
+<!-- row 5: shot facts 57-160 -->
+<text class="s" x="20" y="1126">shot facts (vision-language model)</text>
+<rect class="bcard" x="495.3" y="1110" width="298.7" height="22" rx="3"/>
+<text class="bt" x="644.6" y="1126" text-anchor="middle">103 s · 130 shots, 16 requests at once</text>
+
+<!-- row 6: write + fit 160-195 -->
+<text class="s" x="20" y="1156">write + fit (model on the card, voice on CPU)</text>
+<rect class="bcard" x="794" y="1140" width="101.5" height="22" rx="3"/>
+<rect class="bcpu" x="794" y="1155" width="101.5" height="7"/>
+<text class="bt" x="844.7" y="1154" text-anchor="middle">35 s</text>
+
+<!-- row 7: verify 195-209 -->
+<text class="s" x="20" y="1186">verify (model on the card)</text>
+<rect class="bcard" x="895.5" y="1170" width="40.6" height="22" rx="3"/>
+<text class="bt" x="915.8" y="1186" text-anchor="middle">14 s</text>
+
+<!-- row 8: mix 195-219 -->
+<text class="s" x="20" y="1216">mix (ffmpeg on the CPU)</text>
+<rect class="bcpu" x="895.5" y="1200" width="69.6" height="22" rx="3"/>
+<text class="bt" x="930.3" y="1216" text-anchor="middle">24 s</text>
+
+<!-- time axis -->
+<line class="axis" x1="330" y1="1236" x2="965" y2="1236"/>
+<line class="axis" x1="330" y1="1236" x2="330" y2="1242"/>
+<line class="axis" x1="475" y1="1236" x2="475" y2="1242"/>
+<line class="axis" x1="620" y1="1236" x2="620" y2="1242"/>
+<line class="axis" x1="765" y1="1236" x2="765" y2="1242"/>
+<line class="axis" x1="910" y1="1236" x2="910" y2="1242"/>
+<text class="xs m" x="330" y="1256" text-anchor="middle">0 s</text>
+<text class="xs m" x="475" y="1256" text-anchor="middle">50 s</text>
+<text class="xs m" x="620" y="1256" text-anchor="middle">100 s</text>
+<text class="xs m" x="765" y="1256" text-anchor="middle">150 s</text>
+<text class="xs m" x="910" y="1256" text-anchor="middle">200 s</text>
+
+<!-- legend -->
+<rect class="bcpu" x="20" y="1270" width="14" height="14" rx="2"/>
+<text class="s" x="40" y="1282">Xeon cores (GapCaster job)</text>
+<rect class="bcard" x="232" y="1270" width="14" height="14" rx="2"/>
+<text class="s" x="252" y="1282">on the card (vLLM or Whisper)</text>
+<rect class="bcard" x="460" y="1270" width="14" height="14" rx="2"/>
+<rect class="bcpu" x="460" y="1279" width="14" height="5"/>
+<text class="s" x="480" y="1282">both: model or Whisper on the card, voice or VAD on the CPU</text>
+<rect class="shade" x="20" y="1292" width="14" height="14" rx="2"/>
+<text class="s" x="40" y="1304">stages that run side by side. The injected-error test runs after the mix and is not counted in the time.</text>
+
+<!-- ===== TP=2 control ===== -->
+<rect class="tp" x="20" y="1322" width="960" height="156" rx="10"/>
+<text class="h3" x="36" y="1348">TP=2 control: measured in round 11, not used</text>
+<text class="s" x="36" y="1371">One vLLM v0.33.0 server split across both cards (ZE_AFFINITY_MASK=0,1), same image, INT4 checkpoint and vLLM flags apart from TP size</text>
+<text class="s" x="36" y="1390">and CPU pinning (no cpuset or oneCCL pinning); KV pool reported as 12.89 GiB.</text>
+<text class="s" x="36" y="1409">Its two halves synchronise on every decoding step, and if that one server fails, both cards stop.</text>
+<text class="s" x="36" y="1428">Two cards, one film: 18.4 s per content minute at 16 requests at once, 17.1 at 32 (Rush, same round 11: 15.9 and 17.0).</text>
+<text class="s" x="36" y="1447">Rush with the fixed-thread voice pool and writing cap (round 14): 13.1 and 13.6; TP=2 was not re-run with them.</text>
+<text class="s" x="36" y="1466">Two cards, two films at once: 278 s with TP=2 (round 11), 265 s with two Stations (round 10); different sessions and builds.</text>
+
+<!-- footer -->
+<text class="s m" x="20" y="1504">Rounds refer to docs/RESULTS-B70.md. Video is decoded and encoded on the Xeon cores; the cards' media engines are not used.</text>
+<text class="s m" x="20" y="1523">Card memory peaks: xpu-smi, one sample per second per card.</text>
+<text class="s m" x="20" y="1542">Two cards, one run each: queue with a server stopped mid-queue, 4 films, 0 failed (round 14); Bilingual 245 s, R ≈ 1.29 (round 15).</text>
+</svg>

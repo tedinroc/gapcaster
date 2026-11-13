@@ -10,13 +10,20 @@ def ts(t: float, sep=","):
 
 
 def write_all(doc, out):
+    from .zh import is_zh
     lines = [r for r in doc["lines"] if r.get("audio")]
+    if is_zh((doc.get("settings") or {}).get("lang")):
+        from .zh import to_tw     # a zh-TW run: no Simplified character reaches the SRT, VTT or script
+        say = lambda r: to_tw(r["text"])   # noqa: E731
+    else:
+        say = lambda r: r["text"]          # noqa: E731
     srt, vtt, txt = [], ["WEBVTT", "Kind: descriptions", ""], []
     for k, r in enumerate(lines, 1):
         a, b = r["start"], r["start"] + r["duration"]
-        srt += [str(k), f"{ts(a)} --> {ts(b)}", r["text"], ""]
-        vtt += [r["id"], f"{ts(a, '.')} --> {ts(b, '.')}", r["text"], ""]
-        txt.append(f"[{ts(a, '.')}] {r['text']}")
-    (out / "ad.srt").write_text("\n".join(srt))
-    (out / "ad.vtt").write_text("\n".join(vtt))
-    (out / "ad_script.txt").write_text("\n".join(txt) + "\n")
+        srt += [str(k), f"{ts(a)} --> {ts(b)}", say(r), ""]
+        vtt += [r["id"], f"{ts(a, '.')} --> {ts(b, '.')}", say(r), ""]
+        txt.append(f"[{ts(a, '.')}] {say(r)}")
+    enc = {"encoding": "utf-8"} if is_zh((doc.get("settings") or {}).get("lang")) else {}
+    (out / "ad.srt").write_text("\n".join(srt), **enc)
+    (out / "ad.vtt").write_text("\n".join(vtt), **enc)
+    (out / "ad_script.txt").write_text("\n".join(txt) + "\n", **enc)

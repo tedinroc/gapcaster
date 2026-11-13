@@ -64,6 +64,10 @@ class LLMServerError(RuntimeError):
     """The model server stayed broken (unreachable or answering '!!!…') past the recovery limits."""
 
 
+class ServerBroken(RuntimeError):
+    """Raised instead of waiting for a restart when a Router can move the call to another server."""
+
+
 class MLXBackend:
     def __init__(self, model_path: str):
         from mlx_vlm import load
@@ -109,7 +113,7 @@ class OpenAIBackend:
 
     def __init__(self, base_url: str, model: str, restart_cmd: str = "", recover_timeout: float = 600.0,
                  request_timeout: float = 300.0, probe_timeout: float = 60.0, poll: float = 5.0,
-                 backoff: float = 1.0, log=None):
+                 backoff: float = 1.0, log=None, failover: bool = False):
         import requests
         self.requests = requests
         self.url = base_url.rstrip("/") + "/chat/completions"
@@ -127,6 +131,7 @@ class OpenAIBackend:
         self._seen_ok = False           # set on the first HTTP 200: address and model name are right
         self._fatal = None              # the LLMServerError that ended the run; later calls raise it at once
         self._give_up_streak = 0        # calls in a row that ended without an answer
+        self.failover = failover        # behind a Router: raise ServerBroken instead of waiting for a restart
 
     @staticmethod
     def _reply(data):
@@ -190,12 +195,13 @@ class OpenAIBackend:
                 self.stats.restart_failures += 1
         return ok
 
-    def _recover(self, epoch: int, why: str, force: bool = False) -> bool:
+    def _recover(self, epoch: int, why: str, force: bool = False, failover: bool = False) -> bool:
         """Make sure the server is healthy before the caller resends. One thread at a time.
 
         Returns True when the server had been broken or unreachable and is back (recovered here,
         or by another thread since the caller's request went out); False when it was healthy.
-        force: treat the server as broken even though the probe passes (restart_cmd required)."""
+        force: treat the server as broken even though the probe passes (restart_cmd required).
+        failover: raise ServerBroken instead of waiting (a Router moves the call to another server)."""
         with self._lock:
             if self._fatal:
                 raise self._fatal
@@ -204,6 +210,8 @@ class OpenAIBackend:
             state = self._probe()
             if state == "ok" and not force:
                 return False                # the failure was a one-off
+            if failover:
+                raise ServerBroken(f"{why}; probe: {state}")
             if self.stats.server_recoveries >= self.MAX_RECOVERIES:
                 self._fail(f"model server broken again ({why}) after {self.MAX_RECOVERIES} recoveries in this run; "
                            "restart it, check its log and rerun")
@@ -249,7 +257,9 @@ class OpenAIBackend:
             self.log(f"[canary] server healthy again after {time.time() - t0:.0f} s; resending")
             return True
 
-    def chat(self, prompt: str, images=None, max_tokens: int = 200, temperature: float = 0.4) -> str:
+    def chat(self, prompt: str, images=None, max_tokens: int = 200, temperature: float = 0.4,
+             failover: bool | None = None) -> str:
+        failover = self.failover if failover is None else failover
         content = [{"type": "text", "text": prompt}]
         for p in images or []:
             b64 = base64.b64encode(open(p, "rb").read()).decode()
@@ -275,7 +285,7 @@ class OpenAIBackend:
                 if client_error or (not self._seen_ok and not recovering) or errors >= self.MAX_ATTEMPTS:
                     raise
                 errored = True
-                if self._recover(epoch, type(e).__name__ + (f" {status}" if status else "")):
+                if self._recover(epoch, type(e).__name__ + (f" {status}" if status else ""), failover=failover):
                     bad = errors = 0
                 continue
             self._seen_ok = True
@@ -301,10 +311,10 @@ class OpenAIBackend:
                 if streak < self.GIVE_UP_STREAK:
                     break
                 # several calls in a row stayed '!!!' although the probe passed: treat the server as broken
-                self._recover(epoch, "degenerate", force=True)
+                self._recover(epoch, "degenerate", force=True, failover=failover)
                 bad = errors = 0
                 continue
-            if bad > 1 and self._recover(epoch, "degenerate"):   # first bad reply: resend at once
+            if bad > 1 and self._recover(epoch, "degenerate", failover=failover):   # first bad reply: resend at once
                 bad = errors = 0
         # the reply stayed degenerate while the server answered the probe cleanly: give the caller an
         # empty reply, which every call site already treats as "no answer" (counted as gave_up)
@@ -316,8 +326,146 @@ class OpenAIBackend:
         return ""
 
 
+class RouterStats:
+    """The servers' counters added up, plus where the calls went."""
+
+    def __init__(self, router):
+        self.router = router
+
+    @property
+    def calls(self):
+        return sum(b.stats.calls for b in self.router.backends)
+
+    def as_dict(self):
+        out = {}
+        for b in self.router.backends:
+            for k, v in b.stats.as_dict().items():
+                out[k] = round(out.get(k, 0) + v, 1) if isinstance(v, float) else out.get(k, 0) + v
+        r = self.router
+        with r.lock:
+            out["servers"] = [{"calls": b.stats.calls, "benched": n} for b, n in zip(r.backends, r.benched_count)]
+            out["moved_to_another_server"] = r.moved
+        return out
+
+
+class Router:
+    """Several OpenAI-compatible servers (one per card) behind one chat(). Each call goes to the server
+    with the fewest calls in flight. A server that its canary finds broken (or that cannot be reached) is
+    benched for `bench_seconds` and the call moves to another server; after the bench one trial call
+    goes to it, and it takes its share again once that call succeeds. When every server is benched, the
+    calls wait (up to the backends' recover_timeout) for the first one to answer cleanly again.
+    prefer: send every call to that server while it is healthy (a Station's own card), and use the
+    others only while it is benched, so a server taken offline mid-queue does not fail the film."""
+
+    def __init__(self, backends, bench_seconds: float = 30.0, log=None, prefer: int | None = None):
+        self.backends = list(backends)
+        self.prefer = prefer        # Queue mode: this server first; the others only while it is benched
+        for b in self.backends:
+            b.failover = True
+        self.bench_seconds = bench_seconds
+        self.log = log or (lambda msg: print(msg, flush=True))
+        self.lock = threading.Lock()
+        n = len(self.backends)
+        self.inflight, self.benched_until, self.trial = [0] * n, [0.0] * n, [False] * n
+        self.benched_count, self.moved = [0] * n, 0
+        self.recover_timeout = max(b.recover_timeout for b in self.backends)
+        self.poll = min(b.poll for b in self.backends)
+        self._probing = threading.Lock()
+        self.stats = RouterStats(self)
+
+    def _pick(self, skip):
+        """Index of the server for the next call, or None if every server not in `skip` is benched."""
+        now = time.time()
+        with self.lock:
+            free = []
+            for i in range(len(self.backends)):
+                if i in skip:
+                    continue
+                if self.benched_until[i] > now:
+                    continue
+                if self.benched_until[i] and not self.trial[i]:
+                    self.trial[i] = True          # back from the bench: one trial call first
+                    self.inflight[i] += 1
+                    return i
+                if self.trial[i]:
+                    continue                      # its trial call is still out
+                free.append(i)
+            if not free:
+                return None
+            i = self.prefer if self.prefer in free else min(free, key=lambda k: self.inflight[k])
+            self.inflight[i] += 1
+            return i
+
+    def _done(self, i, ok: bool, why: str = ""):
+        with self.lock:
+            self.inflight[i] -= 1
+            if ok:
+                if self.trial[i]:
+                    self.log(f"[router] server {i + 1} answers again; back in rotation")
+                self.trial[i], self.benched_until[i] = False, 0.0
+            else:
+                self.trial[i] = False
+                if self.benched_until[i] <= time.time():
+                    self.benched_count[i] += 1
+                    self.log(f"[router] server {i + 1} benched for {self.bench_seconds:.0f} s ({why})")
+                self.benched_until[i] = time.time() + self.bench_seconds
+
+    def _wait_for_any(self, deadline: float):
+        """Every server is benched: probe them in turn (one thread at a time) and put the first one that
+        answers cleanly back in rotation. The host watchdogs restart broken servers."""
+        if time.time() > deadline:
+            raise LLMServerError(f"every model server stayed broken or unreachable for {self.recover_timeout:.0f} s")
+        if self._probing.acquire(blocking=False):
+            try:
+                for i, b in enumerate(self.backends):
+                    if b._probe(timeout=max(1.0, min(b.probe_timeout, deadline - time.time()))) == "ok":
+                        with self.lock:
+                            self.benched_until[i], self.trial[i] = 0.0, False
+                        self.log(f"[router] server {i + 1} answers again")
+                        return
+            finally:
+                self._probing.release()
+        time.sleep(self.poll)
+
+    def chat(self, prompt: str, images=None, max_tokens: int = 200, temperature: float = 0.4) -> str:
+        import requests
+        tried, deadline = set(), None
+        while True:
+            i = self._pick(tried)
+            if i is None:
+                if tried and len(tried) < len(self.backends):
+                    tried = set()                 # the others are benched or on trial: look again shortly
+                    time.sleep(self.poll)
+                    continue
+                if deadline is None:
+                    deadline = time.time() + self.recover_timeout
+                self._wait_for_any(deadline)
+                tried = set()
+                continue
+            try:
+                out = self.backends[i].chat(prompt, images, max_tokens, temperature)
+            except ServerBroken as e:
+                self._done(i, False, str(e))
+            except requests.RequestException as e:
+                status = getattr(getattr(e, "response", None), "status_code", None)
+                if status is not None and 400 <= status < 500 and status != 429:
+                    self._done(i, True)           # a bad request is not the server's fault
+                    raise
+                self._done(i, False, type(e).__name__)
+            else:
+                self._done(i, True)
+                return out
+            tried.add(i)
+            with self.lock:
+                self.moved += 1
+
+
 def make(settings):
     if settings.llm_backend == "openai":
+        urls = [u.strip() for u in settings.llm_base_url.split(",") if u.strip()]
+        if len(urls) > 1:      # Rush: one film spread over several servers; "pin": the first, others as fallback
+            return Router([OpenAIBackend(u, settings.llm_model_name, recover_timeout=settings.llm_recover_timeout)
+                           for u in urls], prefer=0 if settings.llm_route == "pin" else None)
         return OpenAIBackend(settings.llm_base_url, settings.llm_model_name,
                              restart_cmd=settings.llm_restart_cmd, recover_timeout=settings.llm_recover_timeout)
     return MLXBackend(settings.vlm_model)

@@ -40,6 +40,8 @@ def transcribe(audio_path, model: str, lang: str | None = "en"):
 
 def transcribe_openvino(audio_path, model: str, device: str = "CPU", lang: str | None = "en"):
     """Same output as transcribe(), from OpenVINO GenAI's WhisperPipeline (CPU here, Arc GPU on a B70)."""
+    from .privacy import decline_telemetry
+    decline_telemetry()                   # before `import openvino`, which would otherwise send a usage event
     import openvino_genai as og
     import soundfile as sf
 

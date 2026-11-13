@@ -68,6 +68,9 @@ def build_parser():
     v.add_argument("--clip-id", default=None, help="trial clip id written into pilot_log.json (default: the source file name)")
     v.add_argument("--round", type=int, default=None, choices=[1, 2], help="trial round, prefilled on the page")
     v.add_argument("--window", default=None, help="trial: only the lines starting within START-END seconds, e.g. 0-41.5")
+    v.add_argument("--subs", default=None, metavar="PATH.vtt",
+                   help="trial: WebVTT subtitles timed from the clip's start; copied next to the page as clip.zh-TW.vtt "
+                        "and added to its videos as a default Traditional Chinese subtitle track")
     q = sub.add_parser("queue", help="Studio: Stations (one per card) working through a queue of films",
                        epilog="Arguments after -- are added to every `gapcaster run`, e.g. -- --asr openvino --tts kokoro")
     q.add_argument("dir", help="queue folder: films wait in DIR/pending (see `gapcaster enqueue`)")
@@ -129,6 +132,8 @@ def main(argv=None):
     ap = build_parser()
     a = ap.parse_args(argv)
     a.run_args = run_args
+    from .privacy import decline_telemetry
+    decline_telemetry(log=lambda m: print(m, file=sys.stderr))   # before anything imports openvino
     if a.cmd == "run":
         s = run_settings(a, ap)
         from .pipeline import run
@@ -171,7 +176,8 @@ def main(argv=None):
     else:
         from .review import build
         try:
-            print(build(a.run_dir, pilot=a.pilot, ui=a.ui, clip_id=a.clip_id, round_no=a.round, window=a.window))
+            print(build(a.run_dir, pilot=a.pilot, ui=a.ui, clip_id=a.clip_id, round_no=a.round, window=a.window,
+                        subs=a.subs))
         except ValueError as e:
             sys.exit(f"gapcaster: {e}")
 

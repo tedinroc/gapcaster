@@ -4,7 +4,8 @@
 --lang zh-TW), the OpenVINO Whisper model (unless it is already a local folder) and spaCy's small English
 model, which Kokoro's English phonemizer (misaki) would otherwise download from GitHub on its first run.
 A run checks for the spaCy model before it loads Kokoro and stops with a clear message if it is missing
-(see spacy_ready), instead of reaching for the network halfway through a film.
+(see spacy_ready), instead of reaching for the network halfway through a film. It also switches off the usage
+telemetry of OpenVINO and the Hugging Face Hub for this user (privacy.py), as every command does.
 """
 SPACY_MODEL = "en_core_web_sm"
 
@@ -28,8 +29,9 @@ def prepare(lang: str = "en", voices=(), ov_whisper: str | None = None, log=prin
 
     from .config import Settings
     from .hub import local
+    from .privacy import decline_telemetry
     from .zh import ZH_REPO, ZH_VOICES, is_zh
-    done = {}
+    done = {"telemetry": decline_telemetry(log=log)}
     repos = [("hexgrad/Kokoro-82M", ["af_heart", *[v for v in voices if not v.startswith(("zf_", "zm_"))]])]
     if is_zh(lang):
         repos.append((ZH_REPO, [ZH_VOICES["female"], ZH_VOICES["male"], *[v for v in voices if v.startswith(("zf_", "zm_"))]]))

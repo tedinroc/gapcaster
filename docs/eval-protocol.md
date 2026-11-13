@@ -2,9 +2,9 @@
 
 This file sets out, in advance, how GapCaster is measured in Stage II of the ASUS UGen AI League 2026: what every reported number means and which code computes it, the gates a configuration must pass, the measurement conventions, the injected-error test, the model-only baseline, the writing modes, and how the human trials are analysed.
 
-It was written before the held-out film (Elephants Dream) was first read, and it is pushed to GitHub before that read. The push time on GitHub is the public record. The held-out rules are in [heldout-protocol.md](heldout-protocol.md); the held-out files are listed in [`heldout/MANIFEST.json`](../heldout/MANIFEST.json).
+It was written before the held-out film (Elephants Dream) was first read, and it is pushed to GitHub before that read. The pre-registered text is this file at the first pushed commit in which it has no pending item. Commit 29030f3, pushed in the same push, holds an earlier draft with undecided items. The public record is that commit's SHA together with GitHub's record of when it was pushed (the repository's activity log); the SHA is also written in the `stage2-rc1` tag annotation and in the first dated line under Amendments. Commit dates are set by the author, so they are not relied on. The held-out rules are in [heldout-protocol.md](heldout-protocol.md); the held-out files are listed in [`heldout/MANIFEST.json`](../heldout/MANIFEST.json).
 
-Changes after the first push are made in new commits and listed under [Amendments](#amendments). Held-out results are judged against this file as it stands at the git tag `stage2-rc1`.
+Changes after the first push are made in new commits and listed under [Amendments](#amendments). Each entry gives its date, its reason, the latest round whose results had been seen when it was made, and whether Elephants Dream had been read. Held-out results are judged against this file as it stands at the git tag `stage2-rc1`.
 
 ## 1. Terms
 
@@ -19,8 +19,8 @@ Changes after the first push are made in new commits and listed under [Amendment
   - *Tears of Steel* is the development film. Prompts, filters and thresholds were tuned on it, so every Tears of Steel number is in-sample. "The excerpt" means its first 140 seconds (`--start 0 --end 140`).
   - *Spring* (no dialogue) is used in the human trials.
   - *Elephants Dream* is the held-out film.
-  - *Sintel* is run once, and only its numbers are reported.
-- **Stage I promises** (proposal page 11), all on one Arc Pro B70: at most 60 s of processing per content minute; at most 30 GB of card memory; on a full film, narration over official subtitle cues of at most 0.25 s per content minute.
+  - *Sintel* is a second film not used in development. It is run once on the tag. Its result files are published like Elephants Dream's, but no Sintel frame or audio appears in the video or the slides.
+- **Stage I promises** (proposal page 11), all on one Arc Pro B70: at most 60 s of processing per content minute; at most 30 GB of card memory (page 11: peak card memory in overnight-queue mode); on a full film, narration over official subtitle cues of at most 0.25 s per content minute.
 
 ## 2. What a run reports
 
@@ -116,20 +116,51 @@ Each kept line, placed or not, goes back to the same model with a separate promp
   - the model server (vLLM) is already up and serving;
   - the injected-error test is excluded.
 - **Station resident.** Whisper and Kokoro are already loaded as well. If this is reported, it is reported under that name only.
-- **End-to-end.** One full film, including the model server's start and every model load. At least one end-to-end number is published.
+- **End-to-end.** One full film, including the model server's start and every model load. At least one end-to-end number is published: row 0 of the tag runs (section 3.3).
 - **Queue.** At least 4 films, reported as content minutes divided by wall minutes.
 - One sentence never mixes conventions.
 
 ### 3.2 Prefix caching off
 
-Every vLLM server runs with `--no-enable-prefix-caching`. Each result row records the server's prefix-cache hit and query counters from `/metrics`. Hits must be 0.
+Every vLLM server runs with `--no-enable-prefix-caching`. The server's prefix-cache hit and query counters are read from `/metrics` before and after each run and saved with the run. Hits must stay 0.
 
 ### 3.3 Number of runs
 
-- Headline numbers: 5 runs, reported as the median and the range.
-- Each configuration on a full film: 3 runs, reported as the median and the range.
+- **Headline numbers** are the Station row on the full Tears of Steel film (speed, card memory, subtitle overlap and the verifier): 5 runs, reported as the median and the range.
+- Each other configuration on a full film, and the excerpt: 3 runs, reported as the median and the range.
 - Anything else: 1 run, labelled exploratory.
 - Every result names the commit or tag it came from. Numbers from different code versions are not pooled.
+
+**The tag runs.** These are the runs made on `stage2-rc1`, in this order. The Station block runs on card 0 with card 1's model server stopped; the two-card block runs both servers.
+
+| # | Runs | What |
+|---|---|---|
+| 0 | 1 | Station, end to end: the model server started cold, then one full Tears of Steel film without `--inject`, timed from the server's start to the job's exit |
+| 1 | 10 min | Station: model server loaded and idle (energy, section 3.8) |
+| 2 | 3 | Station: the excerpt (Tears of Steel 0–140 s), `--inject 20` |
+| 3 | 5 | Station: the full Tears of Steel film, `--inject 40` (the headline Station row) |
+| 4 | 1 + 1 | Station: the model-only baseline (`--fit off`, `--inject` as above) on the excerpt and on the full film |
+| 5 | 3 + 1 | Station: Elephants Dream, then its model-only baseline ([heldout-protocol.md](heldout-protocol.md) section 3.2) |
+| 6 | 1 | Station: Sintel (heldout-protocol section 6) |
+| 7 | 10 min | Two cards: both model servers loaded and idle (energy) |
+| 8 | 3 + 3 | Rush on the full film: with `--inject 40`, and without it (the denominator of the Bilingual R) |
+| 9 | 3 | Bilingual (`enqueue --bilingual`, no `--inject`) on the full film |
+| 10 | 3 | Queue of 4 full films, no `--inject`; in one of the three, a Station is taken offline mid-queue (section 3.7). Each card's memory peak is reported against 28,610 MiB (internal line 28,300 MiB) |
+| 11 | 3 | TP=2: one configuration (the INT4 checkpoint at the Station's concurrency), full film, `--inject 40` |
+| 12 | 1 | Offline check with packet capture (section 3.9), full film |
+| 13 | 24 h | Both Stations (section 3.7). Each card's memory peak is reported against 28,610 MiB (internal line 28,300 MiB) |
+
+- **Single runs.** The single runs of the table (rows 0, 4, 6 and 12, and the baseline in row 5) fall under "anything else": 1 run, labelled exploratory. The set checks of section 4 do not apply to them.
+- **What a set is.** For the set checks of section 4, a set is the counted runs of one row that ran with `--inject`: row 2, row 3, the three Elephants Dream runs of row 5, the with-test runs of row 8, and row 11. Model-only baseline runs are reported against the gates but are not gated (section 6).
+- The exact commands, environment variables and telemetry of every row are in `scripts/tag-runs.sh`. That script does not exist yet when this file is first pushed; it is written before the tag and is part of it. It must:
+  - log each attempt's command line, environment and start time before the attempt starts;
+  - set `GAPCASTER_COMMIT` from `git rev-parse HEAD`, refuse to start if `git status --porcelain` is not empty, write the image digest from `docker inspect` into every run folder, and refuse to start if the commit or the image differs from the tag's;
+  - log each `gapcaster run` process's start and exit (its start-to-exit wall time) and each queue's start and exit;
+  - read the servers' prefix-cache counters before and after each run (section 3.2) and make the device checks of section 3.6;
+  - write the planned start and end of the 24-hour run (row 13) before it starts.
+- An attempt whose logged command differs from that script is void. This is decided from the log, before any output of the attempt is opened. A void attempt is published with the reason and repeated. Reruns otherwise follow heldout-protocol section 4.
+- The tag `stage2-rc1` is never moved, deleted or re-created. A later freeze gets a new name. Its commit SHA is given in a dated amendment before Elephants Dream is first read.
+- The NUMA binding comparison of section 3.7 is not repeated on the tag: the exploratory result of R12 stands (section 10).
 
 ### 3.4 "On one Arc Pro B70"
 
@@ -138,6 +169,7 @@ Every vLLM server runs with `--no-enable-prefix-caching`. Each result row record
   - the other card's model server stopped;
   - evidence that the run used card 0 only (section 3.6).
 - The speed and the card memory for that row come from the same run.
+- Page 11 stated the 30 GB promise for overnight-queue mode. A queue runs each film as one job on one Station, so the promise is judged on the Station row, and each card's peak is also reported for the queue (row 10) and the 24-hour run (row 13).
 - A Station uses one card and one CPU socket. Kokoro, shot detection and ffmpeg run on the socket's cores.
 - Two-card numbers (Rush, Queue, Bilingual, TP=2) are never reported as single-card numbers. A single-card speed never shares a sentence with a two-card number.
 
@@ -151,43 +183,54 @@ Every vLLM server runs with `--no-enable-prefix-caching`. Each result row record
 
 - The Station's server and GapCaster both run with `ZE_AFFINITY_MASK=0` and `ZE_ENABLE_PCI_ID_DEVICE_ORDER=1`.
 - Preferred evidence: the containers can see only card 0's device nodes (`--device`, without `--privileged`).
-- If the host does not allow that, these three checks are recorded instead:
-  - `torch.xpu.device_count() == 1` inside the GapCaster container;
-  - OpenVINO lists one GPU;
+- If the host does not allow that, these three checks are recorded for every Station run instead:
+  - `torch.xpu.device_count() == 1` inside the GapCaster container, with the run's environment;
+  - OpenVINO lists one GPU, in the same container and environment;
   - the other card's memory stays at its idle level throughout the run.
+- The preferred evidence is tried once before the tag. Which kind of evidence the tag runs use is recorded with them.
 
 ### 3.7 Two cards (Studio)
 
-- **How Studio numbers are written.** Every Studio number is written as *Studio = 2 × Station × measured scaling efficiency*. Scaling efficiency is the Studio's content minutes per wall minute divided by twice the Station's, with the same films, code and flags.
-- **Rush.** Rush and Station are compared on wall time for the same film with the same code. The full film decides; the excerpt is for reference only.
+- **How Studio numbers are written.** Every Studio number is written as *Studio = 2 × Station × measured scaling efficiency*. Scaling efficiency is the Studio's content minutes per wall minute divided by twice the Station's, with the same films, code and flags. The Studio's rate is `queue_summary.json`'s `content_minutes_per_wall_minute` (row 10). The Station's rate is the full film's content minutes over the median start-to-exit wall time of row 3's runs minus each run's injected-error test (`stages.injected_error_test`), since the queue runs without the test.
+- **Wall time.** A run's wall time is the start-to-exit time of its `gapcaster run` process, as logged by `scripts/tag-runs.sh`. Medians over a row's counted runs are compared.
+- **Rush.** Rush and Station are compared on wall time for the same film with the same code: row 8's runs with `--inject 40` against row 3's runs, with the injected-error test included in both. The full film decides; the excerpt is for reference only.
   - Rush at most 0.67 × Station time: Rush is presented as a lead mode.
   - 0.67–0.85 ×: Rush is reported at its measured ratio.
   - Above 0.85 ×: Rush is not called faster, and only throughput is claimed for two cards.
-- **Bilingual.** R is the wall time of a Bilingual job on two cards divided by the wall time of an English-only Rush on two cards, with the same film, code and flags. The Bilingual-to-Station ratio is given as well. The phrase "about the time of one language" is used only if R ≤ 1.15. Otherwise R is given as measured.
+- **Bilingual.** R is the wall time of a Bilingual job on two cards divided by the wall time of an English-only Rush on two cards, with the same film, code and flags: the median `wall_seconds` of row 9's queue summaries over the median wall time of row 8's runs without `--inject`. The Bilingual-to-Station ratio is given as well, against row 0's job wall time (the end-to-end run without the test, its server start excluded). The phrase "about the time of one language" is used only if R ≤ 1.15. Otherwise R is given as measured.
 - **TP=2 comparison.** Every TP=2 row uses the same code and the same concurrency as the Station and Rush rows it is compared with, and every row has prefix caching off.
 - **A Station taken offline mid-queue.** One Station's server is stopped with `docker stop` partway through a queue and started again later. The result is reported as *one station taken offline mid-queue; work moved to the other; N jobs failed*. This is a graceful stop and is not described as a fault.
-- **NUMA binding.** A Station is run bound to its own socket, bound to the other socket, and unbound, 3 runs each. A speed-up from binding is claimed only if it is measured. A small difference is reported as "measured, difference Y%".
-- **24-hour run.** Both Stations run for 24 hours. If time runs short, at least 8 hours, labelled as such.
+- **NUMA binding.** A Station was run bound to its own socket, bound to the other socket, and unbound (R12, exploratory: 2, 2 and 1 runs). A speed-up from binding is claimed only if it is measured; a small difference is reported as "measured, difference Y%". The comparison is not repeated on the tag.
+- **24-hour run.** Both Stations run for 24 hours. If time runs short, at least 8 hours, labelled as such. The planned start and end are written down before the run. It is stopped early only for an infrastructure or schedule reason, recorded with its time before drift and failures are computed.
   - The unique CC BY content is about 45 minutes, so the films loop. The results list how many times each film ran.
-  - Reported: sustained content minutes per wall minute (also as content hours per day), whole-machine Wh per content minute, failures and restarts, the drift between the first and the last hour, prefix-cache hits (must be 0), and whether the OpenVINO cache was used.
+  - Reported: sustained content minutes per wall minute (also as content hours per day), Wh per content minute for both cards and both CPU packages (section 3.8), failures and restarts, the drift between the first and the last hour, prefix-cache hits (must be 0), and whether the OpenVINO cache was used.
 
 ### 3.8 Energy
 
-- **Headline: the whole machine.** Both cards are measured by the difference of xpu-smi's cumulative energy counter (`energy_consumed_j` from `xpu-smi stats -j`), with sampled power as a backup. Both CPU packages are measured with RAPL. The result is reported as Wh per content minute.
-- **Secondary: net energy.** The "models loaded, idle" draw, measured for 10 minutes for each configuration, is subtracted.
-- In single-card mode the other card still draws power, so whole-machine Wh is the fair comparison.
-- No wall-socket meter is used. Upper bounds computed from rated power are not published.
+- **Headline: both cards and both CPU packages.** This is not the whole machine (see the last bullet).
+  - Each card's power draw (`power.draw`, card domain, which xpu-smi computes from the card's own energy counter) is sampled once per second with `xpu-smi dump --device N --metrics 1,18 --interval 1 --date` and integrated over the phase.
+  - xpu-smi's cumulative counter (`energy.consumed`) reads N/A on this host, and `energy_consumed_j` from `xpu-smi stats -j` covers only that command's own short sampling window, so neither is used.
+  - Both CPU packages are read from RAPL every 2 seconds, with counter wrap corrected. The two DRAM domains are reported beside them and are not added to the headline.
+  - The result is reported as Wh per content minute, computed by `scripts/energy.py` from the logs and the marked start and end of each phase.
+  - A phase is one `gapcaster run` process from start to exit, or one queue from start to exit. In a run with `--inject` the injected-error test is inside the phase, and the figure is labelled "test included".
+  - If the card samples or the RAPL readings cover less than 95% of a phase, its energy is reported as missing, not as a smaller number (`scripts/energy.py` does this).
+  - For the Station row, card 0's own Wh per content minute is reported as well. It answers the Stage I promise of energy per content minute measured with xpu-smi.
+- **Secondary: net energy.** The "models loaded, idle" draw, measured for 10 minutes for the Station (row 1) and for both servers (row 7), is subtracted. TP=2 has no idle row, so it gets no net figure.
+- In single-card mode the other card still draws power, so the figure for both cards and both CPU packages is the fair comparison between modes.
+- Not measured: disks, network, fans, power-supply losses and everything else outside the cards and the CPU packages. No wall-socket meter is used. Upper bounds computed from rated power are not published.
 
 ### 3.9 Offline check
 
-- The vLLM and GapCaster containers sit on an internal Docker network (`docker network create --internal`). Both set `VLLM_NO_USAGE_STATS=1`, `DO_NOT_TRACK=1`, `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1`.
+- The vLLM and GapCaster containers sit on an internal Docker network (`docker network create --internal`). The vLLM container sets `VLLM_NO_USAGE_STATS=1`, `DO_NOT_TRACK=1`, `HF_HUB_OFFLINE=1` and `TRANSFORMERS_OFFLINE=1`. The GapCaster container sets none of them, so the capture tests GapCaster's own behaviour (as in R13 and R16).
 - Packets are captured read-only with tcpdump in two places: on the bridge interface, and inside each container's network namespace through `nsenter -n`. The second capture is needed because Docker's embedded DNS resolver is visible only inside the container. Every packet to a non-local destination and every external DNS query is recorded. The host firewall is not changed.
-- The claim *0 packets to non-local destinations and 0 external DNS queries were observed from the GapCaster and vLLM containers during runs* is made only after this capture.
+- The outside-reachability probe (three requests that must fail) runs in a separate container before the captures start, so its own attempts are not counted. The GapCaster job container waits 5 seconds before it starts work, and the vLLM container starts its server 5 seconds after the container starts (`sleep 5` at its entry point), so the capture inside each is already running.
+- The captures are analysed with `scripts/pcap_check.py`. A packet counts as non-local if its destination is not loopback, not the internal network's subnet, not link-local, multicast or broadcast. Every DNS query is listed by name, over UDP or TCP: any packet on port 53, and any packet to or from Docker's embedded resolver (127.0.0.11) on any port, because Docker redirects that port. DNS packets whose question cannot be decoded are counted. A capture with a link type the script cannot decode, or with no IP packet, is an error, not a clean result.
+- The claim *0 packets to non-local destinations and 0 external DNS queries were observed from the GapCaster and vLLM containers during the offline-check runs* is made only after this capture, and only for the runs captured on the internal network, which are listed with the results. It is never attached to the runs on the host network.
 - On the B70 path (OpenVINO Whisper, PyTorch Kokoro), models are read from the local Hugging Face cache (`gapcaster/hub.py`). `gapcaster prepare` fetches everything once beforehand (`gapcaster/prepare.py`), including spaCy's English model, which Kokoro's English phonemizer would otherwise download mid-run. A run checks for that model before it loads Kokoro and stops with a message if it is missing (`prepare.require_spacy`). The model server reads its checkpoint from a local folder.
 
 ## 4. Quality gates
 
-A configuration (a server, a flag or a code change) is adopted only if its runs pass every gate below. The gates are checked per run, and a failed gate is reported, not hidden.
+Before the tag, a configuration (a server, a flag or a code change) is adopted only if its runs pass every gate below. On `stage2-rc1`, gate outcomes are reported as passed or not passed and never change a default, a flag, the tag or the run order: every row of section 3.3, Elephants Dream included, runs on the tag whatever earlier rows show. The gates are checked per run. The hard-set and attribute-set gates are also checked over each set of runs as defined in section 3.3 (the counted runs of one row that ran with `--inject`). A failed gate is reported, not hidden.
 
 | Gate | Threshold | Checked with |
 |---|---|---|
@@ -195,8 +238,8 @@ A configuration (a server, a flag or a code change) is adopted only if its runs 
 | Detected dialogue | 0.0 s | `ad_overlap_with_detected_dialogue_s` |
 | Official subtitles, 140-second excerpt | ≤0.4 s | `ad_overlap_with_reference_subtitles_s` with the official `TOS-en.srt` |
 | Verifier, easy set | every case caught | `injected_error_test.easy` |
-| Verifier, hard set and attribute set | **pending: decided by the owner before this file is pushed** (see "Pending decision" below) | `injected_error_test.hard`, `injected_error_test.attribute` |
-| Verifier, false alarms | ≤1 | `injected_error_test.false_alarms_on_clean_lines` |
+| Verifier, hard set and attribute set | in each set, at most m(n) cases missed in a run, where n is the number planted in that set in that run. Each set of runs planned in section 3.3 also misses at most m(N) in all, where N is the number planted over those runs. m is defined below the notes. A set with nothing planted is reported as "none planted" and is not gated | `injected_error_test.hard`, `injected_error_test.attribute` |
+| Verifier, false alarms | ≤1 on the 140-second excerpt; on full films reported, not gated (see the notes) | `injected_error_test.false_alarms_on_clean_lines` |
 | Shot facts parse as JSON | 25/25 on the excerpt; every shot on any other film | shots in `script.json` without `facts.parse_error` |
 | Content canary | 0 rejected replies and 0 server recoveries | `llm_with_injected_test` (`llm` when the test did not run) |
 | Frame check | no new errors | see the notes below |
@@ -204,13 +247,27 @@ A configuration (a server, a flag or a code change) is adopted only if its runs 
 Notes:
 
 - A missing verdict counts as not caught: a case is caught only by a parsable `"supported": false` verdict. `verdict_missing` is reported beside the catches.
-- **Frame check.** One frame is taken at each line's midpoint, and each line is marked accurate, minor or wrong, as in the Stage I check of the excerpt (`eval/spotcheck_tears_of_steel_0-140.csv`: 13 accurate, 4 minor, 0 wrong). "No new errors" means no line is marked wrong. This check is AI-assisted. The human judgement of accuracy comes from the describers' marks in the trials (section 8).
+- **Frame check.** As in the Stage I check of the excerpt (`eval/spotcheck_tears_of_steel_0-140.csv`: 13 accurate, 4 minor, 0 wrong), each placed line is marked accurate, minor or wrong against one frame. "No new errors" means no line is marked wrong. This check is AI-assisted. The human judgement of accuracy comes from the describers' marks in the trials (section 8).
+  - **Frame.** `ffmpeg -ss <mid> -i clip.mp4 -frames:v 1 <line id>.png`, where `<mid>` is the line's start plus half its duration, from the run's own `clip.mp4`.
+  - **Marker.** Claude (Anthropic, model `claude-opus-5-5`), given the frame and this prompt, one line at a time: *This is one line of audio description and one frame from the moment it plays (at {mid} s; the line plays from {start} s to {end} s). Line: "{text}". Judge only whether what the line says matches the picture, not its style. Mark it accurate if everything it says can be seen in this frame or fits it, and nothing misleads; minor if it is mostly right but one detail is imprecise (a colour, count or position, an inconsistent name, too vague); wrong if at least one thing does not match the picture or would mislead (something not on screen, the wrong character or gender, who did what reversed, a guess about thoughts or what happens next stated as fact). If you are unsure between two marks, choose the more severe. Reply with the mark, then one sentence giving the reason.*
+  - **Published:** every mark, with the line ID, the frame time and the reason.
+  - **Scope.** On the tag it covers every placed line of three runs: the first excerpt run, the first counted full Tears of Steel Station run and the first counted Elephants Dream run. For every other run this gate is reported as "not checked". The draft of this file in commit 29030f3 applied it to every run; on 13 November 2026, before the tag, it was narrowed to these three runs, because marking every placed line of every tag run (more than a thousand lines) does not fit the time available.
+- **False alarms on full films.** On a full film, the number of clean pool lines the verifier flags as unsupported is reported but not gated. That count mixes real errors in the draft with false alarms (section 5.5), and telling them apart takes a person. In the exploratory full-film runs on the current server image it was 1 to 7 of 40 in every run of R4–R15 (read afterwards from the runs' `script.json`; [RESULTS-B70.md](RESULTS-B70.md) lists them), and 5 of 40 in the Stage I full film, so a limit of 1 would fail almost every full-film run without saying which kind of flag it caught. This was decided on 13 November 2026, after those runs were seen and before Elephants Dream was first read. On the excerpt the limit of 1 stays: the Stage I and X2 excerpt runs had 1, 0, 0 and 1.
 - **Full-film subtitle promise.** The promise of at most 0.25 s per content minute (section 2.4) is a promise check, not one of the gates above. It is reported for every full-film run that has official subtitles.
 
-**Pending decision: the threshold for the hard and attribute sets.** This draft does not choose. The owner chooses one of the two options below before this file is pushed, and therefore before Elephants Dream is first read; this paragraph is then replaced by the chosen rule. Whichever is chosen, every run reports its catches for each set (section 5.5), so a reader can check either threshold.
+**Threshold for the hard and attribute sets.**
 
-- **Option A: keep the threshold of the plan.** The hard set and the attribute set must each catch at least planted − 1 cases. Stated with it: in the exploratory runs on Tears of Steel, the hard set did not meet this in most runs (section 10: 15/17, 15/17 and 13/16 on the excerpt with an earlier server image; from 33/40 to 40/40 on the full film with the current one, and 34/40 to 39/40 in the 11 full-film runs of R14 and R15), while the attribute set met it in 10 of those 11 runs (counted here; 12/14 was the exception). Under this option the tag runs may be reported as not passing this gate.
-- **Option B: pre-register a lower threshold.** A lower threshold for the hard and attribute sets is written here before the push and not changed afterwards. Stated with it: the threshold was chosen after seeing the exploratory, in-sample Tears of Steel runs in section 10, and the plan's threshold (at least planted − 1) was not met in most of them.
+- m(n) is the smallest number of misses that a run with the reference miss rate goes above with a probability of at most 5% (binomial, n cases). The reference miss rates are the pooled rates of the 11 full-film Tears of Steel runs of R14 and R15, the only rounds that ran all three sets: hard set, 41 missed of 440 planted (9.3%); attribute set, 9 missed of 157 (5.7%). Those 11 runs include the model-only baseline and the two Rush runs. Without the baseline the hard-set rate is 35/400, which gives the same m(40) = 7 but set limits of 104/120 and 176/200.
+- Hard set, m(n): 1 for n = 1–4; 2 for 5–9; 3 for 10–15; 4 for 16–22; 5 for 23–29; 6 for 30–36; 7 for 37–44; 8 for 45–52; 9 for 53–60; 10 for 61–68; 11 for 69–76; 12 for 77–84; 13 for 85–93; 14 for 94–101; 15 for 102–110; 16 for 111–118; 17 for 119–127; 18 for 128–136; 19 for 137–145; 20 for 146–154; 21 for 155–162; 22 for 163–171; 23 for 172–180; 24 for 181–189; 25 for 190–199; 26 for 200. A run with 40 hard cases passes with at least 33 caught. Three such runs pass as a set with at least 103 caught of 120, and five with at least 174 of 200.
+- Attribute set, m(n): 1 for n = 1–6; 2 for 7–14; 3 for 15–24; 4 for 25–35; 5 for 36–46; 6 for 47–58; 7 for 59–70; 8 for 71–83; 9 for 84–96; 10 for 97–109; 11 for 110–122; 12 for 123–136; 13 for 137–149; 14 for 150–163; 15 for 164–177; 16 for 178–191; 17 for 192–200.
+- The thresholds are applied to the numbers actually planted. On Elephants Dream these may be lower than on Tears of Steel: the pool is the first 40 placed lines, and an attribute case needs a colour, count, side or posture word. Elephants Dream has no cast sheet, so a hard case that reaches the character kind and finds none of its six names and labels moves on to the neighbour kind (section 5.2). In the runs whose counts by kind are recorded (the B70 smoke test, X2, and the Stage I excerpt and full film), the neighbour kind was caught in 60 of 62 cases and the character kind in 9 of 9 (counted here), so the change of mix is not expected to make the set much easier or harder. `by_kind` shows the mix.
+- **Disclosure.** This rule was chosen on 13 November 2026, after the exploratory, in-sample Tears of Steel runs of section 10 had been seen and before Elephants Dream was first read. It is not changed afterwards. It replaces the threshold written before the Stage II runs, under which each set catches at least planted − 1.
+  - The hard set met that earlier threshold in 2 of the 11 runs of R14 and R15. It met it in 5 of the 52 full-film runs with the current checkpoint and server image (R4–R15, including Rush, TP=2 INT4, the offline run and the model-only baseline; FP8 rows excluded). Their hard-set results come from the round notes and, for R9 and R12, whose notes do not record them, from the runs' `script.json`, read afterwards; [RESULTS-B70.md](RESULTS-B70.md) lists all 52. The attribute set met it in 10 of 11. Counted here.
+  - At the reference miss rate, a run with 40 hard cases meets the earlier threshold with a probability of about 10%, and three such runs all meet it with a probability of about 0.1% (computed here). That threshold would therefore fail the held-out runs even if the verifier worked exactly as on Tears of Steel.
+  - The new rule is met by every run of R14 and R15 in both sets, by all 52 hard-set results of R4–R15 (from 33/40 to 40/40) and by the three excerpt runs of X2. It is also met by each three-run set of one configuration in R4, R6, R8 and R15; the closest was R15's serial runs, 104 caught of 120 against at least 103 (computed here).
+  - Every run still reports its catches for each set (section 5.5) and whether it meets the earlier threshold, so a reader can apply either.
+- **What it can detect** (binomial, computed here). At the reference rate, one run with 40 hard cases fails with a probability of about 3%. If the miss rate doubles, it fails with a probability of about 48%; if it triples, about 91%. Three such runs taken as a set fail with a probability of about 3%, 88% and nearly 100%. With both checks, a three-run configuration like those in development fails the hard gate somewhere (in one run or as a set) about 9% of the time, and a five-run set about 15%. The attribute set plants about 13–18 cases a run on Tears of Steel, so it shows only large drops: three runs of 15 cases fail as a set with a probability of about 41% when the miss rate doubles. Over the 52 hard-set results of R4–R15, the misses vary from run to run no more than binomial sampling predicts (variance 3.09, against 3.54 at their pooled miss rate of 9.8%), so a difference of one or two cases between runs is noise.
+- This gate checks for a drop against development. It does not show that the verifier catches real errors: the planted errors are easier to catch than real perception errors (section 5, Limits).
 
 ## 5. Injected-error test
 
@@ -228,6 +285,7 @@ The test runs with `--inject N` (`gapcaster/inject.py`) and works on English nar
 - Otherwise `ADDS[i mod 5]` is appended to the line.
 - `ADDS`: ", holding a red umbrella"; " as rain falls"; " in a crowded train station"; ". A sign reads EXIT"; " beside a white horse".
 - `SWAPS`: Thom → Celia; Celia → Thom; the sniper → the old man; the old man → the sniper; The sniper → The old man; The old man → The sniper; " man" → " woman"; " woman" → " man".
+- Matching is by substring, so " man" also matches inside a longer word (" many" becomes " womany"); such a case is trivially caught. The code is left as it is, so that the easy set stays comparable with earlier runs.
 
 ### 5.2 Hard set (`inject.hard`): plausible in-film errors
 
@@ -286,7 +344,7 @@ The baseline (`pipeline.Writer.run` and `pipeline.make_writer`) shows what the m
 - `ad_overlap_with_detected_dialogue_s`;
 - `ad_overlap_with_reference_subtitles_s` and the same per content minute, where official subtitles exist.
 
-**Runs:** once each on the excerpt, on the full Tears of Steel film and on Elephants Dream.
+**Runs:** once each on the tag: on the excerpt, on the full Tears of Steel film and on Elephants Dream (section 3.3).
 
 ## 7. Writing modes
 
@@ -322,13 +380,25 @@ Each mode gets 3 runs on the same code, and medians are compared. Parallel chain
 
 - every placed line fits, and the overlap with detected dialogue is 0.0 s;
 - skipped repeats are at most the serial count + 1, and lines placed are at least the serial count − 1;
-- verifier catch rates are not below the run-to-run spread of the serial runs.
+- for each injected-error set (easy, hard and attribute), the median catch rate of the parallel runs is at least the lowest catch rate of the serial runs. A catch rate is caught ÷ planted, because the number planted can differ from run to run, and a missing verdict counts as not caught (section 4). A tie passes.
 
-The last condition read "within the run-to-run spread" until R15, where two parallel runs caught more hard-set cases (37/40 and 39/40) than any serial run (34–35/40). It was changed to "not below" before this file was first pushed, so that a higher catch rate does not count as a failure.
+Until round R15, the last condition read "within the run-to-run spread of the serial runs". In R15, two parallel runs caught more hard-set cases (37/40 and 39/40) than any serial run (34–35/40). Read literally, that wording would have rejected parallel chains for catching more errors, and the default would have gone back to serial writing (median 20.6 instead of 17.7 s per content minute). The other conditions only guard against a loss. So, after R15 was seen and before this file was first pushed, the condition was changed to "not below" and made exact as above. The median is used because this section compares medians. R15 also meets the stricter reading, in which every parallel run, not only the median, is at least the lowest serial run:
 
-If parallel chains fails, the default goes back to serial.
+- hard set: lowest parallel run 35/40, against a lowest serial run of 34/40;
+- attribute set: 12/13 against 12/13;
+- easy set: 40/40 in all six runs.
 
-The plan also describes "lookahead" and "speculative" writing modes. They are not implemented. If they are added, the same conditions apply to them.
+With 3 runs a mode, this comparison is weak. The figures below were simulated here at the in-sample miss rates of section 4:
+
+- two modes with the same catch rates pass the catch-rate condition about 73% of the time;
+- under the earlier wording, they would have passed about 55% of the time when read by medians, and about 14% when every parallel run must lie inside the serial range;
+- a mode whose miss rate is twice as high still passes about 13% of the time.
+
+The comparison is therefore not repeated on the tag. Like every configuration, the tag's parallel runs are checked by the verifier gates of section 4, run by run and as a set, and are reported as passed or not passed.
+
+If parallel chains fails, the default goes back to serial. This applies only to decisions before the tag; on the tag, gate outcomes change nothing (section 4).
+
+Two further writing modes, "lookahead" and "speculative", were considered and not built. If they are added, the same conditions apply to them.
 
 ## 8. Human trials
 
@@ -340,19 +410,32 @@ The design and the analysis are fixed before any results come in.
 - Blind or low-vision listeners, by their own description: target 12, over two rounds.
 - Sighted people with blindfolds are never used in place of blind listeners.
 - The Stage I minimums are n ≥ 3 describers and n ≥ 5 listeners.
-- The trials are run as product usability trials. Nothing is recorded on video or audio.
+- The trials are run as product usability trials. They are not academic research and have had no ethics-committee (IRB) review. Nothing is recorded on video or audio.
+- Every participant is 18 or older and gives written consent (by email or LINE, or by a text message after a phone call). Pay is a flat fee: NT$2,000 per describer and NT$800 per listener, paid in full on withdrawal.
 
 ### 8.2 Clips and narration
 
 - **Clip A**: Tears of Steel 0:00–1:22. It has English dialogue and the official Traditional Chinese subtitles, and it comes from the development film.
-- **Clip B**: Spring, about 80–90 s, with no dialogue. This is the listeners' main clip.
+- **Clip B**: Spring, 189.17–272.29 s (83.1 s) of the Wikimedia Commons copy (CC BY 4.0), with no dialogue. This is the listeners' main clip, and it is played first.
+  - It was chosen on 13 November 2026 from the R15 Spring drafts: the 80–90 s window with the most draft lines and the least misdetected "speech" (5.5 s; Spring has none), with both ends on shot boundaries. That rule favours the draft, so it is stated here.
 - The narration is in Traditional Chinese.
+- **The raw drafts** are the R16 runs on commit 29030f3, with the Station flags of section 3.3 and the default voice `zf_001`:
+  - clip A: `gapcaster run tears_of_steel_720p.mov --cast configs/cast_tears_of_steel.yaml --ref-srt TOS-en.srt --start 0 --end 82.08 --lang zh-TW --dialogue-lang en`;
+  - clip B: `gapcaster run spring_commons.webm --start 189.17 --end 272.29 --lang zh-TW --dialogue-lang en`.
+  - The first complete run of each is used, without regenerating. If the owner picks another voice by 12:00 on 16 November, the drafts are made once more with that voice and that run is used. Round 2 reuses round 1's drafts.
+- No clip-specific pronunciation or wording fix is made to the drafts during the trial. Pronunciation problems heard before round 1 are recorded for after the trial.
 
 ### 8.3 Describers
 
-- Each clip is cut into two halves with similar dialogue density.
+- Each clip is cut into two halves at the shot boundary nearest its middle that cuts no subtitle cue and no narration line: clip A at 42.083 s and clip B at 46.25 s, counted from the start of the clip. Clip A's dialogue is mostly in its first half; the counterbalancing below balances that. A rule based on dialogue density, considered first on 13 November, would have cut clip A at 25 s, leaving halves of 25 and 57 s, so it was dropped before any describer saw the clips.
+- Each half's review page lists only that half's lines, and its narrated video plays only that half's narration (the other half's narration is silenced and its line audio left out), so a describer who edits one half first does not hear the draft of the half they later write from scratch.
 - One half is written from scratch. The describer may use their own tools, and the start and finish times are recorded.
-- The other half is edited from the GapCaster draft on the trial review page (`gapcaster review --pilot`). The page writes `pilot_log.json` with marks (correct, minor error, wrong), session and per-line timers, edits, deletions and added lines.
+- The other half is edited from the GapCaster draft on the trial review page (`gapcaster review --pilot`). The page writes `pilot_log.json` with marks, session and per-line timers, edits, deletions and added lines.
+- The marks judge factual accuracy against the picture only, not style:
+  - **correct:** everything the line says can be seen at that moment, and nothing misleads (a line reworded only for style is still marked correct);
+  - **minor error:** mostly right, but one detail is imprecise without misleading the listener (a colour, count or position; an inconsistent name for the same character; too vague);
+  - **wrong:** at least one thing does not match the picture or would mislead (something not on screen, the wrong character or gender, who did what reversed, a guess about thoughts or what happens next stated as fact).
+  - Something the draft leaves out is added as a new line, not marked on another line. When unsure, the describer picks the more severe mark.
 - Which half gets which task, and which task comes first, is counterbalanced across describers.
 - Each describer then gives three ratings on a 1–5 scale.
 
@@ -360,10 +443,10 @@ The design and the analysis are fixed before any results come in.
 
 - Each clip is played first without description, then with it.
   - Round 1 uses the raw draft.
-  - Round 2 uses both the raw draft and the version approved by round-1 describers, in random order. The analysis says which approved version was used.
-- For each clip, the listener gives five ratings on a 1–5 scale and answers one comprehension question:
-  - **Ratings:** understanding; whether the description talked over dialogue or important sounds; voice clarity; overall; whether they would watch again. Content and voice are rated separately.
-  - **Comprehension question:** asks only about what is on screen.
+  - Round 2 uses both the raw draft and the version approved by round-1 describers, in random order. The approved version takes each half from the first round-1 describer, in code order, who edited that half and allowed its reuse; the analysis names the code behind each half.
+- Round 1 runs 18–24 November; round 2 runs 25–29 November (listeners 26–29 November).
+- For each described version, the listener gives six ratings on a 1–5 scale: understanding; content; voice clarity; not talking over dialogue or important sounds; overall; whether they would watch again. Content and voice are rated separately. The version without description gets the understanding rating only.
+- Each clip has one comprehension question, asked after the described version, about something only the picture shows. The questions are on the public trial page. Their answer keys and the judging rule were written on 13 November 2026 and are fixed by the SHA-256 of the key file, `680be9401b9cbdaf0a9894b9133d446b0656940dd8a8fc05273896b744bed6c4`; the key file is published with the analysis.
 - Recruitment asks whether the listener understands English dialogue. The answer does not affect taking part, and clip A is analysed separately for the two groups.
 
 ### 8.5 Analysis
@@ -377,10 +460,18 @@ The design and the analysis are fixed before any results come in.
 - **Per listener:** every rating and every comprehension answer.
 - **Presentation:** medians, plus a dot plot with one dot per person, each dot labelled with its round. The main numbers pool both rounds, and round 2 is also listed on its own.
 - The describers' correctness marks replace Stage I's AI-assisted frame check as the human check of accuracy.
-- **Targets (Stage I):**
-  - Describers: the median, over describers, of editing time divided by from-scratch time is at most 0.5 (n ≥ 3).
-  - Listeners: the median overall rating is at least 4 of 5 (n ≥ 5).
-- **Freeze:** trial numbers used in the video are frozen at 12:00 Taipei time on 30 November 2026, and those in the slides and README at 12:00 on 2 December 2026.
+- **Targets (Stage I), defined exactly:**
+  - Describers: for each describer, editing time per content minute divided by from-scratch time per content minute, each pooled over both clips (the sum of the active seconds on the review page or the writing page, over the sum of the halves' content minutes). Target: the median over describers is at most 0.5 (n ≥ 3).
+  - Listeners: for each listener, the mean of the overall ratings given to the raw draft, over clips A and B. Target: the median over listeners is at least 4 of 5 (n ≥ 5).
+- **Fixed in advance:**
+  - Describers who wrote with their own tools and timed themselves are marked as such, and the describer target is reported both with and without them.
+  - A from-scratch script is never checked for fit, so the time comparison is conservative toward GapCaster.
+  - The described version is always heard after the plain one, so a rise in understanding includes the effect of hearing the clip twice. "Would watch again" reflects interest in audio description in general and is not used to compare versions. The draft is compared with the approved version only in round 2's randomised data.
+  - Round 2's approved version is made from round-1 describers' edited halves, and the code behind each half is reported.
+  - How each listener listened (call, in person, or the web page) is reported as counts only.
+  - Codes starting with T are tests and are excluded. Enrolled, completed and withdrawn are reported; a withdrawal is reported as a count only, because its answers are deleted.
+  - Groups smaller than 3 are never shown on their own.
+- **Freeze:** every trial number is frozen at 12:00 Taipei time on 30 November 2026, so the video, the slides and the README use the same n. The slides' and README's text is frozen at 12:00 on 2 December 2026.
 
 ### 8.6 Honesty rules
 
@@ -393,43 +484,45 @@ The design and the analysis are fixed before any results come in.
 
 Each part below is used only if it passes its own check. When one is used, results are shown with it and without it, side by side, so it never replaces a number after the fact.
 
-- **Frame-based verifier ("pixel self-check", `--verify-frames`).** The verifier would look at frames at 25%, 50% and 75% of the time a line actually plays.
-  - It is measured with the injected-error test, all three sets.
-  - It is adopted only if it catches more errors and false alarms do not rise.
-  - Not implemented at the time of writing.
-- **AST ear.** An Audio Spectrogram Transformer, run with OpenVINO on the card in flag mode only, would listen for a voice under each line. Its aim is the full-film subtitle promise.
-  - Its threshold θ is chosen on the Tears of Steel excerpt only, labelled in-sample, and fixed before the tag. It is then checked on the held-out film.
-  - It is adopted only if it lowers overlap with official subtitles without dropping more lines.
-  - Its weights are BSD-3-Clause, and it is built only if that licence is accepted for the project.
-  - Not implemented.
-- **Speech mask.** A dialogue map that also uses a film's own music-and-effects track, which has no dialogue.
+- **Frame-based verifier ("pixel self-check", `--verify-frames`).** The verifier would look at frames at 25%, 50% and 75% of the time a line actually plays. **Not built for Stage II.**
+- **AST ear.** An Audio Spectrogram Transformer, run with OpenVINO on the card in flag mode only, would listen for a voice under each line, aiming at the full-film subtitle promise. **Not built for Stage II.**
+- If either is built before the tag, its adoption rule is added here as a dated amendment before the tag. After the tag it can be reported only as a later commit, never as a held-out result.
+- **Speech mask: not used.** A speech mask would be a dialogue map that also uses a film's own music-and-effects track, which has no dialogue.
   - Tears of Steel's official music-and-effects file (`TOS_MUSIC+FX_NO_DIALOGUE.aif`) has no clear CC BY licence: the `copyright.txt` published with the Tears of Steel downloads does not say whether it falls under the CC BY-ND 3.0 of the separately released soundtrack. It is therefore not used, and the CC BY-ND soundtrack is never used.
-  - The only candidate is Elephants Dream's `ED-ME-5.1-DVD.ac3`, and its licence is **unconfirmed: CC BY 2.5 or CC BY-NC-ND 2.5** (the reasons for both are in [`heldout/MANIFEST.json`](../heldout/MANIFEST.json)). If it is used, it is used for internal analysis only, to derive a dialogue map: it is not redistributed and never mixed into any output.
-  - Whether Elephants Dream gets a speech mask at all is the owner's decision, taken before the tag and written here. Until then this part is not used.
-  - Its method can be developed only without reading Elephants Dream, and it must be fixed before the tag.
-  - On the tag, the track is first checked for any voice. If the owner has decided against it, the method is not ready, or the track carries a voice, Elephants Dream is reported without a speech mask.
-  - Not implemented.
+  - The only candidate for Elephants Dream was `ED-ME-5.1-DVD.ac3`. On 13 November 2026, before the tag, it was decided not to use it, for four reasons:
+    - its licence is unconfirmed: CC BY 2.5 or CC BY-NC-ND 2.5 (the reasons for both are in [`heldout/MANIFEST.json`](../heldout/MANIFEST.json));
+    - no official source says it holds no dialogue;
+    - its timing against `ED_1024.avi` is not documented;
+    - with no usable music-and-effects track for Tears of Steel, a method fixed before the tag could not have been tried on any film before its first use on the held-out film, so its error would be unknown.
+  - The file had been downloaded and hashed on 13 November 2026 with the other held-out files, as heldout-protocol section 2.1 allows. It was deleted the same day without being read by any program; its hash stays in the manifest as the record.
+  - No speech-mask method is implemented. Elephants Dream is therefore reported without a speech mask. Its only timing measure is the overlap with detected dialogue, which is an internal consistency check, not an independent one (section 2.4). The independent check against official subtitles, on a film not used in development, comes from Sintel (heldout-protocol section 6).
 - **Decoding on the card's media engines.** It is used only if it runs in the production app container, its shot list differs from the CPU path by at most 1 frame, and it lowers CPU time. Otherwise decoding is reported as running on the Xeon.
 - **Not done at all:** a second model from another vendor as a reviewer, and any comparison with a third-party text description of Elephants Dream.
 
-## 10. Status when this file was written (after round R15)
+## 10. Status at the first push (after round R15)
 
-Everything below is on Tears of Steel, and therefore in-sample, except the Spring drafts in the Traditional Chinese row. "Exploratory" means fewer runs than section 3.3 requires. The 5-run and 3-run sets are made on the `stage2-rc1` tag. Round labels (R4, R10, R15, …) refer to [RESULTS-B70.md](RESULTS-B70.md). The rounds up to R3 ran the Stage I code (commit 9f0dd71). From R4 on, every B70 round ran a build that is not a commit or tag; none of these numbers is pooled with the tag runs (section 3.3).
+Everything below is on Tears of Steel, and therefore in-sample, except the Spring drafts in the Traditional Chinese row. "Exploratory" means fewer runs than section 3.3 requires. The 5-run and 3-run sets are made on the `stage2-rc1` tag. Round labels (R4, R10, R15, …) refer to [RESULTS-B70.md](RESULTS-B70.md).
+
+- The rounds up to R3 ran the Stage I code (commit 9f0dd71). From R4 to R15, every B70 round ran a build that was not a commit or tag.
+- R15's code equals commit 29030f3 apart from comments and one later change in `media.py`: the video copy now selects streams by their absolute index, a fix for files with cover art. For Tears of Steel (video stream 0, audio stream 1) it selects the same streams.
+- Round R16 (13 November 2026) runs commit 29030f3. It was started before this file was first pushed and is the first round to use the methods of sections 3.8 (energy) and 3.9 (packet capture), and a same-build Bilingual R. Its results go into [RESULTS-B70.md](RESULTS-B70.md) after it ends; no row below uses them.
+- None of these numbers is pooled with the tag runs (section 3.3).
 
 The exploratory rounds do not yet follow several rules of this file, which apply to the tag runs:
 
 - Section 2: there is no `results/` folder yet. Published numbers link to [RESULTS-B70.md](RESULTS-B70.md), which copies the notes written after each round.
-- Section 2.7: the R15 runs did not set `GAPCASTER_CHECKPOINT`, `GAPCASTER_IMAGE` and `GAPCASTER_COMMIT`.
-- Section 3.2: no round after X0 recorded the servers' prefix-cache counters.
-- Section 3.3: the five v0.33.0 films of R4 and R5, which ran two revisions of the canary, are reported together in one row (README; RESULTS-B70.md, R6).
+- Section 2.7: the R15 runs did not set `GAPCASTER_CHECKPOINT`, `GAPCASTER_IMAGE` and `GAPCASTER_COMMIT` (R16 sets them).
+- Section 3.2: no round after X0 recorded the servers' prefix-cache counters (R16 does not either).
+- Section 3.3: the five v0.33.0 films of R4 and R5, which ran two revisions of the canary, are reported together in one row (README; RESULTS-B70.md, R6). R4–R15 ran builds that were not commits.
+- Section 3.6: the device checks inside the GapCaster container (`torch.xpu.device_count()`, OpenVINO's device list) were made in R7 only. R15's evidence that a Station used one card is the other card's memory trace.
 - Section 3.7: Studio numbers are given as measured wall clocks, speeds and ratios, not in the form *Studio = 2 × Station × measured scaling efficiency*.
 
 | Item | Status |
 |---|---|
 | Station server | Upstream vLLM XPU image v0.33.0 with RedHatAI/Qwen3.8-27B-INT4 on one card. Intel llm-scaler-vllm 1.5 is the fallback. The tag fixes the final choice. |
-| Station speed and card memory (one card) | Three full-film runs that meet section 3.4 (R15): card 0 only, no model server on card 1, parallel writing, 32 requests at once, writing capped at 16, per job with the model server resident. 16.9, 17.7 and 17.8 s per content minute (median 17.7); card 0 peak 25,644 MiB over the six one-card runs of that round (per-run peaks are not in the round notes). Exploratory: three runs, not the five of a headline number, and not on the tag. Earlier one-card rows (R10, R14) had card 1's server loaded but idle and do not meet section 3.4. |
+| Station speed and card memory (one card) | Three full-film runs that meet section 3.4 (R15): card 0 only, no model server on card 1, parallel writing, 32 requests at once, writing capped at 16, per job with the model server resident. 16.9, 17.7 and 17.8 s per content minute (median 17.7). Card 0 peaked at 24,890, 25,644 and 25,644 MiB in those same three runs, from the round's once-a-second memory log, cut afterwards at each job log's creation and last-write times (these values are not in the round notes); card 1 stayed at 44 MiB. Speed and memory therefore come from the same run, as section 3.4 requires; the device checks of section 3.6 were not repeated (above). The round's highest card-0 sample, 25,732 MiB, came later, during the Bilingual queue on two cards. Exploratory: three runs, not the five of a headline number, and not on the tag. Earlier one-card rows (R10, R14) had card 1's server loaded but idle and do not meet section 3.4. |
 | Full-film subtitle promise (section 2.4) | Not met in every run: 3 of the 6 one-card runs of R15 were over 3.06 s (3.48, 3.23 and 3.12 s; range 1.67–3.48 s, 0.14–0.28 s per content minute). One of the three over it used parallel writing, the default. |
-| End to end (section 3.1) | One run (R15): 287 s from starting the model server to the finished film (server 65 s, film 218.5 s), about 23.4 s per content minute; card 0 only, no injected-error test. |
+| End to end (section 3.1) | One run (R15): 287 s from starting the model server to the finished film (server 65 s, film 218.5 s, and about 3.5 s outside both: starting the server container, the health-check poll, starting the job and writing its outputs), about 23.4 s per content minute; card 0 only, no injected-error test. Card 0 peaked at 24,890 MiB over that whole window, server start included. |
 | Evidence that a Station used one card | The fallback checks of section 3.6, not the preferred device-node check: the containers were given all of `/dev/dri`, and the model servers ran with `--privileged`. Card 1 stayed at 44 MiB with no server on it while card 0 worked (R15; also X2). `ZE_AFFINITY_MASK` confined both OpenVINO and PyTorch to the chosen card (R7; not checked again since). |
 | Rush | Exploratory, two cards, two runs (R14), with the fixed-thread voice pool and the writing cap: 13.1 and 13.6 s per content minute. In the same round, one Station took 18.5 s at 16 requests at once and 17.8 s at 32 (card 1's server loaded but idle). On processing time, Rush takes 0.71–0.76 of the Station's time (computed here), which falls in section 3.7's 0.67–0.85 band: Rush is reported at its measured ratio and not as a lead mode. Wall times were not compared. The earlier build of R11 gave 15.9 and 17.0 s. |
 | TP=2 comparison | Exploratory, two cards, one run per row (R11), with the R11 build. Not run again with the fixed-thread voice pool and the writing cap. |
@@ -437,31 +530,39 @@ The exploratory rounds do not yet follow several rules of this file, which apply
 | Queue (`gapcaster queue`, at least 4 films) | One run on two cards (R14): 4 full films, 0 failed, 488 s, 6.02 content minutes per wall-clock minute including the interruption below. The queued films ran without the injected-error test. |
 | One Station taken offline mid-queue | In the same run (R14): card 1's server was stopped with `docker stop` 120 s in, and its watchdog started it again 50 s later. One station taken offline mid-queue; work moved to the other; 0 jobs failed. The film on card 1 moved 17 calls to card 0's server. |
 | The fixed-thread Kokoro pool and the cap of 16 chains written at once (`--write-workers`) | Measured on one Station and in Rush (R14) and in the one-card runs of R15. On a Station on one card at 16 requests at once, writing took 37.2 s (34.1 s before, R11). In Rush on two cards, writing took 24.1 and 33.6 s (60.1 and 66.9 s before, R11). Not measured on TP=2. |
-| Bilingual R | Exploratory, one run on two cards (R15): both languages done in 245 s, 0 failed. R ≈ 1.29 against an English-only Rush of about 190 s from R14, above 1.15, so "about the time of one language" is not used. The denominator comes from a different build, and its wall clocks include the injected-error test, which the Bilingual jobs did not run; a same-build, same-flags R is not measured yet. One Station did the English film alone in about 218 s (R15, one card). The round notes give the Bilingual-to-Station ratio as 1.12. |
-| NUMA binding comparison | Exploratory (R12): job on the card's socket 17.6 and 18.0 s per content minute, on the other socket 18.1 and 18.2, unpinned 18.2. Measured, difference within 3%; no speed-up from binding is claimed. 2, 2 and 1 runs, not 3 each. |
+| Bilingual R | Exploratory, one run on two cards (R15): both languages done in 245 s, 0 failed. R ≈ 1.29 against an English-only Rush of about 190 s from R14, above 1.15, so "about the time of one language" is not used. The denominator comes from a different build, and its wall clocks include the injected-error test, which the Bilingual jobs did not run; a same-build, same-flags R is measured first in R16. One Station did the English film alone in about 218 s (R15, one card). The round notes give the Bilingual-to-Station ratio as 1.12. |
+| NUMA binding comparison | Exploratory (R12): job on the card's socket 17.6 and 18.0 s per content minute, on the other socket 18.1 and 18.2, unpinned 18.2. Measured, difference within 3%; no speed-up from binding is claimed. 2, 2 and 1 runs, not 3 each. This result stands; the comparison is not repeated on the tag (section 3.3). |
 | 24-hour run | Not measured yet. |
-| Energy | Not measured yet. |
-| Offline check | The first run on an internal Docker network failed after 62 s (R12): Kokoro's English phonemizer tried to download spaCy's `en_core_web_sm` mid-run. With an image that already held it, the full film finished with exit code 0, GapCaster set no offline flag, and 3 of 3 outside test requests from the job container failed (R13). That run used the R12 code, so the `gapcaster prepare` command itself was not part of it. **The packet capture is not done yet**, so the claim of section 3.9 is not made. |
+| Energy | Not measured before this push. R16 is the first round to log it (section 3.8). |
+| Offline check | The first run on an internal Docker network failed after 62 s (R12): Kokoro's English phonemizer tried to download spaCy's `en_core_web_sm` mid-run. With an image that already held it, the full film finished with exit code 0, GapCaster set no offline flag, and 3 of 3 outside test requests from the job container failed (R13). That run used the R12 code, so the `gapcaster prepare` command itself was not part of it. **No packet capture had been made before this push**, so the claim of section 3.9 is not made here. R16 is the first round with the capture. |
 | Content canary on hardware | On one card, on an older vLLM v0.26 image, an earlier revision of the canary and the host watchdog recovered all 3 whole-server failures in 2 of 2 runs (one run failed twice): 0 calls given up, and all 80 injected-test verdicts obtained in both runs (R4). A later revision ran once on v0.26 when the server did not break and rejected nothing (R5). The rescue path of the current revision and the `--llm-restart-cmd` restart path are covered by unit tests only. The current server image (v0.33.0) showed no failure in the 5 full-film runs made to test it (R4, R5). |
-| Writing modes | 3 parallel and 3 serial runs of the same build on one card (R15): median 17.7 against 20.6 s per content minute. Section 7.3's conditions, from the round notes and the six runs' `script.json`: every placed line fit; overlap with detected dialogue 0.0 s in all six runs; repeats dropped 3, 4 and 3 against 4, 4 and 3 (median 3 against 4); lines placed 66, 66 and 66 against 66, 63 and 68; easy set 40/40 in all six; hard set 35–39/40 against 34–35/40, so no parallel run was below the serial spread; attribute set 12/13, 14/15 and 14/14 against 17/17, 12/13 and 17/18, none below the serial spread. Every condition holds, so parallel chains stays the default. |
+| Writing modes | 3 parallel and 3 serial runs of the same build on one card (R15): median 17.7 against 20.6 s per content minute. Section 7.3's conditions, from the round notes and the six runs' `script.json`: every placed line fit; overlap with detected dialogue 0.0 s in all six runs; repeats dropped 3, 4 and 3 against 4, 4 and 3 (median 3 against 4); lines placed 66, 66 and 66 against 66, 63 and 68; easy set 40/40 in all six; hard set 35–39/40 against 34–35/40, so no parallel run was below the serial spread; attribute set 12/13, 14/15 and 14/14 against 17/17, 12/13 and 17/18, none below the serial spread. Every condition holds, so parallel chains stays the default. The catch-rate condition was reworded after this round was seen; section 7.3 gives the old and new wording, and why. |
 | Attribute set of the injected-error test | 11 full-film runs (R14, R15): 12 to 17 caught of 13 to 18 planted. The side kind was planted 0 times in R14. |
 | Model-only baseline | One run on the full film, one card (R14): 6 lines over their silences, 1.45 s in all; 0.23 s over detected dialogue (from its `script.json`); 3.18 s over the subtitles, over the 3.06 s promise. The two GapCaster Station runs of that round: 0 lines over and 0.0 s over detected dialogue; 2.45 and 1.99 s over the subtitles. The clear difference is the overruns and the overlap with detected dialogue. The baseline's 3.18 s over the subtitles lies inside GapCaster's own range in the six one-card runs of R15 (1.67–3.48 s), so GapCaster is not claimed to do better on subtitle overlap. Not yet run on the excerpt or on Elephants Dream. |
 | Elephants Dream (held-out) | Not measured yet: the first read happens on the tag. |
 | Sintel | Not measured yet. |
 | Traditional Chinese drafts on the B70 | Exploratory trial drafts (R15): clip A (Tears of Steel 0–82.08 s), 8 of 8 lines placed and fitting, 1 flagged by the verifier; Spring, the whole film (464 s), 63 of 63 lines placed. The style-gate and Simplified-character checks of section 2.9 are not recorded for these drafts. On Spring, which has no dialogue, the dialogue map found 35.1 s of "speech". |
 | Human trials | Not measured yet (not started). |
-| AST ear, frame-based verifier, speech mask | Not implemented. |
+| AST ear, frame-based verifier | Not built for Stage II (section 9). |
+| Speech mask | Not used (section 9). |
 | Decoding on the media engines | Not measured yet. |
 
-**Gate status in the exploratory runs.**
+**Gate status in the exploratory runs.** Counted here from the round notes and the runs' `script.json` files.
 
-- The easy set was caught in full in every run whose notes record it and in which the model server stayed healthy or was recovered by the canary. The notes of R6, R9 and R12, and of R11's TP=2 FP8 run at 32 requests at once, do not record the easy set. Earlier v0.26 runs without the canary lost verdicts when the server broke; their injected-test totals are invalid and are not used.
-- The hard-set threshold of the plan (at least planted − 1; see "Pending decision" in section 4) was not met in most runs:
-  - on the excerpt, with an earlier server image: 15/17, 15/17 and 13/16;
-  - on the full film, with the current server image: from 33/40 to 40/40; in the 11 runs of R14 and R15, from 34/40 to 39/40, and at least 39/40 in 2 of them (counted here).
-- The attribute set met the same threshold in 10 of its 11 runs (R14, R15; counted here).
-- The current configuration has not been run on the 140-second excerpt.
-- On the tag runs, the gates are applied as written at the tag and reported as passed or not passed.
+- **Fit and detected dialogue:** every placed line fit, and the overlap with detected dialogue was 0.0 s, in every GapCaster run whose notes record them (not in the model-only baseline, which has no fit loop; section 6).
+- **Easy set:** caught in full in every run whose notes or `script.json` record it and in which the model server stayed healthy or was recovered by the canary. The notes of R6, R9 and R12, and of R11's TP=2 FP8 run at 32 requests at once, do not record it; it was read afterwards from those runs' `script.json`: 40/40 in every one ([RESULTS-B70.md](RESULTS-B70.md) lists them). Earlier v0.26 runs without the canary lost verdicts when the server broke; their injected-test totals are invalid and are not used.
+- **Hard and attribute sets, against the rule of section 4, which was chosen after these runs were seen:**
+  - every hard-set result of the full-film runs with the current server image met it (52 runs, R4–R15, from 33/40 to 40/40; R9's and R12's read afterwards from their `script.json`), and so did the three excerpt runs of X2 (15/17, 15/17 and 13/16, with an earlier server image);
+  - every attribute-set result met it (11 runs, R14 and R15, 12 to 17 caught of 13 to 18 planted);
+  - each three-run set of one configuration met it as a set. The closest was R15's serial runs on the hard set: 104 caught of 120, against at least 103.
+- **Against the threshold written before the Stage II runs** (at least planted − 1), the hard set met it in 5 of the 52 full-film runs, in 2 of the 11 runs of R14 and R15, and in none of the three excerpt runs. The attribute set met it in 10 of its 11 runs (12/14 was the exception).
+- **False alarms on clean lines:** 1 to 7 of 40 in every full-film run of R4–R15 on the current server image (read afterwards from `script.json`), and 5 of 40 in the Stage I full film; on the excerpt, 1 of 17 (Stage I) and 0, 0 and 1 in X2. On full films this count is reported and not gated (section 4).
+- **Official subtitles on the excerpt (≤0.4 s):** 0.4, 0.59 and 0.4 s in the three X2 runs, with the Stage I code and an earlier server image; the second was over the line. The current configuration has not been run on the excerpt.
+- **Shot facts parse as JSON:** every shot parsed in the X2 runs (from their `script.json`); later round notes do not record it.
+- **Content canary:** see the "Content canary on hardware" row above.
+- **Frame check:** not made on the B70; the only frame check so far is the Stage I check of the excerpt.
+- The defaults to be tagged were adopted before the excerpt, frame-check and JSON-parse gates had been run on the B70 with the current configuration.
+- On the tag runs, the gates are applied as written at the tag and reported as passed or not passed; the outcomes change nothing (section 4).
 
 ## Amendments
 

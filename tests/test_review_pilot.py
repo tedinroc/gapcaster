@@ -626,13 +626,111 @@ def test_minor_error_definition_and_hint_match_the_status_rule(run):
     zh, en = review.PILOT_UI["zh-TW"], review.PILOT_UI["en"]
     defs = dict(zh["marks_def"])
     assert "要修改後才能用" in defs["小錯"] and "時機" not in defs["小錯"]
-    assert "要修改或刪除" in defs["錯"] and "不用修改" in defs["正確"]
+    assert "要修改或刪除" in defs["錯"] and "也標「正確」" in defs["正確"]
     assert "「小錯」或「錯」" in zh["wrong_hint"] and "Minor error or Wrong" in en["wrong_hint"]
     assert "needs an edit" in dict(en["marks_def"])["Minor error"]
     text = Path(review.build(run, pilot=True)).read_text()
     js = _dom(text)
     assert "Pilot.unfixed(l,el.dataset.orig)" in js and "T.confirm_unfixed" in js
     assert "l.mark==='wrong'&&" not in js                           # the hint covers 小錯 too
+
+
+def test_marks_judge_accuracy_only_and_send_omissions_to_add_a_line(run):
+    """正確／小錯／錯 are about whether the line matches the picture: style edits go under any mark, a missed
+    picture goes to 新增一句 (not onto a neighbouring line), and doubt goes to the more severe mark."""
+    zh, en = review.PILOT_UI["zh-TW"], review.PILOT_UI["en"]
+    assert [k for k, _ in zh["marks_def"]] == ["正確", "小錯", "錯"]
+    assert [k for k, _ in en["marks_def"]] == ["Correct", "Minor error", "Wrong"]
+    defs = dict(zh["marks_def"])
+    assert "在這個時間點的畫面上都看得到" in defs["正確"] and "只想改文筆或用詞" in defs["正確"]
+    assert "稱呼不一致" in defs["小錯"] and "聽眾不會因此誤會劇情" in defs["小錯"]
+    assert "認錯角色或性別" in defs["錯"] and "說成事實" in defs["錯"]
+    assert "漏掉" not in defs["錯"] and "用詞" not in defs["小錯"]           # no omissions, no style in the marks
+    rules = zh["marks_rules"]
+    for s in ("不看文筆", "任何一句都可以為了文筆修改", "不要標在別句上", "「新增一句」", "回信備註", "拿不準時，選比較嚴重的那一個"):
+        assert s in rules, s
+    edefs = dict(en["marks_def"])
+    assert "still mark it Correct" in edefs["Correct"] and "named inconsistently" in edefs["Minor error"]
+    assert "stated as fact" in edefs["Wrong"] and "more severe" in en["marks_rules"] and "Add a line" in en["marks_rules"]
+    body = _html(Path(review.build(run, pilot=True)).read_text())
+    dl = body.index("<dt>正確</dt>")
+    assert body.index(f"<p>{rules}</p>") > body.index("</dl>", dl)          # the rules line sits right under the list
+    assert f"<p>{en['marks_rules']}</p>" in _html(Path(review.build(run, pilot=True, ui="en")).read_text())
+
+
+def test_participant_code_example_is_w03_as_on_the_trial_site():
+    for ui in ("zh-TW", "en"):
+        T = review.PILOT_UI[ui]
+        assert "W03" in T["how"][0] and "W03" in T["pcode_hint"]
+        assert "D03" not in json.dumps(T, ensure_ascii=False)
+
+
+def test_pilot_page_is_noindex_and_the_default_page_is_not(run):
+    meta = '<meta name=robots content="noindex, nofollow">'
+    assert Path(review.build(run, pilot=True)).read_text().count(meta) == 1
+    assert "noindex" not in Path(review.build(run)).read_text()
+
+
+VTT = "WEBVTT\n\n00:00:01.000 --> 00:00:03.000\n希莉亞，妳在哪裡？\n"
+TRACK = '<track kind=subtitles srclang="zh-Hant" label="繁體中文字幕" default src="clip.zh-TW.vtt">'
+
+
+def test_subtitles_are_copied_next_to_the_page_and_added_to_every_video(run, tmp_path):
+    src = tmp_path / "subs" / "A.zh-TW.vtt"
+    src.parent.mkdir()
+    src.write_text(VTT, encoding="utf-8")
+    page = Path(review.build(run, pilot=True, clip_id="A", subs=str(src)))
+    text = page.read_text()
+    assert (run / "clip.zh-TW.vtt").read_bytes() == src.read_bytes()
+    assert text.count(TRACK) == 1 and TRACK + "</video>" in text      # only clip_with_ad.mp4 in the fixture
+    assert str(tmp_path) not in text and "subs/" not in text
+    assert review.PILOT_UI["zh-TW"]["subs_hint"] in _html(text)
+    p = Page(text)
+    assert all(a.get("aria-labelledby") for tag, a in p.media if tag == "video")
+    (run / "clip.mp4").write_bytes(b"")
+    text = Path(review.build(run, pilot=True, subs=str(src))).read_text()
+    assert text.count(TRACK) == 2                                     # the original clip gets it too
+    # building again from the copy that already sits next to the page works (same file, not copied onto itself)
+    assert Path(review.build(run, pilot=True, subs=str(run / "clip.zh-TW.vtt"))).read_text().count(TRACK) == 2
+    # without --subs: no track and no subtitle hint (the half-B pages, and every page before this option)
+    plain = Path(review.build(run, pilot=True)).read_text()
+    assert "<track" not in plain and review.PILOT_UI["zh-TW"]["subs_hint"] not in _html(plain)
+
+
+def test_subtitles_must_be_webvtt_and_need_a_video(run, tmp_path):
+    srt = tmp_path / "A.srt"
+    srt.write_text("1\n00:00:01,000 --> 00:00:03,000\n希莉亞\n", encoding="utf-8")
+    fake = tmp_path / "fake.vtt"
+    fake.write_text("1\n00:00:01.000 --> 00:00:03.000\n希莉亞\n", encoding="utf-8")
+    bom = tmp_path / "bom.vtt"
+    bom.write_text("\ufeff" + VTT, encoding="utf-8")
+    for bad in (srt, fake, tmp_path / "missing.vtt"):
+        with pytest.raises(ValueError):
+            review.build(run, pilot=True, subs=str(bad))
+    assert not (run / "clip.zh-TW.vtt").exists()
+    assert TRACK in Path(review.build(run, pilot=True, subs=str(bom))).read_text()   # a BOM before WEBVTT is fine
+    with pytest.raises(ValueError, match="--pilot"):
+        review.build(run, subs=str(bom))
+    (run / "clip_with_ad.mp4").unlink()
+    with pytest.raises(ValueError, match="video"):
+        review.build(run, pilot=True, subs=str(bom))
+
+
+def test_cli_review_pilot_subs(run, tmp_path, monkeypatch, capsys):
+    from gapcaster import cli
+    src = tmp_path / "A.vtt"
+    src.write_text(VTT, encoding="utf-8")
+    monkeypatch.setattr(sys, "argv", ["gapcaster", "review", str(run), "--pilot", "--clip-id", "A", "--window", "0-41.5",
+                                      "--subs", str(src)])
+    cli.main()
+    text = Path(capsys.readouterr().out.strip()).read_text()
+    assert TRACK in text and (run / "clip.zh-TW.vtt").exists()
+    monkeypatch.setattr(sys, "argv", ["gapcaster", "review", str(run), "--pilot", "--subs", str(tmp_path / "nope.vtt")])
+    with pytest.raises(SystemExit):
+        cli.main()
+    monkeypatch.setattr(sys, "argv", ["gapcaster", "review", str(run), "--subs", str(src)])
+    with pytest.raises(SystemExit):
+        cli.main()
 
 
 def test_zh_tw_wording_fixes(run):

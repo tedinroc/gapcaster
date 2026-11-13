@@ -1,13 +1,13 @@
 # Held-out protocol: Elephants Dream
 
-GapCaster is evaluated on one film that its development never touched. That film is run on frozen settings, and every result is published, whatever it shows. This file sets the rules. It is pushed to GitHub before the film is first read, and the push time on GitHub is the public record. How each number is computed is defined in [eval-protocol.md](eval-protocol.md). The files and their hashes are listed in [`heldout/MANIFEST.json`](../heldout/MANIFEST.json).
+GapCaster is evaluated on one film that its development never touched. That film is run on frozen settings, and every result is published, whatever it shows. This file sets the rules. It is pushed to GitHub before the film is first read. The pre-registered text is this file at the first pushed commit in which it has no pending item; commit 29030f3, pushed in the same push, holds an earlier draft with undecided items. The public record is that commit's SHA together with GitHub's record of when it was pushed (the repository's activity log); the SHA is also written in the `stage2-rc1` tag annotation and in the first dated line under Amendments of eval-protocol.md. Commit dates are set by the author and are not relied on. How each number is computed is defined in [eval-protocol.md](eval-protocol.md). The files and their hashes are listed in [`heldout/MANIFEST.json`](../heldout/MANIFEST.json).
 
 ## 1. The film
 
-- **Elephants Dream** (2006), by the Blender Foundation and the Netherlands Media Art Institute. It is licensed [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). The licence statement is the official post at `orange.blender.org/blog/creative-commons-license-2/`, written here as plain text because, from 12 November on, no orange.blender.org page is opened before the tag (five were fetched on 12 November while sourcing; see section 2.3).
+- **Elephants Dream** (2006), by the Blender Foundation and the Netherlands Media Art Institute. It is licensed [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/). The licence statement is the official post at `orange.blender.org/blog/creative-commons-license-2/`, written here as plain text because, from the end of the sourcing work on 12 November 2026 (after the five fetches listed in section 2.3), no orange.blender.org page is opened before the tag.
 - Attribution: *(c) copyright 2006, Blender Foundation / Netherlands Media Art Institute / www.elephantsdream.org*. A full screening keeps the complete end credits.
 - **Dialogue and length.** The film has English dialogue. Third-party file metadata gives its length as 653.79 s, about 10.9 content minutes. That figure was not measured here.
-- **Input file.** `ED_1024.avi` from download.blender.org. A copy with the same size in bytes, on the official archive.org mirror, is downloaded only to cross-check the hash. The track `ED-ME-5.1-DVD.ac3` is listed for the conditional speech mask (eval-protocol section 9). That it holds music and effects without dialogue is inferred from its file name; no official source says so. Its licence is **unconfirmed: CC BY 2.5 or CC BY-NC-ND 2.5** (the reasons for both are in the manifest). If it is used, it is used for internal analysis only and never redistributed; whether it is used at all is the owner's decision before the tag.
+- **Input file.** `ED_1024.avi` from download.blender.org. A copy with the same size in bytes, on the official archive.org mirror, is downloaded only to cross-check the hash. The music-and-effects track `ED-ME-5.1-DVD.ac3` on the same server is not used. Its licence is unconfirmed (CC BY 2.5 or CC BY-NC-ND 2.5; the reasons for both are in the manifest), and on 13 November 2026, before the tag, it was decided not to use it (eval-protocol section 9). It had been downloaded and hashed with the other files that day; it was deleted the same day without being read.
 - **No official subtitle file.** The film's official subtitles exist only on the 2006 DVD. Without them, the independent "narration over official subtitle cues" measure cannot be computed for this film.
 - **What "held out" means.**
   - Elephants Dream is held out from GapCaster's development: the prompts, filters and thresholds were tuned on Tears of Steel.
@@ -24,7 +24,7 @@ The freeze covers:
 - the model checkpoint, the server image and the server flags;
 - the GapCaster flags and the commands for the runs below.
 
-The tag is pushed to GitHub before the first read.
+The tag is pushed to GitHub before the first read. It is never moved, deleted or re-created; a later freeze gets a new name. Its commit SHA is given in a dated amendment before the first read. Every run records the commit it ran (from `git rev-parse HEAD` in a clean checkout) and the image digest, and `scripts/tag-runs.sh` refuses to start if either differs from the tag's (eval-protocol section 3.3).
 
 ### 2.1 What may be done with the Elephants Dream files
 
@@ -33,7 +33,8 @@ Until the tag exists, no program reads the content of any Elephants Dream file. 
 - downloading with `curl -o` straight to a file, with no other program in the pipe;
 - reading the file size with `stat`;
 - computing SHA-256 with `sha256sum` (Linux) or `shasum -a 256` (macOS), to fill in `heldout/MANIFEST.json`;
-- computing MD5 with `md5sum` (Linux) or `md5 -r` (macOS), for the Sintel video only, and only if the owner adopts that check before the tag (section 6). The plan specifies SHA-256 only, so this is pending;
+- computing MD5 with `md5sum` (Linux) or `md5 -r` (macOS) of the Sintel video, to compare it with the publisher's MD5 (section 6);
+- computing MD5 and SHA-1 (`sha1sum`, or `shasum -a 1` on macOS) of `ED_1024.avi`, to compare them with the values archive.org publishes for the mirror's `ed_1024.avi` (section 2.4; added on 13 November 2026);
 - moving or copying files without parsing them, then hashing them again.
 
 These are not allowed before the tag:
@@ -65,18 +66,19 @@ This is the rule from 12 November 2026 on. Nobody preparing the held-out data op
 - five pages of the official site, fetched on 12 November 2026: the licence statement, the download page, the post that lists the score files released under CC BY-NC-ND 2.5 (the score announcement), and two posts about the DVD subtitles, "A Call for Subtitles" (31 January 2006) and "An embarrassing mistake" (10 May 2006);
 - the header image of all five pages, which shows the two lead characters;
 - the opening of the download page, which is a plot summary. The record does not say how much of it was read, so it is assumed to have been read;
-- the comments under the score announcement (one of them, dated 17 May 2006 and signed Jan, is quoted in the manifest) and under the second subtitle post;
+- the comments under the score announcement (one of them, dated 17 May 2006 and signed Jan, is summarised in the manifest) and under the second subtitle post;
 - the readme files of the master copies on media.xiph.org (`readme.txt` and `ED-CM-readme.txt`) and its `SHA256SUMS` file;
 - server directory listings and HTTP HEAD responses, for sizes;
-- the `files` field of the archive.org metadata, for the resolution and length of the mirror's same-size copy. The metadata's `description` field was not read;
+- the `files` field of the archive.org metadata, for the resolution, length, MD5 and SHA-1 of the mirror's same-size copy. The metadata's `description` field was not read. The licence label of the archive.org item (CC BY 3.0 US) was also seen; the record does not say which field or page showed it;
 - the film's English Wikipedia article. An earlier draft of the sourcing notes cited it; its opening section is a plot summary and it embeds the film. The record does not say how much of it was read, so it is assumed to have been opened. The notes now cite official sources only;
-- the title list of the community text tracks (about 100) attached to the film's Wikimedia Commons file that the article embeds. A reviewer saw the titles only; no track was opened.
+- the title list of the community text tracks (about 100) attached to the film's Wikimedia Commons file that the article embeds. An AI review agent saw the titles only; no track was opened.
 
 ### 2.4 Integrity check
 
 - The sizes must match `heldout/MANIFEST.json`.
 - `ED_1024.avi` and the mirror's `ed_1024.avi` must have the same SHA-256.
-- If they do not, both are downloaded again. If they still differ, the process stops, and neither file is picked.
+- If they do not, both are downloaded again. If they still differ, both are compared with the MD5 and SHA-1 that archive.org publishes for `ed_1024.avi`. `ED_1024.avi` is used if it matches them; otherwise the mirror's copy is used if it matches them, and this is reported. The process stops only if neither matches.
+- **Result (13 November 2026).** Every size matched. `ED_1024.avi` and `ed_1024.avi` have the same SHA-256, and the MD5 and SHA-1 of `ED_1024.avi` equal archive.org's published values. The input is `ED_1024.avi`. The mirror copy stays only as the record of this check.
 
 The hashes are filled in and pushed before the tag. The files do not change after that.
 
@@ -90,7 +92,7 @@ There is no cast sheet for Elephants Dream, because writing one means watching t
 
 - **Code and environment.** A checkout of `stage2-rc1`, with the same container image, checkpoint and server flags as the tag's Station configuration. `GAPCASTER_COMMIT`, `GAPCASTER_IMAGE` and `GAPCASTER_CHECKPOINT` are set, and the host watchdog runs as in every Station run.
 - **First read.** ffprobe of the input. The container, the video and audio codecs, the length and the resolution are recorded and compared with the expected values in the manifest. Any difference is reported. The audio codec matters because the dialogue map is sensitive to audio encoding (eval-protocol section 2.2).
-- **Music-and-effects track.** It is used only if the owner has decided before the tag to use it despite its unconfirmed licence, only if the speech mask is ready at the tag, and only after the track has been checked for any voice. If it carries a voice, it is not used.
+- **Music-and-effects track.** Not used (section 1); Elephants Dream is reported without a speech mask.
 
 ### 3.2 Runs, in this order
 
@@ -103,19 +105,24 @@ There is no cast sheet for Elephants Dream, because writing one means watching t
 2. **The model-only baseline, once:** `--fit off`, with the same configuration.
 3. **Sintel, once** (section 6).
 
+The exact commands are in `scripts/tag-runs.sh` at the tag (eval-protocol section 3.3).
+
 ## 4. Reruns
 
 - **Every attempt is published**, with its attempt number, exit code and logs.
 - **Infrastructure failures.** An attempt that ends because of an infrastructure failure does not count, and another attempt is made. These count as infrastructure failures:
-  - the host, a container or the card driver fails;
+  - the host, the model server's container or the card driver fails;
   - the disk fills;
   - the model server fails, including when it stays broken past GapCaster's recovery limits (`LLMServerError`).
+  - A GapCaster process killed for running out of memory, or stopped by the operator, is not an infrastructure failure: it counts as a failed run.
 
   The failed attempt's logs are published beside the runs, with the reason.
+- **Operator errors.** `scripts/tag-runs.sh` logs each attempt's command line, environment and start time before the attempt starts. An attempt whose logged command differs from the script at the tag (a wrong flag, path or environment variable) is void. That is decided from the log, before any output of the attempt is opened. A void attempt is published with the reason and repeated.
 - **Which runs count.** Every other attempt counts as one of the three runs and is never repeated, whatever its numbers. That includes a run that exits 0 and a run that fails with an error in GapCaster's own code.
 - **Errors in GapCaster's own code.** An error raised by GapCaster's own code on this film is a result, not an infrastructure failure, and it is published as a failed run. Any fix goes into a later commit. Runs of that commit are labelled with it and reported beside the tag runs, never instead of them.
 - **Canary events in a completed run.** Canary rejections and server recoveries inside a run that completes are reported with that run. They are not a reason to rerun it.
 - **Missing traces.** If a telemetry trace (card memory or energy) is missing for a counted run, that number is reported as missing for that run.
+- **Not enough time.** If fewer than three counted runs exist when the machine is returned, the runs made are reported with their actual n, and the shortfall is stated.
 
 ## 5. What is reported for each run
 
@@ -123,7 +130,7 @@ Each run is reported on its own, and the median and range of the three runs are 
 
 - **Attempts:** the attempt number, the exit code and the logs.
 - **Input:** the first-read record (container, codecs, length, resolution).
-- **Speed:** `processing_seconds`, `seconds_per_content_minute` and the stage times. The convention is per job, model server resident.
+- **Speed:** `processing_seconds`, `seconds_per_content_minute` and the stage times. The convention is per job, model server resident. `ED_1024.avi` is an AVI file, which the copy path does not take (`media.COPY_FORMATS`), so its prepare stage re-encodes the video, which Tears of Steel skips. The two films' speeds differ by that stage.
 - **Card memory:** the peak for each card, sampled once per second.
 - **Dialogue map:** ASR spans, VAD spans, seconds of speech (ASR, VAD, merged), silences, and usable seconds of silence.
 - **Draft:**
@@ -135,7 +142,7 @@ Each run is reported on its own, and the median and range of the three runs are 
 - **Timing:**
   - overlap with detected dialogue;
   - overlap with official subtitles is reported as "not available (no official subtitle file)";
-  - if the speech mask is used, its overlap is reported as a separate, labelled reference.
+  - there is no speech mask (section 1), so overlap with detected dialogue is the only timing measure; it is labelled as an internal consistency check, not an independent reference.
 - **Verifier:** for the easy, hard and attribute sets, the cases planted and caught, and the counts by kind. Also false alarms on clean lines and missing verdicts.
 - **Model server:** the canary counters, for the draft and for the whole run including the test; recoveries and restarts.
 - **Configuration:** the code commit (the tag), the image, the checkpoint, the flags, the concurrency and the devices, as recorded in the quality certificate.
@@ -147,20 +154,24 @@ Each run is reported on its own, and the median and range of the three runs are 
 
 - **Sintel** (2010) is by the Blender Foundation and licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The licence statement is at <https://durian.blender.org/sharing/>.
 - Attribution: *© copyright Blender Foundation | durian.blender.org*.
-- It is a second film not used in development. It is run once, on the tag, and only its numbers are reported; no frames go into the video or the slides.
-- **Before the tag**, the Sintel video file is handled as in section 2.1: download, size and SHA-256. The official MD5 from the `.md5` file beside it on the server, read on 12 November 2026, is recorded in the manifest. Whether the downloaded file's MD5 is also computed and compared with it is the owner's decision before the tag, because the plan specifies SHA-256 only; if it is, `md5sum` or `md5 -r` is the only extra tool (section 2.1). The official subtitle files are the exception to section 2.1: they had already been opened (below).
+- It is a second film not used in development. It is run once, on the tag. Its result files are published like Elephants Dream's (section 5), but no Sintel frame or audio appears in the video or the slides.
+- **The input file** is `Sintel.2010.1080p.mkv` from `download.blender.org/demo/movies/` (1,172,428,172 bytes), the file the official download page links to. Another official file with the same name, in `download.blender.org/durian/movies/` (1,180,090,590 bytes), was listed first; on 13 November 2026, before the tag and before either was read, the input was switched to the one the download page links to, so that a reader who follows that page gets the same bytes.
+- **Before the tag**, the Sintel video file is handled as in section 2.1: download, size, SHA-256 and MD5. Its MD5 is compared with the official MD5 from the `.md5` file beside it on the server. That comparison is the only check of this file against a checksum from its publisher. If the size or the MD5 differs, the file is downloaded again; if it still differs, it is not used and the Sintel run is reported as not made.
+- **Result (13 November 2026).** The size matched, and the MD5 equals the official 377aa3357df96a9ae085169a74d2a3bf. The durian/movies file had been downloaded and hashed the same day; its MD5 equalled its own official value. It was deleted without being read. Both are in the manifest.
+- The official subtitle files are the exception to section 2.1: they had already been opened (below).
 - **Disclosure.** These Sintel files were opened or read before the tag:
   - the official subtitle files `sintel_en.srt` (English) and `sintel_zh.srt` (Traditional Chinese), `sintel_cn.srt` and `sintel_chs.srt` (Simplified Chinese), opened on 12 November 2026. Recorded from them: the encoding of each file, and the cue count and the first and last cue times of the English file (26 cues, from 1:47.25 to 10:29.80) and of the Traditional Chinese file (the same 26 cues at the same times). Opening a subtitle file shows its text, so the dialogue text is not treated as unseen;
   - the length of the film, 888.035 s, taken from the Wikimedia Commons file page of the 4K file (4096 × 1744). That page has a player; the notes record only the metadata taken from it, and the page is not played before the tag.
 
-  No Sintel video or audio file has been read.
-- **The run** uses the same Station configuration with `--inject 40` and `--ref-srt sintel_en.srt`, the official English subtitles (26 cues).
+  No Sintel video or audio file has been read by any program other than the download, size and hash tools of section 2.1.
+- **First read, on the tag.** ffprobe of the input. Its container, codecs, resolution, start time and length are recorded, and the length is compared with 888.035 s (the 4K file's length; this encode's length was never measured). That `sintel_en.srt` lines up with this encode is assumed and not otherwise checked. If the length differs from 888.035 s by more than 1 s, or the last cue (10:29.80) lies outside the film, the overlap with the subtitles is reported as "not available (timing mismatch)", with the measured values.
+- **The run** uses the same Station configuration with `--inject 40`, no `--cast`, and `--ref-srt sintel_en.srt`, the official English subtitles (26 cues).
 - **Reported:** the same as in section 5, plus the overlap with the official subtitles, in total and per content minute.
 
 ## 7. After the held-out runs
 
 - After the three Elephants Dream runs and the Sintel run, both films may be used as content in throughput runs, such as the 24-hour run. Those runs measure throughput, not held-out quality.
-- Numbers reported as held-out come only from the `stage2-rc1` runs.
+- Numbers reported as held-out come only from the three counted Elephants Dream runs and the baseline of section 3.2, each named. The same holds for any Elephants Dream narration shown in the video, the slides or the README: it comes only from counted run 1, and a segment shown from it is labelled as chosen by the author after the runs. Drafts of Elephants Dream made later, in the Queue rows or the 24-hour run, are never shown or reported as held-out output.
 - No prompt, threshold or word list is changed and then presented as a held-out result.
 
 ## Amendments

@@ -2,6 +2,7 @@
 import base64
 import html
 import json
+import shutil
 from pathlib import Path
 
 CSS = """
@@ -100,16 +101,16 @@ def _run_id(doc):
     return html.escape(f'{doc["source"]["file"]}:{doc["source"]["start"]:.0f}-{doc["source"]["end"]:.0f}:{digest}')
 
 
-def build(run_dir, pilot=False, ui=None, clip_id=None, round_no=None, window=None):
+def build(run_dir, pilot=False, ui=None, clip_id=None, round_no=None, window=None, subs=None):
     """Write review.html (the describer review page) and return its path.
 
     pilot=True writes review_pilot.html instead: the describer-trial page (docs/eval-protocol.md section 8.3) with session and
-    per-line timers, 正確／小錯／錯 marks, added and deleted lines and a pilot_log.json download.
-    review.html is left untouched in that case."""
+    per-line timers, 正確／小錯／錯 marks, added and deleted lines and a pilot_log.json download; subs adds a Traditional
+    Chinese subtitle track to its videos. review.html is left untouched in that case."""
     if pilot:
-        return build_pilot(run_dir, ui=ui or "zh-TW", clip_id=clip_id, round_no=round_no, window=window)
-    if (ui not in (None, "en")) or clip_id or round_no or window:
-        raise ValueError("--ui, --clip-id, --round and --window are options of the trial page; add --pilot")
+        return build_pilot(run_dir, ui=ui or "zh-TW", clip_id=clip_id, round_no=round_no, window=window, subs=subs)
+    if (ui not in (None, "en")) or clip_id or round_no or window or subs:
+        raise ValueError("--ui, --clip-id, --round, --window and --subs are options of the trial page; add --pilot")
     run = Path(run_dir)
     doc = json.loads((run / "script.json").read_text())
     m = doc["metrics"]
@@ -194,25 +195,29 @@ PILOT_UI = {
         "html_lang": "zh-Hant-TW", "title": "GapCaster 口述影像草稿試用", "h1": "口述影像草稿修改試用",
         "sub": "{file} · {a}–{b} 秒 · {n} 句草稿", "skip": "跳到草稿句子", "bar": "計時與進度", "clock": "總計時",
         "how_h": "怎麼用",
-        "how": ["在「你的資料」填參與者代號（Ted 給你的，例如 D03），確認輪次。",
+        "how": ["在「你的資料」填參與者代號（Ted 給你的，例如 W03），確認輪次。",
                 "準備好就按「開始計時」。看影片、聽草稿、查資料、修改，全部都算在時間內；要休息就按「暫停」。",
                 "每一句草稿：選「正確」、「小錯」或「錯」；標「小錯」或「錯」的句子，請直接在文字框裡修改；不需要的句子按「刪除這句」。",
                 "草稿漏掉的重要畫面，用「新增一句」在那個時間點補上。",
                 "全部做完按「完成並下載 pilot_log.json」，再把這個檔案用 email 附件寄回給 Ted。"],
         "marks_h": "三種標記的意思",
-        "marks_def": [("正確", "和畫面相符，不用修改就可以用。"),
-                      ("小錯", "大致正確，但有小問題（例如用詞或細節），要修改後才能用。"),
-                      ("錯", "和畫面不符、漏掉關鍵資訊，或可能誤導聽眾，要修改或刪除。")],
+        "marks_def": [("正確", "這句說的每件事，在這個時間點的畫面上都看得到，聽眾不會因此誤會。只想改文筆或用詞，也標「正確」，再直接修改。"),
+                      ("小錯", "大致對，但有一處不精確，聽眾不會因此誤會劇情。例如顏色、數量、位置不準；同一個角色前後稱呼不一致；說得太籠統。要修改後才能用。"),
+                      ("錯", "至少有一件事和畫面不符，或會讓聽眾誤會。例如畫面上沒有的東西或動作、認錯角色或性別、把誰做了什麼說反、"
+                             "把畫面看不出來的事（角色心裡想什麼、接下來會怎樣）說成事實。要修改或刪除。")],
+        "marks_rules": "標記只看內容和畫面對不對，不看文筆；任何一句都可以為了文筆修改。草稿漏掉的畫面，不要標在別句上，請用「新增一句」補。"
+                       "時間點不對（這一頁不能改時間）請照內容標記，並在回信備註寫是第幾句。拿不準時，選比較嚴重的那一個。",
         "kbd": "全程可以只用鍵盤：Tab 鍵移到下一個控制項，空白鍵或 Enter 鍵按按鈕，方向鍵切換「正確／小錯／錯」。"
                "使用螢幕報讀軟體時，每一句都是第 3 層標題，可以用標題一句一句跳。影片和語音都不會自動播放。",
         "timing": "計時方式：總計時從按「開始計時」算到「完成」，不含暫停的時間。每一句的「本句用時」是鍵盤焦點（或最後一次點選）停在那一句裡的時間。",
         "privacy": "這個網頁不會把任何資料傳到網路上。你的進度只暫存在這台電腦的瀏覽器裡；按「完成並下載」才會產生檔案，要不要寄出由你決定。",
-        "you_h": "你的資料", "pcode": "參與者代號", "pcode_hint": "Ted 給你的代號，例如 D03。請不要填真實姓名。",
+        "you_h": "你的資料", "pcode": "參與者代號", "pcode_hint": "Ted 給你的代號，例如 W03。請不要填真實姓名。",
         "round": "輪次", "round_pick": "（請選擇）", "round_n": "第 {n} 輪", "clip": "片段：",
         "window": "這次只請你處理 {a}–{b} 之間的句子。",
         "video_h": "影片", "v_orig": "原片（沒有口述影像）", "v_ad": "加上口述影像草稿的版本",
         "v_none": "這一頁沒有附影片，請用 Ted 另外提供的影片對照。",
         "v_hint": "每一句都有「播放這段影片」按鈕：從那一句前 1.5 秒開始播放，空檔結束後自動暫停。",
+        "subs_hint": "影片附繁體中文字幕（預設開啟），可以在播放器的字幕選單關掉。",
         "v_hint2": "「播放這段影片」和「填入影片目前的時間」會用你最後操作的那支影片（一開始是加上口述影像草稿的版本）。"
                    "播放、調整播放進度、點一下影片，或在影片的控制項上按鍵，都算操作；只用 Tab 鍵經過影片不算。"
                    "一支影片或一段語音開始播放時，其他正在播放的會自動暫停。",
@@ -265,25 +270,35 @@ PILOT_UI = {
         "html_lang": "en", "title": "GapCaster describer trial", "h1": "Audio description draft: describer trial",
         "sub": "{file} · {a}–{b} s · {n} draft lines", "skip": "Skip to the draft lines", "bar": "Timer and progress",
         "clock": "Total time", "how_h": "How to use this page",
-        "how": ["Under “Your details”, enter the participant code Ted gave you (for example D03) and check the round.",
+        "how": ["Under “Your details”, enter the participant code Ted gave you (for example W03) and check the round.",
                 "When you are ready, press “Start timer”. Watching, listening, looking things up and editing all count; press “Pause” for a break.",
                 "For each draft line choose Correct, Minor error or Wrong; edit the text of a line marked Minor error or Wrong in its box; press “Delete this line” for lines you would drop.",
                 "If the draft misses something important, add a line at that time under “Add a line”.",
                 "When you are done, press “Finish and download pilot_log.json” and email that file to Ted as an attachment."],
         "marks_h": "What the three marks mean",
-        "marks_def": [("Correct", "Matches the picture; usable without any change."),
-                      ("Minor error", "Mostly right but with a small problem (wording or a detail); needs an edit before it can be used."),
-                      ("Wrong", "Does not match the picture, misses the key point, or could mislead the listener; needs an edit or deletion.")],
+        "marks_def": [("Correct", "Everything this line says can be seen in the picture at this point, and it will not mislead the listener. "
+                                  "If you only want to improve the wording or style, still mark it Correct, then edit it."),
+                      ("Minor error", "Mostly right, but one thing is imprecise, without misleading the listener about the story: for example "
+                                      "a colour, number or position is off, a character is named inconsistently, or it is too vague. "
+                                      "It needs an edit before it can be used."),
+                      ("Wrong", "At least one thing does not match the picture or would mislead the listener: for example something or an "
+                                "action that is not in the picture, the wrong character or gender, who did what reversed, or something the "
+                                "picture cannot show (what a character thinks, what happens next) stated as fact. It needs an edit or deletion.")],
+        "marks_rules": "The marks judge only whether the content matches the picture, not the writing; you may edit any line for style. "
+                       "If the draft misses something in the picture, do not mark it on another line: add it under “Add a line”. "
+                       "If a line’s timing is wrong (this page cannot change times), mark it on its content and give its line number "
+                       "in your reply email. When unsure, choose the more severe mark.",
         "kbd": "Everything works from the keyboard: Tab moves to the next control, Space or Enter presses a button, arrow keys switch between Correct, Minor error and Wrong. "
                "With a screen reader, every line is a level-3 heading, so you can jump line by line. Video and audio never play on their own.",
         "timing": "Timing: the total runs from “Start timer” to “Finish”, without paused time. A line’s “Time on this line” is the time the keyboard focus (or your last click) was inside that line.",
         "privacy": "This page sends nothing over the network. Your progress is kept only in this browser on this computer; a file is made only when you press “Finish and download”, and sending it is up to you.",
-        "you_h": "Your details", "pcode": "Participant code", "pcode_hint": "The code Ted gave you, for example D03. Please do not enter your real name.",
+        "you_h": "Your details", "pcode": "Participant code", "pcode_hint": "The code Ted gave you, for example W03. Please do not enter your real name.",
         "round": "Round", "round_pick": "(choose)", "round_n": "Round {n}", "clip": "Clip: ",
         "window": "This time, please work only on the lines between {a} and {b}.",
         "video_h": "Video", "v_orig": "Original clip (no audio description)", "v_ad": "Clip with the draft audio description",
         "v_none": "This page has no video; please use the video Ted sent you.",
         "v_hint": "Each line has a “Play this part” button: it plays from 1.5 s before the line and pauses after its silence ends.",
+        "subs_hint": "The videos have Traditional Chinese subtitles (on by default); you can turn them off in the player’s subtitle menu.",
         "v_hint2": "“Play this part” and “Use the video’s current time” use the video you last used (at first, the clip with the draft audio description). "
                    "Playing, seeking, clicking a video or pressing a key in its controls counts as using it; just tabbing past a video does not. "
                    "When a video or an audio clip starts playing, any other that is playing pauses.",
@@ -643,14 +658,40 @@ def _text_lang(lang):
     return "zh-Hant-TW" if str(lang).lower().startswith("zh") else (lang or "en")
 
 
-def build_pilot(run_dir, ui="zh-TW", clip_id=None, round_no=None, window=None):
-    """Write review_pilot.html, the describer-trial page, next to the run's media and return its path."""
+# The trial's clip A has English dialogue: its official Traditional Chinese subtitles go on the review page's videos,
+# as on the trial site's from-scratch page, so both halves of a describer's task have the same aids.
+SUBS_NAME = "clip.zh-TW.vtt"
+SUBS_TRACK = f'<track kind=subtitles srclang="zh-Hant" label="繁體中文字幕" default src="{SUBS_NAME}">'
+
+
+def _copy_subs(run, subs):
+    """Check that subs is a WebVTT file and copy it next to the page as clip.zh-TW.vtt (times from the clip's start)."""
+    src = Path(subs)
+    if not src.is_file():
+        raise ValueError(f"subtitle file not found: {src.name}")
+    if src.suffix.lower() != ".vtt" or not src.read_bytes()[:16].decode("utf-8-sig", "replace").startswith("WEBVTT"):
+        raise ValueError(f"{src.name}: subtitles must be a WebVTT file (.vtt starting with WEBVTT); convert .srt first")
+    dst = run / SUBS_NAME
+    if not (dst.exists() and dst.resolve() == src.resolve()):
+        shutil.copyfile(src, dst)
+
+
+def build_pilot(run_dir, ui="zh-TW", clip_id=None, round_no=None, window=None, subs=None):
+    """Write review_pilot.html, the describer-trial page, next to the run's media and return its path.
+
+    subs: a WebVTT file timed from the start of the run's clip; it is copied next to the page as clip.zh-TW.vtt and added
+    to each video as a default Traditional Chinese subtitle track."""
     if ui not in PILOT_UI:
         raise ValueError(f"ui must be one of {', '.join(PILOT_UI)}")
     if round_no not in (None, 1, 2):
         raise ValueError("round must be 1 or 2")
     T, esc = PILOT_UI[ui], html.escape
     run = Path(run_dir)
+    if subs:
+        if not any((run / f).exists() for f in ("clip.mp4", "clip_with_ad.mp4")):
+            raise ValueError("--subs needs a video next to the page (clip.mp4 or clip_with_ad.mp4)")
+        _copy_subs(run, subs)
+    track = SUBS_TRACK if subs else ""
     doc = json.loads((run / "script.json").read_text())
     total = float(doc["metrics"]["clip_seconds"])
     win = parse_window(window)
@@ -663,8 +704,10 @@ def build_pilot(run_dir, ui="zh-TW", clip_id=None, round_no=None, window=None):
     clip = str(clip_id or Path(doc["source"]["file"]).stem)
     src = doc["source"]
     sub = T["sub"].format(file=src["file"], a=f'{src["start"]:.0f}', b=f'{src["end"]:.0f}', n=len(lines))
+    # noindex: the trial hosts these pages on its public site, and they are not meant to be found by search
     out = [f'<!doctype html><html lang="{T["html_lang"]}"><meta charset=utf-8>'
-           f'<meta name=viewport content="width=device-width,initial-scale=1"><title>{esc(T["title"])}</title><style>{PCSS}</style>',
+           f'<meta name=viewport content="width=device-width,initial-scale=1"><meta name=robots content="noindex, nofollow">'
+           f'<title>{esc(T["title"])}</title><style>{PCSS}</style>',
            f'<body data-run="{_run_id(doc)}" data-clip="{esc(clip)}" data-round="{round_no or ""}" '
            f'data-window="{f"{_num(lo)}-{_num(hi)}" if win else ""}" data-lo="{_num(lo)}" data-hi="{_num(hi)}" '
            f'data-ui="{ui}" data-page="{PILOT_PAGE}" data-tlang="{tlang}" data-tunit="{tunit}">',
@@ -676,7 +719,7 @@ def build_pilot(run_dir, ui="zh-TW", clip_id=None, round_no=None, window=None):
     out.append(f'<section aria-labelledby=h-how><h2 id=h-how>{esc(T["how_h"])}</h2><ol>'
                + "".join(f"<li>{esc(x)}</li>" for x in T["how"]) + f'</ol><h3>{esc(T["marks_h"])}</h3><dl>'
                + "".join(f"<dt>{esc(a)}</dt><dd>{esc(b)}</dd>" for a, b in T["marks_def"])
-               + f'</dl><p>{esc(T["kbd"])}</p><p>{esc(T["timing"])}</p><p>{esc(T["privacy"])}</p></section>')
+               + f'</dl><p>{esc(T["marks_rules"])}</p><p>{esc(T["kbd"])}</p><p>{esc(T["timing"])}</p><p>{esc(T["privacy"])}</p></section>')
     win_note = f'<p>{esc(T["window"].format(a=_fmt_t(lo), b=_fmt_t(hi)))}</p>' if win else ""
     out.append(f'<section aria-labelledby=h-you><h2 id=h-you>{esc(T["you_h"])}</h2>'
                f'<div class=field><label for=pcode>{esc(T["pcode"])}</label><input id=pcode autocomplete=off spellcheck=false maxlength=20 '
@@ -689,9 +732,10 @@ def build_pilot(run_dir, ui="zh-TW", clip_id=None, round_no=None, window=None):
     for vid, f, cap in (("v-orig", "clip.mp4", T["v_orig"]), ("v-ad", "clip_with_ad.mp4", T["v_ad"])):
         if (run / f).exists():
             vids.append(f'<figure><figcaption id=cap-{vid}>{esc(cap)}</figcaption><video id={vid} controls preload=none playsinline'
-                        f'{poster} src="{f}" aria-labelledby=cap-{vid}></video></figure>')
+                        f'{poster} src="{f}" aria-labelledby=cap-{vid}>{track}</video></figure>')
     if vids:    # with both videos, the buttons follow the one last used (PILOT_DOM)
-        media = "".join(vids) + f'<p class=hint>{esc(T["v_hint"])}</p>' + (f'<p class=hint>{esc(T["v_hint2"])}</p>' if len(vids) > 1 else "")
+        media = ("".join(vids) + (f'<p class=hint>{esc(T["subs_hint"])}</p>' if track else "")
+                 + f'<p class=hint>{esc(T["v_hint"])}</p>' + (f'<p class=hint>{esc(T["v_hint2"])}</p>' if len(vids) > 1 else ""))
     else:
         media = f'<p>{esc(T["v_none"])}</p>'
     out.append(f'<div class=work><section class=media aria-labelledby=h-video><h2 id=h-video>{esc(T["video_h"])}</h2>{media}</section><div>')

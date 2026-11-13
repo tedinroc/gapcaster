@@ -65,7 +65,10 @@ def rapl(path):
     for line in open(path):
         line = line.strip()
         if line.startswith("#max"):
-            wrap = [int(x) for x in line.split(",")[1:]]
+            try:
+                wrap = [int(x) for x in line.split(",")[1:]]
+            except ValueError:          # an unreadable wrap line: RAPL is reported as missing, card energy still works
+                wrap = None
             continue
         parts = line.split(",")
         try:
@@ -79,7 +82,7 @@ def rapl_joules(rows, wrap, t0, t1):
     """Joules per RAPL domain over [t0, t1] and the share of the phase the readings span (the span between the
     first and last reading inside the phase plus one reading interval, at most 1)."""
     sel = [r for r in rows if t0 <= r[0] <= t1]
-    if len(sel) < 2:
+    if len(sel) < 2 or not wrap:
         return None, 0.0
     tot = [0] * len(sel[0][1])
     for (ta, a), (tb, b) in zip(sel, sel[1:]):

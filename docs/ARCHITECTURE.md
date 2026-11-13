@@ -100,7 +100,7 @@ Measured on two cards:
 - **Two Stations, one full film each, at the same time.** With Kokoro still on the cards, both films were done in 437 s (duo-a) and 433 s (duo-b). That is about 2.07 times the throughput of Station 0 alone for duo-a, and about 2.05 times over both pairs. In the pair the CPU stages did not slow each other, and each Station read its shots slightly faster than a Station alone (R7). With the R10 build, both films were done in 265 s on two cards (17.9 and 18.9 s per content minute; card peaks 25,726 and 24,890 MiB; R10).
 - **Rush: one film, its calls spread over both servers** (32 requests at once in all, writing capped at 16, fixed-thread voice pool): 13.1 and 13.6 s per content minute on two cards (R14). In the same round, one Station on one card took 18.5 s per content minute at 16 requests at once and 17.8 s at 32. Rush is 1.36–1.41 times as fast as the first and 1.31–1.36 times as fast as the second (computed here). An earlier build without the fixed threads and the cap ran Rush at 17.0 and 15.9 s; there the Router sent 171 and 124 calls to the two servers in one run, 151 and 131 in the other, with no call moved and no bad reply (R11).
 - **Queue, with one server stopped mid-queue** (`gapcaster queue`, 4 full films, route `pin`, two cards): card 1's server was stopped with `docker stop` 120 s in, and its watchdog started it again 50 s later. All 4 films finished and 0 failed, in 488 s: 6.02 content minutes per wall-clock minute, including the interruption. The film on card 1 moved 17 calls to card 0's server; the other films moved none (R14).
-- **Bilingual** (`gapcaster enqueue --bilingual`, two cards): English on card 0 and Traditional Chinese on card 1, which reused the English job's `facts.json` after waiting 158 s for it. Both were done in 245 s, 0 failed (R15). Against an English-only Rush of about 190 s from R14, R ≈ 1.29. That is above the 1.15 our protocol requires before we say "about the time of one language", so we do not say it; and the comparison crosses builds, with the injected-error test inside the Rush wall clocks only.
+- **Bilingual** (`gapcaster enqueue --bilingual`, two cards): English on card 0 and Traditional Chinese on card 1, which reused the English job's `facts.json` after waiting 158 s for it. Both were done in 245 s, 0 failed (R15). Against an English-only Rush of about 190 s from R14, R ≈ 1.29. That is above the 1.15 our protocol requires before we say "about the time of one language", so we do not say it; and the comparison crosses builds, with the injected-error test inside the Rush wall clocks only. Like for like (R16, same commit and flags, no injected-error test, two runs each): Bilingual 249 and 254 s against an English-only Rush of 176 and 168 s, R = 1.46 (1.45–1.48 depending on the clock), also above 1.15.
 
 The pieces:
 
@@ -109,7 +109,7 @@ The pieces:
 - **Queue** gives each Station its own film. **Rush** is chosen when one film is left and every other Station is idle: that film's calls are spread over all servers, at the per-Station concurrency times the number of servers.
 - **Bilingual** is two jobs (`gapcaster enqueue --bilingual`). The English job writes `facts.json` (the shots with their keyframe paths and facts, the dialogue map and the silences) as soon as its shot facts are done; only a run that reads the film itself writes this file. The Traditional Chinese job waits for that file, checks that it was made with the same dialogue-map and model settings, takes the English run's clip and keyframes, and then only writes, voices, verifies and mixes: its verifier still makes one model call per line on its card. With two idle Stations, the two languages are written at the same time.
 
-What has run on the B70: the side-by-side Stations were two `gapcaster run` jobs started together by a benchmark script, each pinned the way the queue pins them and talking only to its own server (R7, R9, R10). Rush ran through the Router (R11, R14). `gapcaster queue` with `pin` and its fallback ran once with a server stopped mid-queue (R14), Bilingual ran once, and Traditional Chinese narration ran in that job and in two trial drafts (R15). Each is exploratory: one or two runs per setup.
+What has run on the B70: the side-by-side Stations were two `gapcaster run` jobs started together by a benchmark script, each pinned the way the queue pins them and talking only to its own server (R7, R9, R10). Rush ran through the Router (R11, R14). `gapcaster queue` with `pin` and its fallback ran once with a server stopped mid-queue (R14), Bilingual ran in R15 and twice in R16, and Traditional Chinese narration ran in those jobs and in the trial drafts (R15, R16). Each is exploratory: one or two runs per setup.
 
 ## TP=2: the control, and why two Stations
 
@@ -139,15 +139,15 @@ Rush on two cards first fell short: 1.08–1.16 times one Station's speed (R11).
 
 Outside context, not our measurement: [vllm-project/vllm#54766](https://github.com/vllm-project/vllm/issues/54766) reports that on two B70 cards on the same socket, TP=2 decoded a single stream at 61% of one card's speed. With the custom all-reduce that the issue proposes and multi-token prediction (MTP) turned on, TP=2 reached 47.3 tok/s, which the author puts about 5.5% ahead of one card; that is not stock TP=2. MTP is off in our servers, and our conclusion rests on round 11 alone.
 
-## Not measured yet (after R15)
+## Not measured yet (after R17)
 
 - The Elephants Dream held-out runs and the Sintel run.
-- The 24-hour two-Station run, and energy per content minute.
-- The packet capture of the offline check (the film itself finished on an internal Docker network, R13).
+- The 24-hour two-Station run, and its energy (energy per content minute was measured in R16).
 - Decoding on the cards' media engines; today ffmpeg decodes and encodes on the Xeon.
 - The trials with describers and with blind and low-vision listeners.
 - Five-run medians for the headline rows.
-- TP=2 with the fixed-thread voice pool and the writing cap, and a Bilingual R against an English-only Rush of the same build and flags.
+- TP=2 with the fixed-thread voice pool and the writing cap.
+- Why model loading takes about 13 s in a fresh container (R16–R17) against 7.8 s in R14's long-lived one (R14's harness summary, read afterwards).
 - The current canary revision and the `--llm-restart-cmd` restart path on a breaking server (unit tests only).
 
 ## Where it lives in the code
@@ -162,6 +162,7 @@ Outside context, not our measurement: [vllm-project/vllm#54766](https://github.c
 | `gapcaster/gapmap.py` | Whisper (MLX or OpenVINO), Silero VAD, dialogue spans and silences |
 | `gapcaster/hub.py`, `gapcaster/prepare.py` | on the B70 path, Whisper and Kokoro come from the local cache (runs with the Hugging Face Hub unreachable worked, R6); `gapcaster prepare` downloads everything once, including the spaCy model that Kokoro's English phonemizer would otherwise fetch mid-run (found in R12), and a run checks for that model before it loads Kokoro. A full film finished on an internal Docker network with an image that held these files (R13) |
 | `gapcaster/inject.py` | the injected-error test: easy, hard and attribute sets |
+| `gapcaster/privacy.py` | before anything imports OpenVINO, declines OpenVINO's usage telemetry the way OpenVINO documents, and switches off Hugging Face Hub telemetry; R16's packet capture had caught `import openvino` looking up www.google-analytics.com, and R17 with this module observed no external DNS query |
 | `gapcaster/certificate.py` | the quality certificate written with every draft |
 | `gapcaster/zh.py` | Traditional Chinese (zh-TW) narration |
 | `gapcaster/review.py` | the review page and the describer-trial page |

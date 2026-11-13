@@ -1,6 +1,6 @@
 # Held-out protocol: Elephants Dream
 
-GapCaster is evaluated on one film that its development never touched. That film is run on frozen settings, and every result is published, whatever it shows. This file sets the rules. It is pushed to GitHub before the film is first read. The pre-registered text is this file at the first pushed commit in which it has no pending item; commit 29030f3, pushed in the same push, holds an earlier draft with undecided items. The public record is that commit's SHA together with GitHub's record of when it was pushed (the repository's activity log); the SHA is also written in the `stage2-rc1` tag annotation and in the first dated line under Amendments of eval-protocol.md. Commit dates are set by the author and are not relied on. How each number is computed is defined in [eval-protocol.md](eval-protocol.md). The files and their hashes are listed in [`heldout/MANIFEST.json`](../heldout/MANIFEST.json).
+GapCaster is evaluated on one film that its development never touched. That film is run on frozen settings, and every result is published, whatever it shows. This file sets the rules. It is pushed to GitHub before the film is first read. The pre-registered text is this file at the last commit of the first push of branch `stage2`. GitHub's record of that push (the repository's activity log) names that commit and when it was pushed; its SHA is also written in the `stage2-rc1` tag annotation and in the first dated line under Amendments of eval-protocol.md. Commits 29030f3 and 40d9796, pushed in the same push, hold earlier drafts. Commit dates are set by the author and are not relied on. How each number is computed is defined in [eval-protocol.md](eval-protocol.md). The files and their hashes are listed in [`heldout/MANIFEST.json`](../heldout/MANIFEST.json).
 
 ## 1. The film
 
@@ -110,19 +110,23 @@ The exact commands are in `scripts/tag-runs.sh` at the tag (eval-protocol sectio
 ## 4. Reruns
 
 - **Every attempt is published**, with its attempt number, exit code and logs.
-- **Infrastructure failures.** An attempt that ends because of an infrastructure failure does not count, and another attempt is made. These count as infrastructure failures:
-  - the host, the model server's container or the card driver fails;
-  - the disk fills;
-  - the model server fails, including when it stays broken past GapCaster's recovery limits (`LLMServerError`).
-  - A GapCaster process killed for running out of memory, or stopped by the operator, is not an infrastructure failure: it counts as a failed run.
+- **Infrastructure failures.** An attempt that ends because of an infrastructure failure does not count, and another attempt is made. `scripts/tag-runs.sh` decides this automatically, from what it records, and only these four causes are infrastructure failures:
+  - the job's container never starts (docker exit 125–127 with an empty log);
+  - a model server's container is not running at the end of the attempt;
+  - the disk fills ("No space left on device");
+  - GapCaster raises `LLMServerError` (the model server stayed broken past GapCaster's recovery limits).
 
-  The failed attempt's logs are published beside the runs, with the reason.
-- **Operator errors.** `scripts/tag-runs.sh` logs each attempt's command line, environment and start time before the attempt starts. An attempt whose logged command differs from the script at the tag (a wrong flag, path or environment variable) is void. That is decided from the log, before any output of the attempt is opened. A void attempt is published with the reason and repeated.
+  Every other end is a failed run, and counts: a GapCaster process killed for running out of memory or stopped by the operator; a host or driver failure that leaves the server container running, which the script cannot tell apart; and a host crash or reboot, which leaves an attempt with a start line and no end line. Any manual docker action on a model server's container during a counted run (other than row 10's scripted stop) makes that attempt a failed run. The infrastructure failure's logs are published beside the runs, with the reason.
+- **Operator errors (void attempts).** `scripts/tag-runs.sh` logs each attempt's command line, environment and start time before the attempt starts, and on the tag it fixes and records the settings that decide those commands. An attempt whose logged command differs from the command the tagged script writes for that row (a wrong flag, path or environment variable) is void. A void is recorded with `scripts/tag-runs.sh void N REASON`, which appends a void line (attempt, row, time, reason) to the attempts log, before the attempt's run folder is opened; the script then repeats the attempt. The end line already shows the exit code, so a void may rest only on the logged command, which anyone can check in the published log. A void attempt is published with its reason.
 - **Which runs count.** Every other attempt counts as one of the three runs and is never repeated, whatever its numbers. That includes a run that exits 0 and a run that fails with an error in GapCaster's own code.
 - **Errors in GapCaster's own code.** An error raised by GapCaster's own code on this film is a result, not an infrastructure failure, and it is published as a failed run. Any fix goes into a later commit. Runs of that commit are labelled with it and reported beside the tag runs, never instead of them.
 - **Canary events in a completed run.** Canary rejections and server recoveries inside a run that completes are reported with that run. They are not a reason to rerun it.
 - **Missing traces.** If a telemetry trace (card memory or energy) is missing for a counted run, that number is reported as missing for that run.
 - **Not enough time.** If fewer than three counted runs exist when the machine is returned, the runs made are reported with their actual n, and the shortfall is stated.
+- **Classification is automatic.** The classification above is made by the script when the attempt ends. No attempt is reclassified after its outputs are seen; the only later entry is a void line for an operator error.
+- **Retry cap.** After three infrastructure failures in a row in one row of the run table (in rows 4 and 8, in each part of the row), that row stops and keeps its actual n. On the tag the cap is fixed at three and recorded.
+- **Interrupted attempts.** An attempt that has a start line and no end line in the attempts log counts as a failed run, so re-starting the script cannot add a fourth counted Elephants Dream run. On the tag the script uses one fixed round folder and refuses to start if another attempts log on the host already holds an Elephants Dream or Sintel attempt.
+- **The published log.** The attempts log writes paths relative to the home folder (`~`) and the checkout, so it can be published as is; a void is decided by comparing logs written that way. The model servers run with `VLLM_HOST_IP=127.0.0.1`, so their logs show no host address; if a published server log still shows one, it is replaced by a fixed placeholder and nothing else is changed.
 
 ## 5. What is reported for each run
 
@@ -170,7 +174,7 @@ Each run is reported on its own, and the median and range of the three runs are 
 
 ## 7. After the held-out runs
 
-- After the three Elephants Dream runs and the Sintel run, both films may be used as content in throughput runs, such as the 24-hour run. Those runs measure throughput, not held-out quality.
+- After the three Elephants Dream runs and the baseline, and the Sintel run, both films may be used as content in throughput runs, such as the 24-hour run (a row stopped by the retry cap counts as finished). `scripts/tag-runs.sh` refuses to loop them before that. Those runs measure throughput, not held-out quality.
 - Numbers reported as held-out come only from the three counted Elephants Dream runs and the baseline of section 3.2, each named. The same holds for any Elephants Dream narration shown in the video, the slides or the README: it comes only from counted run 1, and a segment shown from it is labelled as chosen by the author after the runs. Drafts of Elephants Dream made later, in the Queue rows or the 24-hour run, are never shown or reported as held-out output.
 - No prompt, threshold or word list is changed and then presented as a held-out result.
 

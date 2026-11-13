@@ -1,13 +1,13 @@
 # GapCaster on the Arc Pro B70: results, round by round
 
-Every measurement of GapCaster on the organizer-provided Intel Cloud B70 instance so far, in the order it was taken. Dates and times are Taipei time (UTC+8). Every number carries its round label (Smoke, X0, X2, Full-1, Soak 1–2, R3 to R15, TTS bench, CPU profile, Review); a number in a table belongs to the round of its section. The numbers are copied from the notes written right after each round, except values marked as read afterwards from the round's logs or `script.json`. A value marked "computed here" is plain arithmetic on those numbers. How the pieces fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
+Every measurement of GapCaster on the organizer-provided Intel Cloud B70 instance so far, in the order it was taken. Dates and times are Taipei time (UTC+8). Every number carries its round label (Smoke, X0, X2, Full-1, Soak 1–2, R3 to R17, TTS bench, CPU profile, Review); a number in a table belongs to the round of its section. The numbers are copied from the notes written right after each round, except values marked as read afterwards from the round's logs or `script.json`. A value marked "computed here" is plain arithmetic on those numbers. How the pieces fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## How to read the numbers
 
 - **Host.** Two Intel Arc Pro B70 (32 GB each; card 0 on NUMA node 0, card 1 on NUMA node 2), two Xeon 6787P, 251 GiB of memory, Ubuntu 26.04.1.
-- **Film.** *Tears of Steel* (Blender Foundation, CC BY 3.0). "Clip" is 0:00–2:20 (140 s); "film" is the whole 734.2 s, 12.24 content minutes. It is the development film, so every number is in-sample. The only other film run on the B70 is *Spring* (Blender Foundation, CC BY 4.0; no dialogue; the 464 s Wikimedia Commons copy), for the trial drafts of R15.
+- **Film.** *Tears of Steel* (Blender Foundation, CC BY 3.0). "Clip" is 0:00–2:20 (140 s); "film" is the whole 734.2 s, 12.24 content minutes. It is the development film, so every number is in-sample. The only other film run on the B70 is *Spring* (Blender Foundation, CC BY 4.0; no dialogue; the 464 s Wikimedia Commons copy), for the trial drafts of R15 and R16.
 - **Seconds per content minute** are per job, with the model server resident: a fresh GapCaster process loads Whisper and Kokoro inside the run, vLLM is already serving (its start-up, 65–69 s for v0.33.0 in R4, is not counted), and the injected-error test after the draft is not counted. R15 adds one end-to-end time that does include the server's start-up, labelled as such.
-- **One card, as the evaluation protocol defines it** (section 3.4): card 0 working and no model server on card 1. R12, R13 and R15 ran their one-card films this way. R7, R9, R10, R11 and R14 had the other card's server loaded but idle during their one-card rows, and say so.
+- **One card, as the evaluation protocol defines it** (section 3.4): card 0 working and no model server on card 1. R12, R13 and R15–R17 ran their one-card films this way. R7, R9, R10, R11 and R14 had the other card's server loaded but idle during their one-card rows, and say so.
 - **Card memory peak** comes from `xpu-smi dump --metrics 18`, one sample per second per card (from X2 on). The Stage I promise of ≤ 30 GB is 28,610 MiB; we hold ourselves to 28,300 MiB, with speed and memory from the same run.
 - **Over the subtitles** is the number of seconds of placed narration that overlap the film's official subtitle cues (`TOS-en.srt`, used only for evaluation). The Stage I promise for the full film is ≤ 0.25 s per content minute, which is ≤ 3.06 s for this film.
 - **Lines** are written as placed/fitting: "67/67" means 67 lines were placed in silences and all 67 fit their silence.
@@ -40,6 +40,8 @@ Every measurement of GapCaster on the organizer-provided Intel Cloud B70 instanc
 | R13 | 13 Nov 02:21–02:27 | the offline check again, with a prepared image | the film finished with exit code 0; packet capture not done yet |
 | R14 | 13 Nov 02:28–02:57 | fixed-thread voice pool and writing cap; model-only baseline; attribute set; Rush; queue with a server stopped | Rush on two cards: 13.1 and 13.6 s, 1.36–1.41 times one Station. Baseline on one card: 6 lines over their silences, 3.18 s over the subtitles. Queue on two cards: 4 films, 0 failed |
 | R15 | 13 Nov 03:24–04:07 | one card isolated, parallel × 3 and serial × 3; end to end from a cold server; Traditional Chinese drafts; Bilingual | One card, parallel writing: 16.9–17.8 s (median 17.7); serial writing: 20.5–20.9 s. All six one-card runs: peak 25,644 MiB, subtitle overlap over 3.06 s in 3 of 6. End to end on one card: 287 s. Bilingual on two cards: 245 s, R ≈ 1.29 |
+| R16 | 13 Nov 10:59–11:56 | the first round on a commit (29030f3), fresh containers: energy; offline check with packet capture; Bilingual R like for like; trial drafts | Station 18.2–19.6 s, 2.41–2.58 Wh per content minute (cards and CPU packages; the 19.6 s run overlapped a held-out download on the same host). The capture caught OpenVINO's usage telemetry (8 lookups of www.google-analytics.com). Bilingual R = 1.46. Trial drafts 7/7 and 13/13 lines placed |
+| R17 | 13 Nov 12:06–12:24 | commit 40d9796 (telemetry declined); the GPU compiler cache kept on the host; offline check again | Station 17.6–18.3 s. Offline: 0 packets to non-local destinations and 0 external DNS queries |
 
 ## Where it stands
 
@@ -450,7 +452,7 @@ The R11 code (commit 1670b51 plus `llm.Router`), vLLM v0.33.0, 16 requests at on
 - The new app image was built, and the same packages were installed in the app container that the other rounds use.
 - **Offline check: passed.** The model server and the job sat only on the internal network, GapCaster had no offline flag, and 3 of 3 outside requests from the job container failed. The full film finished with exit code 0: 18.3 s per content minute, 68 of 68 lines placed, injected errors 40/40 and 36/40 with 0 missing, 1.97 s over the subtitles. Only card 0 had a model server.
 - The job ran the R12 code from an image that already held the files; the `gapcaster prepare` command itself was not part of this check.
-- **Not done yet:** the packet capture of the evaluation protocol (section 3.9). Until it is done, the claim that no packet left for a non-local destination is not made.
+- **Not done yet:** the packet capture of the evaluation protocol (section 3.9). Until it is done, the claim that no packet left for a non-local destination is not made. (Done in R16 and R17: R16's capture caught OpenVINO's usage telemetry; R17, with it declined, observed none.)
 
 ## R14: fixed-thread voice pool, writing cap, model-only baseline, Rush and the queue (13 Nov 02:28–02:57)
 
@@ -515,6 +517,73 @@ The R15 build: the code after the second review round (Traditional Chinese mode,
 - **R ≈ 1.29.** The round notes divide 245 s by about 190 s for an English-only Rush (187 and 192 s in R14). That is above 1.15, so "about the time of one language" is not claimed; R is given as measured.
 - R is exploratory. Its denominator comes from R14, a different build, and those Rush wall clocks include the injected-error test, which the Bilingual jobs did not run. Both break the protocol's rule of the same code and flags; the second alone means a like-for-like R would be larger.
 - Against one Station: one Station did the English film alone in about 218 s (B above, one card, 32 requests at once). The round notes put the Bilingual job at about 1.12 times that, for two languages.
+
+
+## R16: energy, the offline check with packet capture, a like-for-like Bilingual R, and the trial drafts (13 Nov 10:59–11:56)
+
+The first round on a commit: 29030f3, run in fresh `gapcaster-app:2` containers (one per job, the image the tag will use), with `GAPCASTER_COMMIT`, `GAPCASTER_IMAGE` and `GAPCASTER_CHECKPOINT` set, so every run's `certificate.json` names the code, the image and the checkpoint. The first round to use the methods of sections 3.8 and 3.9 of the evaluation protocol. No run used `--inject` except where stated. Card power, RAPL and the phases were logged for the whole round; the figures below are from `scripts/energy.py` (every run phase had full card coverage and at least 97% RAPL coverage, read afterwards from `energy.json`). R16's walls and energy phases are the harness's `docker run` times, container start and stop included, not the process times of sections 3.7 and 3.8 of the protocol.
+
+**Station on card 0** (no server on card 1; 32 requests at once, writing capped at 16):
+
+| R16 run | Seconds per content minute | Wall | Lines | Over the subtitles | Cards and CPU packages, Wh per content minute (net of idle) | Card 0 alone (net) |
+|---|---:|---:|---:|---:|---:|---:|
+| station-a | 19.6 | 243 s | 67 | 1.83 s | 2.58 (0.88) | 0.98 (0.45) |
+| station-b | 18.2 | 226 s | 69 | 2.20 s | 2.41 (0.83) | 0.92 (0.43) |
+
+- station-a overlapped a 90 s download and hash of a 1.17 GB held-out file on the same host (03:15:35–03:17:09 UTC); its effect on the 19.6 s and the 2.58 Wh was not measured.
+
+- **Slower than R15's 16.9–17.8 s**, by about 0.5–2 s per content minute. The stage times point at the fresh containers: model loading took 13.2–13.5 s (7.8 s in R14's station-c16, which ran inside one long-lived container), the dialogue map 20.9–21.9 s (17.3 s) and shot detection, which runs beside it on the CPU, 35.1–35.5 s (28.0 s); the R14 stage times are from that round's harness summary, read afterwards. A fresh container starts without the Intel GPU compiler's cache (`~/.cache/neo_compiler_cache`), so Whisper's GPU kernels are compiled again in every run, on the CPU, while shot detection runs. R13's offline run, also in a fresh container, showed the same pattern (model loading 13.3 s, dialogue map 20.4 s, shot detection 35.6 s, from R13's harness summary, read afterwards). R17 tests keeping that cache on the host.
+- Idle draw, cards and CPU packages: 228 W with no model loaded; 307 W with card 0's server loaded and idle (card 0 at 96 W against 53 W empty). DRAM (RAPL) is reported apart: 12–24 W.
+
+**Rush and Bilingual on two cards** (same code and flags, no injected-error test):
+
+| R16 run | Wall | Seconds per content minute | Cards and CPU packages, Wh per content minute (net of idle) |
+|---|---:|---:|---:|
+| rush-a | 176 s | 14.2 | 2.21 (0.76) |
+| rush-b | 168 s | 13.4 | 2.12 (0.75) |
+| bilingual-a (English on card 0, Traditional Chinese on card 1) | 247.7 s (queue) | — | 3.09 (1.05) per content minute of the film, for two languages |
+| bilingual-b | 252.7 s (queue) | — | 3.15 (1.06) |
+
+- **Bilingual R, like for like: 1.46** (the harness's `docker run` wall clocks of both: median 251.5 s over median 172.0 s, computed here; with the queues' own `wall_seconds`, 247.7 and 252.7 s, it is 1.45, so 1.45–1.48 depending on the clock). Above 1.15, so "about the time of one language" is not used. R15's 1.29 used a denominator from another build that included the injected-error test, as R15 itself says. The Chinese job waited 160 and 166 s for the English job's `facts.json` before it started writing, so a Bilingual job takes about one English Station film plus Chinese writing and mixing.
+- **Rush against Station, wall time, same code and flags: 0.73** (median 172.0 s over 234.5 s, computed here), inside the protocol's 0.67–0.85 band: Rush is reported at its measured ratio, not as a lead mode. Both sides ran without a warm compiler cache.
+- Idle draw with both servers loaded: 361 W (cards and CPU packages).
+- In the Chinese Bilingual jobs, 57 of 58 lines were placed, and every placed line fit.
+
+**Trial drafts** (Station on card 0, 16 requests at once, Traditional Chinese, default voice zf_001): the raw drafts of the human trials (evaluation protocol, section 8.2).
+
+- Clip A (*Tears of Steel* 0–82.08 s): 7 of 7 lines placed and fitting; 1 flagged by the verifier; 0.35 s over the official subtitles, 0.0 s over detected dialogue.
+- Clip B (*Spring* 189.17–272.29 s): 13 of 13 placed and fitting; 2 flagged; the dialogue map found 7.3 s of "speech", all from speech recognition, in a film with no dialogue.
+- Both drafts contain no character that only Simplified script writes (`zh.simplified_only`, checked afterwards). The style gate rewrote 2 lines in clip A.
+
+**Offline check with packet capture** (one full film; the model server and the GapCaster job on an internal Docker network; captures on the bridge and inside each container's network namespace):
+
+- The film finished with exit code 0 at 18.5 s per content minute. The probe container's three outside requests all failed.
+- **0 packets to non-local destinations** in all three captures (4,475 packets on the bridge, 4,537 in the server's namespace, 5,643 in the job's).
+- **But the job container made 8 external DNS queries: `www.google-analytics.com`** (4 for an IPv4 address and 4 for IPv6), beside 574 queries for the server's container name. No packet to a non-local destination was captured (DNS forwarded by Docker's daemon from the host's namespace would not appear in these captures), but on a networked machine the lookups would have gone out.
+- **Cause, traced afterwards in a container with no network:** `import openvino` imports `openvino.tools.ovc`, which creates an `openvino_telemetry` client with the opt-in dialog off; with no consent file in a fresh container, OpenVINO counts that as consent and sends an "import" event to Google Analytics 4. GapCaster imports OpenVINO for Whisper.
+- **Fix, in commit 40d9796:** before anything imports OpenVINO, GapCaster declines its usage telemetry the way OpenVINO documents (`opt_in_out --opt_out` writes `0` to `~/intel/openvino_telemetry`), says so once, and keeps a user's explicit opt-in; it also sets `HF_HUB_DISABLE_TELEMETRY=1` and `DO_NOT_TRACK=1` unless they are set. With the fix, the same import made no lookup at all. So the claim of section 3.9 of the protocol is **not** made from this round; R17 repeats the capture.
+
+
+## R17: the offline check again, with the telemetry fix; the GPU compiler cache (13 Nov 12:06–12:24)
+
+Commit 40d9796 (R16's commit plus `gapcaster/privacy.py`, which declines OpenVINO's usage telemetry before OpenVINO is imported), fresh `gapcaster-app:2` containers, `GAPCASTER_*` set.
+
+**Station on card 0, with the Intel GPU compiler cache kept on the host** (mounted at `~/.cache/neo_compiler_cache` in each fresh container; no server on card 1; 32 requests at once, writing capped at 16):
+
+| R17 run | Cache | Seconds per content minute | Wall | Lines | Over the subtitles | Dialogue map / shot detection / model loading | Cards and CPU packages, Wh per content minute | Card 0 alone |
+|---|---|---:|---:|---:|---:|---|---:|---:|
+| station-cold | empty (4 KB before) | 18.3 | 228 s | 68 | 2.02 s | 20.2 / 35.0 / 13.0 s | 2.41 | 0.91 |
+| station-warm-a | kept (4.7 MB) | 18.2 | 225 s | 67 | 3.02 s | 18.9 / 32.7 / 13.1 s | 2.43 | 0.94 |
+| station-warm-b, `--inject 40` | kept | 17.6 | 253 s | 69 | 2.02 s | 17.9 / 32.4 / 13.4 s | 2.72 (test included) | 1.05 |
+
+- Keeping the cache shortened the dialogue map and shot detection by about 2 s each. Model loading stayed at about 13 s, against 7.8 s in R14's long-lived container; that difference is not explained yet. Net energy is not given: this round had no idle phase.
+- station-warm-b's injected-error test (read afterwards from that run's `script.json`): easy 40/40, hard 37/40, attribute 15/17; 4 clean lines flagged; 0 verdicts missing. It meets the rule of section 4 of the protocol in both sets (chosen before this round) and the earlier threshold in neither. Every placed line fit in all three runs.
+
+**Offline check with packet capture**, as in R16 (internal Docker network; captures on the bridge and inside both containers' network namespaces; the job container sets no offline flag):
+
+- The film finished with exit code 0 at 18.6 s per content minute; the probe container's three outside requests failed.
+- **0 packets to non-local destinations** (bridge 4,689 packets, server namespace 4,752, job namespace 5,907) **and 0 external DNS queries**: the only names asked for were the server's container name (304 queries for an IPv4 address (A) and 304 for an IPv6 address (AAAA)). No packet failed to decode. With the fix, the `www.google-analytics.com` lookups of R16 are gone.
+- One exploratory film; the claim of section 3.9 of the evaluation protocol is made for this run only, and the tag repeats the check (row 12).
 
 ---
 
@@ -581,11 +650,15 @@ These values were read on 13 November from each full-film run's `script.json` on
 | R15 | one-ser-a | 40/40 | 35/40 | 2 |  |
 | R15 | one-ser-b | 40/40 | 34/40 | 2 |  |
 | R15 | one-ser-c | 40/40 | 35/40 | 3 |  |
+| R17 | station-warm-b | 40/40 | 37/40 | 4 | commit 40d9796, run after the rule of section 4 was chosen; attribute 15/17; not among the 52 |
 
 Over the 52 counted runs: hard set from 33/40 to 40/40 (5 runs at 39/40 or better); false alarms from 1 to 7 of 40.
 
 ## Negative findings in one place
 
+- **OpenVINO's usage telemetry (R16):** the packet capture caught 8 DNS lookups of `www.google-analytics.com` from the GapCaster container: `import openvino` sends a usage event unless the user has opted out. No packet left the internal network, but on a networked machine it would have. Fixed in commit 40d9796 (R17: 0 external DNS queries). Without the capture we would have claimed "offline" while the stack was trying to phone home.
+- **Fresh containers are slower than a long-lived one:** 17.6–19.6 s per content minute in R16–R17 (the 19.6 s run overlapped a held-out download on the same host) against 16.9–17.8 s in R15. The GPU compiler cache explains part of it; model loading (13 s against 7.8 s) is not explained yet.
+- **Bilingual R is 1.46 like for like (R16; 1.45–1.48 depending on the clock),** not the 1.29 of R15, whose denominator came from another build.
 - **Silent server failure (v0.26.0):** the whole server broke on 7 of 8 full films (Full-1 to R5). Twice the Stage I code finished such a film with exit code 0 and 0 lines (R3). 8 requests at once was not safer than 16 (R3).
 - **Synthetic load could not reproduce it** in 8 setups × 30 minutes (Soak 1–2), so it cannot be used to choose a setup.
 - **FP8 KV cache:** no larger pool, about 40% slower, one bad reply (Soak 1–2). Dropped.
@@ -607,14 +680,13 @@ Over the 52 counted runs: hard set from 33/40 to 40/40 (5 runs at 39/40 or bette
 - **Network at run time:** GapCaster asked the Hugging Face Hub for updates during runs (Soak 1–2); fixed and checked with the Hub unreachable (R6). R6 could not catch the spaCy download found in R12; with an image that holds every file, a full film finished on an internal network (R13).
 - **Four code-review issues** in the CPU-stage changes: terminal input, variable frame rate, a background thread blocking exit, too broad a copy rule (Review). All fixed.
 
-## Not measured yet (after R15)
+## Not measured yet (after R17)
 
 - The Elephants Dream held-out runs, and with them the dialogue map's sensitivity to other audio encodings.
 - The Sintel run.
-- The 24-hour two-Station run, and energy per content minute.
-- The packet capture of the offline check (R13 passed without it).
+- The 24-hour two-Station run, and its energy.
 - Decoding on the cards' media engines.
 - The trials with describers and with blind and low-vision listeners.
 - Five-run medians for the headline rows (each setup has 1–6 runs).
-- TP=2 with the fixed-thread voice pool and the writing cap; a Bilingual R against an English-only Rush of the same build and flags; the model-only baseline on the excerpt.
+- TP=2 with the fixed-thread voice pool and the writing cap; the model-only baseline on the excerpt; why model loading takes about 13 s in a fresh container against 7.8 s in a long-lived one.
 - The rescue path of the later canary revisions, including the current one, and the `--llm-restart-cmd` restart path, on a breaking server (unit tests only).

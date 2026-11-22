@@ -570,4 +570,35 @@ The exploratory rounds do not yet follow several rules of this file, which apply
 
 ## Amendments
 
-None yet.
+**23 November 2026, Taipei time: the pre-registration commit.** The last commit of the first push of branch `stage2` is `bc33d33f60239e22faba0bfae5e1562325a04e12`. The pre-registered text of this file, and of [heldout-protocol.md](heldout-protocol.md), is their text at that commit. When it was pushed is in GitHub's activity log (see the top of this file); commit dates are set by the author, so no time is given here. This file was not changed between that commit and Amendment 1. This line records a fact and changes nothing.
+
+### Amendment 1: the human trials run as one round, 25–29 November 2026
+
+Dated 23 November 2026, Taipei time.
+
+**Reason.** Section 8.4 planned two rounds, 18–24 November and 25–29 November. Neither started. When this amendment was written, no participant had taken part and no trial data existed (n = 0), so no trial result could shape it. The trials now run as one round, in the second window.
+
+**When it was made.** The latest B70 round whose results had been seen was R19 (22 November 2026; [RESULTS-B70.md](RESULTS-B70.md)). Elephants Dream had not been read.
+
+**What it changes.** The text of section 8 stays as pre-registered. Where the two differ, this amendment applies.
+
+- **8.1 Participants.** The targets are 6 describers and 12 listeners in one round, not over two rounds. At most 7 describers and 14 listeners are enrolled; later volunteers are put on a waiting list. The Stage I minimums (n ≥ 3 describers, n ≥ 5 listeners), written consent and the flat pay are unchanged.
+- **8.2 Clips and narration.** No other voice was picked by 12:00 on 16 November, so the drafts are heard in the voice they were made with, `zf_001`, and nothing is voiced again. "Round 2 reuses round 1's drafts" no longer applies. "Before round 1" in the last bullet now means before the trial.
+- **8.3 Describers.** With the three ratings at the end, each describer also answers the exposure question below, once for each clip.
+- **8.4 Listeners.**
+  - There is one round. Listeners hear the raw draft only: the R16 draft of each clip, mixed into the clip, as in `media/A_ad.mp3` and `media/B_ad.mp3` on the public trial page. No describer-approved version is made for the listeners, and no describer's edited text is voiced for them. The text on round 2 and on the approved version no longer applies.
+  - The trial runs from 00:00 on 25 November to 22:00 on 29 November 2026, Taipei time, for describers and listeners. This replaces the dates of both rounds. Trial links still carry a round number; it is always 1. On the four describer review pages, the round field was hidden and fixed to 1 on 23 November; nothing else on them was changed.
+  - Before each clip is first played, the listener answers the exposure question below for that clip.
+  - The two described recordings and the describers' review pages use a Chinese synthetic voice and are trial material only, until the terms of that voice's training data are checked. They are removed from the public trial page after 22:00 on 29 November and before 12:00 on 30 November.
+- **New: the exposure question.** Every participant is asked, for each clip, whether before this trial they had already heard an audio description of that clip, or seen or reviewed an audio description script of it. The answers are no, yes and not sure (沒有, 有, 不確定). The question names no film, project or site other than the clip it asks about.
+  - A yes excludes that person's data for that clip from the analysis of section 8.5. Only the number of such exclusions is reported.
+  - Not sure is included. The number of not-sure answers is reported.
+  - An unanswered exposure question is treated like not sure: that clip is included, and the number of unanswered exposure questions is reported.
+  - A person's values for the targets are computed over the clips that remain. A describer's three ratings are not given per clip, so they stay in while at least one clip remains. A person with both clips excluded is left out of the analysis and of its n.
+  - The answer does not affect taking part or pay.
+- **8.5 Analysis.**
+  - The dots of the dot plot carry no round label, and nothing is pooled across rounds.
+  - Listeners hear no approved version, so the draft is not compared with one, and nothing is claimed about how the draft compares with a describer-approved version. Under "Fixed in advance", the sentence "The draft is compared with the approved version only in round 2's randomised data." and the bullet "Round 2's approved version is made from round-1 describers' edited halves, and the code behind each half is reported." no longer apply. The rest of the bullet with that sentence stays: the described version is always heard after the plain one, so a rise in understanding includes the effect of hearing the clip twice, and "would watch again" is not used to compare versions.
+  - Beside enrolled, completed and withdrawn, the report gives the number of clips excluded under the exposure rule, the number of not-sure answers and the number of unanswered exposure questions.
+
+**What stays the same.** Everything else in section 8: the clips and their order (clip B first; each clip without description, then with it), the R16 drafts, the split points, the counterbalancing, the marks, the six listener ratings and the three describer ratings, the comprehension questions and the SHA-256 of their key file, the English-dialogue question, the targets and how they are computed (over the clips that remain, as above), the freeze of every trial number at 12:00 on 30 November 2026 and of the slides' and README's text at 12:00 on 2 December, and the honesty rules of section 8.6. Sections 1–7, 9 and 10, and [heldout-protocol.md](heldout-protocol.md), are not changed.

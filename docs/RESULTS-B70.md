@@ -42,6 +42,8 @@ Every measurement of GapCaster on the organizer-provided Intel Cloud B70 instanc
 | R15 | 13 Nov 03:24–04:07 | one card isolated, parallel × 3 and serial × 3; end to end from a cold server; Traditional Chinese drafts; Bilingual | One card, parallel writing: 16.9–17.8 s (median 17.7); serial writing: 20.5–20.9 s. All six one-card runs: peak 25,644 MiB, subtitle overlap over 3.06 s in 3 of 6. End to end on one card: 287 s. Bilingual on two cards: 245 s, R ≈ 1.29 |
 | R16 | 13 Nov 10:59–11:56 | the first round on a commit (29030f3), fresh containers: energy; offline check with packet capture; Bilingual R like for like; trial drafts | Station 18.2–19.6 s, 2.41–2.58 Wh per content minute (cards and CPU packages; the 19.6 s run overlapped a held-out download on the same host). The capture caught OpenVINO's usage telemetry (8 lookups of www.google-analytics.com). Bilingual R = 1.46. Trial drafts 7/7 and 13/13 lines placed |
 | R17 | 13 Nov 12:06–12:24 | commit 40d9796 (telemetry declined); the GPU compiler cache kept on the host; offline check again | Station 17.6–18.3 s. Offline: 0 packets to non-local destinations and 0 external DNS queries |
+| R18 | 22 Nov 18:00–20:13 | rehearsal of the tag harness, every row but the held-out ones (commit bc33d33) | 29 of 29 runs counted. Station 17.6–18.9 s (median 18.0), subtitle promise met in 5 of 5, verifier gates passed; Bilingual R = 1.45; offline capture clean |
+| R19 | 22 Nov 20:17–20:25 | the held-out films' formats (DivX AVI, MKV) on the development excerpt | all four formats ran; MP3 audio found about 3 s less speech |
 
 ## Where it stands
 
@@ -584,6 +586,30 @@ Commit 40d9796 (R16's commit plus `gapcaster/privacy.py`, which declines OpenVIN
 - The film finished with exit code 0 at 18.6 s per content minute; the probe container's three outside requests failed.
 - **0 packets to non-local destinations** (bridge 4,689 packets, server namespace 4,752, job namespace 5,907) **and 0 external DNS queries**: the only names asked for were the server's container name (304 queries for an IPv4 address (A) and 304 for an IPv6 address (AAAA)). No packet failed to decode. With the fix, the `www.google-analytics.com` lookups of R16 are gone.
 - One exploratory film; the claim of section 3.9 of the evaluation protocol is made for this run only, and the tag repeats the check (row 12).
+
+
+## R18: rehearsal of the tag harness (22 Nov 18:00–20:13)
+
+`scripts/tag-runs.sh` with `REHEARSAL=1` on commit bc33d33 (a fresh clone of the pushed `stage2` branch on the B70): every row of the tag table except the held-out rows 5 and 6, which rehearsal mode refuses. Rehearsal settings differ from the tag's: idle periods of 120 s instead of 600 s, and row 13 shortened to 9 minutes. Fresh `gapcaster-app:2` containers, the GPU compiler cache kept on the host. Exploratory: on a commit, not the tag. Values read afterwards from each run's `script.json`, `tag-memory.json` and the harness's records.
+
+- **The harness:** 29 attempts, all exit 0, all counted. Every Station run passed the device check (one XPU in PyTorch, one GPU in OpenVINO; card 1 at 44 MiB); prefix-cache hits 0 before and after every run; no host account name, path or address in any record or log.
+- **Row 0, end to end:** 306.9 s from the model server's start (empty compiler cache) to the job's exit; the film itself 18.8 s per content minute.
+- **Row 3, the headline Station row, 5 runs:** 17.6, 18.9, 18.0, 17.8 and 18.0 s per content minute (median 18.0); card 0 peaked at 25,655–25,661 MiB; over the official subtitles 2.33, 2.55, 1.97, 1.97 and 2.02 s, all within the 3.06 s promise; injected errors: easy 40/40 in all five, hard 35, 35, 34, 37 and 35 of 40 (176 of 200 as a set, against at least 174), attribute 14/14, 13/13, 15/16, 16/16 and 15/16; 3–4 clean lines flagged per run. Cards and CPU packages: 2.70–2.86 Wh per content minute, the injected-error test included.
+- **Row 2, the excerpt, 3 runs:** over the official subtitles 0.40, 0.40 and 0.59 s, so the excerpt gate (at most 0.4 s) was met in 2 of 3; hard 14/16, 14/16 and 16/17; 1, 0 and 0 clean lines flagged.
+- **Row 4, the model-only baseline:** 3 lines over their silences on the excerpt, 4 on the full film (2.87 s over the subtitles).
+- **Row 8, Rush:** 15.0, 15.0 and 14.1 s per content minute with the injected-error test; 13.8, 13.3 and 13.9 without it (wall 172.5, 165.4 and 173.5 s).
+- **Row 9, Bilingual:** 248.3, 249.4 and 265.3 s; against row 8's runs without the test, **R = 1.45** (medians, computed here), the same as R16. The Chinese jobs placed 58 of 58, 54 of 57 and 53 of 55 lines.
+- **Row 10, queue of 4 films, 3 runs:** 456.6, 453.9 and 498.4 s; 4 of 4 done and 0 failed in each. In the third, card 1's server was stopped 120 s in and its watchdog had it healthy again 51 s later. Card peaks at most 25,730 and 26,094 MiB. 1.57–1.68 Wh per content minute, the most efficient mode measured.
+- **Row 11, TP=2:** 15.3, 15.5 and 15.3 s per content minute with the injected-error test; card 0 peaked at 26,907 MiB.
+- **Row 12, offline with packet capture:** 0 packets to non-local destinations in all three captures; the only DNS queries were for the server's container name. This repeats R17's result on the pushed commit.
+
+## R19: input formats of the held-out films, on the development excerpt (22 Nov 20:17–20:25)
+
+Elephants Dream is a DivX AVI and Sintel an MKV, formats GapCaster had not processed. No held-out file was touched: the Tears of Steel excerpt (0–140 s) was converted with ffmpeg into MPEG-4 Part 2 (DivX/Xvid tags, 1024×576) in AVI with MP3 and with AC-3 audio, H.264 in MKV with AC-3, and H.264 in MP4 with AAC, and each was run once on a Station (commit bc33d33, `--inject 20`).
+
+- All four finished with exit code 0, every line placed and fitting, and 0.0 s over detected dialogue; over the official subtitles 0.55, 0.47, 0.30 and 0.59 s.
+- The AVI inputs are always re-encoded, which made the prepare stage about 9.2 s against 5.9 s for MP4.
+- With MP3 audio the dialogue map found 42.9 s of speech against 45.3–46.2 s for the others: the known sensitivity to audio encoding (R9).
 
 ---
 

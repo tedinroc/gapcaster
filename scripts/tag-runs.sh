@@ -413,6 +413,7 @@ b_row0(){ # cold server, then one full film without --inject; timed from the ser
   [ "$DRY" = 1 ] || $H record "$OUT/tag-end-to-end.json" "server_start_epoch=$ts" "job_exit_epoch=$LAST_T1" \
     "end_to_end_seconds=$(python3 -c "print(round($LAST_T1 - $ts, 1))")" "gpu_cache_size_before=$cache" \
     "includes=the server's start, its health check, one /metrics read before the job, and the job from start to exit"
+  [ "$DRY" = 1 ] || say "row0: end to end $(python3 -c "print(round($LAST_T1 - $ts, 1))") s, from the model server's start to the job's exit (GPU compiler cache before: $cache)"
 }
 row0(){ say "== row 0: Station end to end"; counted_runs row0 1 b_row0; }
 row1(){ say "== row 1: Station idle"; idle row1-idle station; }
@@ -456,6 +457,12 @@ b_row10(){ new_attempt "$1"
            sleep 90; running gc-vllm-1 || { echo "$(utc) not restarted by the watchdog; docker start" >> "$OUT/tag-offline-event.txt"; $DOCKER start gc-vllm-1 >/dev/null; } ) & fi
   fi
   queue_attempt "$1" "" "$e"; EXTRA_RECORD=()
+  if [ "$DRY" != 1 ] && [ -f "$OUT/tag-offline-event.txt" ]; then
+    say "row10 queue $2: $(tr '\n' ';' < "$OUT/tag-offline-event.txt") $(python3 -c "
+import json, sys
+s = json.load(open(sys.argv[1]))
+print(f\"films done {s.get('films_done')}, failed {s.get('films_failed')}, wall {s.get('wall_seconds')} s\")" "$OUT/q/queue_summary.json" 2>/dev/null)"
+  fi
   [ "$DRY" = 1 ] || servers two     # bring card 1's server back to healthy before the next queue
 }
 row10(){ say "== row 10: queue of 4 films x3"; servers two; counted_runs row10 3 b_row10; }

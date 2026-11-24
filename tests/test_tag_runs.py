@@ -7,6 +7,7 @@ import importlib.util
 import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 from pathlib import Path
@@ -98,8 +99,11 @@ def test_the_planned_number_of_runs_per_row(dry):
 def test_station_containers_see_only_card_0_and_two_card_containers_see_both(dry):
     """Protocol 3.6, preferred evidence: Station containers get card 0's two device nodes and no --privileged."""
     r, _ = dry("all")
-    seen = set()
+    names, two = set(), set()
     for line in r.stdout.splitlines():
+        if line.startswith("+ bash -c "):                 # row 12's job: a docker run inside bash -c (quoted by qargv)
+            inner = shlex.split(line[2:])[2]
+            line = "+ " + inner.split(" >/dev/null;")[0]
         if not line.startswith("+ docker run"):
             continue
         name = re.search(r"--name (\S+)", line)
@@ -111,11 +115,39 @@ def test_station_containers_see_only_card_0_and_two_card_containers_see_both(dry
             assert "--device=/dev/dri/cardN --device=/dev/dri/renderDN" in line, line
             if name.startswith("gc-job"):
                 assert "--cap-add SYS_NICE" in line, line
-            seen.add("station")
+            names.add(re.sub(r"-a.*$", "", name))
         elif name.startswith(("gc-vllm-1", "gc-vllm-tp2", "gc-job-row8", "gc-job-row11", "gc-queue-")):
             assert "--privileged --device=/dev/dri -v /dev/dri/by-path:/dev/dri/by-path" in line, line
-            seen.add("two")
-    assert seen == {"station", "two"}
+            two.add(name.split("-a")[0])
+    assert {"gc-vllm-0", "gc-vllm-off", "gc-job-off", "device-check", "gc-job-row3", "gc-job-row5-ed"} <= names, names
+    assert {"gc-vllm-1", "gc-vllm-tp2"} <= two, two
+
+
+def test_the_demo_uses_the_tag_runs_settings():
+    """scripts/demo.sh copies the images, server command, run flags and CPU sets of the tag runs."""
+    names = ("APP_IMAGE", "VLLM_IMAGE", "EXPECT_APP_IMAGE_ID_TAG", "MODEL", "CKPT_REPO", "CKPT_REVISION", "WHISPER_DIR", "UTIL", "CAP",
+             "STATION_CONC", "QUEUE_CONC", "FLAGS", "QFLAGS", "SERVE", "SRV0_CPUS", "SRV1_CPUS", "JOB0_CPUS", "JOB1_CPUS")
+
+    def settings(path):
+        text = path.read_text()
+        found = {}
+        for n in names:
+            m = re.search(rf"^(?:{n}=.*?$)|(?:\b{n}=\$\{{{n}:-[^}}]*\}})", text, re.M)
+            assert m, (path.name, n)
+            found[n] = m.group(0)
+        return found
+    demo, tag = (ROOT / "scripts" / "demo.sh").read_text(), SCRIPT.read_text()
+    assert settings(ROOT / "scripts" / "demo.sh") == settings(SCRIPT)
+    # the model server's environment and shared memory, and Tears of Steel's options
+    # (TP, HOST, PORT, the card mask and the CCL core are passed in, so only the fixed values are compared)
+    def env(text, fn):
+        body = text[text.index(fn):text.index("\n}", text.index(fn))]
+        return {x.rstrip(")") for x in re.findall(r'(-e "?[A-Z_]+=[^ \\]*|--shm-size=\S+)', body)
+                if not re.search(r"(TP|HOST|PORT|ZE_AFFINITY_MASK|CCL_WORKER_AFFINITY)=", x)}
+    assert env(demo, "server(){") == env(tag, "launch(){")
+    tos = re.search(r'^TOS="(\S+) (.*)"$', tag, re.M).group(2)
+    assert f'tears_of_steel*) echo "{tos}"' in demo
+    assert demo.count("--cap-add SYS_NICE") == 1 and "--membind=$JOB0_MEMS" in demo
 
 
 def _attempts(tmp_path, lines):

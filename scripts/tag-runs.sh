@@ -36,9 +36,13 @@
 #    card's memory over the run.
 #  - protocol 3.6, the preferred evidence (tried on 24 Nov): every Station container (card 0's model server, each
 #    Station job, the device check and row 12) is given only card 0's two device nodes, without --privileged, and
-#    without /dev/dri/by-path; a job container gets CAP_SYS_NICE, which numactl --membind needs. Card 0 is the first render node in PCI order, as ZE_ENABLE_PCI_ID_DEVICE_ORDER=1 and
-#    xpu-smi number the cards. Containers that use both cards (card 1's server, TP=2, Rush, the queues) keep
-#    --privileged --device=/dev/dri, as rehearsed in R18.
+#    without /dev/dri/by-path; a job container gets CAP_SYS_NICE, which numactl --membind needs. Card 0 is the
+#    first render node in PCI order, as ZE_ENABLE_PCI_ID_DEVICE_ORDER=1 and xpu-smi number the cards. Card 0's server
+#    is set up this way in every row, the two-card rows included. Containers given all of /dev/dri (card 1's server,
+#    the TP=2 server, and the Rush and queue jobs) keep --privileged, as in R18. After every run, each model server's
+#    container settings and visible device nodes are recorded (tag-server-NAME.txt).
+#  - it refuses to start while a demo container (scripts/demo.sh) exists, and it never starts a model server on a
+#    port that something else already answers on.
 #  - for the whole invocation: card power and memory (xpu-smi, 1 s) and RAPL (2 s); every run, queue and idle period
 #    is a phase in phases.tsv; scripts/energy.py runs at the end (protocol 3.8).
 #  - the Intel GPU compiler cache is kept on the host between runs (KEEP_GPU_CACHE=1), as on any installed machine;
@@ -204,6 +208,8 @@ else
   command -v flock >/dev/null 2>&1 || die "flock (util-linux) is needed"
   exec 9>"$ROUND_DIR/.lock"; flock -n 9 || die "another tag-runs.sh holds $ROUND_DIR"
   [ -z "$($DOCKER ps -q --filter name=gc-job- --filter name=gc-queue- 2>/dev/null)" ] || die "a job or queue container from an earlier invocation is still running"
+  [ -z "$($DOCKER ps -aq --filter name=gc-demo- 2>/dev/null)" ] || die "a demo container exists (scripts/demo.sh stop removes it)"
+  for w in "$RUNS_DIR"/demo/.watchdog-*.pid; do [ -f "$w" ] && kill -0 "$(cat "$w")" 2>/dev/null && die "a demo watchdog is running (scripts/demo.sh stop ends it)"; done
   [ "$KEEP_GPU_CACHE" = 1 ] && mkdir -p "$GPU_CACHE_DIR"
   touch "$ROUND_DIR/attempts.tsv" "$ROUND_DIR/phases.tsv"
   [ -s "$ROUND_DIR/attempts.tsv" ] || printf '# attempt\trow\tslot\tevent\tutc\tstart: argv | end: exit\tstart: env | end: wall_s\tclass\treason\n' >> "$ROUND_DIR/attempts.tsv"
@@ -256,6 +262,8 @@ launch(){ # $1 name, $2 mask, $3 port, $4 cpus ("" = unpinned), $5 mems, $6 ccl 
   [ -n "$4" ] && pin=(--cpuset-cpus "$4" --cpuset-mems "$5" -e CCL_WORKER_COUNT=1 -e "CCL_WORKER_AFFINITY=$6")
   local dev=("${ALL_CARDS[@]}"); [ "$2" = 0 ] && dev=("${CARD0[@]}")      # card 0's server: card 0's nodes only
   [ "$DRY" = 1 ] || $DOCKER rm -f "$1" >/dev/null 2>&1
+  if [ "$DRY" = 0 ] && [ "$7" = host ] && (exec 3<>"/dev/tcp/127.0.0.1/$3") 2>/dev/null; then   # a TCP connect, not /health
+    say "port $3 is already in use by a process this script did not start"; return 1; fi
   xq $DOCKER run -d --name "$1" "${net[@]}" "${dev[@]}" --ipc=host \
     --shm-size=20g ${pin[@]+"${pin[@]}"} -v "$MODELS_DIR:/models" -e "ZE_AFFINITY_MASK=$2" -e ZE_ENABLE_PCI_ID_DEVICE_ORDER=1 \
     -e VLLM_NO_USAGE_STATS=1 -e DO_NOT_TRACK=1 -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 \
@@ -288,7 +296,11 @@ stop_server(){ # $1 name: keep its log, then remove it
   $DOCKER logs "$1" > "$ROUND_DIR/vllm-$1-$(date -u +%Y%m%dT%H%M%SZ).log" 2>&1; $DOCKER rm -f "$1" >/dev/null 2>&1
 }
 server_up(){ # $1 name, $2 card mask, $3 port, $4 cpus, $5 mems, $6 ccl, $7 tp
-  if [ "$DRY" = 0 ] && running "$1"; then health "$1" "$3" && watchdog "$1" "$3"; return; fi
+  if [ "$DRY" = 0 ] && running "$1"; then
+    if [ "$2" = 0 ] && [ "$($DOCKER inspect -f '{{.HostConfig.Privileged}} {{range .HostConfig.Devices}}{{.PathOnHost}} {{end}}' "$1" 2>/dev/null)" != "false ${CARD0[0]#--device=} ${CARD0[1]#--device=} " ]; then
+      say "$1 is running without card 0's device setup; starting it again"; stop_server "$1"
+    else health "$1" "$3" && watchdog "$1" "$3"; return; fi
+  fi
   launch "$1" "$2" "$3" "$4" "$5" "$6" host "$7" && health "$1" "$3" && watchdog "$1" "$3"
 }
 STATE=""
@@ -348,6 +360,10 @@ run_attempt(){
     "$(python3 -c "print(round($t1-$t0,1))")" "$cls" "$why" >> "$ROUND_DIR/attempts.tsv"
   # shellcheck disable=SC2086
   prefix_counters "$OUT/tag-prefix-after" $ACTIVE
+  for s in $ACTIVE; do      # protocol 3.6: how each model server of this run was set up, observed after the run
+    { $DOCKER inspect -f 'privileged={{.HostConfig.Privileged}} devices={{range .HostConfig.Devices}}{{.PathOnHost}} {{end}}cap_add={{.HostConfig.CapAdd}} image={{.Image}} created={{.Created}}' "${s%%:*}"
+      echo "dri_nodes=$($DOCKER exec "${s%%:*}" ls /dev/dri 2>&1 | grep -E '^(card|renderD)' | tr '\n' ' ')"; } > "$OUT/tag-server-${s%%:*}.txt" 2>&1
+  done
   $H peaks "$ROUND_DIR" "$t0" "$t1" > "$OUT/tag-memory.json"
   local cs=""
   if [ "$content" = script ] && [ -f "$OUT/script.json" ]; then

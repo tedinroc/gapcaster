@@ -65,7 +65,7 @@ MODE=${1:-}; shift || true
 case "$MODE" in
   stop) for c in gc-demo-vllm-0 gc-demo-vllm-1; do
           [ -f "$RUNS_DIR/demo/.watchdog-$c.pid" ] && { kill "$(cat "$RUNS_DIR/demo/.watchdog-$c.pid")" 2>/dev/null; rm -f "$RUNS_DIR/demo/.watchdog-$c.pid"; }
-          $DOCKER rm -f "$c" >/dev/null 2>&1 && echo "stopped $c"
+          $DOCKER inspect "$c" >/dev/null 2>&1 && $DOCKER rm -f "$c" >/dev/null 2>&1 && echo "stopped $c"
         done; exit 0 ;;
   station|studio) ;;
   *) usage ;;
@@ -133,6 +133,7 @@ if [ "$MODE" = station ]; then FILMS=("$1"); else FILMS=("$@"); fi
 for f in "${FILMS[@]}"; do
   [[ $f =~ ^[A-Za-z0-9._-]+$ ]] || die "film names may contain only letters, digits, . _ -: $f"
   [ -f "$MEDIA_DIR/$f" ] || die "no $f in $MEDIA_DIR"
+  [ ! -L "$MEDIA_DIR/$f" ] || die "$f is a link; the container sees only MEDIA_DIR itself, so put the file there"
 done
 
 $XPU_SMI dump --device 0 --metrics 1,18 --interval 1 --date > "$OUT/card0.csv" 2>/dev/null & L0=$!
@@ -152,7 +153,9 @@ if [ "$MODE" = station ]; then
     | stamp "$OUT/console-timed.log" | grep --line-buffered -v -E '^\{|^\}|^ +"|^ +\}|^ +\]|^\s*$'
   EC=${PIPESTATUS[0]}
   python3 - "$OUT/script.json" <<'PY' || true
-import json, sys
+import json, os, sys
+if not os.path.exists(sys.argv[1]):
+    sys.exit("\033[1mthe run failed: see console.log\033[0m")
 m = json.load(open(sys.argv[1]))["metrics"]
 print(f"\033[1mdone: {m['clip_seconds']:.0f} s of film, processed in {m['processing_seconds']:.0f} s "
       f"(the job alone, not the model server's start) · {m['lines_placed']} lines placed, {m['overflow_lines']} over their gap\033[0m")
@@ -174,7 +177,9 @@ else
   EC=${PIPESTATUS[0]}
   [ -n "$OFF" ] && kill "$OFF" 2>/dev/null
   python3 - "$OUT/q/queue_summary.json" <<'PY' || true
-import json, sys
+import json, os, sys
+if not os.path.exists(sys.argv[1]):
+    sys.exit("\033[1mthe queue did not finish: see console.log\033[0m")
 s = json.load(open(sys.argv[1]))
 print(f"\033[1mdone: {s.get('films_done')} films done, {s.get('films_failed')} failed · {s.get('content_seconds', 0) / 60:.1f} min of film "
       f"in {s.get('wall_seconds', 0) / 60:.1f} min ({s.get('content_minutes_per_wall_minute')} content minutes per minute)\033[0m")

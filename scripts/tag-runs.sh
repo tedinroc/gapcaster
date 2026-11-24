@@ -36,7 +36,7 @@
 #    card's memory over the run.
 #  - protocol 3.6, the preferred evidence (tried on 24 Nov): every Station container (card 0's model server, each
 #    Station job, the device check and row 12) is given only card 0's two device nodes, without --privileged, and
-#    without /dev/dri/by-path. Card 0 is the first render node in PCI order, as ZE_ENABLE_PCI_ID_DEVICE_ORDER=1 and
+#    without /dev/dri/by-path; a job container gets CAP_SYS_NICE, which numactl --membind needs. Card 0 is the first render node in PCI order, as ZE_ENABLE_PCI_ID_DEVICE_ORDER=1 and
 #    xpu-smi number the cards. Containers that use both cards (card 1's server, TP=2, Rush, the queues) keep
 #    --privileged --device=/dev/dri, as rehearsed in R18.
 #  - for the whole invocation: card power and memory (xpu-smi, 1 s) and RAPL (2 s); every run, queue and idle period
@@ -243,7 +243,9 @@ DATA_MOUNTS=(-v "$MEDIA_DIR:/media:ro" -v "$MODELS_DIR:/models" -v "$ROUND_DIR:/
 [ "$KEEP_GPU_CACHE" = 1 ] && DATA_MOUNTS+=(-v "$GPU_CACHE_DIR:/root/.cache/neo_compiler_cache")
 ALL_CARDS=(--privileged --device=/dev/dri -v /dev/dri/by-path:/dev/dri/by-path)     # containers that use both cards
 MOUNTS=("${ALL_CARDS[@]}" "${DATA_MOUNTS[@]}")
-ST_MOUNTS=("${CARD0[@]}" "${DATA_MOUNTS[@]}")                                       # Station containers: card 0 only
+# Station job containers: card 0's nodes only. numactl --membind needs CAP_SYS_NICE: without --privileged, Docker's
+# default seccomp profile refuses set_mempolicy and get_mempolicy unless that one capability is added.
+ST_MOUNTS=("${CARD0[@]}" --cap-add SYS_NICE "${DATA_MOUNTS[@]}")
 HELDOUT_MOUNT=(-v "$HELDOUT_DIR:/heldout:ro")
 
 # ---------------------------------------------------------------------------------------------- model servers

@@ -94,6 +94,30 @@ def test_the_planned_number_of_runs_per_row(dry):
     assert count == {"row2": 3, "row3": 5, "row5-ed": 3, "row5-baseline": 1, "row6": 1, "row8-inject": 3, "row8-noinject": 3}
 
 
+@needs_bash
+def test_station_containers_see_only_card_0_and_two_card_containers_see_both(dry):
+    """Protocol 3.6, preferred evidence: Station containers get card 0's two device nodes and no --privileged."""
+    r, _ = dry("all")
+    seen = set()
+    for line in r.stdout.splitlines():
+        if not line.startswith("+ docker run"):
+            continue
+        name = re.search(r"--name (\S+)", line)
+        name = name.group(1) if name else ("device-check" if "device-check" in line else "other")
+        station = (name in ("gc-vllm-0", "gc-vllm-off", "gc-job-off", "device-check")
+                   or re.match(r"gc-job-row(0|2|3|4-excerpt|4-full|5-ed|5-baseline|6)-a", name))
+        if station:
+            assert "--privileged" not in line and "/dev/dri/by-path" not in line, line
+            assert "--device=/dev/dri/cardN --device=/dev/dri/renderDN" in line, line
+            if name.startswith("gc-job"):
+                assert "--cap-add SYS_NICE" in line, line
+            seen.add("station")
+        elif name.startswith(("gc-vllm-1", "gc-vllm-tp2", "gc-job-row8", "gc-job-row11", "gc-queue-")):
+            assert "--privileged --device=/dev/dri -v /dev/dri/by-path:/dev/dri/by-path" in line, line
+            seen.add("two")
+    assert seen == {"station", "two"}
+
+
 def _attempts(tmp_path, lines):
     (tmp_path / "attempts.tsv").write_text("# header\n" + "".join("\t".join(map(str, x)) + "\n" for x in lines))
     return tmp_path

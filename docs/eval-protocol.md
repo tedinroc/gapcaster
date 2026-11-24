@@ -690,3 +690,72 @@ Dated 23 November 2026, Taipei time. Written before the trial window opens and b
 3. **Frame check (section 4).** "At temperature 0" is withdrawn; sampling is not controlled, and this is stated with the results. The rest of the method stands: model `claude-opus-5-5`, the frame command and the prompt of section 4 unchanged, one independent call per placed line (no line sees another line's frame or mark), at most two retries for an unparsable reply, and every call, retries included, published. The calls are made from Claude Code: each line is one subagent of a workflow, given only that line's frame and prompt. The prompt and the reply of every call are saved word for word to `frame-check.jsonl` in the run's folder. `scripts/frame_check.py`, in the tag, extracts the frames and writes one prompt per line. The scope (three runs) and the deadline are unchanged.
 
 **What stays the same.** Everything else in sections 4 and 8 and in Amendments 1 and 2, including the trial window, the freeze of every trial number at 12:00 on 30 November 2026 and of the slides' and README's text at 12:00 on 2 December, the other rules on which submissions are used, and the honesty rules of section 8.6. Where Amendments 1 and 2 differ from this amendment, this amendment applies. [heldout-protocol.md](heldout-protocol.md) is not changed.
+
+### Amendment 4: the tag, and the single-card evidence the tag runs use
+
+Dated 24 November 2026, Taipei time. Written after the tag `stage2-rc1` was made and before Elephants Dream was first read. It is pushed together with the tag, before any tag run.
+
+**The tag.** `stage2-rc1` is an annotated tag on commit `32c5e5e47f4291a59aac31be0d79dc576dcfe611`. Its annotation names the pre-registration commit `bc33d33f60239e22faba0bfae5e1562325a04e12`. The tagged commit includes Amendments 1–3. This amendment is the dated amendment that section 2 of [heldout-protocol.md](heldout-protocol.md) asks for. It is not part of the tag, and it changes no setting that the tag freezes.
+
+**Reason.** Section 3.6 prefers, as evidence that a Station used one card, containers that can see only card 0's device nodes. It says the preferred evidence "is tried once before the tag" and that the kind of evidence the tag runs use is recorded with them. This amendment records what was tried, how the choice was made (including a departure from "once"), and what the tag runs use.
+
+**What the tag runs use.**
+
+- **Station containers** get only card 0's two device nodes, without `--privileged` and without `/dev/dri/by-path`. These are card 0's model server, each Station job, the device check, and row 12's server and job.
+  - Card 0 is the first render node in PCI order, which is how `ZE_ENABLE_PCI_ID_DEVICE_ORDER=1` and xpu-smi number the cards. `scripts/tag-runs.sh` checks before it starts that xpu-smi's device 0 has that PCI address, and records the two nodes. On the contest host they are `/dev/dri/card1` and `/dev/dri/renderD128` (PCI 0000:17:00.0, NUMA node 0).
+  - A Station job container also gets the capability `CAP_SYS_NICE`. Once `--privileged` is gone, Docker's default seccomp profile refuses the memory-policy calls that `numactl --membind` makes unless that capability is added.
+- **Card 0's server is set up this way in every row**, the two-card rows 7–10 and 13 included. In R18 it ran with `--privileged`.
+- **The containers given all of `/dev/dri` keep `--privileged`, as in R18.** These are card 1's server, the TP=2 server, and the job containers of Rush, row 11 and the queues. So the job containers of those rows are privileged, while Station job containers are not. The mixed setup (card 0's server without `--privileged`, beside privileged Rush job containers and card 1's privileged server) was rehearsed in R20, row 8.
+- **The device check** runs for every Station run in a separate, short-lived container, with the job's image, card 0's two nodes and the job's `ZE_*` variables. It runs just before the job; in row 0 it runs just before card 0's model server is started cold, so that it stays outside the end-to-end time. It records the device nodes that container can see, `torch.xpu.device_count()` and OpenVINO's GPUs, as the fallback evidence of section 3.6 did. Card 1's memory over the run is recorded as before.
+- **The servers' setup.** After every run, Docker's settings for each model server the run used are recorded: `--privileged` or not, the device nodes, added capabilities, image and creation time. The device nodes visible inside each server are recorded too (`tag-server-NAME.txt`).
+- **The job containers' devices** are shown by their own logged commands (`attempts.tsv`): `--device` for card 0's two nodes, `--cap-add SYS_NICE`, and no `--privileged`.
+- **What the evidence covers.** These containers have no device node of card 1. `/sys` is still mounted read-only and lists both cards, so the evidence concerns device nodes, not sysfs.
+
+**Three safeguards in the tagged harness.** They were added on 24 November after an independent review (commit bb5cd0b), and committed while the second rehearsal below was still running; neither rehearsed commit had them.
+
+- `scripts/tag-runs.sh` refuses to start while a container or a watchdog of `scripts/demo.sh` exists. That is the filming script, which is also in the tag.
+- It never starts a model server on a port that something else already answers on. Its health check would otherwise accept that other server.
+- It starts card 0's server again if a running one lacks the setup above.
+
+None of these changes the command of any run. The tag's `scripts/tag-runs.sh` differs from bb5cd0b's only in comments. On bb5cd0b, on 24 November (R20):
+
+- A process already answering on port 8000 was refused.
+- A demo container was refused.
+- Rows 1, 2 and 7 then ran normally, and card 0's server was reused without a restart.
+
+Two branches were not exercised: the refusal of a live demo watchdog, and the restart of a card 0 server that lacks the setup.
+
+**How it was tried (RESULTS-B70.md, round R20, 24 November).**
+
+1. **Probe, about 11:46.** A container given only card 0's two nodes, without `--privileged`, saw one XPU in PyTorch and one GPU in OpenVINO, with and without `/dev/dri/by-path` mounted. Card 0's model server started the same way and answered.
+2. **First rehearsal, commit 269516f.** Every Station job exited with code 1 as soon as `numactl --membind` ran, before GapCaster started.
+   - This was a capability that `--privileged` had been providing. It was not about which devices were visible: the device checks in those runs passed.
+   - Row 8 (Rush) ran 6 of 6 against card 0's server started without `--privileged`.
+3. **Second rehearsal, commit 5275240.** The only change was `CAP_SYS_NICE` for Station job containers. Result: all four conditions below held.
+   - 10 of 10 runs ended with exit code 0 and were counted.
+   - Every device check saw only card 0's two nodes.
+   - Card 1 stayed at 44.1 MiB.
+   - Row 12's capture showed no packet to a non-local destination.
+
+**The departure from "once".** Section 3.6 asks for one try. So did the rule in the author's working plan of 23 November, which is not published and whose date is the author's own. It said, in translation: "On the morning of 24 November, try the `--device` version once, only as a trial. Switch only if a `REHEARSAL=1` run of rows 0–3 and 12 all passes before 20:00. Otherwise the tag runs with `--privileged` and the three checks, as rehearsed in R18. Record which was used, and why, in Amendment 4."
+
+A strict reading would have kept `--privileged` after the first rehearsal failed. Instead, the missing capability was added and the rows were rehearsed again. This departure is stated here, for three reasons:
+
+- The failure was a missing capability, not a failure of the device-node evidence.
+- The choice changes no setting that affects the measurements: the code, image, checkpoint and flags are those of R18, and so are the speeds and quality in R20.
+- The preferred evidence is strictly stronger than the fallback, and the fallback's checks are still recorded.
+
+**When the criterion was written.** "All pass" was written out at 12:43 on 24 November, while the second rehearsal was in row 3. By then the harness log lines of rows 0 and 2 and of row 3's first two runs had been seen (exit code, whether counted, wall time): all exit 0 and counted. No device check, card 1 memory, subtitle, verifier, energy or capture result of that rehearsal had been read. The preferred evidence is used only if every one of these holds:
+
+- every attempt of rows 0, 2, 3 and 12 ends with exit code 0 and is counted;
+- every Station run's device check shows one XPU, one OpenVINO GPU and only card 0's two nodes;
+- card 1 stays at its idle memory level through every Station run;
+- row 12's capture shows no packet to a non-local destination and no external DNS query.
+
+The plan's row 1 (an idle period) has no pass or fail; it completed.
+
+**How section 4 applies.** Section 4 adopts a configuration change "only if its runs pass every gate". This change alters only which devices and capabilities the containers have. Section 3.6, which pre-registered trying it, decided the evidence; section 4's gates are reported. Of section 4's gates, the second rehearsal missed one: the excerpt subtitle gate in 1 of 3 runs (0.59 s against 0.4 s), exactly as R18 did with `--privileged`. The frame check cannot be run in a rehearsal and is reported as not checked. Every other gate held. All values are in R20 beside R18's. This is the author's reading of section 4 for this change.
+
+**When it was made.** The latest B70 round whose results had been seen was R20 (24 November 2026). Elephants Dream had not been read.
+
+**What stays the same.** Everything else. Sections 1–10, Amendments 1–3 and [heldout-protocol.md](heldout-protocol.md) are not changed.

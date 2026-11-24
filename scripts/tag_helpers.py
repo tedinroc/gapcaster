@@ -14,7 +14,8 @@
   first-read MANIFEST FILM PROBE OUT  compare an ffprobe JSON with the manifest's expected values, write OUT
   record OUT k=v ... k@=FILE          write a JSON record; k@=FILE embeds FILE (JSON if it parses, else text)
 Run inside the app container (with /app the checkout):
-  device-check                        protocol 3.6: torch.xpu.device_count() and OpenVINO's devices, as JSON
+  device-check                        protocol 3.6: the visible device nodes, torch.xpu.device_count() and
+                                      OpenVINO's devices, as JSON
   reach-probe                         protocol 3.9: three outside requests that must fail, one line each
 """
 import datetime as dt
@@ -267,10 +268,15 @@ def record(out, pairs):
 
 
 def device_check():
-    """Protocol 3.6 fallback evidence, in the job's container and environment (ZE_AFFINITY_MASK etc.)."""
+    """Protocol 3.6 evidence, in the job's container and environment (ZE_AFFINITY_MASK etc.): the device nodes the
+    container can see, and what PyTorch and OpenVINO find."""
     import os
     out = {"ZE_AFFINITY_MASK": os.environ.get("ZE_AFFINITY_MASK"),
            "ZE_ENABLE_PCI_ID_DEVICE_ORDER": os.environ.get("ZE_ENABLE_PCI_ID_DEVICE_ORDER")}
+    try:
+        out["dri_nodes"] = sorted(n for n in os.listdir("/dev/dri") if n.startswith(("card", "renderD")))
+    except OSError as e:
+        out["dri_nodes_error"] = repr(e)
     try:
         from gapcaster.privacy import decline_telemetry          # before `import openvino` (privacy.py)
         decline_telemetry(log=lambda m: None)
@@ -289,6 +295,8 @@ def device_check():
     except Exception as e:  # noqa: BLE001
         out["openvino_error"] = repr(e)
     out["one_card"] = out.get("torch_xpu_device_count") == 1 and len(out.get("openvino_gpus", [])) == 1
+    if "dri_nodes" in out:            # the preferred evidence: one render node in the container
+        out["one_render_node"] = sum(1 for n in out["dri_nodes"] if n.startswith("renderD")) == 1
     print(json.dumps(out))
     return 0
 

@@ -34,6 +34,11 @@
 #  - before and after every run: each model server's prefix-cache counters from /metrics (protocol 3.2). For every
 #    Station run: the device checks of protocol 3.6 in a container with the job's ZE_* variables, and the other
 #    card's memory over the run.
+#  - protocol 3.6, the preferred evidence (tried on 24 Nov): every Station container (card 0's model server, each
+#    Station job, the device check and row 12) is given only card 0's two device nodes, without --privileged, and
+#    without /dev/dri/by-path. Card 0 is the first render node in PCI order, as ZE_ENABLE_PCI_ID_DEVICE_ORDER=1 and
+#    xpu-smi number the cards. Containers that use both cards (card 1's server, TP=2, Rush, the queues) keep
+#    --privileged --device=/dev/dri, as rehearsed in R18.
 #  - for the whole invocation: card power and memory (xpu-smi, 1 s) and RAPL (2 s); every run, queue and idle period
 #    is a phase in phases.tsv; scripts/energy.py runs at the end (protocol 3.8).
 #  - the Intel GPU compiler cache is kept on the host between runs (KEEP_GPU_CACHE=1), as on any installed machine;
@@ -146,12 +151,14 @@ fi
 if [ "$DRY" = 1 ]; then
   COMMIT="<git rev-parse HEAD>"; TAG_FOUND="<git describe --exact-match --tags HEAD>"
   APP_IMAGE_ID="<$APP_IMAGE id>"; VLLM_IMAGE_ID="<$VLLM_IMAGE id>"
+  CARD0=(--device=/dev/dri/cardN --device=/dev/dri/renderDN)
   ROUND_DIR=${ROUND_DIR:-$RUNS_DIR/$TAG}
   echo "# dry run: nothing is started, no file is written, no held-out file is read"
   echo "+ git -C <checkout> status --porcelain   # must be empty"
   echo "+ git -C <checkout> rev-parse HEAD; git -C <checkout> describe --exact-match --tags HEAD   # must be $TAG"
   echo "+ $DOCKER image inspect -f {{.Id}} $APP_IMAGE   # must be $EXPECT_APP_IMAGE_ID_TAG"
   echo "+ $DOCKER image inspect -f {{.Id}} $VLLM_IMAGE   # must be $EXPECT_VLLM_IMAGE_ID_TAG"
+  echo "+ (card 0's device nodes: the first pci-*-render link in /dev/dri/by-path and its -card link; xpu-smi's device 0 must have the same PCI address)"
 else
   [ -z "$(git -C "$CODE" status --porcelain)" ] || die "the checkout is not clean (git status --porcelain)"
   COMMIT=$(git -C "$CODE" rev-parse HEAD)
@@ -180,6 +187,15 @@ else
   VLLM_IMAGE_ID=$($DOCKER image inspect -f '{{.Id}}' "$VLLM_IMAGE" 2>/dev/null) || die "no image $VLLM_IMAGE"
   [ "$APP_IMAGE_ID" = "$EXPECT_APP_IMAGE_ID" ] || die "$APP_IMAGE is $APP_IMAGE_ID, not $EXPECT_APP_IMAGE_ID"
   [ "$VLLM_IMAGE_ID" = "$EXPECT_VLLM_IMAGE_ID" ] || die "$VLLM_IMAGE is $VLLM_IMAGE_ID, not $EXPECT_VLLM_IMAGE_ID"
+  # protocol 3.6: card 0's two device nodes, given to every Station container instead of --privileged
+  C0R=$(ls -1 /dev/dri/by-path/ 2>/dev/null | grep -E '^pci-[0-9a-f:.]+-render$' | sort | head -1)
+  [ -n "$C0R" ] || die "no render node in /dev/dri/by-path"
+  C0_PCI=${C0R#pci-}; C0_PCI=${C0_PCI%-render}
+  C0_RENDER=$(readlink -f "/dev/dri/by-path/$C0R"); C0_CARD=$(readlink -f "/dev/dri/by-path/pci-$C0_PCI-card")
+  [ -c "$C0_RENDER" ] && [ -c "$C0_CARD" ] || die "card 0's device nodes were not found ($C0R)"
+  XPU0_PCI=$($XPU_SMI discovery -d 0 -j 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("pci_bdf_address",""))' 2>/dev/null)
+  [ "$XPU0_PCI" = "$C0_PCI" ] || die "xpu-smi's device 0 is at ${XPU0_PCI:-?}, not at $C0_PCI (card 0 of ZE_ENABLE_PCI_ID_DEVICE_ORDER)"
+  CARD0=(--device="$C0_CARD" --device="$C0_RENDER")
   CKPT_FOUND=$(head -1 "$MODELS_DIR/$MODEL"/.cache/huggingface/download/model.safetensors.metadata 2>/dev/null || true)
   [ -z "$CKPT_FOUND" ] || [ "$CKPT_FOUND" = "$CKPT_REVISION" ] || die "checkpoint revision $CKPT_FOUND, not $CKPT_REVISION"
   case "$ROUND_DIR" in "$CODE"|"$CODE"/*) die "ROUND_DIR must be outside the checkout";; esac
@@ -198,6 +214,7 @@ else
     "runs_dir=$(san "$RUNS_DIR")" "round_dir=$(san "$ROUND_DIR")" "max_infra_retries=$MAX_INFRA_RETRIES" "idle_seconds=$IDLE_SECONDS" \
     "offline_at=$OFFLINE_AT" "hours=$HOURS" "station_concurrency=$STATION_CONC" "queue_concurrency=$QUEUE_CONC" \
     "cpu_sets=server0 $SRV0_CPUS/$SRV0_MEMS ccl $SRV0_CCL; server1 $SRV1_CPUS/$SRV1_MEMS ccl $SRV1_CCL; job0 $JOB0_CPUS/$JOB0_MEMS; job1 $JOB1_CPUS/$JOB1_MEMS" \
+    "station_devices=$C0_CARD $C0_RENDER (PCI $C0_PCI, NUMA node $(cat /sys/bus/pci/devices/$C0_PCI/numa_node 2>/dev/null)); Station containers run without --privileged" \
     "rows=${ROWS[*]}" "started_utc=$(utc)"
   say "== tag runs, rows ${ROWS[*]}: commit $COMMIT, tag ${TAG_FOUND:-none}, rehearsal $REHEARSAL, $APP_IMAGE $APP_IMAGE_ID, $VLLM_IMAGE $VLLM_IMAGE_ID, $(utc)"
   # card power and memory, and RAPL, for the whole invocation (appended across invocations)
@@ -222,8 +239,11 @@ fi
 
 ENVS=(-e ZE_ENABLE_PCI_ID_DEVICE_ORDER=1 -e HF_HOME=/models/.hf -e "GAPCASTER_OV_WHISPER=/models/$WHISPER_DIR"
       -e "GAPCASTER_COMMIT=$COMMIT" -e "GAPCASTER_IMAGE=$APP_IMAGE $APP_IMAGE_ID" -e "GAPCASTER_CHECKPOINT=$CKPT_REPO@$CKPT_REVISION")
-MOUNTS=(-v /dev/dri/by-path:/dev/dri/by-path -v "$MEDIA_DIR:/media:ro" -v "$MODELS_DIR:/models" -v "$ROUND_DIR:/round" -v "$CODE:/app:ro")
-[ "$KEEP_GPU_CACHE" = 1 ] && MOUNTS+=(-v "$GPU_CACHE_DIR:/root/.cache/neo_compiler_cache")
+DATA_MOUNTS=(-v "$MEDIA_DIR:/media:ro" -v "$MODELS_DIR:/models" -v "$ROUND_DIR:/round" -v "$CODE:/app:ro")
+[ "$KEEP_GPU_CACHE" = 1 ] && DATA_MOUNTS+=(-v "$GPU_CACHE_DIR:/root/.cache/neo_compiler_cache")
+ALL_CARDS=(--privileged --device=/dev/dri -v /dev/dri/by-path:/dev/dri/by-path)     # containers that use both cards
+MOUNTS=("${ALL_CARDS[@]}" "${DATA_MOUNTS[@]}")
+ST_MOUNTS=("${CARD0[@]}" "${DATA_MOUNTS[@]}")                                       # Station containers: card 0 only
 HELDOUT_MOUNT=(-v "$HELDOUT_DIR:/heldout:ro")
 
 # ---------------------------------------------------------------------------------------------- model servers
@@ -232,8 +252,9 @@ launch(){ # $1 name, $2 mask, $3 port, $4 cpus ("" = unpinned), $5 mems, $6 ccl 
   local net=(--net=host) host=127.0.0.1 pin=()
   [ "$7" != host ] && { net=(--network "$7"); host=0.0.0.0; }
   [ -n "$4" ] && pin=(--cpuset-cpus "$4" --cpuset-mems "$5" -e CCL_WORKER_COUNT=1 -e "CCL_WORKER_AFFINITY=$6")
+  local dev=("${ALL_CARDS[@]}"); [ "$2" = 0 ] && dev=("${CARD0[@]}")      # card 0's server: card 0's nodes only
   [ "$DRY" = 1 ] || $DOCKER rm -f "$1" >/dev/null 2>&1
-  xq $DOCKER run -d --name "$1" "${net[@]}" --privileged --ipc=host --device=/dev/dri -v /dev/dri/by-path:/dev/dri/by-path \
+  xq $DOCKER run -d --name "$1" "${net[@]}" "${dev[@]}" --ipc=host \
     --shm-size=20g ${pin[@]+"${pin[@]}"} -v "$MODELS_DIR:/models" -e "ZE_AFFINITY_MASK=$2" -e ZE_ENABLE_PCI_ID_DEVICE_ORDER=1 \
     -e VLLM_NO_USAGE_STATS=1 -e DO_NOT_TRACK=1 -e HF_HUB_OFFLINE=1 -e TRANSFORMERS_OFFLINE=1 -e VLLM_ALLOW_LONG_MAX_MODEL_LEN=1 \
     -e VLLM_HOST_IP=127.0.0.1 \
@@ -299,7 +320,7 @@ new_attempt(){ # $1 key: sets N, NAME, OUT (host) and OUTC (container)
 }
 LAST_CLASS=""; LAST_T0=""; LAST_T1=""; SKIP_NEW=0; SKIP_DC=0
 device_check(){ # $1 attempt folder: protocol 3.6 checks in a container with the job's ZE_* variables
-  xo "$1/tag-device-check.json" $DOCKER run --rm --network none --privileged --device=/dev/dri -v /dev/dri/by-path:/dev/dri/by-path \
+  xo "$1/tag-device-check.json" $DOCKER run --rm --network none "${CARD0[@]}" \
     -v "$CODE:/app:ro" -e ZE_AFFINITY_MASK=0 -e ZE_ENABLE_PCI_ID_DEVICE_ORDER=1 -e PYTHONPATH=/app --entrypoint bash "$APP_IMAGE" \
     -c "source /opt/intel/oneapi/setvars.sh --force >/dev/null 2>&1; python3 /app/scripts/tag_helpers.py device-check"
 }
@@ -368,8 +389,9 @@ job(){ # $1 key, $2 station(1|0), $3 idle phase, $4 job cpus, $5 job mems, $6 ca
        # $9 "heldout" or "", ${10} film + run flags. SKIP_NEW=1: the caller already made the attempt (row 0)
   [ "$SKIP_NEW" = 1 ] || new_attempt "$1"
   local m=(); [ "$9" = heldout ] && m=("${HELDOUT_MOUNT[@]}")
-  run_attempt "$1" "$2" "$3" script -- $DOCKER run --rm --name "gc-job-$NAME" --net=host --ipc=host --privileged \
-    --device=/dev/dri "${MOUNTS[@]}" ${m[@]+"${m[@]}"} "${ENVS[@]}" -e "ZE_AFFINITY_MASK=$6" -e HF_ENDPOINT=http://127.0.0.1:9 \
+  local mounts=("${MOUNTS[@]}"); [ "$2" = 1 ] && mounts=("${ST_MOUNTS[@]}")   # a Station job: card 0's nodes only
+  run_attempt "$1" "$2" "$3" script -- $DOCKER run --rm --name "gc-job-$NAME" --net=host --ipc=host \
+    "${mounts[@]}" ${m[@]+"${m[@]}"} "${ENVS[@]}" -e "ZE_AFFINITY_MASK=$6" -e HF_ENDPOINT=http://127.0.0.1:9 \
     --entrypoint bash "$APP_IMAGE" -c "source /opt/intel/oneapi/setvars.sh --force >/dev/null 2>&1; cd /app; date +%s.%N > $OUTC/tag-process-start; numactl --physcpubind=$4 --membind=$5 python3 -m gapcaster.cli run ${10} --out $OUTC --base-url $7 --concurrency $8 $FLAGS > $OUTC/gapcaster.log 2>&1; ec=\$?; date +%s.%N > $OUTC/tag-process-end; echo \$ec > $OUTC/tag-exit; exit \$ec"
 }
 station_job(){ job "$1" 1 row1-idle "$JOB0_CPUS" "$JOB0_MEMS" 0 "$U0" "$STATION_CONC" "$2" "$3"; }
@@ -437,8 +459,8 @@ row8(){ say "== row 8: Rush"; servers two; RUSH_EXTRA="--inject 40"; counted_run
 queue_attempt(){ # $1 key, $2 heldout|"", $3 enqueue commands (in the container, queue dir /round/runs/NAME/q),
                  # $4 content of the phase: queue (all films; default) or film-en (Bilingual: the film once)
   local m=(); [ "$2" = heldout ] && m=("${HELDOUT_MOUNT[@]}")
-  run_attempt "$1" 0 row7-idle "${4:-queue}" -- $DOCKER run --rm --name "gc-queue-$NAME" --net=host --ipc=host --privileged \
-    --device=/dev/dri "${MOUNTS[@]}" ${m[@]+"${m[@]}"} "${ENVS[@]}" -e HF_ENDPOINT=http://127.0.0.1:9 --entrypoint bash "$APP_IMAGE" \
+  run_attempt "$1" 0 row7-idle "${4:-queue}" -- $DOCKER run --rm --name "gc-queue-$NAME" --net=host --ipc=host \
+    "${MOUNTS[@]}" ${m[@]+"${m[@]}"} "${ENVS[@]}" -e HF_ENDPOINT=http://127.0.0.1:9 --entrypoint bash "$APP_IMAGE" \
     -c "source /opt/intel/oneapi/setvars.sh --force >/dev/null 2>&1; cd /app; $3 true || { echo enqueue failed > $OUTC/gapcaster.log; echo 3 > $OUTC/tag-exit; exit 3; }; date +%s.%N > $OUTC/tag-process-start; python3 -m gapcaster.cli queue $OUTC/q --station '0|$U0|$JOB0_CPUS|$JOB0_MEMS' --station '1|$U1|$JOB1_CPUS|$JOB1_MEMS' --concurrency $QUEUE_CONC --heartbeat 30 -- $QFLAGS > $OUTC/gapcaster.log 2>&1; ec=\$?; date +%s.%N > $OUTC/tag-process-end; echo \$ec > $OUTC/tag-exit; exit \$ec"
 }
 enq(){ # $1 video, $2 out name, $3.. extra flags: one enqueue command for the container
@@ -486,8 +508,8 @@ row12(){ # offline check with packet capture (protocol 3.9), one full film
   ACTIVE="gc-vllm-off:8000"
   # the job container waits 5 s, so the capture inside it is running first; it gets none of the offline flags
   local inner="sleep 5; source /opt/intel/oneapi/setvars.sh --force >/dev/null 2>&1; cd /app; date +%s.%N > $OUTC/tag-process-start; numactl --physcpubind=$JOB0_CPUS --membind=$JOB0_MEMS python3 -m gapcaster.cli run $TOS --out $OUTC --base-url http://gc-vllm-off:8000/v1 --concurrency $STATION_CONC $FLAGS > $OUTC/gapcaster.log 2>&1; ec=\$?; date +%s.%N > $OUTC/tag-process-end; echo \$ec > $OUTC/tag-exit; exit \$ec"
-  local start; start=$(qargv $DOCKER run -d --name gc-job-off --network "$net" --ipc=host --privileged --device=/dev/dri \
-    "${MOUNTS[@]}" "${ENVS[@]}" -e ZE_AFFINITY_MASK=0 --entrypoint bash "$APP_IMAGE" -c "$inner")
+  local start; start=$(qargv $DOCKER run -d --name gc-job-off --network "$net" --ipc=host \
+    "${ST_MOUNTS[@]}" "${ENVS[@]}" -e ZE_AFFINITY_MASK=0 --entrypoint bash "$APP_IMAGE" -c "$inner")
   # the job waits 5 s before it works, so the capture inside its namespace is already running; it gets no offline flag
   run_attempt row12 1 "" script -- bash -c "$start >/dev/null; jp=\$($DOCKER inspect -f '{{.State.Pid}}' gc-job-off); $SUDO setsid nsenter -t \$jp -n tcpdump -Z root -i any -U -w $OUT/tag-ns-job.pcap >/dev/null 2>&1 < /dev/null & $DOCKER wait gc-job-off; $DOCKER rm -f gc-job-off >/dev/null 2>&1"
   nap 3; xq $SUDO pkill -INT -f "tcpdump .* -w $OUT/tag-"; nap 3

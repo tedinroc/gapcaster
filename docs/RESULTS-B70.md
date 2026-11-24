@@ -44,7 +44,7 @@ Every measurement of GapCaster on the organizer-provided Intel Cloud B70 instanc
 | R17 | 13 Nov 12:06–12:24 | commit 40d9796 (telemetry declined); the GPU compiler cache kept on the host; offline check again | Station 17.6–18.3 s. Offline: 0 packets to non-local destinations and 0 external DNS queries |
 | R18 | 22 Nov 18:00–20:13 | rehearsal of the tag harness, every row but the held-out ones (commit bc33d33) | 29 of 29 runs counted. Station 17.6–18.9 s (median 18.0), subtitle promise met in 5 of 5, verifier gates passed; Bilingual R = 1.45; offline capture clean |
 | R19 | 22 Nov 20:17–20:25 | the held-out films' formats (DivX AVI, MKV) on the development excerpt | all four formats ran; MP3 audio found about 3 s less speech |
-| R20 | 24 Nov 11:46–15:16 | the preferred single-card evidence (containers with only card 0's device nodes, no `--privileged`), commits 269516f, 5275240, bb5cd0b and e199702 | first rehearsal stopped on numactl's missing capability; after the fix, all four conditions (written out during the second rehearsal, before its quality results were read) held on 5275240: 10 of 10 runs counted, only card 0's nodes visible, card 1 idle, offline capture clean. Station 17.3–18.8 s (median 17.8). The tag uses this evidence |
+| R20 | 24 Nov 11:46–15:33 | the preferred single-card evidence (containers with only card 0's device nodes, no `--privileged`), commits 269516f, 5275240, bb5cd0b, e199702 and 7956a96 | first rehearsal stopped on numactl's missing capability; after the fix, all four conditions (written out during the second rehearsal, before its quality results were read) held on 5275240: 10 of 10 runs counted, only card 0's nodes visible, card 1 idle, offline capture clean. Station 17.3–18.8 s (median 17.8). The tag uses this evidence |
 
 ## Where it stands
 
@@ -614,7 +614,7 @@ Elephants Dream is a DivX AVI and Sintel an MKV, formats GapCaster had not proce
 
 ---
 
-## R20: the preferred single-card evidence, tried before the tag (24 Nov 11:46–15:16)
+## R20: the preferred single-card evidence, tried before the tag (24 Nov 11:46–15:33)
 
 Evaluation protocol section 3.6 prefers, as evidence that a Station used one card, containers that can see only card 0's device nodes (`--device`, without `--privileged`), and says it "is tried once before the tag". This round tried it; it took two rehearsals, because the first stopped on a missing capability unrelated to which devices were visible (below), and that departure from "once" is stated here and in the dated amendment pushed with the tag. Exploratory: on commits, not the tag. Values read afterwards from each run's `tag-device-check.json`, `tag-memory.json`, `script.json`, the round's `energy.txt` and its records.
 
@@ -648,6 +648,11 @@ Evaluation protocol section 3.6 prefers, as evidence that a Station used one car
   - A Studio demo of Spring twice, with card 1's server stopped 60 s in, finished with exit 0. Card 1's watchdog started the server again 34 s later; 2 of 2 films were done and 0 failed.
   - `scripts/demo.sh stop` left no demo container and no watchdog running.
   - An earlier attempt on bb5cd0b had failed only because the test placed the film in MEDIA_DIR as a link that the container could not follow; e199702 refuses such links.
+- **The filming script again, commit 7956a96** (after a second independent review).
+  - The Station demo on the first 30 s of Tears of Steel finished with exit 0, as before.
+  - A left-over `gc-demo-job` container made the next take refuse to start, and `scripts/demo.sh stop` removed it.
+  - A Studio demo of one Spring film ran it as Rush on both cards and finished with exit 0 (1 of 1 done, 0 failed).
+  - Afterwards `stop` left no demo container and no watchdog running.
 
 ---
 

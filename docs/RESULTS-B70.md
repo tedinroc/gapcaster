@@ -1,6 +1,6 @@
 # GapCaster on the Arc Pro B70: results, round by round
 
-Every measurement of GapCaster on the organizer-provided Intel Cloud B70 instance so far, in the order it was taken. Dates and times are Taipei time (UTC+8). Every number carries its round label (Smoke, X0, X2, Full-1, Soak 1–2, R3 to R17, TTS bench, CPU profile, Review); a number in a table belongs to the round of its section. The numbers are copied from the notes written right after each round, except values marked as read afterwards from the round's logs or `script.json`. A value marked "computed here" is plain arithmetic on those numbers. How the pieces fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
+Every measurement of GapCaster on the organizer-provided Intel Cloud B70 instance so far, in the order it was taken. Dates and times are Taipei time (UTC+8). Every number carries its round label (Smoke, X0, X2, Full-1, Soak 1–2, R3 to R20, TTS bench, CPU profile, Review); a number in a table belongs to the round of its section. The numbers are copied from the notes written right after each round, except values marked as read afterwards from the round's logs or `script.json`. A value marked "computed here" is plain arithmetic on those numbers. How the pieces fit together is in [ARCHITECTURE.md](ARCHITECTURE.md).
 
 ## How to read the numbers
 
@@ -44,6 +44,7 @@ Every measurement of GapCaster on the organizer-provided Intel Cloud B70 instanc
 | R17 | 13 Nov 12:06–12:24 | commit 40d9796 (telemetry declined); the GPU compiler cache kept on the host; offline check again | Station 17.6–18.3 s. Offline: 0 packets to non-local destinations and 0 external DNS queries |
 | R18 | 22 Nov 18:00–20:13 | rehearsal of the tag harness, every row but the held-out ones (commit bc33d33) | 29 of 29 runs counted. Station 17.6–18.9 s (median 18.0), subtitle promise met in 5 of 5, verifier gates passed; Bilingual R = 1.45; offline capture clean |
 | R19 | 22 Nov 20:17–20:25 | the held-out films' formats (DivX AVI, MKV) on the development excerpt | all four formats ran; MP3 audio found about 3 s less speech |
+| R20 | 24 Nov 11:46–15:16 | the preferred single-card evidence (containers with only card 0's device nodes, no `--privileged`), commits 269516f, 5275240, bb5cd0b and e199702 | first rehearsal stopped on numactl's missing capability; after the fix, all four conditions (written out during the second rehearsal, before its quality results were read) held on 5275240: 10 of 10 runs counted, only card 0's nodes visible, card 1 idle, offline capture clean. Station 17.3–18.8 s (median 17.8). The tag uses this evidence |
 
 ## Where it stands
 
@@ -613,6 +614,43 @@ Elephants Dream is a DivX AVI and Sintel an MKV, formats GapCaster had not proce
 
 ---
 
+## R20: the preferred single-card evidence, tried before the tag (24 Nov 11:46–15:16)
+
+Evaluation protocol section 3.6 prefers, as evidence that a Station used one card, containers that can see only card 0's device nodes (`--device`, without `--privileged`), and says it "is tried once before the tag". This round tried it; it took two rehearsals, because the first stopped on a missing capability unrelated to which devices were visible (below), and that departure from "once" is stated here and in the dated amendment pushed with the tag. Exploratory: on commits, not the tag. Values read afterwards from each run's `tag-device-check.json`, `tag-memory.json`, `script.json`, the round's `energy.txt` and its records.
+
+- **The host's cards.** Card 0 (xpu-smi device 0, PCI 0000:17:00.0, NUMA node 0) is `/dev/dri/card1` with `/dev/dri/renderD128`. Card 1 (PCI 0000:ba:00.0) is `card2` with `renderD129`. `card0` is the host's own display adapter, with no render node.
+- **Probe (11:46–11:50).** A container given only card 0's two nodes, without `--privileged`, saw one XPU in PyTorch and one GPU in OpenVINO, with and without `/dev/dri/by-path` mounted. Card 0's model server started the same way (vLLM v0.33.0, the tag's flags), was healthy after 71 s (72 s without `/dev/dri/by-path`) and answered a request. Its KV-cache size was 79,189 tokens, the same as card 0's server in R18 (read afterwards from R18's server logs).
+- **First rehearsal, commit 269516f (rows 0–3, 7, 8 and 12; idle periods 120 s).**
+  - Every Station job exited with code 1 as soon as `numactl` ran, before GapCaster started (wall 1.1 s in rows 0, 2 and 3; 6.3 s in row 12, whose attempt includes the job container's 5 s wait), and the harness counted each one as a failed run. `numactl --membind` printed "setting membind: Operation not permitted": without `--privileged`, Docker's default seccomp profile refuses the memory-policy calls unless the container has `CAP_SYS_NICE`.
+  - The device checks of those runs passed.
+  - Row 8 (Rush, with privileged job containers) ran against card 0's server started without `--privileged`. 6 of 6 ended with exit 0, with walls of 196.5–199.1 s with the injected-error test and 164.7–170.0 s without it (R18: 165.4–173.5 s without).
+- **The pass criterion.** The project plan of 23 November (the author's working plan, not published; its date is the author's) said to try the device-node setup once on the morning of 24 November and to switch only if a `REHEARSAL=1` run of rows 0–3 and 12 all passed before 20:00, otherwise to keep `--privileged` with the three checks. After the first rehearsal failed, the fix and a second rehearsal were made, and "all pass" was written out at 12:43, while the second rehearsal was in row 3. By then the harness lines of rows 0 and 2 and of row 3's first two runs (exit code, whether counted, wall time) had been seen, all exit 0 and counted; no device check, card 1 memory, subtitle, verifier, energy or capture result of that rehearsal had been read. The conditions: every attempt of rows 0, 2, 3 and 12 ends with exit 0 and is counted; every Station run's device check shows one XPU, one OpenVINO GPU and only card 0's two nodes; card 1 stays at its idle memory level through every Station run; row 12's capture shows no packet to a non-local destination and no external DNS query.
+- **Second rehearsal, commit 5275240 (`--cap-add SYS_NICE` for Station job containers; rows 0–3 and 12): all four conditions held.**
+  - Exit codes: 10 of 10 attempts ended with exit 0 and were counted.
+  - Device checks: every Station run saw one XPU, one OpenVINO GPU and only `card1` and `renderD128`.
+  - Card 1: 44.1 MiB throughout every Station run.
+  - Row 12: 0 packets to non-local destinations; the only DNS queries were for the server's container name.
+- **Section 4's values beside R18's (same code, image, checkpoint and flags; only the containers' devices and capabilities differ, and for row 0 the state of the GPU compiler cache).** These are reported, and they did not decide the choice of evidence. The frame check is not run in rehearsals and is not checked here.
+  - Every run of rows 0, 2, 3 and 12: every placed line fit (overflow 0), 0.0 s over detected dialogue, every shot's facts parsed (25 of 25 on the excerpt, 130 of 130 on the full film), and the content canary saw 0 degenerate replies and 0 server recoveries.
+  - Row 3, full film: 17.8, 17.3, 17.8, 18.8 and 18.0 s per content minute, median 17.8 (R18: median 18.0).
+  - Card 0 peaked at 25,720.6 MiB in every run (R18: 25,655–25,661), below the internal line of 28,300.
+  - Over the official subtitles: 1.92, 2.01, 1.97, 2.23 and 1.83 s, all within the 3.06 s promise.
+  - Injected errors: easy 40/40 in all five; hard 35, 36, 35, 37 and 37 of 40 (180 of 200 as a set, against at least 174); attribute 15/16, 14/14, 17/19, 13/14 and 17/18.
+  - Clean lines flagged: 4, 2, 1, 6 and 2 per run (R18: 3–4); on full films this count is reported, not gated (section 4).
+  - Cards and CPU packages: 2.66–2.85 Wh per content minute, the injected-error test included (R18: 2.70–2.86).
+  - Row 2, the excerpt: over the official subtitles 0.40, 0.40 and 0.59 s, so the excerpt gate (at most 0.4 s) was met in 2 of 3, as in R18; easy 15/15, 16/16 and 17/17; hard 14/15, 15/16 and 16/17; attribute 6/6, 5/5 and 4/5; 0, 0 and 1 clean lines flagged, within the excerpt's false-alarm gate (at most 1) in 3 of 3.
+  - Row 0, end to end: 301.5 s from the model server's start to the job's exit, with 4.7 MB in the GPU compiler cache kept on the host from earlier runs (R18: 306.9 s with 4 KB, an empty cache; not like for like).
+- **Decision.** The tag runs use the preferred evidence (recorded in the dated amendment pushed with the tag).
+- **Safeguards, commit bb5cd0b** (three, added after an independent review of the change and committed while the second rehearsal was still running; neither rehearsed commit had them; the tag's `scripts/tag-runs.sh` is the same as bb5cd0b's apart from comments): checked on the host on the same day. With a process already answering on port 8000, `tag-runs.sh` refused to start card 0's server and stopped. With a demo container present, it refused to start. A short round on bb5cd0b (rows 1, 2 and 7; idle periods 60 s) ran 3 of 3 excerpt runs with exit 0 (walls 92.2, 82.2 and 85.5 s). Card 0's server was reused in row 7 without a restart. The new per-run record showed it with `privileged=false`, the devices `/dev/dri/card1` and `/dev/dri/renderD128`, and only `card1` and `renderD128` visible inside it. Not exercised: the refusal of a live demo watchdog (the demo container was refused first) and the restart of a card 0 server that lacks the setup.
+- **The filming script, commit e199702.**
+  - A film given as a link was refused before any server started.
+  - A Station demo on the first 30 s of Tears of Steel finished with exit 0: 3 lines placed, all fitting, with every console line saved with its time.
+  - A Studio demo of Spring twice, with card 1's server stopped 60 s in, finished with exit 0. Card 1's watchdog started the server again 34 s later; 2 of 2 films were done and 0 failed.
+  - `scripts/demo.sh stop` left no demo container and no watchdog running.
+  - An earlier attempt on bb5cd0b had failed only because the test placed the film in MEDIA_DIR as a link that the container could not follow; e199702 refuses such links.
+
+---
+
 ## Verifier results per run, read afterwards from `script.json`
 
 These values were read on 13 November from each full-film run's `script.json` on the B70 (`metrics.injected_error_test`), not from the round notes; the notes of R9 and R12 do not record the hard set, and no round note records the false alarms. Every run is Tears of Steel, full film, `--inject 40`. "False alarms" is `false_alarms_on_clean_lines`: pool lines the verifier flagged before any corruption, which includes real errors in the draft (eval-protocol section 5.5). Unmarked rows ran the INT4 checkpoint on the vLLM v0.33.0 image; these 52 runs are the population that eval-protocol sections 4 and 10 count. The two R11 FP8 rows and the three R4–R5 rows on the older v0.26 image are listed but not counted.
@@ -706,7 +744,7 @@ Over the 52 counted runs: hard set from 33/40 to 40/40 (5 runs at 39/40 or bette
 - **Network at run time:** GapCaster asked the Hugging Face Hub for updates during runs (Soak 1–2); fixed and checked with the Hub unreachable (R6). R6 could not catch the spaCy download found in R12; with an image that holds every file, a full film finished on an internal network (R13).
 - **Four code-review issues** in the CPU-stage changes: terminal input, variable frame rate, a background thread blocking exit, too broad a copy rule (Review). All fixed.
 
-## Not measured yet (after R17)
+## Not measured yet (after R20)
 
 - The Elephants Dream held-out runs, and with them the dialogue map's sensitivity to other audio encodings.
 - The Sintel run.

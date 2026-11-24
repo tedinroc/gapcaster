@@ -47,7 +47,7 @@ SERVE='sleep 5; source /opt/intel/oneapi/setvars.sh --force >/dev/null 2>&1; exe
 U0=http://127.0.0.1:8000/v1; U1=http://127.0.0.1:8001/v1
 
 say(){ printf '\033[1m%s\033[0m\n' "$*"; }
-tilde(){ local t='~'; if [ -n "$HOME" ] && [ "$HOME" != / ]; then printf '%s' "${1/#"$HOME"/$t}"; else printf '%s' "$1"; fi; }
+tilde(){ local t='~'; if [ -n "$HOME" ] && [ "$HOME" != / ]; then printf '%s' "${1//"$HOME"/$t}"; else printf '%s' "$1"; fi; }
 die(){ echo "demo: $(tilde "$*")" >&2; exit 1; }
 qargv(){ local out="" a; for a in "$@"; do out="$out$(printf '%q' "$a") "; done; printf '%s' "${out% }"; }
 # each console line as it arrives, also written with its host time (epoch seconds) to console-timed.log, so the
@@ -63,7 +63,7 @@ healthy(){ $DOCKER exec "$1" python3 -c "import urllib.request; urllib.request.u
 
 MODE=${1:-}; shift || true
 case "$MODE" in
-  stop) for c in gc-demo-vllm-0 gc-demo-vllm-1; do
+  stop) for c in gc-demo-job gc-demo-queue gc-demo-vllm-0 gc-demo-vllm-1; do
           [ -f "$RUNS_DIR/demo/.watchdog-$c.pid" ] && { kill "$(cat "$RUNS_DIR/demo/.watchdog-$c.pid")" 2>/dev/null; rm -f "$RUNS_DIR/demo/.watchdog-$c.pid"; }
           $DOCKER inspect "$c" >/dev/null 2>&1 && $DOCKER rm -f "$c" >/dev/null 2>&1 && echo "stopped $c"
         done; exit 0 ;;
@@ -76,10 +76,13 @@ OFFLINE_AT=""
 [ $# -ge 1 ] || usage
 [ -z "$($DOCKER ps -q --filter name=gc-vllm- --filter name=gc-job- --filter name=gc-queue- 2>/dev/null)" ] \
   || die "a tag run's container is running; demos wait until the cards are free"
+[ -z "$($DOCKER ps -aq --filter name=gc-demo-job --filter name=gc-demo-queue 2>/dev/null)" ] \
+  || die "a demo job or queue is still there (Ctrl-C does not stop it): scripts/demo.sh stop"
 if [ "$MODE" = station ]; then      # a Station uses card 0 only: remove card 1's demo server (watchdog first)
   pf="$RUNS_DIR/demo/.watchdog-gc-demo-vllm-1.pid"
   [ -f "$pf" ] && { kill "$(cat "$pf")" 2>/dev/null; rm -f "$pf"; }
-  $DOCKER rm -f gc-demo-vllm-1 >/dev/null 2>&1 && say "card 1: demo model server removed (a Station uses card 0 only)"
+  $DOCKER inspect gc-demo-vllm-1 >/dev/null 2>&1 && $DOCKER rm -f gc-demo-vllm-1 >/dev/null 2>&1 \
+    && say "card 1: demo model server removed (a Station uses card 0 only)"
 fi
 
 # card 0's two device nodes, as in scripts/tag-runs.sh
@@ -134,6 +137,10 @@ for f in "${FILMS[@]}"; do
   [[ $f =~ ^[A-Za-z0-9._-]+$ ]] || die "film names may contain only letters, digits, . _ -: $f"
   [ -f "$MEDIA_DIR/$f" ] || die "no $f in $MEDIA_DIR"
   [ ! -L "$MEDIA_DIR/$f" ] || die "$f is a link; the container sees only MEDIA_DIR itself, so put the file there"
+  case "$f" in tears_of_steel*)
+    [ -f "$MEDIA_DIR/TOS-en.srt" ] && [ ! -L "$MEDIA_DIR/TOS-en.srt" ] \
+      || die "TOS-en.srt (Tears of Steel's official subtitles) must be a file in $MEDIA_DIR, not a link";;
+  esac
 done
 
 $XPU_SMI dump --device 0 --metrics 1,18 --interval 1 --date > "$OUT/card0.csv" 2>/dev/null & L0=$!
@@ -173,7 +180,8 @@ else
       printf '\033[1m%s\033[0m\n' "card 1: model server taken offline (docker stop)"; $DOCKER stop gc-demo-vllm-1 >/dev/null 2>&1; } ) & OFF=$!
   fi
   $DOCKER run --rm --name gc-demo-queue --net=host --ipc=host "${ALL_CARDS[@]}" "${MOUNTS[@]}" "${ENVS[@]}" --entrypoint bash "$APP_IMAGE" \
-    -c "source /opt/intel/oneapi/setvars.sh --force >/dev/null 2>&1; cd /app; $ENQ python3 -m gapcaster.cli queue /out/q --station '0|$U0|$JOB0_CPUS|$JOB0_MEMS' --station '1|$U1|$JOB1_CPUS|$JOB1_MEMS' --concurrency $QUEUE_CONC --heartbeat 30 -- $QFLAGS 2>&1 | tee /out/console.log; exit \${PIPESTATUS[0]}" | stamp "$OUT/console-timed.log"
+    -c "source /opt/intel/oneapi/setvars.sh --force >/dev/null 2>&1; cd /app; $ENQ python3 -m gapcaster.cli queue /out/q --station '0|$U0|$JOB0_CPUS|$JOB0_MEMS' --station '1|$U1|$JOB1_CPUS|$JOB1_MEMS' --concurrency $QUEUE_CONC --heartbeat 30 -- $QFLAGS 2>&1 | tee /out/console.log; exit \${PIPESTATUS[0]}" | stamp "$OUT/console-timed.log" \
+    | grep --line-buffered -v -E '^\{|^\}|^ +"|^ +\}|^ +\]|^\s*$'
   EC=${PIPESTATUS[0]}
   [ -n "$OFF" ] && kill "$OFF" 2>/dev/null
   python3 - "$OUT/q/queue_summary.json" <<'PY' || true
@@ -182,7 +190,7 @@ if not os.path.exists(sys.argv[1]):
     sys.exit("\033[1mthe queue did not finish: see console.log\033[0m")
 s = json.load(open(sys.argv[1]))
 print(f"\033[1mdone: {s.get('films_done')} films done, {s.get('films_failed')} failed · {s.get('content_seconds', 0) / 60:.1f} min of film "
-      f"in {s.get('wall_seconds', 0) / 60:.1f} min ({s.get('content_minutes_per_wall_minute')} content minutes per minute)\033[0m")
+      f"in {s.get('wall_seconds', 0) / 60:.1f} min on the clock\033[0m")
 PY
 fi
 python3 - "$OUT/demo.json" "$MODE" "$COMMIT$DIRTY" "$TAG_FOUND" "$APP_IMAGE $APP_IMAGE_ID" "$T0" "$(utc)" "$EC" "${CARD0[*]}" "${FILMS[*]}" <<'PY'

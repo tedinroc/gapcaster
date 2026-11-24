@@ -39,7 +39,7 @@
 #    without /dev/dri/by-path; a job container gets CAP_SYS_NICE, which numactl --membind needs. Card 0 is the
 #    first render node in PCI order, as ZE_ENABLE_PCI_ID_DEVICE_ORDER=1 and xpu-smi number the cards. Card 0's server
 #    is set up this way in every row, the two-card rows included. Containers given all of /dev/dri (card 1's server,
-#    the TP=2 server, and the Rush and queue jobs) keep --privileged, as in R18. After every run, each model server's
+#    the TP=2 server, and the job containers of Rush, row 11 and the queues) keep --privileged, as in R18. After every run, each model server's
 #    container settings and visible device nodes are recorded (tag-server-NAME.txt).
 #  - it refuses to start while a demo container (scripts/demo.sh) exists, and it never starts a model server on a
 #    port that something else already answers on.

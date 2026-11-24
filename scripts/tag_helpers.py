@@ -268,8 +268,9 @@ def record(out, pairs):
 
 
 def device_check():
-    """Protocol 3.6 evidence, in the job's container and environment (ZE_AFFINITY_MASK etc.): the device nodes the
-    container can see, and what PyTorch and OpenVINO find."""
+    """Protocol 3.6 evidence, in a separate short-lived container that tag-runs.sh starts for every Station run with the
+    job's image, card 0's two device nodes and the job's ZE_* variables (no network, none of the job's other
+    variables, mounts or capabilities): the device nodes that container can see, and what PyTorch and OpenVINO find."""
     import os
     out = {"ZE_AFFINITY_MASK": os.environ.get("ZE_AFFINITY_MASK"),
            "ZE_ENABLE_PCI_ID_DEVICE_ORDER": os.environ.get("ZE_ENABLE_PCI_ID_DEVICE_ORDER")}

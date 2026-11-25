@@ -759,3 +759,21 @@ The plan's row 1 (an idle period) has no pass or fail; it completed.
 **When it was made.** The latest B70 round whose results had been seen was R20 (24 November 2026). Elephants Dream had not been read.
 
 **What stays the same.** Everything else. Sections 1–10, Amendments 1–3 and [heldout-protocol.md](heldout-protocol.md) are not changed.
+
+### Amendment 5: disk space for the 24-hour run (row 13)
+
+Dated 25 November 2026, Taipei time. Written after rows 0–12 ran on the tag `stage2-rc1` (25 November, 01:07–03:43 UTC; 32 attempts, all counted, none void) and before row 13 started. It is not part of the tag and changes no setting that the tag freezes, no command of any run, and no rule for what row 13 reports.
+
+**Reason.** Row 13 runs, for 24 hours, batches that are each one queue of Tears of Steel, Spring, Elephants Dream and Sintel on both Stations. Measured on rows 5, 6 and 10 of this round, one batch writes about 4.0 GiB, of which 99% is media: each film's copy of the input (`clip.mp4`), the mixed film (`clip_with_ad.mp4`) and audio files (`*.wav`). At about 500 s a batch, 24 hours would write about 680 GiB. The host's only filesystem had 458 GiB free after rows 0–12. A full disk would make Docker, the model servers and the logs fail together, and the 24-hour result would end as infrastructure failures.
+
+**What is done.** A small operator script, [`scripts/row13-disk-guard.sh`](../scripts/row13-disk-guard.sh) (sha256 `b02f2c24da667177f4546c349e926492742832387a58430891118ee4d36e2cc9`), added with this amendment and not part of the tag, runs on the host beside row 13, outside the tag's checkout. It never runs Docker or touches a model server.
+
+- After a row-13 attempt's `end` line is in `attempts.tsv` and the harness has written that attempt's `tag-run.json` (its last write to the folder), the script deletes the media files (`*.mp4`, `*.wav`) under that attempt's `films/`. Every deleted file is logged with its time, path and size in `stage2-rc1-row13-guard.log`, which is published with the round. Every record stays: `script.json`, the certificates, the subtitles and scripts, `frames/`, the queue folder and its summaries, the logs, card memory and energy.
+- If free space falls below 60 GiB, it writes `row13-STOP`, the early-stop file of section 3.7, with an infrastructure reason as its first line. It writes it at most once.
+- Nothing of rows 0–12 is deleted. The outputs of rows 5 and 6 (Elephants Dream, Sintel) are kept in full.
+
+**Effect on what is reported.** None of row 13's reported quantities (films done and failed, throughput, drift, card memory peaks against 28,610 MiB, energy) reads a deleted file. The mixed films and narration tracks of row 13's batches are not kept and are not published; the release archive holds those of the other rows. The script's own disk reads and deletions run during the measured period; their share of the energy was not measured.
+
+**Tested** on 25 November on the host, in a throwaway folder, before use (twice: an earlier copy that differed only in its comment header, and this file): it deleted only the media of ended row-13 attempts whose `tag-run.json` existed, left rows other than 13, unfinished attempts and all records untouched, and wrote the stop file once. A dry pass against the real round, before row 13, changed nothing.
+
+**What stays the same.** Everything else. Sections 1–10, Amendments 1–4 and [heldout-protocol.md](heldout-protocol.md) are not changed.

@@ -28,15 +28,15 @@ pytestmark = pytest.mark.skipif(not HAVE_OPENCC, reason="needs the [zh] extra (o
 # lists as variants (污水, 發霉, 秘密, 床), and near misses of the curated word list (電視頻道, 管制造成,
 # 皇后面前, 王后來到, 貝里面對, 三海里, 水里鄉).
 TRADITIONAL = [
-    "希莉亞打開實驗室的門，走進昏暗的走廊。", "湯姆打開箱子，拿出一把槍。", "她打開冰箱，拿出一瓶牛奶。",
-    "門緩緩打開，一道光照進房間。", "老人把一份文件放在桌上。", "狙擊手翻閱桌上的文件。",
+    "希莉亞打開實驗室的門，走進昏暗的走廊。", "湯姆打開箱子，拿出一把傘。", "她打開冰箱，拿出一瓶牛奶。",
+    "門緩緩打開，一道光照進房間。", "老人把一份文件放在桌上。", "守衛翻閱桌上的文件。",
     "范先生站在窗邊，望著街道。", "她和約會對象坐在咖啡廳裡。", "螢幕上跳出一行字：「用戶已登出」。",
     "市長在台上宣讀一份聲明。", "無人機在城市上空循環巡邏。", "螢幕右上角亮著「在線」兩個字。",
     "白板上寫著項目清單。", "電腦桌面的壁紙是一片海灘。", "他把檔案拷貝到隨身碟裡。",
     "螢幕顯示帳號已綁定。", "湯姆把干擾器放在桌上。", "他把乾淨的毛巾掛在樹幹上。",
     "臺北的夜市裡，皇后只有一碗麵。", "一台老舊的計程車停在台北車站前。", "舞台上的燈光一盞盞熄滅。",
     "前方三公里處冒出黑煙。", "里長拿著大聲公走過巷口。", "一隻黑貓跳上窗台。",
-    "孩子們在河裡游泳。", "狙擊手趴在岩石後面，舉起步槍。", "老人披著灰色斗篷，站在雨中。",
+    "孩子們在河裡游泳。", "守衛趴在岩石後面，舉起手電筒。", "老人披著灰色斗篷，站在雨中。",
     "她把汽油倒進漏斗。", "機器人大軍征服了整座城市。", "雇主遞給他一個信封。",
     "咖啡的香氣濃郁，她閉上眼睛。", "凶手戴著手套，悄悄關上門。", "兩人在湖上划船。",
     "茶几上擺著一杯冷掉的茶。", "岳父拍拍湯姆的肩膀。", "小丑在廣場上吹氣球。",
@@ -44,22 +44,22 @@ TRADITIONAL = [
     "她把秘密藏在床底下。", "山峰被白雪覆蓋。", "群眾聚集在廣場上。",
     "污水從管線裡流出來。", "牆角發霉的地方長出黑斑。", "雨水沿著屋簷滴落。",
     "陽台上曬著幾件衣服。", "湯姆看著她，什麼也沒說。", "他們躲在橋下，等待天黑。",
-    "機器人的手臂裡藏著一把刀。", "她把麵條倒進鍋裡。", "他準備好行李，走出大門。",
+    "機器人的手臂裡藏著一把鑰匙。", "她把麵條倒進鍋裡。", "他準備好行李，走出大門。",
     "餘下的士兵退回碉堡。", "傑克推開沉重的鐵門。", "海浪湧上岸邊。",
-    "她把頭髮綁成馬尾。", "松樹下坐著一個老人。", "山谷裡迴盪著槍聲。",
+    "她把頭髮綁成馬尾。", "松樹下坐著一個老人。", "山谷裡迴盪著鐘聲。",
     "幾架無人機掠過屋頂。", "他把錶調慢了五分鐘。", "字卡：四十年後。",
     "報紙標題：「機器人專家打造殺手機器人」。", "檯燈下放著一本筆記。", "颱風夜，街上空無一人。",
     "他按照程序檢查每一扇門。", "群眾舉牌支持她。", "警察搜索每一個房間。",
     "她在湯裡添加鹽巴。", "一架直升機降落在台灣海峽的油井平台上。", "希莉亞的機械手握住欄杆，指節發出喀喀聲。",
     "湯姆跪在地上，雙手抱頭。", "一群黑衣士兵沿著運河奔跑。", "天空飄著灰色的雪，遠處的大樓冒出火光。",
     "她轉身，背影消失在濃霧裡。", "螢幕上的倒數停在零。", "老人把照片翻過來，背面寫著一行字。",
-    "兩名科學家盯著控制台上的數據。", "機器人的眼睛亮起紅光。", "狙擊手扣下扳機，彈殼掉在地上。",
+    "兩名科學家盯著控制台上的數據。", "機器人的眼睛亮起紅光。", "守衛按下開關，螺絲掉在地上。",
     "橋的另一端站著一個穿紅外套的女人。", "她把戒指放回盒子裡，蓋上蓋子。", "貝里戴上耳機，敲了幾下鍵盤。",
     "王后來到大廳，侍衛低頭行禮。", "皇后面前跪著一名士兵。", "天后方才走下舞台。",
     "屋子裡窗明几淨，茶几上擺著一束花。", "市長批准了計畫，核准時間是明天。", "貝里面對螢幕，手指停在鍵盤上。",
     "船駛過三海里外的燈塔。", "他們開車經過水里鄉的山路。", "直升機飛往德里。",
     "萬里無雲，一架無人機劃過天空。", "鄰里的居民站在巷口張望。", "里長把公告貼在布告欄上。",
-    "他不准任何人進入房間。", "希莉亞瞄準無人機，扣下扳機。", "門上亮著 EXIT，Thom 跑過去。",
+    "他不准任何人進入房間。", "希莉亞把遙控器瞄準無人機，按下按鈕。", "門上亮著 EXIT，Thom 跑過去。",
     # second round: a word ending in 制 before 造成, 里 after 鄰, a screen in the film
     "民眾抵制造成銷量下滑。", "他們處處受制造成僵局。", "鄰里面臨拆遷，居民聚在巷口。", "控制台的螢幕亮起來。",
 ]
@@ -76,7 +76,7 @@ TWPHRASES_KEYS = ["打開", "文件", "對象", "用戶", "聲明", "循環", "�
 # phrases choosing between Traditional characters, 台 kept, plus the curated Taiwan words.
 SIMPLIFIED = [
     ("希莉亚推开实验室的门。", "希莉亞推開實驗室的門。"),
-    ("汤姆打开箱子，拿出一把枪。", "湯姆打開箱子，拿出一把槍。"),     # 打開, not s2twp's 開啟
+    ("汤姆打开箱子，拿出一把伞。", "湯姆打開箱子，拿出一把傘。"),     # 打開, not s2twp's 開啟
     ("她打开冰箱，拿出一瓶牛奶。", "她打開冰箱，拿出一瓶牛奶。"),
     ("门缓缓打开，一道光照进房间。", "門緩緩打開，一道光照進房間。"),
     ("老人把一份文件放在桌上。", "老人把一份文件放在桌上。"),         # 文件 stays a paper document
@@ -87,8 +87,8 @@ SIMPLIFIED = [
     ("台风夜，街上空无一人。", "颱風夜，街上空無一人。"),
     ("湖面上漂着几片叶子。", "湖面上漂著幾片葉子。"),
     ("这里是一片废墟。", "這裡是一片廢墟。"),
-    ("狙击手趴在岩石后面，举起步枪。", "狙擊手趴在岩石後面，舉起步槍。"),
-    ("老人干净利落地收起枪。", "老人乾淨利落地收起槍。"),
+    ("守卫趴在岩石后面，举起手电筒。", "守衛趴在岩石後面，舉起手電筒。"),
+    ("老人干净利落地收起伞。", "老人乾淨利落地收起傘。"),
     ("机器人的眼睛亮起红光。", "機器人的眼睛亮起紅光。"),
     ("他们在河里游泳。", "他們在河裡游泳。"),
     ("一台出租车停在路边。", "一台計程車停在路邊。"),
@@ -98,7 +98,7 @@ SIMPLIFIED = [
     ("机器人制造杀手。", "機器人製造殺手。"),                       # OpenCC alone leaves 制造 here
     ("电视频道正在播放新闻。", "電視頻道正在播放新聞。"),
     ("激光从无人机射出。", "雷射從無人機射出。"),
-    ("希莉亚推开门，Thom 举起枪。", "希莉亞推開門，Thom 舉起槍。"),
+    ("希莉亚推开门，Thom 举起伞。", "希莉亞推開門，Thom 舉起傘。"),
     ("我们看到镜头里的软件和视频，鼠标在屏幕上。", "我們看到鏡頭裡的軟體和影片，滑鼠在螢幕上。"),
 ]
 
@@ -107,7 +107,7 @@ MIXED = [
     ("希莉亞打开實驗室的門。", "希莉亞打開實驗室的門。"),
     ("湯姆把干擾器放在桌上，转身离开。", "湯姆把干擾器放在桌上，轉身離開。"),   # 干擾 untouched
     ("她的頭发被風吹亂。", "她的頭髮被風吹亂。"),                             # phrase seen through tw2s
-    ("機器人製造这些武器。", "機器人製造這些武器。"),                         # 製 kept as written
+    ("機器人製造这些零件。", "機器人製造這些零件。"),                         # 製 kept as written
     ("台北的街頭，人们匆匆走过。", "台北的街頭，人們匆匆走過。"),             # 台北 untouched
     ("我們看到鏡頭裡的软件", "我們看到鏡頭裡的軟體"),
     ("污水从管線裡流出來。", "污水從管線裡流出來。"),                         # 污 kept (s2tw: 汙)
@@ -121,7 +121,7 @@ CURATED = [
     ("希莉亞走進房間里。", "希莉亞走進房間裡。"),
     ("這里是一片廢墟。", "這裡是一片廢墟。"),
     ("几架無人機掠過屋頂。", "幾架無人機掠過屋頂。"),
-    ("狙擊手瞄准無人機。", "狙擊手瞄準無人機。"),
+    ("希莉亞把遙控器瞄准無人機。", "希莉亞把遙控器瞄準無人機。"),
     ("一台出租車停在路邊。", "一台計程車停在路邊。"),
     ("機器人制造殺手。", "機器人製造殺手。"),
     ("他打開視頻通話。", "他打開視訊通話。"),
@@ -286,9 +286,9 @@ def test_export_leaves_traditional_lines_as_written(tmp_path):
 # --- a reply without Chinese --------------------------------------------------------------------------
 
 def test_reply_without_chinese_is_dropped():
-    for reply in ("The sniper aims his rifle at the drone.", "Thom raises a gun.", '"Celia waves."', "EXIT now"):
+    for reply in ("The guard holds a lamp up to the drone.", "Thom raises a lamp.", '"Celia waves."', "EXIT now"):
         assert zh.clean(reply) == "" and pipeline.clean(reply, "zh-TW") == ""
-    assert zh.clean("Thom 舉起槍。") == "Thom 舉起槍。"                       # Chinese with an English name: kept
+    assert zh.clean("Thom 舉起燈。") == "Thom 舉起燈。"                       # Chinese with an English name: kept
     # the one exception: exactly an unread on-screen text, read as written (case and punctuation aside)
     assert zh.clean("EXIT", verbatim=["EXIT"]) == "EXIT"
     assert zh.clean("40 Years Later.", verbatim=["CREDITS", "40 YEARS LATER"]) == "40 Years Later."
@@ -384,13 +384,13 @@ def test_prompts_ask_for_on_screen_text_in_quotes():
     ("想必是她的父親。", "speculation"),
     ("恐怕已經來不及了。", "speculation"),
     ("說不定他還活著。", "speculation"),
-    ("桌上放著一個疑似炸彈的包裹。", "speculation"),
-    ("畫面切到屋頂，狙擊手趴著瞄準。", "camera-language"),
+    ("桌上放著一個疑似禮物的包裹。", "speculation"),
+    ("畫面切到屋頂，守衛趴著張望。", "camera-language"),
     ("畫面轉黑。", "camera-language"),
     ("畫面一轉，街上下起大雪。", "camera-language"),
     ("畫面淡入一片雪地。", "camera-language"),
-    ("切到屋頂，狙擊手趴著瞄準。", "camera-language"),
-    ("湯姆跑開。切到屋頂，狙擊手瞄準。", "camera-language"),
+    ("切到屋頂，守衛趴著張望。", "camera-language"),
+    ("湯姆跑開。切到屋頂，守衛張望。", "camera-language"),
     ("場景轉到碼頭。", "camera-language"),
     # the film's picture, shot or scene as the subject (second round)
     ("淡出。", "camera-language"),
@@ -405,7 +405,7 @@ def test_zh_gate_blocks_more_hedging_and_camera_words(line, rule):
     assert rule in styleguard.check(line, 20, lang="zh-TW")[0]
 
 
-@pytest.mark.parametrize("line", ["刀子切到他的手指。", "他把麵包切到一半。", "這道菜清淡入口。", "她神情冷淡出了門。",
+@pytest.mark.parametrize("line", ["剪刀切到紙的邊緣。", "他把麵包切到一半。", "這道菜清淡入口。", "她神情冷淡出了門。",
                                   "她淡淡出聲。", "他按下按鈕，切換到另一個頻道。", "監視器畫面上出現一張臉。",
                                   "螢幕上的畫面一片漆黑。"] + TRADITIONAL)
 def test_zh_gate_new_words_do_not_fire_on_plain_description(line):
@@ -509,7 +509,7 @@ def test_every_name_the_film_says_matches_its_traditional_chinese_subtitles():
         if c["name"] in en:
             assert c["name_zh"] in zh_srt, c
             checked += 1
-    assert checked == 2                               # Celia and Thom; the sniper and the old man have no cast name here
+    assert checked == 2                               # Celia and Thom; the other two entries are labels, not names
     assert "席莉亞" not in zh_srt and zh_srt.count("希莉亞") == 4
 
 

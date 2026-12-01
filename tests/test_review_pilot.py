@@ -12,7 +12,7 @@ import pytest
 
 from gapcaster import review
 
-SAMPLE = Path(__file__).resolve().parent.parent / "samples" / "tears-of-steel-0-140"
+SAMPLE = Path(__file__).resolve().parent.parent / "samples" / "tears-of-steel-0-82"     # 0-82.08 s, 9 draft lines
 NODE = shutil.which("node")
 needs_node = pytest.mark.skipif(not NODE, reason="node not installed")
 
@@ -122,7 +122,7 @@ def test_pilot_page_has_the_trial_controls_in_traditional_chinese(run):
     assert 'data-clip="A"' in page and 'data-round="1"' in page and 'data-ui="zh-TW"' in page
     for s in ("Approve", "Download approved", "Describer review", "Start timer"):
         assert s not in page, s
-    assert page.count("<section class=card data-kind=draft") == 17 and page.count('type=radio name="m-AD001"') == 3
+    assert page.count("<section class=card data-kind=draft") == 9 and page.count('type=radio name="m-AD001"') == 3
     assert review.PILOT_LOGIC in page                        # the logic the node tests run is the logic the page runs
 
 
@@ -144,13 +144,13 @@ def test_pilot_page_is_labelled_structured_and_keyboard_operable(run, tmp_path):
                   if not wrapped and a.get("id") not in p.label_for and not a.get("aria-label")]
     assert not unlabelled
     assert all(t for _, t in p.buttons) and all(a.get("type") == "button" for a, _ in p.buttons)
-    assert all(fs["legend"] for fs in p.fieldsets) and len(p.fieldsets) == 17
+    assert all(fs["legend"] for fs in p.fieldsets) and len(p.fieldsets) == 9
     levels = [h for h, _ in p.headings]
     assert levels.count("h1") == 1 and levels[0] == "h1"
     h2 = [t for h, t in p.headings if h == "h2"]
-    for want in ("怎麼用", "你的資料", "影片", "草稿句子（17 句）", "新增一句", "完成"):
+    for want in ("怎麼用", "你的資料", "影片", "草稿句子（9 句）", "新增一句", "完成"):
         assert want in h2, want
-    assert sum(1 for h, t in p.headings if h == "h3" and re.match(r"第 \d+ 句", t)) == 17
+    assert sum(1 for h, t in p.headings if h == "h3" and re.match(r"第 \d+ 句", t)) == 9
     assert p.media and all("controls" in a and "autoplay" not in a and a.get("preload") == "none" for _, a in p.media)
     assert all(a.get("aria-label") or a.get("aria-labelledby") for _, a in p.media)
     assert 'role=status aria-live=polite' in text and "role=timer" in text and ":focus-visible{outline:3px" in text
@@ -172,8 +172,8 @@ def test_pilot_page_is_offline_and_sends_nothing(run, tmp_path):
 
 def test_window_keeps_only_that_half_and_numbers_lines_as_in_the_full_draft(run):
     text = Path(review.build(run, pilot=True, window="40-60")).read_text()
-    assert re.findall(r'data-kind=draft data-id="(AD\d+)"', text) == ["AD003", "AD004"]
-    assert "第 3 句" in text and "第 1 句" not in text and "0:40.0–1:00.0" in text
+    assert re.findall(r'data-kind=draft data-id="(AD\d+)"', text) == ["AD004", "AD005"]
+    assert "第 4 句" in text and "第 5 句" in text and "第 1 句" not in text and "0:40.0–1:00.0" in text
     assert 'data-window="40-60"' in text and 'data-lo="40"' in text and 'data-hi="60"' in text
     # the add-a-line text and the time hint name this window, not "any time"
     body = _html(text)
@@ -461,7 +461,7 @@ def test_time_field_is_text_with_hint_and_echo(run):
     text = Path(review.build(run, pilot=True)).read_text()
     assert "<input id=add-at type=text" in text and "type=number" not in text
     assert 'aria-describedby="add-at-hint add-at-echo add-err"' in text and "<p id=add-at-echo class=hint></p>" in text
-    assert "時間點（分:秒 或 秒）" in text and "例如 1:20.5（1 分 20.5 秒）或 80.5（秒）。可以填 0:00.0 到 2:20.0。" in text
+    assert "時間點（分:秒 或 秒）" in text and "例如 1:20.5（1 分 20.5 秒）或 80.5（秒）。可以填 0:00.0 到 1:22.1。" in text
     js = _dom(text)
     assert "Pilot.parseTime(at.value)" in js and "parseFloat" not in js
     assert "echoTime()" in js and "T.time_echo" in js and "T.time_bad" in js
@@ -571,13 +571,23 @@ def test_narrow_screens_bring_the_video_into_view_and_padding_follows_the_bar(ru
 
 
 @pytest.fixture
-def full_run(tmp_path):
-    r = tmp_path / "full"
-    shutil.copytree(SAMPLE.parent / "tears-of-steel-full", r)
+def unvoiced_run(tmp_path):
+    """The sample with two of its lines left where their first drafts stopped: AD001's first draft was turned down by
+    the style gate (credits) and AD009's ran 3.4 s for a 2.5 s silence. Had the rewrite not followed, they would be
+    a style-held line and an overflow line: unvoiced, so with their status set and no duration and no audio."""
+    r = tmp_path / "unvoiced"
+    shutil.copytree(SAMPLE, r, ignore=shutil.ignore_patterns("*.mp4", "*.wav"))
+    (r / "clip_with_ad.mp4").write_bytes(b"")
     doc = json.loads((r / "script.json").read_text())
     for ln in doc["lines"]:
-        if ln["id"] == "AD040":             # an overflow line: voiced at no speed short enough for its silence
-            ln.update(status="overflow", duration=None)
+        first = ln["attempts"][0]
+        if ln["id"] == "AD001":             # held by the style gate: never voiced
+            assert first["reason"].startswith("style:") and not first["fit"]
+            ln.update(status="style", duration=None, text=first["text"], attempts=[first])
+            ln.pop("audio", None)
+        if ln["id"] == "AD009":             # an overflow line: voiced at no speed short enough for its silence
+            assert first["reason"].startswith("overflow") and not first["fit"]
+            ln.update(status="overflow", duration=None, text=first["text"], attempts=[first])
             ln.pop("audio", None)
     (r / "script.json").write_text(json.dumps(doc))
     return r
@@ -588,17 +598,17 @@ def _card(text, lid):
     return text[a:text.index("</section>", a)]
 
 
-def test_unvoiced_lines_give_the_real_reason_and_say_they_need_an_edit(full_run):
-    text = Path(review.build(full_run, pilot=True)).read_text()
-    style, over, ok = _card(text, "AD033"), _card(text, "AD040"), _card(text, "AD001")
+def test_unvoiced_lines_give_the_real_reason_and_say_they_need_an_edit(unvoiced_run):
+    text = Path(review.build(unvoiced_run, pilot=True)).read_text()
+    style, over, ok = _card(text, "AD001"), _card(text, "AD009"), _card(text, "AD002")
     zh = review.PILOT_UI["zh-TW"]
     assert "這句沒有通過用字檢查，還沒有配音" in style and "比空檔長" not in style
     assert "這句草稿比空檔長，目前沒有放進混音" in over and "用字檢查" not in over
-    for c, lid in ((style, "AD033"), (over, "AD040")):
+    for c, lid in ((style, "AD001"), (over, "AD009")):
         assert zh["unvoiced_hint"] in c and f'aria-describedby="c-{lid} u-{lid}"' in c and "<audio" not in c
     assert zh["unvoiced_hint"] not in ok and "草稿唸完需" in ok and "<audio" in ok
-    en = Path(review.build(full_run, pilot=True, ui="en")).read_text()
-    assert "did not pass the wording check" in _card(en, "AD033") and "longer than the silence" in _card(en, "AD040")
+    en = Path(review.build(unvoiced_run, pilot=True, ui="en")).read_text()
+    assert "did not pass the wording check" in _card(en, "AD001") and "longer than the silence" in _card(en, "AD009")
 
 
 @needs_node
@@ -760,12 +770,12 @@ def zh_run(tmp_path):
 
 def test_budget_in_chars_is_shown_as_zi_on_both_pages(zh_run, run):
     page = Path(review.build(zh_run, pilot=True)).read_text()
-    assert 'data-tunit="chars"' in page and page.count('data-unit="chars"') == 17 and 'data-unit="words"' not in page
+    assert 'data-tunit="chars"' in page and page.count('data-unit="chars"') == 9 and 'data-unit="words"' not in page
     zh, en = review.PILOT_UI["zh-TW"], review.PILOT_UI["en"]
     assert zh["len_budget_c"] == "長度 {n} 字（建議上限 {max} 字）" and "字" in en["len_budget_c"]
     assert "c?T.len_budget_c:T.len_budget" in _dom(page) and "Pilot.lengthOf(ta.value,c?'chars':'words')" in _dom(page)
     default = Path(review.build(zh_run)).read_text()
-    assert default.count("budget 9 字") == 17 and "budget 9 words" not in default
+    assert default.count("budget 9 字") == 9 and "budget 9 words" not in default
     en_page, en_default = Path(review.build(run, pilot=True)).read_text(), Path(review.build(run)).read_text()
     assert 'data-tunit="words"' in en_page and 'data-unit="chars"' not in en_page
     assert "budget 18 words" in en_default and " 字" not in en_default

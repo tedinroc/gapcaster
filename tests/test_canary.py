@@ -316,7 +316,7 @@ def test_restart_is_repeated_when_the_server_comes_back_broken(fake):
 
 def test_review_page_builds_when_the_injected_test_was_stopped(tmp_path):
     from gapcaster import review
-    src = Path(__file__).resolve().parent.parent / "samples" / "tears-of-steel-0-140"
+    src = Path(__file__).resolve().parent.parent / "samples" / "tears-of-steel-0-82"
     run = tmp_path / "run"
     shutil.copytree(src, run)
     doc = json.loads((run / "script.json").read_text())

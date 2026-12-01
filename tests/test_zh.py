@@ -48,7 +48,7 @@ def test_budget_is_floor_seconds_times_4_chars_clamped_to_4_40():
 
 def test_length_counts_characters_not_punctuation():
     assert zh.length("希莉亞推開門。") == 6
-    assert zh.length("Thom 舉起槍，對準 Celia。") == 7          # an English word counts as one
+    assert zh.length("Thom 舉起燈，照向 Celia。") == 7          # an English word counts as one
     assert zh.length("字卡：40 YEARS LATER") == 5
     hard, soft = styleguard.check("一二三四五六七八九十一二三四五六七", 10, lang="zh-TW")
     assert "long" in soft                                           # 17 characters > 1.6 x 10
@@ -73,7 +73,7 @@ def test_zh_style_gate_hard_blocks(line, rule):
     assert rule in hard
 
 
-@pytest.mark.parametrize("line", ["希莉亞看起來很開心。", "湯姆難過地低下頭。", "狙擊手害怕地後退。", "老人緊張地抓住欄杆。"])
+@pytest.mark.parametrize("line", ["希莉亞看起來很開心。", "湯姆難過地低下頭。", "守衛害怕地後退。", "老人緊張地抓住欄杆。"])
 def test_zh_style_gate_soft_flags_inner_state(line):
     hard, soft = styleguard.check(line, 20, lang="zh-TW")
     assert hard == [] and "inner-state" in soft
@@ -118,7 +118,7 @@ def test_zh_replies_are_cleaned_and_converted():
     assert clean("SKIP") == "" and clean("  ") == "" and clean("<think>想一想") == "" and clean("……") == ""
     assert clean("<think>x</think>\n旁白：「希莉亚推开实验室的门。」\n（共10字）") == "希莉亞推開實驗室的門。"
     assert clean("字卡：「四十年后」") == "字卡：「四十年後」"           # a quote inside the line is kept
-    assert clean("Thom raises a gun.") == ""                               # no Chinese at all: dropped
+    assert clean("Thom raises a lamp.") == ""                               # no Chinese at all: dropped
     assert clean("濃霧籠罩的城巿。") == "濃霧籠罩的城市。"            # look-alike 巿 (fú), written by the model once
 
 
@@ -130,7 +130,7 @@ REPLIES = {   # what the fake writer answers per shot key; Simplified on purpose
     "camera": "我们看到汤姆坐在桌前。",                          # camera language + first person: restyled
     "street": "城市的街道空无一人。",                             # does not read the title card: READ_TEXT
     "drone": "一架无人机在阿姆斯特丹的运河上空盘旋，底下的船只缓缓驶过，岸边的人群抬头看着。",   # too long: shortened
-    "gun": "Thom 举起枪。",                                       # an English name the voice can only spell
+    "lamp": "Thom 举起灯。",                                      # an English name the voice can only spell
 }
 
 
@@ -174,7 +174,7 @@ def zh_film():
         return {"id": f"S{i:03d}", "start": t0, "end": t1,
                 "facts": {"who": "Celia", "where": "a lab", "action": key, "text": text, "key": key, "confidence": 0.9}}
     shots = [shot(1, 0, 6, "door"), shot(2, 6, 12, "door again"), shot(3, 12, 20, "camera"),
-             shot(4, 20, 28, "street", "40 YEARS LATER"), shot(5, 28, 34, "drone"), shot(6, 34, 40, "gun")]
+             shot(4, 20, 28, "street", "40 YEARS LATER"), shot(5, 28, 34, "drone"), shot(6, 34, 40, "lamp")]
     slots = [{"start": 0.5, "end": 5.5, "shots": ["S001"], "prev": []},
              {"start": 6.5, "end": 11.5, "shots": ["S002"], "prev": []},
              {"start": 13.0, "end": 19.0, "shots": ["S003"], "prev": []},
@@ -261,12 +261,12 @@ def test_zh_on_screen_text_gate():
 
 def test_cast_sheet_name_zh():
     cast = [{"name": "Celia", "name_zh": "希莉亞", "look": "young woman, red hair", "named_from": 23},
-            {"name": "the sniper", "look": "young man with a rifle"}]
+            {"name": "the guard", "look": "young man with a lamp"}]
     zt = cast_text(cast, 30.0, "zh-TW")
-    assert zt.startswith("希莉亞（英文事實裡的 Celia）：young woman") and "the sniper：young man" in zt
+    assert zt.startswith("希莉亞（英文事實裡的 Celia）：young woman") and "the guard：young man" in zt
     early = cast_text(cast, 10.0, "zh-TW")
     assert "不要說「希莉亞」" in early and "希莉亞（" not in early
-    assert cast_text(cast, 30.0) == "Celia: young woman, red hair; the sniper: young man with a rifle"    # English unchanged
+    assert cast_text(cast, 30.0) == "Celia: young woman, red hair; the guard: young man with a lamp"    # English unchanged
     assert cast_text(cast, 10.0).startswith("young woman, red hair (not named yet")
     assert zh.cast_names(cast) == "希莉亞 = Celia" and zh.cast_names([]) == "(none)"
     assert cast_text([], None, "zh-TW") == "（無）"
@@ -545,6 +545,6 @@ def test_english_mode_untouched():
     assert n.shorten_target("Celia opens the lab door slowly", 2.0, 4.0) == 2
     assert n.text_note(["EXIT"]) == 'On-screen text not read yet (read the story-relevant part, e.g. a headline): "EXIT"'
     assert n.problems(["speculation", "credits"]) == "speculation, credits"
-    assert pipeline.clean("希莉亞微笑。") == "" and pipeline.clean('"The sniper aims."') == "The sniper aims."
+    assert pipeline.clean("希莉亞微笑。") == "" and pipeline.clean('"The guard waits."') == "The guard waits."
     assert styleguard.check("We see Celia, who seems upset.") == styleguard.check("We see Celia, who seems upset.", lang="en")
     assert not n.credits("導演：某人") and n.credits("Blender Foundation presents")

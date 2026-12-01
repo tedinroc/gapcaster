@@ -103,7 +103,7 @@ def test_timestamps_round_into_the_next_second():
 def test_model_replies_are_cleaned():
     from gapcaster.pipeline import clean
     assert clean("SKIP") == "" and clean("  ") == "" and clean("<think>long reasoning") == ""
-    assert clean("reasoning...</think>\n\n\"The sniper aims.\"") == "The sniper aims."
+    assert clean("reasoning...</think>\n\n\"The guard waits.\"") == "The guard waits."
 
 
 def test_credits_pattern_spares_ordinary_description():

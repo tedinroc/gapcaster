@@ -6,7 +6,7 @@ GapCaster drafts an audio-description (AD) track for a finished video. It finds 
 
 **Finalist — ASUS UGen AI League 2026** · Creator AI · Battlefield Thunderstorm · Global Online track.
 
-**Start here:** [Watch the demo](#watch-the-demo) · [Try the review page (English demo page)](https://tedinroc.github.io/gapcaster-trial/demo/) · [0–82 s sample files, recorded on the B70](samples/tears-of-steel-0-82/) · [For judges](docs/JUDGES.md) · [Commercial case](docs/JUDGES.md#commercial-case) · [Tag results](results/stage2-rc1/README.md) · [B70 results](docs/RESULTS-B70.md#tag-results-stage2-rc1)
+**Start here:** [Watch the demo](#watch-the-demo) · [Try the review page (English demo page)](https://tedinroc.github.io/gapcaster-trial/demo/) · [0–82 s sample files, recorded on the B70](samples/tears-of-steel-0-82/) · [For judges](docs/JUDGES.md) · [Commercial case](docs/JUDGES.md#commercial-case) · [Tag results](results/stage2-rc1/README.md) · [B70 results](docs/RESULTS-B70.md#tag-results-stage2-rc1) · [Reproduce on a B70](#reproduce-on-a-b70)
 
 ![GapCaster review page of the 0–82 s B70 sample (this run): timing, evidence and describer approval](docs/review_top.png)
 
@@ -18,7 +18,7 @@ The Stage I prototype ran on a laptop; Stage II runs on the organizer-provided *
 
 **[Watch the demo video on YouTube](VIDEO_URL_TBD)**. The video shows GapCaster at work on the organizer's Arc Pro B70 host, on one card and on two, and the results of the tag runs.
 
-The video link is added on 3 December 2026, after the README and slide text freeze at 12:00 on 2 December (protocol section 8.5); it is the only change to this text after the freeze ([Amendment 6](docs/eval-protocol.md#amendment-6-after-the-tag-1-december-2026)).
+The video link is added on 3 December 2026, after the README and slide text freeze at 12:00 on 2 December (protocol section 8.5); it is the one change to this text planned after the freeze ([Amendment 6](docs/eval-protocol.md#amendment-6-after-the-tag-1-december-2026)).
 
 **Try it without installing anything:** the [English demo page](https://tedinroc.github.io/gapcaster-trial/demo/) has the describer's review page and the described clip, both recorded on the B70: the first 82.08 seconds of *Tears of Steel*, drafted on 1 December 2026 by the video's Station take (one shot's picture, 74.08–79.38 s, is replaced by black because a weapon is on screen; the sound is unchanged). Its files are in [samples/tears-of-steel-0-82/](samples/tears-of-steel-0-82/), and the sample's own numbers are in [its README](samples/tears-of-steel-0-82/README.md). On github.com, `review.html` shows as source code; to open it from the repository, download that folder and open `review.html` in a browser.
 
@@ -61,7 +61,7 @@ Every number in this section comes from the runs on the git tag `stage2-rc1` (co
 **Two cards.** Two Stations, one per card and CPU socket. Every number in this list uses both cards.
 
 - **Rush ([row 8](results/stage2-rc1/README.md), n = 3 with the planted-error test and 3 without).** One film, with its model calls spread over both servers: 13.7 (13.4–14.0) s per content minute in the runs without the test. With the test included in both, its wall time was 0.760 of the Station row's. That is inside the protocol's 0.67–0.85 band, so Rush is reported at this ratio and is not presented as a lead mode.
-- **Queue ([row 10](results/stage2-rc1/README.md), n = 3 queues of 4 full films).** 12 of 12 films done, 0 failed. In the third queue only, card 1's model server was stopped about 120 s in: one station taken offline mid-queue; work moved to the other; 0 jobs failed. The protocol asks for every Studio number in this form (section 3.7): Studio = 2 × Station × measured scaling efficiency = 2 × 3.224 (Station, one card) × 0.989 = 6.38 content minutes per wall minute (Studio, two cards; range 5.89–6.44).
+- **Queue ([row 10](results/stage2-rc1/README.md), n = 3 queues of 4 full films).** 12 of 12 films done, 0 failed. In the third queue only, one station's model server stopped mid-queue (the protocol calls this "taken offline"): card 1's server was stopped on purpose about 120 s in; work moved to the other; 0 jobs failed. The protocol asks for every Studio number in this form (section 3.7): Studio = 2 × Station × measured scaling efficiency = 2 × 3.224 (Station, one card) × 0.989 = 6.38 content minutes per wall minute (Studio, two cards; range 5.89–6.44).
 - **Bilingual ([row 9](results/stage2-rc1/README.md), n = 3).** English and Traditional Chinese from one reading of the film were both done in 248.0 (247.6–252.2) s. R = 1.463 against an English-only Rush (row 8, without the test). R compares the Bilingual jobs, run at 16 requests at once per Station, with Rush at 32 spread over both servers; the protocol names these two rows, so R includes that difference by rule. R is above the 1.15 the protocol sets for "about the time of one language", so we do not say it.
 - **TP=2, one model split over both cards ([row 11](results/stage2-rc1/README.md), n = 3; a comparison, not a product mode).** 15.1 (14.8–15.9) s per content minute. Its median wall time with the test, 212.71 s, was 1.07 times Rush's (198.63 s, row 8), so TP=2 was not faster than Rush.
 - **24 hours ([row 13](results/stage2-rc1/README.md), one run of 169 queues, n = 676 film jobs).** Both Stations worked through queues of *Tears of Steel*, *Spring*, *Elephants Dream* and *Sintel* for 24 hours (25–26 November).
@@ -76,7 +76,10 @@ Every number in this section comes from the runs on the git tag `stage2-rc1` (co
 
 **Gates not passed.** The protocol reports these; it does not hide them (section 4). Details are in [results/stage2-rc1/README.md](results/stage2-rc1/README.md).
 
-- **Frame check** (AI-assisted, [Amendment 3](docs/eval-protocol.md#amendment-3-everything-on-the-trial-site-consent-given-once-there-and-how-the-frame-check-is-run)): not passed in any of the three runs the protocol names. Lines marked wrong against the frame at their midpoint: 4 of 16 on the excerpt (row 2), 36 of 70 on the full film (row 0) and 29 of 60 on *Elephants Dream* (row 5). Row 3's first run, also checked, had 34 of 66. A triage made afterwards (exploratory, AI-judged, not pre-registered; it changes no mark) found that most lines marked wrong describe something on screen while the line plays, or just before or after it, but not at that one frame. Both AI judges called it timing for 4 of the 4 wrong lines of row 2, 26 of 36 of row 0, 24 of 29 of row 5 and 23 of 34 of row 3's first run. Of row 0's 36, 16 describe something on screen while the line plays (a limit of checking one frame) and 10 describe the picture just before or after the line (real timing errors for the describer to fix); 3 are partly wrong, 2 not visible, and for 5 the judges differ ([judgements](results/stage2-rc1/frame-check-triage/wrong-triage-judgements.json); [summary](results/stage2-rc1/README.md#frame-check-exploratory-triage)).
+- **AI frame check** ([Amendment 3](docs/eval-protocol.md#amendment-3-everything-on-the-trial-site-consent-given-once-there-and-how-the-frame-check-is-run)): not passed in any of the three runs the protocol names. An AI model marks each line accurate, minor or wrong against one still frame, taken at the middle of the line. Lines marked wrong: 4 of 16 on the excerpt (row 2), 36 of 70 on the full film (row 0, one run, exploratory) and 29 of 60 on *Elephants Dream* (row 5). Row 3's first run, also checked, had 34 of 66.
+  - *What the wrong marks are.* Exploratory: an AI-judged triage made after the fact, not pre-registered; it changes no mark. Two AI judges looked again at each line marked wrong, with frames from across the line's whole playback. Of row 0's 36, 16 describe something on screen while the line plays, just not at its middle frame (a limit of checking one frame); 10 describe the picture just before or after the line (real timing errors for the describer to fix); 3 are partly wrong; 2 describe something not visible; and for 5 the two judges differ. Both judges called it timing (the first two groups) for 4 of row 2's 4, 26 of row 0's 36, 24 of row 5's 29 and 23 of the 34 of row 3's first run ([judgements](results/stage2-rc1/frame-check-triage/wrong-triage-judgements.json); [summary](results/stage2-rc1/README.md#frame-check-exploratory-triage)).
+  - *Why the Stage I results below show 13 accurate, 4 minor, 0 wrong on the 0–140 s excerpt, and the tag 7, 5 and 4 on the same excerpt's 16 lines (row 2).* The two checks used different methods, on different builds, so they are not like for like. In Stage I, the AI assistant marked the 17 lines during development, looking at one midpoint frame per line, not under a prompt written in advance; its notes use context beyond that frame (AD003, marked accurate: a title card "shown during the previous line of dialogue; read in the next silence", in [the Stage I marks](eval/spotcheck_tears_of_steel_0-140.csv)). That build was the Stage I laptop code with Qwen3.8-27B in 8-bit MLX. The tag's check follows the prompt written in advance in [eval-protocol section 4](docs/eval-protocol.md#4-quality-gates): one independent call per line, given only that line's frame and text; a line is accurate only if what it says can be seen in that frame or fits it, and wrong if anything in it does not match; when unsure, the more severe mark. That build was the tag, with Qwen3.8-27B INT4 on vLLM on the B70.
+  - *What stands between a wrong line and a viewer.* The draft is for a describer. On the review page the describer approves, edits or rejects every line, and `gapcaster export` keeps only the approved and edited lines; unreviewed lines are dropped.
 - **Shot facts parse as JSON:** not passed in 16 of 41 gated film runs of rows 0–12 (in rows 0–12 most often a film's end credits or last shot). Not passed in 219 of 676 film jobs of row 13. Each failing run or job lost the facts of one or two shots.
 - **Excerpt subtitle gate** (at most 0.4 s on the excerpt): 0.59 s in 1 of 3 runs (row 2).
 - **Plausible planted errors, per run:** 1 of 3 *Elephants Dream* runs (32 of 40; row 5).
@@ -85,7 +88,7 @@ Every number in this section comes from the runs on the git tag `stage2-rc1` (co
 
 **Not measured, or not built.**
 
-- The results of the human trials: see [Trials](#trials).
+- The results of the human trial, not reported yet: see [Trials](#trials).
 - Power outside the cards and the CPU packages (disks, network, fans, power-supply losses). No wall-socket meter was used.
 - Decoding on the cards' media engines. Decoding ran on the Xeon.
 - *Sintel*'s subtitle overlap in the 24-hour run: its queue passed no subtitle file. *Elephants Dream* has no official subtitles, so its timing check is internal only.
@@ -104,7 +107,7 @@ The human trial ran online from 00:00 on 25 November to 22:00 on 29 November 202
 - The analysis follows [eval-protocol section 8.5](docs/eval-protocol.md#85-analysis) as amended. The Stage I targets are medians over participants: the median over describers of each describer's editing time divided by their from-scratch time is at most 0.5 (n ≥ 3 describers), and the median over blind and low-vision listeners of each listener's overall rating of the draft is at least 4 of 5 (n ≥ 5 listeners). The actual n is always reported, and no significance tests are run.
 - Limitation: listeners who cannot use a web page with a screen reader could not take part.
 
-TRIALS_TBD: the trial results are not in this README yet.
+**Results.** The trial ran online 25–29 November 2026; its analysis is pre-registered in [eval-protocol section 8](docs/eval-protocol.md#8-human-trials), and results will be added with the actual n when complete.
 
 **Dated note, 1 December 2026: the trial site stays online.** Amendment 1 said that the two described recordings and the describers' review pages would be removed from the public trial site after 22:00 on 29 November and before 12:00 on 30 November. The reason given was that they use a Chinese synthetic voice (Kokoro `zf_001`) and were trial material only, until the terms of that voice's training data were checked. On 1 December 2026 the owner decided to keep the whole trial site online, those recordings and pages included. This departs from Amendment 1, and from Amendment 2, which repeats it; [Amendment 6](docs/eval-protocol.md#amendment-6-after-the-tag-1-december-2026) records it. The trial inbox closed at 22:00 on 29 November and stays closed: it refuses new answers, so nothing sent from the site now is received or used.
 
@@ -161,12 +164,106 @@ Deployment modes:
 - **TP=2:** one model split over both cards. A comparison row, not a product mode.
 - **Describer seats** on SR-IOV virtual GPUs were a Stage I commitment (proposal p.7); SR-IOV was not enabled on the provided host, so seats were not built or measured.
 
+## Reproduce on a B70
+
+Every B70 number in [For judges](#for-judges) was made by [`scripts/tag-runs.sh`](scripts/tag-runs.sh) from a clean checkout of the tag `stage2-rc1`. [`scripts/demo.sh`](scripts/demo.sh) runs one Station or a two-card Studio with the same images and settings; the video's B70 takes and the 0–82 s sample were made with it ([records of the takes](results/stage2-rc1/recorded-2026-12-01/)). Without a B70, use the [Quick start](#quick-start) on an Apple Silicon Mac.
+
+**On a fresh host, start with [deploy/b70/](deploy/b70/README.md).** `scripts/demo.sh` and `scripts/tag-runs.sh` (steps 4–6 below) run only the image named `gapcaster-app:2`, the tag's app image, which was never published, so on a fresh host they stop (step 2). A fresh host uses `deploy/b70/up.sh` instead: it checks the host, pulls the model server's image, builds a reference app image, `gapcaster-app:recipe`, from [`deploy/b70/Dockerfile`](deploy/b70/Dockerfile), fetches the models, starts card 0's model server and runs one short Station job. The sequence:
+
+```bash
+git clone -b stage2 https://github.com/tedinroc/gapcaster.git && cd gapcaster
+mkdir -p ~/media && (cd ~/media \
+  && curl -LO https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov \
+  && curl -LO https://download.blender.org/demo/movies/ToS/subtitles/TOS-en.srt)
+export DOCKER="sudo -n docker"   # only if your user cannot run docker directly
+deploy/b70/up.sh                 # Tears of Steel, seconds 0-30, on card 0; prints its output folder
+deploy/b70/up.sh stop            # when done: removes the model server
+```
+
+Open `review.html` in the folder it prints. The rebuilt image is not the tag's, so these runs are not tag runs; its [README](deploy/b70/README.md) says how the two images relate and how the path was checked. The steps below are those of the scripts that made the tag's numbers and the video's takes, on a host that has the tag's app image.
+
+**1. The host.**
+
+- Linux with Docker and two Arc Pro B70 cards (32 GB each), one per CPU socket. The contest host ran Ubuntu 26.04 on two Xeon 6787P with 251 GiB of memory. A Station uses card 0 only; the Studio demo and the tag's two-card rows use both.
+- `xpu-smi` and `numactl` on the host. The tag runs also read RAPL and capture packets through `sudo -n` (`SUDO`); add `DOCKER="sudo -n docker"` if Docker needs sudo.
+- The scripts' CPU and memory sets are the contest host's: card 0 on socket 0 (NUMA nodes 0–1), card 1 on socket 1 (NUMA nodes 2–3). On another host, set `SRV0_CPUS`, `SRV0_MEMS`, `SRV0_CCL`, `JOB0_CPUS`, `JOB0_MEMS` and the same for card 1 from `lscpu` and `numactl -H`; the top of each script lists them.
+
+**2. Two images.**
+
+- The model server: `docker pull vllm/vllm-openai-xpu:v0.33.0` (the tag's image ID is `sha256:be3a9aea…`).
+- The app. `scripts/demo.sh` and `scripts/tag-runs.sh` run only the image named `gapcaster-app:2` and compare its ID with the tag's (`sha256:d2c39752…`). The tag's image was never published, so **on a fresh host both scripts stop** (`no image gapcaster-app:2`). With an image other than the tag's under that name, `demo.sh` warns and runs, and `tag-runs.sh` runs only as a labelled rehearsal (below). **On a fresh host, use `deploy/b70/up.sh` (the sequence above) instead.** It builds [`deploy/b70/Dockerfile`](deploy/b70/Dockerfile), a reference recipe from the same base image and the same two build steps (Python with GapCaster's dependencies, spaCy's English model, ffmpeg, espeak-ng and Intel's oneAPI runtime), as `gapcaster-app:recipe`, and runs it itself; it refuses the name `gapcaster-app:2`. The scripts mount the checkout read-only at `/app` and run `python3 -m gapcaster.cli` from it.
+
+**3. Models and films, once (online).** The folders the scripts expect, with their defaults (`MODELS_DIR`, `MEDIA_DIR`, `HELDOUT_DIR` and `RUNS_DIR` move them):
+
+```
+~/models/Qwen3.8-27B-INT4/                 the checkpoint of every tag run
+~/models/whisper-large-v3-turbo-int8-ov/   OpenVINO Whisper INT8
+~/models/.hf/                              the Hugging Face cache inside the containers (HF_HOME): Kokoro
+~/media/                                   tears_of_steel_720p.mov, TOS-en.srt, spring_commons.webm
+~/heldout/                                 Elephants Dream (the held-out film) and Sintel (a second film not used in
+                                           development), as in heldout/MANIFEST.json: tag rows 5, 6 and 13 only
+~/runs/                                    every output
+```
+
+One way to fill them by hand (`deploy/b70/up.sh` fetches the models itself):
+
+```bash
+git clone https://github.com/tedinroc/gapcaster.git && cd gapcaster
+git checkout stage2-rc1            # the code of every tag run
+hf download RedHatAI/Qwen3.8-27B-INT4 --revision e45c27e8f463817db788d141a73a3c235a0a7c0c \
+    --local-dir ~/models/Qwen3.8-27B-INT4
+hf download OpenVINO/whisper-large-v3-turbo-int8-ov --local-dir ~/models/whisper-large-v3-turbo-int8-ov
+HF_HOME=~/models/.hf hf download hexgrad/Kokoro-82M
+HF_HOME=~/models/.hf hf download hexgrad/Kokoro-82M-v1.1-zh    # Traditional Chinese (tag row 9) only
+mkdir -p ~/media ~/runs
+curl -L -o ~/media/tears_of_steel_720p.mov https://download.blender.org/demo/movies/ToS/tears_of_steel_720p.mov
+curl -L -o ~/media/TOS-en.srt https://download.blender.org/demo/movies/ToS/subtitles/TOS-en.srt
+# Spring (CC BY 4.0): the Wikimedia Commons copy, saved as ~/media/spring_commons.webm (the Studio demo and tag row 13)
+```
+
+**4. One Station: one film on card 0.** From the checkout, on a host with the tag's app image (step 2):
+
+```bash
+scripts/demo.sh station tears_of_steel_720p.mov --start 0 --end 82.08
+```
+
+It starts card 0's model server (Qwen3.8-27B INT4 on vLLM v0.33.0, with its watchdog) if it is not running, then drafts the first 82.08 s of *Tears of Steel* with the tag runs' flags, the cast sheet and the official subtitles, without the planted-error test. Its container sees only card 0's device nodes, as in the tag. The output is in `~/runs/demo/<UTC time>-station/`: `review.html` (the review page: approve, edit or reject each line), `certificate.html` (the quality certificate), `clip_with_ad.mp4` (the described clip) and `demo.json` (commit, tag and image). This is the command of the 0–82 s sample in [samples/tears-of-steel-0-82/](samples/tears-of-steel-0-82/).
+
+On a fresh host this stops (`no image gapcaster-app:2`). There, `deploy/b70/up.sh tears_of_steel_720p.mov --start 0 --end 82.08` drafts the same span on card 0 with the same Station flags, on the reference image; its output is in `~/runs/up/<UTC time>-station/`, and it is not a tag run.
+
+**5. Two cards.** This also needs the tag's app image; `deploy/b70/up.sh` has no two-card mode.
+
+```bash
+scripts/demo.sh studio --offline-at 60 spring_commons.webm spring_commons.webm
+#   two Stations, one Spring film each; card 1's model server is stopped 60 s in, and the queue carries on
+scripts/demo.sh stop    # stop the demo's servers before tag runs
+```
+
+Each demo also writes its console log and both cards' memory and power, once a second. Demo runs are not tag runs; the published numbers come from `scripts/tag-runs.sh`. `demo.sh` uses the tag runs' images, server command, run flags, concurrency, CPU and memory sets, and device setup (`tests/test_tag_runs.py` checks that they match).
+
+**6. The tag runs.** The tag's rows were run as two invocations: rows 0–12, then row 13 after they had been read.
+
+```bash
+git checkout stage2-rc1            # the script refuses a dirty checkout or any other commit
+scripts/tag-runs.sh --dry-run all  # prints every command of rows 0-13; runs nothing, reads no Elephants Dream or Sintel file
+HELDOUT_DIR=/path/to/films scripts/tag-runs.sh rows 0 1 2 3 4 5 6 7 8 9 10 11 12
+HELDOUT_DIR=/path/to/films scripts/tag-runs.sh rows 13       # the 24-hour run
+```
+
+- **What it records.** Each attempt's command line, environment and start time go into `attempts.tsv` before the attempt starts, and its exit when it ends. It samples both cards' memory and power every second (`xpu-smi`) and the CPU packages every 2 s (RAPL). It reads the model servers' prefix-cache counters before and after every run and makes the device checks of protocol section 3.6. `scripts/energy.py` runs at the end.
+- **What it needs.** The images `gapcaster-app:2` (ID `sha256:d2c39752…`) and `vllm/vllm-openai-xpu:v0.33.0` (ID `sha256:be3a9aea…`). The checkpoint `RedHatAI/Qwen3.8-27B-INT4` at revision `e45c27e8f463817db788d141a73a3c235a0a7c0c` and OpenVINO Whisper in `MODELS_DIR`. *Tears of Steel*, `TOS-en.srt` and *Spring* in `MEDIA_DIR`. The *Elephants Dream* and *Sintel* files listed in [`heldout/MANIFEST.json`](heldout/MANIFEST.json) in `HELDOUT_DIR` (the script's name for that folder; only *Elephants Dream* is the held-out film, and *Sintel* is a second film not used in development). The header of the script lists every setting.
+- **Other hosts.** On the tag, the script refuses any other image. The app image is not in this repository, so another host can run the script only as a labelled rehearsal: `REHEARSAL=1` accepts another commit and, with `EXPECT_APP_IMAGE_ID` and `EXPECT_VLLM_IMAGE_ID`, other images, and it refuses rows 5 and 6 (*Elephants Dream* and *Sintel*).
+- **One card, device nodes only ([Amendment 4](docs/eval-protocol.md#amendment-4-the-tag-and-the-single-card-evidence-the-tag-runs-use)).** Card 0's model server and every Station container (each Station job, the device check, and row 12's server and job) get only card 0's two device nodes, without `--privileged`. On the contest host these are `/dev/dri/card1` and `/dev/dri/renderD128` (PCI 0000:17:00.0, NUMA node 0). Each Station job container also gets `--cap-add SYS_NICE`: without `--privileged`, Docker's default seccomp profile refuses the memory-policy calls of `numactl --membind` unless that capability is added. The containers that use both cards (card 1's server, the TP=2 server, and the job containers of Rush, TP=2 and the queues) keep `--privileged` with all of `/dev/dri`. `/sys` still lists both cards, so this evidence concerns device nodes, not sysfs.
+- **Disk space for row 13 ([Amendment 5](docs/eval-protocol.md#amendment-5-disk-space-for-the-24-hour-run-row-13)).** [`scripts/row13-disk-guard.sh`](scripts/row13-disk-guard.sh) ran beside row 13, outside the tag's checkout. It deleted each ended queue's media files (`*.mp4`, `*.wav`) and kept every record. It is not part of the tag.
+
+The records of the video's takes are in [results/stage2-rc1/recorded-2026-12-01/](results/stage2-rc1/recorded-2026-12-01/), and the 0–82 s sample's own numbers in [samples/tears-of-steel-0-82/README.md](samples/tears-of-steel-0-82/README.md). The commands of the development rounds, by hand without the scripts, are in [By hand](#by-hand-the-commands-of-the-development-rounds), after the Mac quick start.
+
 ## Quick start
 
 Requirements: an Apple Silicon Mac with at least 48 GB of unified memory (64 GB recommended; peak use is about 34 GB), about 35 GB of free disk (the first run downloads about 31 GB of models), Python 3.11–3.13, [uv](https://docs.astral.sh/uv/) and `ffmpeg` on PATH. To see real output without any models, open the [English demo page](https://tedinroc.github.io/gapcaster-trial/demo/), or open `samples/tears-of-steel-0-82/review.html` from a clone of this repository in a browser.
 
 ```bash
-git clone https://github.com/tedinroc/gapcaster.git
+git clone -b stage2 https://github.com/tedinroc/gapcaster.git
 cd gapcaster
 uv venv --python 3.11 && source .venv/bin/activate
 uv pip install -e ".[mac]"
@@ -207,43 +304,9 @@ uv pip install -e ".[mac,intel]"                         # Apple Silicon, both r
 python eval/parity.py runs/demo                          # MLX vs OpenVINO/PyTorch speech path
 ```
 
-## Reproduce on a B70
+## By hand: the commands of the development rounds
 
-Every B70 number in [For judges](#for-judges) was made by [`scripts/tag-runs.sh`](scripts/tag-runs.sh) from a clean checkout of the tag `stage2-rc1`. The video's B70 takes and the 0–82 s sample were made by [`scripts/demo.sh`](scripts/demo.sh) on the same tag ([records of the takes](results/stage2-rc1/recorded-2026-12-01/)). The commands of the development rounds are [below](#by-hand-the-commands-of-the-development-rounds).
-
-**The tag runs.** The tag's rows were run as two invocations: rows 0–12, then row 13 after they had been read.
-
-```bash
-git clone https://github.com/tedinroc/gapcaster.git && cd gapcaster
-git checkout stage2-rc1            # the script refuses a dirty checkout or any other commit
-scripts/tag-runs.sh --dry-run all  # prints every command of rows 0-13; runs nothing, reads no Elephants Dream or Sintel file
-HELDOUT_DIR=/path/to/films scripts/tag-runs.sh rows 0 1 2 3 4 5 6 7 8 9 10 11 12
-HELDOUT_DIR=/path/to/films scripts/tag-runs.sh rows 13       # the 24-hour run
-```
-
-- **What it records.** Each attempt's command line, environment and start time go into `attempts.tsv` before the attempt starts, and its exit when it ends. It samples both cards' memory and power every second (`xpu-smi`) and the CPU packages every 2 s (RAPL). It reads the model servers' prefix-cache counters before and after every run and makes the device checks of protocol section 3.6. `scripts/energy.py` runs at the end.
-- **What it needs.** The images `gapcaster-app:2` (ID `sha256:d2c39752…`) and `vllm/vllm-openai-xpu:v0.33.0` (ID `sha256:be3a9aea…`). The checkpoint `RedHatAI/Qwen3.8-27B-INT4` at revision `e45c27e8f463817db788d141a73a3c235a0a7c0c` and OpenVINO Whisper (from `gapcaster prepare`) in `MODELS_DIR`. *Tears of Steel*, `TOS-en.srt` and *Spring* in `MEDIA_DIR`. The *Elephants Dream* and *Sintel* files listed in [`heldout/MANIFEST.json`](heldout/MANIFEST.json) in `HELDOUT_DIR` (the script's name for that folder; only *Elephants Dream* is the held-out film, and *Sintel* is a second film not used in development). The header of the script lists every setting.
-- **Other hosts.** On the tag, the script refuses any other image. The app image is not in this repository, so another host can run the script only as a labelled rehearsal: `REHEARSAL=1` accepts another commit and, with `EXPECT_APP_IMAGE_ID` and `EXPECT_VLLM_IMAGE_ID`, other images, and it refuses rows 5 and 6 (*Elephants Dream* and *Sintel*).
-- **One card, device nodes only ([Amendment 4](docs/eval-protocol.md#amendment-4-the-tag-and-the-single-card-evidence-the-tag-runs-use)).** Card 0's model server and every Station container (each Station job, the device check, and row 12's server and job) get only card 0's two device nodes, without `--privileged`. On the contest host these are `/dev/dri/card1` and `/dev/dri/renderD128` (PCI 0000:17:00.0, NUMA node 0). Each Station job container also gets `--cap-add SYS_NICE`: without `--privileged`, Docker's default seccomp profile refuses the memory-policy calls of `numactl --membind` unless that capability is added. The containers that use both cards (card 1's server, the TP=2 server, and the job containers of Rush, TP=2 and the queues) keep `--privileged` with all of `/dev/dri`. `/sys` still lists both cards, so this evidence concerns device nodes, not sysfs.
-- **Disk space for row 13 ([Amendment 5](docs/eval-protocol.md#amendment-5-disk-space-for-the-24-hour-run-row-13)).** [`scripts/row13-disk-guard.sh`](scripts/row13-disk-guard.sh) ran beside row 13, outside the tag's checkout. It deleted each ended queue's media files (`*.mp4`, `*.wav`) and kept every record. It is not part of the tag.
-
-**The demo.** `scripts/demo.sh` uses the tag runs' images, server command, run flags, concurrency, CPU and memory sets, and device setup (`tests/test_tag_runs.py` checks that they match). It warns, but runs, if the app image differs from the tag's.
-
-The video's two takes ran exactly these commands:
-
-```bash
-scripts/demo.sh station tears_of_steel_720p.mov --start 0 --end 82.08
-#   the Station take: one Station, card 0 and its CPU socket (the 0-82 s sample)
-scripts/demo.sh studio --offline-at 60 spring_commons.webm spring_commons.webm
-#   the Studio take: two Stations, one Spring film each; card 1's model server is stopped 60 s in
-scripts/demo.sh stop    # stop the demo's servers before tag runs
-```
-
-Each demo writes its output, its console log, both cards' memory and power, and `demo.json` (commit, tag, image) to `RUNS_DIR/demo/<UTC time>-<mode>/`. Demo runs are not tag runs; the published numbers come from `scripts/tag-runs.sh`. The records of the video's takes are in [results/stage2-rc1/recorded-2026-12-01/](results/stage2-rc1/recorded-2026-12-01/), and the 0–82 s sample's own numbers in [samples/tears-of-steel-0-82/README.md](samples/tears-of-steel-0-82/README.md).
-
-### By hand: the commands of the development rounds
-
-These are the commands behind the development rounds of the [B70 results](docs/RESULTS-B70.md) (Smoke, X0, X2, Full-1, Soak 1–2 and R3–R17; R18–R20 rehearsed `scripts/tag-runs.sh` instead), with local paths left out, written for the current code. The host: Ubuntu 26.04 with Docker and two Arc Pro B70 on two sockets of 86-core Xeon 6787P with SMT. Socket 0 is CPUs 0–85 and 172–257 (NUMA nodes 0–1, card 0); socket 1 is CPUs 86–171 and 258–343 (NUMA nodes 2–3, card 1). Each model server gets 16 cores of its card's socket; each GapCaster job gets the rest of that socket except those cores' SMT siblings. Take your own lists from `lscpu` and `numactl -H`. Fetch the film and its subtitles as in Quick start.
+These are the commands behind the development rounds of the [B70 results](docs/RESULTS-B70.md) (Smoke, X0, X2, Full-1, Soak 1–2 and R3–R17; R18–R20 rehearsed `scripts/tag-runs.sh` instead), run by hand on the B70 without the scripts of [Reproduce on a B70](#reproduce-on-a-b70), with local paths left out, written for the current code. The host: Ubuntu 26.04 with Docker and two Arc Pro B70 on two sockets of 86-core Xeon 6787P with SMT. Socket 0 is CPUs 0–85 and 172–257 (NUMA nodes 0–1, card 0); socket 1 is CPUs 86–171 and 258–343 (NUMA nodes 2–3, card 1). Each model server gets 16 cores of its card's socket; each GapCaster job gets the rest of that socket except those cores' SMT siblings. Take your own lists from `lscpu` and `numactl -H`. Fetch the film and its subtitles as in Quick start.
 
 **1. GapCaster and the models, once (online).** In the development rounds we ran GapCaster in a container with ffmpeg, espeak-ng and Intel's oneAPI runtime, started with `--net=host --privileged --device=/dev/dri -v /dev/dri/by-path:/dev/dri/by-path`. Without `--privileged`, `numactl --membind` in step 4 also needs `--cap-add SYS_NICE`, because Docker's default seccomp profile refuses it. It must be on the host network, because the model servers below listen on `localhost` only. The tag runs give a Station's containers only card 0's device nodes instead (above).
 
@@ -359,7 +422,7 @@ Every run folder holds `script.json` (all metrics; stage timings under `metrics.
 - **Subtitle overlap changes from run to run,** because writing is sampled. On one card, the Station row stayed within the promise in 5 of 5 runs (1.62–2.89 s on *Tears of Steel*, where the promise is 3.06 s). On two cards, 7 of 169 *Tears of Steel* jobs in the 24-hour run were over it, by up to 0.35 s. On *Sintel* the overlap was 1.379 s per content minute (row 6). Exploratory, after the run, not the pre-registered result: 15 of the 26 official cues could be matched by text to speech that Whisper found, and they start a median 1.25 s after it. With the cues shifted by that median, the overlap would be 0.615 s per content minute, still over 0.25 s, so the offset explains about half; the rest is narration that starts right after speech while a cue is still on screen ([offset check](results/stage2-rc1/exploratory/sintel-offset-check.txt)).
 - **The dialogue map depends on how the audio is encoded.** When a development build copied the film's MP3 audio instead of re-encoding it to AAC, it heard about 10 s less speech, and the narration over the official subtitles rose above the promise (R9). GapCaster now always re-encodes the audio to AAC. *Elephants Dream* (AC-3 audio) has no official subtitles, so its timing could be checked only against the dialogue map itself.
 - **Films without dialogue.** On *Spring*, a film with no dialogue, the dialogue map found 35.1 s of "speech" (sounds taken for speech) and left 20 silences (R15). Clip B of the trial (*Spring* 189.17–272.29 s) contains 5.5 s of this misdetected "speech" in R15's whole-film map; processed alone (the trial draft, R16), the map finds 7.3 s, all from speech recognition.
-- **Traditional Chinese** narration (`--lang zh-TW`, Kokoro-82M-v1.1-zh, voice `zf_001`) ran on the B70 in the Bilingual jobs (row 9 on the tag) and in the trial drafts (R16). The trial's results are not in this README yet. The injected-error test is English only.
+- **Traditional Chinese** narration (`--lang zh-TW`, Kokoro-82M-v1.1-zh, voice `zf_001`) ran on the B70 in the Bilingual jobs (row 9 on the tag) and in the trial drafts (R16). The trial's results will be added with the actual n when complete ([Trials](#trials)). The injected-error test is English only.
 - **The verifier** is tested with planted errors that are easier to catch than real perception errors: the substitutes never appear in the shot facts. Its catch rates do not show how often it catches real errors; that is the describers' job in the trial.
 - **Text gate and credits.** The text gate forces one rewrite; a later shortening for time can still drop the text (two cases in the Stage I full film). End-credit rolls slipped through the credits pattern in the Stage I full-film run; the pattern has since been extended.
 - **Number of runs.** Rows 0, 4, 6 and 12 and row 5's baseline are single runs, labelled exploratory. The 24-hour run is one run, reported with its n (676 film jobs).
@@ -477,7 +540,7 @@ Measured on an Apple M5 Max laptop for the Stage I submission. Demo content: *Te
 | Peak model memory | 33 GB | 34 GB |
 
 ¹ The film's official subtitles are an independent reference. Cues are rounded to whole or half seconds and stay on screen after a line ends, so part of the overlap sits at cue tails; in the full film about 1.4 s falls in cues where neither detector heard speech (short shouts under loud music), and one shout of about 0.8 s was only partly detected.
-² Each excerpt line was compared with the frame at its midpoint by the AI assistant, one frame per line: `eval/spotcheck_tears_of_steel_0-140.csv`. On another build, the tag's frame check of the same kind did not pass (see [For judges](#for-judges)); the two are not like for like. Human describer review was the Stage II trial ([Trials](#trials)).
+² Each excerpt line was compared with the frame at its midpoint by the AI assistant during development, one frame per line, not under a prompt written in advance: [`eval/spotcheck_tears_of_steel_0-140.csv`](eval/spotcheck_tears_of_steel_0-140.csv). The tag's AI frame check used a prompt written in advance that judges each line against that one frame only, one independent call per line, on the B70 build, and did not pass (7 accurate, 5 minor, 4 wrong on this excerpt's 16 lines, row 2); the two are not like for like ([why they differ](#for-judges), under "Gates not passed"). Human describer review was the Stage II trial ([Trials](#trials)).
 ³ Obvious: an absurd detail appended to a finished line, or a character swapped. In-film: a noun, verb or character borrowed from another shot of the same film, or the line written for a neighbouring silence. The substitutes never appear in the shot facts, so these are still easier than real perception errors. The verifier checks each line against the facts of the shots on screen while it plays; perception errors already in those facts are left to the cast sheet and the human reviewer. The full-film rows cover the first 40 placed lines.
 ⁴ Every spoken line fits its silence. The one unplaced line in the full film read an on-screen quote containing "we", and the first-person rule wrongly held it back (a false positive since fixed: on-screen text read verbatim is now exempt).
 ⁵ The verifier's own flags on lines nobody corrupted. They are not all false alarms: the excerpt's single flag (AD015) is a real minor error in the frame check.

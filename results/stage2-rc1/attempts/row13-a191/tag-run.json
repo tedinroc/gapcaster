@@ -1,0 +1,37 @@
+{
+ "attempt": "191",
+ "row": "row13",
+ "slot": "159",
+ "class": "counted",
+ "reason": "exit 0",
+ "exit": "0",
+ "start_epoch": "1795667963.487",
+ "end_epoch": "1795668478.163",
+ "argv": "sudo -n docker run --rm --name gc-queue-row13-a191 --net=host --ipc=host --privileged --device=/dev/dri -v /dev/dri/by-path:/dev/dri/by-path -v ~/media:/media:ro -v ~/models:/models -v ~/runs/stage2-rc1:/round -v <checkout>:/app:ro -v ~/runs/gpu-compiler-cache:/root/.cache/neo_compiler_cache -v ~/heldout.noindex:/heldout:ro -e ZE_ENABLE_PCI_ID_DEVICE_ORDER=1 -e HF_HOME=/models/.hf -e GAPCASTER_OV_WHISPER=/models/whisper-large-v3-turbo-int8-ov -e GAPCASTER_COMMIT=32c5e5e47f4291a59aac31be0d79dc576dcfe611 -e GAPCASTER_IMAGE=gapcaster-app:2\\ sha256:d2c39752fe72a0cb5c55b060af7657d566f3d93a153078e8e92a68833b0e7ff4 -e GAPCASTER_CHECKPOINT=RedHatAI/Qwen3.8-27B-INT4@e45c27e8f463817db788d141a73a3c235a0a7c0c -e HF_ENDPOINT=http://127.0.0.1:9 --entrypoint bash gapcaster-app:2 -c source\\ /opt/intel/oneapi/setvars.sh\\ --force\\ \\>/dev/null\\ 2\\>\\&1\\;\\ cd\\ /app\\;\\ python3\\ -m\\ gapcaster.cli\\ enqueue\\ /round/runs/row13-a191/q\\ /media/tears_of_steel_720p.mov\\ --out\\ /round/runs/row13-a191/films/tos\\ --\\ --cast\\ /app/configs/cast_tears_of_steel.yaml\\ --ref-srt\\ /media/TOS-en.srt\\ \\>/dev/null\\ \\&\\&\\ python3\\ -m\\ gapcaster.cli\\ enqueue\\ /round/runs/row13-a191/q\\ /media/spring_commons.webm\\ --out\\ /round/runs/row13-a191/films/spring\\ \\ \\>/dev/null\\ \\&\\&\\ python3\\ -m\\ gapcaster.cli\\ enqueue\\ /round/runs/row13-a191/q\\ /heldout/ED/ED_1024.avi\\ --out\\ /round/runs/row13-a191/films/ed\\ \\ \\>/dev/null\\ \\&\\&\\ python3\\ -m\\ gapcaster.cli\\ enqueue\\ /round/runs/row13-a191/q\\ /heldout/Sintel-demo/Sintel.2010.1080p.mkv\\ --out\\ /round/runs/row13-a191/films/sintel\\ \\ \\>/dev/null\\ \\&\\&\\ \\ true\\ \\|\\|\\ \\{\\ echo\\ enqueue\\ failed\\ \\>\\ /round/runs/row13-a191/gapcaster.log\\;\\ echo\\ 3\\ \\>\\ /round/runs/row13-a191/tag-exit\\;\\ exit\\ 3\\;\\ \\}\\;\\ date\\ +%s.%N\\ \\>\\ /round/runs/row13-a191/tag-process-start\\;\\ python3\\ -m\\ gapcaster.cli\\ queue\\ /round/runs/row13-a191/q\\ --station\\ \\'0\\|http://127.0.0.1:8000/v1\\|16-85\\,188-257\\|0\\,1\\'\\ --station\\ \\'1\\|http://127.0.0.1:8001/v1\\|102-171\\,274-343\\|2\\,3\\'\\ --concurrency\\ 16\\ --heartbeat\\ 30\\ --\\ --model\\ qwen\\ --asr\\ openvino\\ --asr-device\\ GPU\\ --tts\\ kokoro\\ --tts-device\\ cpu\\ --tts-workers\\ 4\\ --tts-threads\\ 8\\ --write-workers\\ 16\\ --llm-recover-timeout\\ 900\\ \\>\\ /round/runs/row13-a191/gapcaster.log\\ 2\\>\\&1\\;\\ ec=\\$\\?\\;\\ date\\ +%s.%N\\ \\>\\ /round/runs/row13-a191/tag-process-end\\;\\ echo\\ \\$ec\\ \\>\\ /round/runs/row13-a191/tag-exit\\;\\ exit\\ \\$ec",
+ "commit": "32c5e5e47f4291a59aac31be0d79dc576dcfe611",
+ "tag": "stage2-rc1",
+ "app_image_id": "sha256:d2c39752fe72a0cb5c55b060af7657d566f3d93a153078e8e92a68833b0e7ff4",
+ "vllm_image_id": "sha256:be3a9aea234be64ffc2816ac561c597e0f0b1f44a61a7f4912780e4d77450086",
+ "checkpoint": "RedHatAI/Qwen3.8-27B-INT4@e45c27e8f463817db788d141a73a3c235a0a7c0c",
+ "keep_gpu_cache": "1",
+ "process_start": 1795667964.7880228,
+ "process_end": 1795668477.6230857,
+ "device_check": null,
+ "memory": {
+  "card0": {
+   "peak_mib": 25804.9,
+   "min_mib": 24565.5,
+   "samples": 515
+  },
+  "card1": {
+   "peak_mib": 25755.5,
+   "min_mib": 24565.3,
+   "samples": 514
+  },
+  "window": {
+   "start_epoch": 1795667963.487,
+   "end_epoch": 1795668478.163,
+   "seconds": 514.7
+  }
+ }
+}

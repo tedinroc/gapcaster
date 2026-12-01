@@ -1,0 +1,49 @@
+{
+ "film": {
+  "file": "tears_of_steel_720p.mov",
+  "from_s": 0.0,
+  "to_s": 734.166667,
+  "content_seconds": 734.2
+ },
+ "draft": {
+  "lines": 67,
+  "placed": 67,
+  "placed_and_fitting": 67,
+  "left_to_the_describer": 0,
+  "flagged": 4,
+  "flagged_unsupported_by_the_verifier": 2,
+  "skipped_repeats": 2,
+  "fit_mode": "on"
+ },
+ "timing": {
+  "overlap_with_detected_dialogue_s": 0.0,
+  "overlap_with_reference_subtitles_s": 2.32,
+  "seconds_per_content_minute": 17.6,
+  "processing_seconds": 215.6
+ },
+ "verifier_on_planted_errors": "not run",
+ "model_server": {
+  "replies_rejected_by_the_canary": 0,
+  "server_recoveries": 0,
+  "servers": 2
+ },
+ "configuration": {
+  "narration": "en",
+  "dialogue_language": "en",
+  "model": "qwen",
+  "backend": "openai",
+  "concurrency": 16,
+  "write_mode": "parallel chains",
+  "speech_recognition": "openvino",
+  "voice": {
+   "runtime": "kokoro",
+   "calls": 87,
+   "audio_seconds": 261.9,
+   "device": "cpu",
+   "workers": 4
+  },
+  "checkpoint": "RedHatAI/Qwen3.8-27B-INT4@e45c27e8f463817db788d141a73a3c235a0a7c0c",
+  "image": "gapcaster-app:2 sha256:d2c39752fe72a0cb5c55b060af7657d566f3d93a153078e8e92a68833b0e7ff4",
+  "code": "32c5e5e47f4291a59aac31be0d79dc576dcfe611"
+ }
+}

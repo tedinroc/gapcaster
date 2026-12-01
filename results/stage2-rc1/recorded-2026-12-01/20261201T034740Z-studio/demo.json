@@ -1,0 +1,11 @@
+{
+ "mode": "studio",
+ "commit": "32c5e5e47f4291a59aac31be0d79dc576dcfe611",
+ "tag": "stage2-rc1",
+ "app_image": "gapcaster-app:2 sha256:d2c39752fe72a0cb5c55b060af7657d566f3d93a153078e8e92a68833b0e7ff4",
+ "start_utc": "2026-12-01T03:47:40Z",
+ "end_utc": "2026-12-01T03:51:25Z",
+ "exit": "0",
+ "station_devices": "--device=/dev/dri/card1 --device=/dev/dri/renderD128",
+ "films": "spring_commons.webm spring_commons.webm"
+}

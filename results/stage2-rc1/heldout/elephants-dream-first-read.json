@@ -1,0 +1,29 @@
+{
+ "film": "elephants-dream",
+ "file": "ED/ED_1024.avi",
+ "container": "avi",
+ "duration_s": 653.790621,
+ "start_time_s": 0.0,
+ "video": [
+  {
+   "codec": "mpeg4",
+   "width": 1024,
+   "height": 576,
+   "avg_frame_rate": "5000000/208333"
+  }
+ ],
+ "audio": [
+  {
+   "codec": "ac3",
+   "channels": 6,
+   "sample_rate": "48000"
+  }
+ ],
+ "expected": {
+  "source": "archive.org metadata ('files' field) of ed_1024.avi on the official US mirror, which has the same size in bytes; not measured here",
+  "video": "DivX, 1024 x 576",
+  "duration_s": 653.79,
+  "audio": "not stated by any official source; recorded with ffprobe at the first read on the tag"
+ },
+ "differences": []
+}

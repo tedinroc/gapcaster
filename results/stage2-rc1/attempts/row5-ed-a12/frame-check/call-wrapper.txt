@@ -1,0 +1,3 @@
+Open the image file <frame> with the Read tool. It is the only file you may open: do not list folders, open other files, or use any other tool. Then answer the request below. Your final message is your answer and nothing else.
+
+<prompt>

@@ -1,0 +1,74 @@
+{
+ "film": {
+  "file": "ED_1024.avi",
+  "from_s": 0.0,
+  "to_s": 653.791667,
+  "content_seconds": 653.8
+ },
+ "draft": {
+  "lines": 59,
+  "placed": 59,
+  "placed_and_fitting": 54,
+  "left_to_the_describer": 0,
+  "flagged": 59,
+  "flagged_unsupported_by_the_verifier": 4,
+  "skipped_repeats": 0,
+  "fit_mode": "off (model-only baseline)"
+ },
+ "timing": {
+  "overlap_with_detected_dialogue_s": 0.0,
+  "overlap_with_reference_subtitles_s": null,
+  "seconds_per_content_minute": 23.7,
+  "processing_seconds": 258.8
+ },
+ "verifier_on_planted_errors": {
+  "easy": {
+   "caught": 40,
+   "planted": 40
+  },
+  "hard": {
+   "caught": 31,
+   "planted": 40,
+   "by_kind": {
+    "noun": "7/10",
+    "verb": "4/8",
+    "character": "0/0",
+    "neighbour": "20/22"
+   }
+  },
+  "attribute": {
+   "caught": 17,
+   "planted": 17,
+   "by_kind": {
+    "colour": "11/11",
+    "count": "3/3",
+    "side": "0/0",
+    "posture": "3/3"
+   }
+  }
+ },
+ "model_server": {
+  "replies_rejected_by_the_canary": 0,
+  "server_recoveries": 0,
+  "servers": 1
+ },
+ "configuration": {
+  "narration": "en",
+  "dialogue_language": "en",
+  "model": "qwen",
+  "backend": "openai",
+  "concurrency": 32,
+  "write_mode": "serial",
+  "speech_recognition": "openvino",
+  "voice": {
+   "runtime": "kokoro",
+   "calls": 60,
+   "audio_seconds": 186.0,
+   "device": "cpu",
+   "workers": 1
+  },
+  "checkpoint": "RedHatAI/Qwen3.8-27B-INT4@e45c27e8f463817db788d141a73a3c235a0a7c0c",
+  "image": "gapcaster-app:2 sha256:d2c39752fe72a0cb5c55b060af7657d566f3d93a153078e8e92a68833b0e7ff4",
+  "code": "32c5e5e47f4291a59aac31be0d79dc576dcfe611"
+ }
+}

@@ -1,0 +1,20 @@
+Published on 1 December 2026, as written on 25 November 2026 after the tag run. One change: the copy path of the
+subtitle file in the last line is given relative to the held-out folder. The subtitle file itself is not published.
+
+EXPLORATORY, after the tag run; not the pre-registered result (which is 20.41 s, 1.379 s per content minute).
+AD lines placed and fitting: 100; ad.srt cues: 100
+overlap recomputed here, AD (script.json lines) x sintel_en.srt as published: 20.41 s  (harness: 20.41 s)
+cues matched to a Whisper span by text (ratio >= 0.9, within 5 s): 15 of 26
+cue start minus speech start: median +1.25 s, range +0.31 to +2.52; cue end minus speech end: median +1.36 s, range +0.75 to +3.00
+if the cues were shifted by +0.00 s: AD overlap 20.41 s (1.379 s per content minute)
+if the cues were shifted by -0.50 s: AD overlap 16.06 s (1.085 s per content minute)
+if the cues were shifted by -1.00 s: AD overlap 11.25 s (0.760 s per content minute)
+if the cues were shifted by -1.25 s: AD overlap 9.10 s (0.615 s per content minute)
+
+Reading (exploratory): the official sintel_en.srt runs behind this encode's speech (15 cues matched by text: cue starts a
+median 1.25 s after the speech Whisper found, ends a median 1.36 s after it). Shifting the cues by that median roughly
+halves the overlap (20.41 s -> 9.10 s), but 9.10 s is still 0.615 s per content minute, above the 0.25 s promise. So the
+offset explains about half; the rest is AD that starts right after speech ends while a cue is still on screen (subtitle
+cues stay up for reading time, the detected-dialogue overlap is 0.0 s). The pre-registered result stays 20.41 s
+(1.379 s per content minute), promise not met; heldout-protocol 6 assumed the alignment and did not check it.
+sintel_en.srt copied from the B70 (held-out folder, Sintel/sintel_en.srt) on 2026-11-25 after the tag run; sha256 prefix 4ed7e1f1bc5ff69f.

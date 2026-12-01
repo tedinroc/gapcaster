@@ -1,0 +1,10 @@
+{
+ "video": "/media/tears_of_steel_720p.mov",
+ "out": "/round/runs/row13-a140/films/tos",
+ "args": [
+  "--cast",
+  "/app/configs/cast_tears_of_steel.yaml",
+  "--ref-srt",
+  "/media/TOS-en.srt"
+ ]
+}

@@ -1,0 +1,50 @@
+[
+ {
+  "file": "tag-bridge.pcap",
+  "packets": 4412,
+  "ip_packets": 4402,
+  "packets_to_non_local_destinations": 0,
+  "non_local_examples": {},
+  "dns_queries": {},
+  "dns_packets_unparsed": 0,
+  "by_kind": {
+   "non-IP (ARP etc.)": 10,
+   "IPv6 proto 0": 2,
+   "IPv4 proto 6": 4400
+  }
+ },
+ {
+  "file": "tag-ns-vllm.pcap",
+  "packets": 4495,
+  "ip_packets": 4486,
+  "packets_to_non_local_destinations": 0,
+  "non_local_examples": {},
+  "dns_queries": {},
+  "dns_packets_unparsed": 0,
+  "by_kind": {
+   "IPv6 proto 0": 4,
+   "IPv6 proto 58": 8,
+   "non-IP (ARP etc.)": 9,
+   "IPv4 proto 6": 4474
+  }
+ },
+ {
+  "file": "tag-ns-job.pcap",
+  "packets": 5540,
+  "ip_packets": 5534,
+  "packets_to_non_local_destinations": 0,
+  "non_local_examples": {},
+  "dns_queries": {
+   "gc-vllm-off (type 1)": 281,
+   "gc-vllm-off (type 28)": 281
+  },
+  "dns_packets_unparsed": 0,
+  "by_kind": {
+   "IPv6 proto 0": 3,
+   "non-IP (ARP etc.)": 6,
+   "IPv6 proto 58": 7,
+   "IPv4 proto 17": 1124,
+   "IPv4 proto 6": 4400
+  }
+ }
+]

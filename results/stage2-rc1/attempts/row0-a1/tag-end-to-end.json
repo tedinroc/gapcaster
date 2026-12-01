@@ -1,0 +1,7 @@
+{
+ "server_start_epoch": "1795568880.098",
+ "job_exit_epoch": "1795569181.860844928",
+ "end_to_end_seconds": "301.8",
+ "gpu_cache_size_before": "4.7M",
+ "includes": "the server's start, its health check, one /metrics read before the job, and the job from start to exit"
+}

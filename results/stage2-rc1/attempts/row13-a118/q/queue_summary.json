@@ -1,0 +1,50 @@
+{
+ "stations": 2,
+ "films_done": 4,
+ "films_failed": 0,
+ "wall_seconds": 517.2,
+ "content_seconds": 2740.1,
+ "content_minutes_per_wall_minute": 5.3,
+ "films": [
+  {
+   "job": "ed",
+   "card": 0,
+   "mode": "station",
+   "start": 1795630516.5530076,
+   "end": 1795630752.6767137,
+   "seconds": 236.1,
+   "exit": 0,
+   "clip_seconds": 653.8
+  },
+  {
+   "job": "sintel",
+   "card": 1,
+   "mode": "station",
+   "start": 1795630516.5539987,
+   "end": 1795630802.917424,
+   "seconds": 286.4,
+   "exit": 0,
+   "clip_seconds": 888.0
+  },
+  {
+   "job": "spring",
+   "card": 0,
+   "mode": "station",
+   "start": 1795630752.6825638,
+   "end": 1795630925.679956,
+   "seconds": 173.0,
+   "exit": 0,
+   "clip_seconds": 464.1
+  },
+  {
+   "job": "tos",
+   "card": 1,
+   "mode": "station",
+   "start": 1795630802.9248264,
+   "end": 1795631031.9764812,
+   "seconds": 229.1,
+   "exit": 0,
+   "clip_seconds": 734.2
+  }
+ ]
+}

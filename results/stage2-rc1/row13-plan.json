@@ -1,0 +1,9 @@
+{
+ "planned_start_epoch": "1795586836.999",
+ "planned_end_epoch": "1795673236.999",
+ "hours": "24",
+ "planned_start_utc": "2026-11-25T06:07:17Z",
+ "keep_gpu_cache": "1",
+ "gpu_cache_size_before": "4.7M",
+ "stop_rule": "an early stop only for an infrastructure or schedule reason: create ~/runs/stage2-rc1/row13-STOP with the reason"
+}

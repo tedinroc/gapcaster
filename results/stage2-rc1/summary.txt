@@ -1,0 +1,267 @@
+== tag runs, rows 0 1 2 3 4 5 6 7 8 9 10 11 12: commit 32c5e5e47f4291a59aac31be0d79dc576dcfe611, tag stage2-rc1, rehearsal 0, gapcaster-app:2 sha256:d2c39752fe72a0cb5c55b060af7657d566f3d93a153078e8e92a68833b0e7ff4, vllm/vllm-openai-xpu:v0.33.0 sha256:be3a9aea234be64ffc2816ac561c597e0f0b1f44a61a7f4912780e4d77450086, 2026-11-25T01:07:55Z
+== row 0: Station end to end
+gc-vllm-0 healthy after 72 s
+row0-a1 (row0 run 1): exit 0, counted (exit 0), wall 228.0 s
+row0: end to end 301.8 s, from the model server's start to the job's exit (GPU compiler cache before: 4.7M)
+row0: 1 of 1 counted runs, nothing to do
+== row 1: Station idle
+gc-vllm-0 healthy after 0 s
+row1-idle: 600 s idle with servers: station
+== row 2: the excerpt x3
+gc-vllm-0 healthy after 1 s
+row2-a2 (row2 run 1): exit 0, counted (exit 0), wall 83.2 s
+row2-a3 (row2 run 2): exit 0, counted (exit 0), wall 79.9 s
+row2-a4 (row2 run 3): exit 0, counted (exit 0), wall 80.2 s
+row2: 3 of 3 counted runs, nothing to do
+== row 3: the full film x5 (headline)
+gc-vllm-0 healthy after 0 s
+row3-a5 (row3 run 1): exit 0, counted (exit 0), wall 242.2 s
+row3-a6 (row3 run 2): exit 0, counted (exit 0), wall 262.7 s
+row3-a7 (row3 run 3): exit 0, counted (exit 0), wall 267.9 s
+row3-a8 (row3 run 4): exit 0, counted (exit 0), wall 266.6 s
+row3-a9 (row3 run 5): exit 0, counted (exit 0), wall 251.3 s
+row3: 5 of 5 counted runs, nothing to do
+== row 4: model-only baseline
+gc-vllm-0 healthy after 0 s
+row4-excerpt-a10 (row4-excerpt run 1): exit 0, counted (exit 0), wall 83.6 s
+row4-excerpt: 1 of 1 counted runs, nothing to do
+row4-full-a11 (row4-full run 1): exit 0, counted (exit 0), wall 291.2 s
+row4-full: 1 of 1 counted runs, nothing to do
+== row 5: Elephants Dream x3, then its baseline
+first read: {"film": "elephants-dream", "duration_s": 653.790621, "differences": []}
+gc-vllm-0 healthy after 0 s
+row5-ed-a12 (row5-ed run 1): exit 0, counted (exit 0), wall 258.3 s
+row5-ed-a13 (row5-ed run 2): exit 0, counted (exit 0), wall 261.6 s
+row5-ed-a14 (row5-ed run 3): exit 0, counted (exit 0), wall 258.7 s
+row5-ed: 3 of 3 counted runs, nothing to do
+row5-baseline-a15 (row5-baseline run 1): exit 0, counted (exit 0), wall 292.4 s
+row5-baseline: 1 of 1 counted runs, nothing to do
+== row 6: Sintel x1
+first read: {"film": "sintel", "duration_s": 888.032, "differences": [], "timing_mismatch": false}
+gc-vllm-0 healthy after 0 s
+row6-a16 (row6 run 1): exit 0, counted (exit 0), wall 312.3 s
+row6: 1 of 1 counted runs, nothing to do
+== row 7: both servers idle
+gc-vllm-0 healthy after 1 s
+gc-vllm-1 healthy after 73 s
+row7-idle: 600 s idle with servers: two
+== row 8: Rush
+gc-vllm-0 healthy after 0 s
+gc-vllm-1 healthy after 0 s
+row8-inject-a17 (row8-inject run 1): exit 0, counted (exit 0), wall 202.0 s
+row8-inject-a18 (row8-inject run 2): exit 0, counted (exit 0), wall 190.8 s
+row8-inject-a19 (row8-inject run 3): exit 0, counted (exit 0), wall 199.9 s
+row8-inject: 3 of 3 counted runs, nothing to do
+row8-noinject-a20 (row8-noinject run 1): exit 0, counted (exit 0), wall 171.0 s
+row8-noinject-a21 (row8-noinject run 2): exit 0, counted (exit 0), wall 174.8 s
+row8-noinject-a22 (row8-noinject run 3): exit 0, counted (exit 0), wall 167.2 s
+row8-noinject: 3 of 3 counted runs, nothing to do
+== row 9: Bilingual x3
+gc-vllm-0 healthy after 0 s
+gc-vllm-1 healthy after 0 s
+row9-a23 (row9 run 1): exit 0, counted (exit 0), wall 253.9 s
+row9-a24 (row9 run 2): exit 0, counted (exit 0), wall 249.4 s
+row9-a25 (row9 run 3): exit 0, counted (exit 0), wall 249.7 s
+row9: 3 of 3 counted runs, nothing to do
+== row 10: queue of 4 films x3
+gc-vllm-0 healthy after 0 s
+gc-vllm-1 healthy after 0 s
+row10-a26 (row10 run 1): exit 0, counted (exit 0), wall 458.0 s
+gc-vllm-0 healthy after 0 s
+gc-vllm-1 healthy after 0 s
+row10-a27 (row10 run 2): exit 0, counted (exit 0), wall 462.1 s
+gc-vllm-0 healthy after 0 s
+gc-vllm-1 healthy after 0 s
+row10-a28 (row10 run 3): exit 0, counted (exit 0), wall 500.9 s
+row10 queue 3: 2026-11-25T03:19:15Z docker stop gc-vllm-1; films done 4, failed 0, wall 499.0 s
+gc-vllm-0 healthy after 0 s
+gc-vllm-1 healthy after 0 s
+row10: 3 of 3 counted runs, nothing to do
+== row 11: TP=2 x3
+gc-vllm-tp2 healthy after 98 s
+row11-a29 (row11 run 1): exit 0, counted (exit 0), wall 224.0 s
+row11-a30 (row11 run 2): exit 0, counted (exit 0), wall 214.0 s
+row11-a31 (row11 run 3): exit 0, counted (exit 0), wall 210.7 s
+row11: 3 of 3 counted runs, nothing to do
+== row 12: offline check with packet capture
+offline: probe before the capture: blocked https://huggingface.co URLError;blocked https://pypi.org URLError;blocked http://1.1.1.1 URLError;
+gc-vllm-off healthy after 73 s
+row12-a32 (row12 run 1): exit 0, counted (exit 0), wall 221.6 s
+offline capture: exit 0 (non-zero means a capture could not be trusted); [ {  "file": "tag-bridge.pcap",  "packets": 4412,  "ip_packets": 4402,  "packets_to_non_local_destinations": 0,  "non_local_examples": {},  "dns_queries": {},  "dns_packets_unparsed": 0,  "by_kind": {   "non-IP (ARP etc.)": 10,   "IPv6 proto 0": 2,   "IPv4 proto 6": 4400  } }, {  "file": "tag-ns-vllm.pcap",  "packets": 4495,  "ip_packets": 4486,  "packets_to_non_local_destinations": 0,  "non_local_examples": {},  "dns_queries": {},  "dns_packets_unparsed": 0,  "by_kind": {   "IPv6 proto 0": 4,   "IPv6 proto 58": 8,   "non-IP (ARP etc.)": 9,   "IPv4 proto 6": 4474  } }, {  "file": "tag-ns-job.p
+energy: phase                 s  card0 W  card1 W   CPU W  DRAM W  Wh/cmin     net   card0|row0-a1           226.5    179.0     53.8   236.1    24.3    2.411   0.838    0.92|row1-idle         600.0     97.0     53.8   155.1    18.2                         |row2-a2            81.9    171.4     53.8   235.8    24.4    4.495   1.513   1.672|row2-a3            78.7    170.9     53.9   240.0    24.3    4.355   1.489   1.601|row2-a4            79.0    169.3     53.8   236.2    24.4    4.319   1.442   1.591|row3-a5           241.0    184.6     53.9   234.0    24.2    2.585   0.912    1.01|row3-a6           261.5    182.4     53.9   237.3    24.3    2.812   0.996   1.083|row3-a7           266.7    181.2     54.0   236.4    24.3    2.855   1.003   1.097|row3-a8           265.4    182.1     54.0   235.1    24.4    2.838   0.996   1.097|row3-a9           250.1    183.3     54.0   234.3    24.3    2.678   0.941   1.041|row4-excerpt-a10   82.3    172.8     54.0   237.9    24.4    4.555   1.558   1.694|row4-full-a11     290.0    182.4     54.0   235.5    24.2    3.107   1.093   1.201|row5-ed-a12       257.1    170.1     54.0   237.3    24.4    3.025    1.02   1.115|row5-ed-a13       260.4    170.2     54.0   239.4    24.4    3.077   1.047    1.13|row5-ed-a14       257.5    169.8     54.0   238.8    24.4    3.036   1.028   1.114|row5-baseline-a15  291.2    171.2     54.0   236.8    24.3    3.429   1.159   1.271|row6-a16          311.1    169.6     54.0   237.9    24.4    2.694   0.908    0.99|row7-idle         600.0     97.0     95.6   165.9    19.9                         |row8-inject-a17   200.7    165.2    151.9   240.5    24.5     2.54   0.906   0.752|row8-inject-a18   189.4    163.2    157.1   240.6    24.5    2.412   0.871   0.702|row8-inject-a19   198.6    159.4    155.2   241.4    24.5    2.507   0.891   0.719|row8-noinject-a20  169.5    163.4    154.9   242.4    24.5    2.157   0.778   0.628|row8-noinject-a21  173.3    163.0    153.0   242.3    24.5    2.197   0.787   0.642|row8-noinject-a22  165.7    161.7    156.1   242.6    24.5    2.108   0.759   0.608|row9-a23          252.3    175.6    129.7   242.9    24.6    3.139   1.086   1.006|row9-a24          247.7    175.2    128.8   243.5    24.5    3.078   1.063   0.985|row9-a25          248.1    174.4    128.6   241.9    24.5    3.069    1.05   0.982|row10-a26         455.9    183.8    184.4   247.4    24.7    1.593   0.665   0.476|row10-a27         460.3    183.6    183.2   246.6    24.7    1.602   0.666    0.48|row10-a28         499.1    188.4    163.6   246.2    24.7    1.694   0.679   0.534|row11-a29         222.6    154.5    152.3   245.3    24.5     2.79           0.781|row11-a30         212.7    158.6    156.9   245.3    24.5    2.708           0.766|row11-a31         209.5    159.0    157.3   246.0    24.5    2.675           0.756|row12-a32         215.0    172.5     94.4   235.7    24.3    2.453           0.842|
+== end 2026-11-25T03:43:27Z
+== tag runs, rows 13: commit 32c5e5e47f4291a59aac31be0d79dc576dcfe611, tag stage2-rc1, rehearsal 0, gapcaster-app:2 sha256:d2c39752fe72a0cb5c55b060af7657d566f3d93a153078e8e92a68833b0e7ff4, vllm/vllm-openai-xpu:v0.33.0 sha256:be3a9aea234be64ffc2816ac561c597e0f0b1f44a61a7f4912780e4d77450086, 2026-11-25T06:04:50Z
+== row 13: both Stations for 24 h
+gc-vllm-0 healthy after 72 s
+gc-vllm-1 healthy after 72 s
+row13-a33 (row13 run 1): exit 0, counted (exit 0), wall 518.0 s
+row13-a34 (row13 run 2): exit 0, counted (exit 0), wall 512.5 s
+row13-a35 (row13 run 3): exit 0, counted (exit 0), wall 523.1 s
+row13-a36 (row13 run 4): exit 0, counted (exit 0), wall 514.5 s
+row13-a37 (row13 run 5): exit 0, counted (exit 0), wall 514.4 s
+row13-a38 (row13 run 6): exit 0, counted (exit 0), wall 510.3 s
+row13-a39 (row13 run 7): exit 0, counted (exit 0), wall 523.1 s
+row13-a40 (row13 run 8): exit 0, counted (exit 0), wall 509.0 s
+row13-a41 (row13 run 9): exit 0, counted (exit 0), wall 518.3 s
+row13-a42 (row13 run 10): exit 0, counted (exit 0), wall 510.2 s
+row13-a43 (row13 run 11): exit 0, counted (exit 0), wall 516.3 s
+row13-a44 (row13 run 12): exit 0, counted (exit 0), wall 516.2 s
+row13-a45 (row13 run 13): exit 0, counted (exit 0), wall 511.1 s
+row13-a46 (row13 run 14): exit 0, counted (exit 0), wall 513.2 s
+row13-a47 (row13 run 15): exit 0, counted (exit 0), wall 516.5 s
+row13-a48 (row13 run 16): exit 0, counted (exit 0), wall 515.8 s
+row13-a49 (row13 run 17): exit 0, counted (exit 0), wall 514.5 s
+row13-a50 (row13 run 18): exit 0, counted (exit 0), wall 510.8 s
+row13-a51 (row13 run 19): exit 0, counted (exit 0), wall 505.2 s
+row13-a52 (row13 run 20): exit 0, counted (exit 0), wall 521.3 s
+row13-a53 (row13 run 21): exit 0, counted (exit 0), wall 503.0 s
+row13-a54 (row13 run 22): exit 0, counted (exit 0), wall 503.5 s
+row13-a55 (row13 run 23): exit 0, counted (exit 0), wall 513.6 s
+row13-a56 (row13 run 24): exit 0, counted (exit 0), wall 498.0 s
+row13-a57 (row13 run 25): exit 0, counted (exit 0), wall 510.6 s
+row13-a58 (row13 run 26): exit 0, counted (exit 0), wall 519.5 s
+row13-a59 (row13 run 27): exit 0, counted (exit 0), wall 512.7 s
+row13-a60 (row13 run 28): exit 0, counted (exit 0), wall 505.8 s
+row13-a61 (row13 run 29): exit 0, counted (exit 0), wall 521.1 s
+row13-a62 (row13 run 30): exit 0, counted (exit 0), wall 507.4 s
+row13-a63 (row13 run 31): exit 0, counted (exit 0), wall 534.1 s
+row13-a64 (row13 run 32): exit 0, counted (exit 0), wall 501.4 s
+row13-a65 (row13 run 33): exit 0, counted (exit 0), wall 518.0 s
+row13-a66 (row13 run 34): exit 0, counted (exit 0), wall 507.6 s
+row13-a67 (row13 run 35): exit 0, counted (exit 0), wall 501.7 s
+row13-a68 (row13 run 36): exit 0, counted (exit 0), wall 510.6 s
+row13-a69 (row13 run 37): exit 0, counted (exit 0), wall 506.9 s
+row13-a70 (row13 run 38): exit 0, counted (exit 0), wall 509.8 s
+row13-a71 (row13 run 39): exit 0, counted (exit 0), wall 510.6 s
+row13-a72 (row13 run 40): exit 0, counted (exit 0), wall 499.8 s
+row13-a73 (row13 run 41): exit 0, counted (exit 0), wall 508.4 s
+row13-a74 (row13 run 42): exit 0, counted (exit 0), wall 507.5 s
+row13-a75 (row13 run 43): exit 0, counted (exit 0), wall 522.8 s
+row13-a76 (row13 run 44): exit 0, counted (exit 0), wall 512.8 s
+row13-a77 (row13 run 45): exit 0, counted (exit 0), wall 503.9 s
+row13-a78 (row13 run 46): exit 0, counted (exit 0), wall 514.6 s
+row13-a79 (row13 run 47): exit 0, counted (exit 0), wall 514.0 s
+row13-a80 (row13 run 48): exit 0, counted (exit 0), wall 510.6 s
+row13-a81 (row13 run 49): exit 0, counted (exit 0), wall 505.6 s
+row13-a82 (row13 run 50): exit 0, counted (exit 0), wall 506.0 s
+row13-a83 (row13 run 51): exit 0, counted (exit 0), wall 508.3 s
+row13-a84 (row13 run 52): exit 0, counted (exit 0), wall 507.4 s
+row13-a85 (row13 run 53): exit 0, counted (exit 0), wall 509.2 s
+row13-a86 (row13 run 54): exit 0, counted (exit 0), wall 510.7 s
+row13-a87 (row13 run 55): exit 0, counted (exit 0), wall 510.6 s
+row13-a88 (row13 run 56): exit 0, counted (exit 0), wall 501.6 s
+row13-a89 (row13 run 57): exit 0, counted (exit 0), wall 512.7 s
+row13-a90 (row13 run 58): exit 0, counted (exit 0), wall 521.6 s
+row13-a91 (row13 run 59): exit 0, counted (exit 0), wall 508.5 s
+row13-a92 (row13 run 60): exit 0, counted (exit 0), wall 512.8 s
+row13-a93 (row13 run 61): exit 0, counted (exit 0), wall 508.5 s
+row13-a94 (row13 run 62): exit 0, counted (exit 0), wall 509.0 s
+row13-a95 (row13 run 63): exit 0, counted (exit 0), wall 506.9 s
+row13-a96 (row13 run 64): exit 0, counted (exit 0), wall 510.0 s
+row13-a97 (row13 run 65): exit 0, counted (exit 0), wall 510.4 s
+row13-a98 (row13 run 66): exit 0, counted (exit 0), wall 511.9 s
+row13-a99 (row13 run 67): exit 0, counted (exit 0), wall 507.3 s
+row13-a100 (row13 run 68): exit 0, counted (exit 0), wall 507.6 s
+row13-a101 (row13 run 69): exit 0, counted (exit 0), wall 501.9 s
+row13-a102 (row13 run 70): exit 0, counted (exit 0), wall 519.0 s
+row13-a103 (row13 run 71): exit 0, counted (exit 0), wall 502.1 s
+row13-a104 (row13 run 72): exit 0, counted (exit 0), wall 512.4 s
+row13-a105 (row13 run 73): exit 0, counted (exit 0), wall 524.0 s
+row13-a106 (row13 run 74): exit 0, counted (exit 0), wall 518.6 s
+row13-a107 (row13 run 75): exit 0, counted (exit 0), wall 519.5 s
+row13-a108 (row13 run 76): exit 0, counted (exit 0), wall 505.5 s
+row13-a109 (row13 run 77): exit 0, counted (exit 0), wall 497.1 s
+row13-a110 (row13 run 78): exit 0, counted (exit 0), wall 520.9 s
+row13-a111 (row13 run 79): exit 0, counted (exit 0), wall 503.7 s
+row13-a112 (row13 run 80): exit 0, counted (exit 0), wall 520.7 s
+row13-a113 (row13 run 81): exit 0, counted (exit 0), wall 514.4 s
+row13-a114 (row13 run 82): exit 0, counted (exit 0), wall 511.3 s
+row13-a115 (row13 run 83): exit 0, counted (exit 0), wall 513.6 s
+row13-a116 (row13 run 84): exit 0, counted (exit 0), wall 512.4 s
+row13-a117 (row13 run 85): exit 0, counted (exit 0), wall 529.8 s
+row13-a118 (row13 run 86): exit 0, counted (exit 0), wall 519.1 s
+row13-a119 (row13 run 87): exit 0, counted (exit 0), wall 517.9 s
+row13-a120 (row13 run 88): exit 0, counted (exit 0), wall 507.4 s
+row13-a121 (row13 run 89): exit 0, counted (exit 0), wall 518.9 s
+row13-a122 (row13 run 90): exit 0, counted (exit 0), wall 510.8 s
+row13-a123 (row13 run 91): exit 0, counted (exit 0), wall 508.9 s
+row13-a124 (row13 run 92): exit 0, counted (exit 0), wall 509.2 s
+row13-a125 (row13 run 93): exit 0, counted (exit 0), wall 510.3 s
+row13-a126 (row13 run 94): exit 0, counted (exit 0), wall 507.8 s
+row13-a127 (row13 run 95): exit 0, counted (exit 0), wall 509.0 s
+row13-a128 (row13 run 96): exit 0, counted (exit 0), wall 500.0 s
+row13-a129 (row13 run 97): exit 0, counted (exit 0), wall 521.2 s
+row13-a130 (row13 run 98): exit 0, counted (exit 0), wall 498.8 s
+row13-a131 (row13 run 99): exit 0, counted (exit 0), wall 517.8 s
+row13-a132 (row13 run 100): exit 0, counted (exit 0), wall 516.4 s
+row13-a133 (row13 run 101): exit 0, counted (exit 0), wall 503.5 s
+row13-a134 (row13 run 102): exit 0, counted (exit 0), wall 508.4 s
+row13-a135 (row13 run 103): exit 0, counted (exit 0), wall 526.6 s
+row13-a136 (row13 run 104): exit 0, counted (exit 0), wall 518.9 s
+row13-a137 (row13 run 105): exit 0, counted (exit 0), wall 510.2 s
+row13-a138 (row13 run 106): exit 0, counted (exit 0), wall 498.7 s
+row13-a139 (row13 run 107): exit 0, counted (exit 0), wall 509.8 s
+row13-a140 (row13 run 108): exit 0, counted (exit 0), wall 506.3 s
+row13-a141 (row13 run 109): exit 0, counted (exit 0), wall 507.6 s
+row13-a142 (row13 run 110): exit 0, counted (exit 0), wall 515.4 s
+row13-a143 (row13 run 111): exit 0, counted (exit 0), wall 522.8 s
+row13-a144 (row13 run 112): exit 0, counted (exit 0), wall 499.9 s
+row13-a145 (row13 run 113): exit 0, counted (exit 0), wall 511.8 s
+row13-a146 (row13 run 114): exit 0, counted (exit 0), wall 510.6 s
+row13-a147 (row13 run 115): exit 0, counted (exit 0), wall 512.2 s
+row13-a148 (row13 run 116): exit 0, counted (exit 0), wall 515.8 s
+row13-a149 (row13 run 117): exit 0, counted (exit 0), wall 502.3 s
+row13-a150 (row13 run 118): exit 0, counted (exit 0), wall 512.6 s
+row13-a151 (row13 run 119): exit 0, counted (exit 0), wall 511.6 s
+row13-a152 (row13 run 120): exit 0, counted (exit 0), wall 518.4 s
+row13-a153 (row13 run 121): exit 0, counted (exit 0), wall 507.4 s
+row13-a154 (row13 run 122): exit 0, counted (exit 0), wall 510.9 s
+row13-a155 (row13 run 123): exit 0, counted (exit 0), wall 507.3 s
+row13-a156 (row13 run 124): exit 0, counted (exit 0), wall 507.0 s
+row13-a157 (row13 run 125): exit 0, counted (exit 0), wall 524.7 s
+row13-a158 (row13 run 126): exit 0, counted (exit 0), wall 510.0 s
+row13-a159 (row13 run 127): exit 0, counted (exit 0), wall 508.4 s
+row13-a160 (row13 run 128): exit 0, counted (exit 0), wall 501.1 s
+row13-a161 (row13 run 129): exit 0, counted (exit 0), wall 510.4 s
+row13-a162 (row13 run 130): exit 0, counted (exit 0), wall 507.2 s
+row13-a163 (row13 run 131): exit 0, counted (exit 0), wall 500.5 s
+row13-a164 (row13 run 132): exit 0, counted (exit 0), wall 512.6 s
+row13-a165 (row13 run 133): exit 0, counted (exit 0), wall 512.9 s
+row13-a166 (row13 run 134): exit 0, counted (exit 0), wall 513.5 s
+row13-a167 (row13 run 135): exit 0, counted (exit 0), wall 504.3 s
+row13-a168 (row13 run 136): exit 0, counted (exit 0), wall 506.4 s
+row13-a169 (row13 run 137): exit 0, counted (exit 0), wall 511.6 s
+row13-a170 (row13 run 138): exit 0, counted (exit 0), wall 526.7 s
+row13-a171 (row13 run 139): exit 0, counted (exit 0), wall 515.6 s
+row13-a172 (row13 run 140): exit 0, counted (exit 0), wall 516.3 s
+row13-a173 (row13 run 141): exit 0, counted (exit 0), wall 514.4 s
+row13-a174 (row13 run 142): exit 0, counted (exit 0), wall 504.3 s
+row13-a175 (row13 run 143): exit 0, counted (exit 0), wall 498.3 s
+row13-a176 (row13 run 144): exit 0, counted (exit 0), wall 520.5 s
+row13-a177 (row13 run 145): exit 0, counted (exit 0), wall 506.6 s
+row13-a178 (row13 run 146): exit 0, counted (exit 0), wall 530.2 s
+row13-a179 (row13 run 147): exit 0, counted (exit 0), wall 514.1 s
+row13-a180 (row13 run 148): exit 0, counted (exit 0), wall 513.0 s
+row13-a181 (row13 run 149): exit 0, counted (exit 0), wall 512.5 s
+row13-a182 (row13 run 150): exit 0, counted (exit 0), wall 506.3 s
+row13-a183 (row13 run 151): exit 0, counted (exit 0), wall 506.1 s
+row13-a184 (row13 run 152): exit 0, counted (exit 0), wall 512.4 s
+row13-a185 (row13 run 153): exit 0, counted (exit 0), wall 508.0 s
+row13-a186 (row13 run 154): exit 0, counted (exit 0), wall 499.3 s
+row13-a187 (row13 run 155): exit 0, counted (exit 0), wall 498.0 s
+row13-a188 (row13 run 156): exit 0, counted (exit 0), wall 520.6 s
+row13-a189 (row13 run 157): exit 0, counted (exit 0), wall 505.0 s
+row13-a190 (row13 run 158): exit 0, counted (exit 0), wall 509.9 s
+row13-a191 (row13 run 159): exit 0, counted (exit 0), wall 514.7 s
+row13-a192 (row13 run 160): exit 0, counted (exit 0), wall 515.8 s
+row13-a193 (row13 run 161): exit 0, counted (exit 0), wall 511.9 s
+row13-a194 (row13 run 162): exit 0, counted (exit 0), wall 501.4 s
+row13-a195 (row13 run 163): exit 0, counted (exit 0), wall 503.1 s
+row13-a196 (row13 run 164): exit 0, counted (exit 0), wall 504.9 s
+row13-a197 (row13 run 165): exit 0, counted (exit 0), wall 506.8 s
+row13-a198 (row13 run 166): exit 0, counted (exit 0), wall 502.4 s
+row13-a199 (row13 run 167): exit 0, counted (exit 0), wall 519.0 s
+row13-a200 (row13 run 168): exit 0, counted (exit 0), wall 514.2 s
+row13-a201 (row13 run 169): exit 0, counted (exit 0), wall 525.1 s
+energy: phase                 s  card0 W  card1 W   CPU W  DRAM W  Wh/cmin     net   card0|row0-a1           226.5    179.0     53.8   236.1    24.3    2.411   0.838    0.92|row1-idle         600.0     97.0     53.8   155.1    18.2                         |row2-a2            81.9    171.4     53.8   235.8    24.4    4.495   1.513   1.672|row2-a3            78.7    170.9     53.9   240.0    24.3    4.355   1.489   1.601|row2-a4            79.0    169.3     53.8   236.2    24.4    4.319   1.442   1.591|row3-a5           241.0    184.6     53.9   234.0    24.2    2.585   0.912    1.01|row3-a6           261.5    182.4     53.9   237.3    24.3    2.812   0.996   1.083|row3-a7           266.7    181.2     54.0   236.4    24.3    2.855   1.003   1.097|row3-a8           265.4    182.1     54.0   235.1    24.4    2.838   0.996   1.097|row3-a9           250.1    183.3     54.0   234.3    24.3    2.678   0.941   1.041|row4-excerpt-a10   82.3    172.8     54.0   237.9    24.4    4.555   1.558   1.694|row4-full-a11     290.0    182.4     54.0   235.5    24.2    3.107   1.093   1.201|row5-ed-a12       257.1    170.1     54.0   237.3    24.4    3.025    1.02   1.115|row5-ed-a13       260.4    170.2     54.0   239.4    24.4    3.077   1.047    1.13|row5-ed-a14       257.5    169.8     54.0   238.8    24.4    3.036   1.028   1.114|row5-baseline-a15  291.2    171.2     54.0   236.8    24.3    3.429   1.159   1.271|row6-a16          311.1    169.6     54.0   237.9    24.4    2.694   0.908    0.99|row7-idle         600.0     97.0     95.6   165.9    19.9                         |row8-inject-a17   200.7    165.2    151.9   240.5    24.5     2.54   0.906   0.752|row8-inject-a18   189.4    163.2    157.1   240.6    24.5    2.412   0.871   0.702|row8-inject-a19   198.6    159.4    155.2   241.4    24.5    2.507   0.891   0.719|row8-noinject-a20  169.5    163.4    154.9   242.4    24.5    2.157   0.778   0.628|row8-noinject-a21  173.3    163.0    153.0   242.3    24.5    2.197   0.787   0.642|row8-noinject-a22  165.7    161.7    156.1   242.6    24.5    2.108   0.759   0.608|row9-a23          252.3    175.6    129.7   242.9    24.6    3.139   1.086   1.006|row9-a24          247.7    175.2    128.8   243.5    24.5    3.078   1.063   0.985|row9-a25          248.1    174.4    128.6   241.9    24.5    3.069    1.05   0.982|row10-a26         455.9    183.8    184.4   247.4    24.7    1.593   0.665   0.476|row10-a27         460.3    183.6    183.2   246.6    24.7    1.602   0.666    0.48|row10-a28         499.1    188.4    163.6   246.2    24.7    1.694   0.679   0.534|row11-a29         222.6    154.5    152.3   245.3    24.5     2.79           0.781|row11-a30         212.7    158.6    156.9   245.3    24.5    2.708           0.766|row11-a31         209.5    159.0    157.3   246.0    24.5    2.675           0.756|row12-a32         215.0    172.5     94.4   235.7    24.3    2.453           0.842|row13-a33         516.2    156.3    174.7   251.7    24.9     1.83   0.704   0.491|row13-a34         510.6    156.3    177.2   251.9    24.9    1.818   0.705   0.485|row13-a35         521.3    155.2    177.4   251.0    24.9     1.85   0.714   0.492|row13-a36         512.8    156.9    177.9   251.8    25.0    1.829   0.711   0.489|row13-a37         512.6    157.3    176.5   251.9    24.9    1.826   0.708   0.491|row13-a38         508.5    156.1    178.1   251.3    24.9    1.811   0.702   0.483|row13-a39         521.3    155.8    176.5   251.4    24.9    1.851   0.714   0.494|row13-a40         507.1    157.1    177.4   252.1    24.9    1.809   0.703   0.484|row13-a41         516.4    157.1    176.9   251.2    24.9    1.838   0.712   0.493|row13-a42         508.4    156.2    177.3   251.6    24.9     1.81   0.701   0.483|row13-a43         514.5    156.4    176.5   251.5    24.8    1.829   0.707    0.49|row13-a44         514.4    156.3    178.3   251.4    24.9    1.833   0.712   0.489|row13-a45         509.3    156.2    178.1   250.9    24.9    1.813   0.702   0.484|row13-a46         511.4    156.7    177.5   251.5    24.9    1.822   0.707   0.487|row13-a47         514.8    155.9    177.7   251.3    24.9    1.831   0.709   0.488|row13-a48         514.0    155.3    177.0   251.1    24.9    1.824   0.703   0.486|row13-a49         512.7    157.2    177.1   251.6    24.9    1.827   0.709    0.49|row13-a50         509.0    155.8    177.7   251.7    24.9    1.812   0.702   0.482|row13-a51         503.4    157.1    177.0   251.5    24.9    1.793   0.696   0.481|row13-a52         519.6    155.7    176.8   251.1    24.9    1.844   0.711   0.492|row13-a53         501.2    156.5    176.8   251.6    24.9    1.783    0.69   0.477|row13-a54         501.7    157.8    177.8   252.1    24.9    1.793   0.699   0.481|row13-a55         511.8    157.2    176.6   251.4    24.9    1.822   0.706   0.489|row13-a56         496.2    157.9    177.3   251.6    24.9    1.771   0.689   0.477|row13-a57         508.8    154.7    176.5   251.6    24.9    1.804   0.694   0.479|row13-a58         517.7    156.5    177.6   251.0    24.9    1.842   0.714   0.493|row13-a59         510.8    154.8    177.4   251.2    24.9    1.813   0.699   0.481|row13-a60         504.1    157.8    177.2   251.9    24.9      1.8     0.7   0.484|row13-a61         519.2    155.3    177.8   251.2    24.9    1.845   0.713    0.49|row13-a62         505.7    157.3    176.6   251.7    24.9    1.801   0.699   0.484|row13-a63         532.2    153.9    177.3   250.5    24.9    1.883   0.723   0.498|row13-a64         499.6    159.8    178.6   251.6    24.9    1.793   0.704   0.486|row13-a65         516.3    155.7    178.0   251.0    24.9    1.836   0.711   0.489|row13-a66         505.8    156.8    177.1   251.6    24.9    1.801   0.698   0.482|row13-a67         499.9    158.1    177.7   252.3    24.9    1.788   0.698   0.481|row13-a68         508.8    156.8    176.9   251.8    24.9    1.812   0.703   0.485|row13-a69         505.1    157.7    176.4   251.4    24.9    1.799   0.698   0.485|row13-a70         508.0    157.4    177.8   251.6    24.9    1.813   0.706   0.486|row13-a71         508.8    157.2    177.1   251.5    24.9    1.813   0.703   0.486|row13-a72         498.0    157.5    176.3   251.9    24.9    1.774   0.688   0.477|row13-a73         506.6    157.0    177.8   251.3    24.8    1.806   0.701   0.484|row13-a74         505.7    156.9    176.9   251.3    24.9      1.8   0.697   0.483|row13-a75         521.1    155.3    178.0   251.4    24.9    1.853   0.717   0.492|row13-a76         511.0    156.7    177.4   251.6    24.9    1.821   0.706   0.487|row13-a77         502.1    157.3    177.1   251.6    24.9     1.79   0.695    0.48|row13-a78         512.8    155.2    177.6   251.5    24.9    1.822   0.704   0.484|row13-a79         512.2    154.9    176.9   250.7    24.9    1.815   0.698   0.482|row13-a80         508.7    156.5    176.3   252.2    24.9     1.81   0.701   0.484|row13-a81         503.8    158.1    177.6   251.8    24.9      1.8   0.701   0.484|row13-a82         504.2    156.7    176.3   251.5    24.9    1.792   0.693   0.481|row13-a83         506.5    158.6    176.6   251.7    24.9    1.808   0.703   0.489|row13-a84         505.6    157.5    178.3   252.3    24.9    1.808   0.706   0.484|row13-a85         507.4    156.0    176.8   251.8    24.9    1.804   0.697   0.481|row13-a86         508.9    157.7    177.2   251.5    24.9    1.815   0.705   0.488|row13-a87         508.8    156.6    178.0   251.8    24.9    1.814   0.705   0.485|row13-a88         499.8    156.5    177.5   251.5    24.9     1.78    0.69   0.476|row13-a89         510.8    155.8    177.4   251.3    24.9    1.816   0.702   0.484|row13-a90         519.7    154.5    177.8   250.8    24.9    1.843    0.71   0.488|row13-a91         506.7    157.4    177.6   250.7    24.9    1.805     0.7   0.485|row13-a92         511.0    155.9    177.4   251.1    24.9    1.817   0.702   0.485|row13-a93         506.7    156.7    177.3   251.1    24.9    1.803   0.698   0.483|row13-a94         507.2    156.9    176.6   251.7    24.9    1.805   0.699   0.484|row13-a95         505.1    157.4    177.5   251.7    24.9    1.802   0.701   0.484|row13-a96         508.3    156.1    176.8   251.3    24.9    1.806   0.698   0.483|row13-a97         508.6    158.4    176.5   251.7    24.9    1.815   0.706    0.49|row13-a98         510.1    155.9    177.6   251.2    24.9    1.814   0.702   0.484|row13-a99         505.5    156.6    176.9   252.1    24.9      1.8   0.698   0.482|row13-a100        505.8    156.3    177.6   251.7    24.9    1.801   0.698   0.481|row13-a101        500.2    158.7    177.0   251.2    24.9    1.786   0.695   0.483|row13-a102        517.2    154.8    177.6   251.8    24.9    1.838    0.71   0.487|row13-a103        500.3    157.7    176.7   252.0    24.9    1.784   0.693    0.48|row13-a104        510.6    156.3    177.5   251.8    24.9    1.819   0.705   0.485|row13-a105        522.3    154.6    177.7   251.1    24.9    1.854   0.715   0.491|row13-a106        516.8    155.3    177.9   251.2    24.9    1.837    0.71   0.488|row13-a107        517.6    156.8    177.3   251.3    24.9    1.843   0.715   0.494|row13-a108        503.6    157.1    178.3   252.6    24.9    1.801   0.703   0.481|row13-a109        495.3    158.1    177.2   251.9    24.9    1.769   0.689   0.476|row13-a110        519.1    154.5    177.0   251.3    24.9     1.84   0.708   0.488|row13-a111        501.9    157.7    177.4   252.1    24.9    1.793   0.698   0.482|row13-a112        518.9    156.4    177.7   251.1    24.9    1.847   0.715   0.493|row13-a113        512.5    157.5    177.2   251.6    24.9    1.828    0.71   0.491|row13-a114        509.5    155.9    178.1   251.8    25.0    1.815   0.704   0.483|row13-a115        511.8    157.2    177.5   251.5    25.0    1.825   0.709   0.489|row13-a116        510.6    158.1    177.0   251.6    25.0    1.822   0.709   0.491|row13-a117        528.0    155.4    177.7   251.4    24.9    1.877   0.726   0.499|row13-a118        517.3    155.5    177.6   251.1    24.9    1.838    0.71   0.489|row13-a119        516.2    156.0    176.9   251.6    25.0    1.835    0.71    0.49|row13-a120        505.6    156.6    177.2   251.2    24.9    1.799   0.696   0.481|row13-a121        517.2    154.4    176.8   251.3    24.9    1.833   0.705   0.486|row13-a122        509.0    155.9    177.3   250.4    24.9    1.807   0.697   0.483|row13-a123        507.1    156.1    177.4   251.7    25.0    1.805   0.699   0.482|row13-a124        507.4    155.3    176.5   251.4    24.9      1.8   0.693   0.479|row13-a125        508.5    158.1    176.8   251.2    24.9    1.813   0.704   0.489|row13-a126        506.0    158.0    176.8   250.7    24.9    1.802   0.699   0.486|row13-a127        507.3    155.7    177.1   250.6    24.9      1.8   0.694    0.48|row13-a128        498.1    157.2    177.5   251.8    24.9    1.777   0.691   0.476|row13-a129        519.4    156.8    176.4   251.4    24.9    1.847   0.714   0.495|row13-a130        497.0    156.7    176.9   251.8    24.9     1.77   0.686   0.474|row13-a131        516.0    157.2    176.8   251.4    24.9    1.838   0.712   0.493|row13-a132        514.5    155.5    177.4   251.2    24.8    1.828   0.706   0.487|row13-a133        501.7    157.5    177.4   250.9    24.9    1.788   0.694   0.481|row13-a134        506.6    156.6    177.5   251.9    24.9    1.806   0.701   0.483|row13-a135        524.8    153.9    177.6   251.1    24.8     1.86   0.715   0.491|row13-a136        517.1    155.9    177.4   251.4    24.9    1.839   0.712    0.49|row13-a137        508.5    157.9    177.6   251.8    24.9    1.816   0.708   0.488|row13-a138        496.9    157.5    177.8   252.3    24.9    1.776   0.692   0.476|row13-a139        508.0    157.1    177.8   251.6    24.9    1.812   0.704   0.485|row13-a140        504.5    156.9    177.1   251.7    24.9    1.797   0.697   0.481|row13-a141        505.8    157.6    178.0   251.4    24.8    1.806   0.703   0.485|row13-a142        513.6    157.1    176.0   251.8    24.8    1.827   0.707   0.491|row13-a143        521.1    155.7    177.3   251.3    24.8    1.852   0.716   0.493|row13-a144        498.1    160.5    177.1   252.4    24.9    1.787   0.701   0.486|row13-a145        509.9    158.2    177.5   252.2    24.9    1.824   0.712   0.491|row13-a146        508.8    156.7    177.3   251.1    24.9    1.811   0.701   0.485|row13-a147        510.4    156.0    176.4   251.6    24.9    1.813     0.7   0.484|row13-a148        514.0    156.4    177.8   251.4    24.9    1.831    0.71   0.489|row13-a149        500.4    158.7    177.9   252.1    24.9    1.792   0.701   0.483|row13-a150        510.8    158.3    175.8   251.4    24.9    1.819   0.705   0.492|row13-a151        509.9    157.2    176.9   251.3    24.9    1.816   0.704   0.488|row13-a152        516.6    155.8    177.6   251.6    24.9    1.838   0.712    0.49|row13-a153        505.5    158.1    177.6   251.9    24.8    1.807   0.705   0.486|row13-a154        509.1    157.0    176.8   251.8    24.9    1.813   0.703   0.486|row13-a155        505.4    156.5    176.7   251.8    24.9    1.799   0.696   0.481|row13-a156        505.1    156.8    177.2   251.7    24.9      1.8   0.698   0.482|row13-a157        522.9    154.4    177.9   251.1    24.9    1.856   0.715   0.491|row13-a158        508.2    156.1    177.3   250.9    24.9    1.806   0.698   0.483|row13-a159        506.6    156.7    178.0   251.9    24.9    1.807   0.703   0.483|row13-a160        499.3    157.7    176.7   252.3    24.9    1.782   0.693   0.479|row13-a161        508.7    155.7    177.5   251.1    24.9    1.808   0.699   0.482|row13-a162        505.4    156.1    177.5   252.3    24.9    1.801   0.699    0.48|row13-a163        498.8    158.0    177.8   251.7    24.9    1.782   0.694   0.479|row13-a164        510.8    157.5    177.0   251.8    24.9    1.822   0.708   0.489|row13-a165        511.1    156.0    177.2   251.2    24.9    1.817   0.702   0.485|row13-a166        511.7    157.9    176.5   251.5    24.9    1.823   0.707   0.491|row13-a167        502.5    156.9    178.2   252.1    24.9    1.795   0.699   0.479|row13-a168        504.5    158.1    177.1   251.8    24.9    1.801   0.701   0.485|row13-a169        509.8    156.6    177.0   251.8    24.9    1.815   0.704   0.486|row13-a170        524.8    155.7    178.4   251.9    24.9    1.871   0.726   0.497|row13-a171        513.8    156.3    177.3   251.7    24.9    1.829   0.709   0.488|row13-a172        514.5    155.1    177.4   251.5    24.9    1.828   0.706   0.485|row13-a173        512.6    156.3    177.2   252.1    24.9    1.826   0.708   0.487|row13-a174        502.5    157.4    177.3   252.0    24.9    1.793   0.697   0.481|row13-a175        496.5    157.6    179.2   251.7    24.9    1.777   0.695   0.476|row13-a176        518.7    156.4    177.9   251.2    24.9    1.847   0.716   0.493|row13-a177        504.7    155.7    176.4   250.9    24.9     1.79   0.689   0.478|row13-a178        528.4    155.8    177.2   251.2    24.9    1.877   0.725   0.501|row13-a179        512.3    156.5    176.6   252.1    24.8    1.824   0.707   0.488|row13-a180        511.2    155.7    176.4   250.5    24.9    1.811   0.697   0.484|row13-a181        510.7    156.7    176.3   252.0    24.9    1.817   0.704   0.487|row13-a182        504.4    158.4    177.4   252.0    24.9    1.803   0.703   0.486|row13-a183        504.3    157.2    177.5   251.5    24.9    1.798   0.698   0.482|row13-a184        510.6    157.2    176.6   251.7    24.9    1.819   0.705   0.488|row13-a185        506.2    157.7    176.3   251.3    24.9    1.802   0.698   0.486|row13-a186        497.5    159.2    177.3   252.4    24.9    1.782   0.697   0.482|row13-a187        496.2    157.5    178.4   251.9    24.9    1.774   0.692   0.475|row13-a188        518.8    157.3    178.2   251.4    24.9    1.852   0.721   0.496|row13-a189        503.2    157.2    177.9   252.2    25.0    1.798     0.7   0.481|row13-a190        508.2    155.8    177.9   251.1    24.9    1.807   0.699   0.481|row13-a191        512.8    156.4    177.8   251.5    24.9    1.827   0.709   0.488|row13-a192        514.0    155.4    177.1   251.0    24.9    1.824   0.703   0.486|row13-a193        510.1    156.8    177.7   251.2    24.9    1.817   0.705   0.486|row13-a194        499.6    159.1    177.6   252.1    24.9     1.79     0.7   0.484|row13-a195        501.3    158.2    178.7   252.5    24.9    1.797   0.704   0.482|row13-a196        503.1    157.3    176.9   251.4    24.9    1.792   0.695   0.481|row13-a197        505.0    157.5    178.2   252.2    24.9    1.806   0.705   0.484|row13-a198        500.6    156.7    177.8   251.9    24.9    1.785   0.694   0.477|row13-a199        517.3    156.4    177.7   251.9    24.9    1.844   0.716   0.492|row13-a200        512.4    156.0    177.0   252.1    24.9    1.824   0.707   0.486|row13-a201        523.3    155.9    176.8   251.5    24.8    1.859   0.718   0.496|
+== end 2026-11-26T06:13:34Z

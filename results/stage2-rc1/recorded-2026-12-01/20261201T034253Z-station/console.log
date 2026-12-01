@@ -1,0 +1,85 @@
+gapcaster: switched off OpenVINO usage telemetry for this user (/root/intel/openvino_telemetry = 0, as OpenVINO's `opt_in_out --opt_out` does), so nothing is sent off this machine. GAPCASTER_ALLOW_OPENVINO_TELEMETRY=1 keeps OpenVINO's default.
+clip 82.1s
+4 dialogue spans (ASR 5, VAD 11), 5 gaps, 42.2s usable
+16 shots
+shot facts done (16 VLM calls)
+     45.5s [fit] A caption: Forty years later.
+      0.3s [fit] White text on black background.
+     11.3s [fit] Multiple large engines ignite, shooting bright plumes of fire downward.
+     54.0s [fit] A caption: Simulation ready. The old man examines a glowing brain model.
+     62.6s [fit] The old man studies a brain model with a glowing ring. A title card: Tears of Steel.
+     18.4s [fit] The rocket rises vertically, trailing bright smoke.
+     69.9s [fit] Smoke rises over a dark city skyline.
+     74.1s [fit] A person lies still on a bed in a cluttered, dimly lit room.
+     79.4s [fit] Roboticist creates killer robots
+9 lines written (parallel chains, 5 runs of silences)
+{
+ "clip_seconds": 82.1,
+ "shots": 16,
+ "dialogue_spans": 4,
+ "gaps": 5,
+ "speech_seconds_asr": 33.7,
+ "speech_seconds_vad": 29.3,
+ "speech_seconds_merged": 37.2,
+ "usable_gap_seconds": 42.2,
+ "slots": 9,
+ "lines": 9,
+ "lines_placed": 9,
+ "skipped_repeats": 0,
+ "write_mode": "parallel chains",
+ "write_chains": 5,
+ "write_chains_rewritten_with_context": 0,
+ "fit_mode": "on",
+ "overflow_lines": 0,
+ "overflow_seconds": 0.0,
+ "first_try_fit": 7,
+ "fit_after_loop": 9,
+ "mean_attempts": 1.22,
+ "rewrites": 2,
+ "ad_seconds": 27.1,
+ "ad_overlap_with_detected_dialogue_s": 0.0,
+ "flagged_lines": 0,
+ "unsupported_flags": 0,
+ "rescued_by_speed": 0,
+ "rescued_by_rewrite": 1,
+ "style_or_text_gate_rewrites": 1,
+ "shots_covered": 11,
+ "processing_seconds": 47.7,
+ "seconds_per_content_minute": 34.8,
+ "stages": {
+  "prepare": 5.67,
+  "shots": 6.54,
+  "dialogue_map": 7.62,
+  "load_models": 11.24,
+  "shot_facts": 12.83,
+  "write_fit_verify": 7.45,
+  "verify": 2.1,
+  "mix": 2.86
+ },
+ "stages_overlapped": [
+  "shots beside dialogue_map + load_models",
+  "mix beside verify"
+ ],
+ "llm": {
+  "calls": 36,
+  "seconds": 221.1,
+  "prompt_tokens": 16763,
+  "gen_tokens": 2207,
+  "degenerate_replies": 0,
+  "retried_ok": 0,
+  "resent_after_error": 0,
+  "gave_up": 0,
+  "server_recoveries": 0,
+  "server_restarts": 0,
+  "restart_failures": 0,
+  "recovery_seconds": 0.0
+ },
+ "tts": {
+  "calls": 13,
+  "audio_seconds": 37.5,
+  "device": "cpu",
+  "workers": 4
+ },
+ "reference_dialogue_cues": 11,
+ "ad_overlap_with_reference_subtitles_s": 0.35
+}

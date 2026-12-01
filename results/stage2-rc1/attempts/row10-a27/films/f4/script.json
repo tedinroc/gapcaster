@@ -1,0 +1,6642 @@
+{
+ "source": {
+  "file": "tears_of_steel_720p.mov",
+  "start": 0.0,
+  "end": 734.166667
+ },
+ "settings": {
+  "lang": "en",
+  "dialogue_lang": "en",
+  "merge_pause": 0.6,
+  "lead": 0.25,
+  "tail": 0.3,
+  "min_slot": 1.1,
+  "breath": 0.8,
+  "max_slot": 7.0,
+  "words_per_sec": 2.6,
+  "chars_per_sec": 4.0,
+  "speeds": [
+   1.0,
+   1.08,
+   1.15
+  ],
+  "max_rewrites": 3,
+  "whisper_model": "mlx-community/whisper-large-v3-turbo",
+  "vlm_model": "lmstudio-community/Qwen3.8-27B-MLX-8bit",
+  "tts_model": "mlx-community/Kokoro-82M-bf16",
+  "tts_voice": "af_heart",
+  "llm_backend": "openai",
+  "llm_base_url": "http://127.0.0.1:8001/v1,http://127.0.0.1:8000/v1",
+  "llm_model_name": "qwen",
+  "concurrency": 16,
+  "write_parallel": true,
+  "write_workers": 16,
+  "fit": true,
+  "llm_route": "pin",
+  "llm_recover_timeout": 900.0,
+  "asr_backend": "openvino",
+  "asr_ov_model": "whisper-large-v3-turbo-int8-ov",
+  "asr_device": "GPU",
+  "tts_backend": "kokoro",
+  "tts_device": "cpu",
+  "tts_workers": 4,
+  "tts_threads": 8,
+  "extra": {},
+  "llm_restart_cmd_set": false
+ },
+ "cast": [
+  {
+   "name": "Celia",
+   "name_zh": "希莉亞",
+   "look": "young woman, red hair tied back, blue jacket under a dark vest, a robotic hand",
+   "named_from": 25
+  },
+  {
+   "name": "Thom",
+   "name_zh": "湯姆",
+   "look": "young man, dark hair, black leather jacket over a printed T-shirt",
+   "named_from": 23
+  },
+  {
+   "name": "[withheld]",
+   "name_zh": "[withheld]",
+   "look": "[withheld]"
+  },
+  {
+   "name": "the old man",
+   "name_zh": "老人",
+   "look": "older man, shoulder-length grey hair, dark checked jacket"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S001",
+   "start": 0.0,
+   "end": 8.917,
+   "frames": [
+    "frames/S001_0.jpg",
+    "frames/S001_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a black screen",
+    "action": "White text appears on the black background, first reading 'Blender Foundation Presents' and then changing to 'the Mango Open Movie project'.",
+    "text": "Blender Foundation Presents the Mango Open Movie project",
+    "key": "The shot consists of title cards on a black background.",
+    "confidence": 1.0
+   }
+  },
+  {
+   "id": "S002",
+   "start": 8.917,
+   "end": 13.458,
+   "frames": [
+    "frames/S002_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "an industrial structure with metal scaffolding and large cylindrical machinery",
+    "action": "bright white and orange flames shoot vertically out of three large circular engine nozzles",
+    "text": "",
+    "key": "The engines ignite, producing powerful vertical jets of fire",
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "S003",
+   "start": 13.458,
+   "end": 18.417,
+   "frames": [
+    "frames/S003_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a large industrial or mechanical structure, likely the underside of a vehicle or station",
+    "action": "Multiple large cylindrical engines ignite simultaneously, shooting bright white and orange flames downward",
+    "text": "",
+    "key": "The engines are firing, indicating the vehicle is launching or taking off",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S004",
+   "start": 18.417,
+   "end": 25.0,
+   "frames": [
+    "frames/S004_0.jpg",
+    "frames/S004_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A wide shot of a futuristic industrial cityscape with many tall towers and structures under a cloudy sky",
+    "action": "A bright beam of light shoots vertically from the center of the city into the sky, illuminating the surrounding structures",
+    "text": "This film is supported by the Netherlands Film Fund",
+    "key": "A bright vertical beam of light erupts from the center of a dense, futuristic city",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S005",
+   "start": 25.0,
+   "end": 40.25,
+   "frames": [
+    "frames/S005_0.jpg",
+    "frames/S005_1.jpg"
+   ],
+   "facts": {
+    "who": "Thom and Celia",
+    "where": "on a bridge with a black metal railing, overlooking a canal with trees and buildings in the background",
+    "action": "Thom and Celia stand side-by-side leaning on the railing. Celia, who has a robotic left hand, turns to face Thom and gestures with the robotic hand while speaking. Thom turns to look at her and gestures with his hand in response.",
+    "text": "",
+    "key": "Celia gestures with her robotic hand while talking to Thom on a bridge.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S006",
+   "start": 40.25,
+   "end": 42.083,
+   "frames": [
+    "frames/S006_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dim, industrial interior with metal structures and pipes",
+    "action": "Two glowing, wireframe humanoid figures stand facing each other; the orange figure on the left gestures with its hand toward the blue figure on the right, who raises a hand in response.",
+    "text": "",
+    "key": "The shot shows two holographic, wireframe robots (one orange, one blue) interacting in a dark, mechanical environment, not the live-action characters from the dialogue.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S007",
+   "start": 42.083,
+   "end": 45.625,
+   "frames": [
+    "frames/S007_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, ruined urban environment at night, featuring a large, gothic-style building structure and a tall, complex mechanical tower on the right.",
+    "action": "The camera holds a static wide shot of the desolate landscape. A glowing pink, brain-like hologram pulses on the left side of the frame, while a smaller blue holographic figure stands near the base of the tower on the right.",
+    "text": "40 YEARS LATER",
+    "key": "The scene establishes a post-apocalyptic setting with the text '40 YEARS LATER' and glowing holographic elements.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S008",
+   "start": 45.625,
+   "end": 49.792,
+   "frames": [
+    "frames/S008_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, cluttered space with glowing neon elements",
+    "action": "The camera focuses on a dark, textured surface, possibly a wall or window, which is overlaid with glowing, neon-pink and green horizontal lines and shapes. In the lower foreground, two small, glowing holographic figures are visible: an orange one on the left and a blue one on the right. The image has a grainy, digital quality with scattered red specks.",
+    "text": "",
+    "key": "The shot is an abstract close-up of glowing neon graphics and two small holographic figures, with no people visible.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S009",
+   "start": 49.792,
+   "end": 51.125,
+   "frames": [
+    "frames/S009_0.jpg"
+   ],
+   "facts": {
+    "who": "a person with a robotic hand",
+    "where": "a close-up of a complex electronic control panel",
+    "action": "The robotic hand presses a button on the panel, which displays various digital readouts and a timer counting up.",
+    "text": "LOCK-IN, 98% RT, 00:00:02",
+    "key": "A robotic hand is operating a high-tech control interface.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S010",
+   "start": 51.125,
+   "end": 53.667,
+   "frames": [
+    "frames/S010_0.jpg"
+   ],
+   "facts": {
+    "who": "a man with curly dark hair and glasses, flanked by two people in white coats seen from behind",
+    "where": "a high-tech control room filled with glowing screens and equipment",
+    "action": "The man in the center looks forward with a focused expression while the two figures in white coats stand with their backs to the camera",
+    "text": "",
+    "key": "The central man is surrounded by a complex array of glowing green and purple digital interfaces and control panels",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S011",
+   "start": 53.667,
+   "end": 56.667,
+   "frames": [
+    "frames/S011_0.jpg"
+   ],
+   "facts": {
+    "who": "a man with long grey hair wearing a white shirt and a dark cap, and a person in a purple jacket",
+    "where": "a cluttered workspace filled with electronic equipment and holographic displays",
+    "action": "The man in the white shirt looks down at a device on the table while the person in the purple jacket works at a console in the background",
+    "text": "SIMULATION READY...",
+    "key": "A holographic display in the background shows the text 'SIMULATION READY...' while two people work at a table covered in electronic components.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S012",
+   "start": 56.667,
+   "end": 64.458,
+   "frames": [
+    "frames/S012_0.jpg",
+    "frames/S012_1.jpg"
+   ],
+   "facts": {
+    "who": "the old man",
+    "where": "a dimly lit workshop or laboratory",
+    "action": "The old man leans over a table, peering closely at a large, artificial brain model that is connected to a glowing, holographic interface. His hands are visible on either side of the model, manipulating small components.",
+    "text": "",
+    "key": "A man is working on a physical brain model that is integrated with a glowing, futuristic digital interface.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S013",
+   "start": 64.458,
+   "end": 69.917,
+   "frames": [
+    "frames/S013_0.jpg",
+    "frames/S013_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a black screen",
+    "action": "The title text remains centered on the screen.",
+    "text": "TEARS OF STEEL",
+    "key": "The film title is displayed on a black background.",
+    "confidence": 1.0
+   }
+  },
+  {
+   "id": "S014",
+   "start": 69.917,
+   "end": 74.083,
+   "frames": [
+    "frames/S014_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A wide, high-angle view of a dense city skyline with European-style architecture, including a prominent church tower, under a dark, smoky sky.",
+    "action": "The camera holds a static wide shot of the city. Smoke or fog hangs heavily in the air, obscuring the horizon. A large, dark, mechanical structure or vehicle is visible in the mid-ground, positioned among the buildings.",
+    "text": "",
+    "key": "The shot establishes a gloomy, industrial cityscape with a large mechanical object in the center.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S015",
+   "start": 74.083,
+   "end": 79.375,
+   "frames": [
+    "frames/S015_0.jpg",
+    "frames/S015_1.jpg"
+   ],
+   "facts": {
+    "who": "a person lying on the floor",
+    "where": "a dim, industrial interior with large windows overlooking a foggy, blue-grey exterior",
+    "action": "The camera is static, showing a person lying motionless on the floor in the background, surrounded by scattered equipment and hanging cables",
+    "text": "",
+    "key": "A person is lying on the floor in a cluttered, industrial room",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S016",
+   "start": 79.375,
+   "end": 82.125,
+   "frames": [
+    "frames/S016_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S017",
+   "start": 82.125,
+   "end": 84.833,
+   "frames": [
+    "frames/S017_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S018",
+   "start": 84.833,
+   "end": 92.417,
+   "frames": [
+    "frames/S018_0.jpg",
+    "frames/S018_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S019",
+   "start": 92.417,
+   "end": 95.417,
+   "frames": [
+    "frames/S019_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S020",
+   "start": 95.417,
+   "end": 98.208,
+   "frames": [
+    "frames/S020_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S021",
+   "start": 98.208,
+   "end": 102.417,
+   "frames": [
+    "frames/S021_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S022",
+   "start": 102.417,
+   "end": 116.708,
+   "frames": [
+    "frames/S022_0.jpg",
+    "frames/S022_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S023",
+   "start": 116.708,
+   "end": 119.875,
+   "frames": [
+    "frames/S023_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "S024",
+   "start": 119.875,
+   "end": 134.917,
+   "frames": [
+    "frames/S024_0.jpg",
+    "frames/S024_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S025",
+   "start": 134.917,
+   "end": 139.917,
+   "frames": [
+    "frames/S025_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S026",
+   "start": 139.917,
+   "end": 143.292,
+   "frames": [
+    "frames/S026_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "S027",
+   "start": 143.292,
+   "end": 145.792,
+   "frames": [
+    "frames/S027_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S028",
+   "start": 145.792,
+   "end": 152.875,
+   "frames": [
+    "frames/S028_0.jpg",
+    "frames/S028_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S029",
+   "start": 152.875,
+   "end": 158.542,
+   "frames": [
+    "frames/S029_0.jpg",
+    "frames/S029_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S030",
+   "start": 158.542,
+   "end": 172.292,
+   "frames": [
+    "frames/S030_0.jpg",
+    "frames/S030_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S031",
+   "start": 172.292,
+   "end": 183.25,
+   "frames": [
+    "frames/S031_0.jpg",
+    "frames/S031_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S032",
+   "start": 183.25,
+   "end": 189.5,
+   "frames": [
+    "frames/S032_0.jpg",
+    "frames/S032_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S033",
+   "start": 189.5,
+   "end": 193.083,
+   "frames": [
+    "frames/S033_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S034",
+   "start": 193.083,
+   "end": 198.5,
+   "frames": [
+    "frames/S034_0.jpg",
+    "frames/S034_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S035",
+   "start": 198.5,
+   "end": 201.167,
+   "frames": [
+    "frames/S035_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S036",
+   "start": 201.167,
+   "end": 206.667,
+   "frames": [
+    "frames/S036_0.jpg",
+    "frames/S036_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S037",
+   "start": 206.667,
+   "end": 208.667,
+   "frames": [
+    "frames/S037_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S038",
+   "start": 208.667,
+   "end": 212.458,
+   "frames": [
+    "frames/S038_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S039",
+   "start": 212.458,
+   "end": 213.917,
+   "frames": [
+    "frames/S039_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S040",
+   "start": 213.917,
+   "end": 222.417,
+   "frames": [
+    "frames/S040_0.jpg",
+    "frames/S040_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S041",
+   "start": 222.417,
+   "end": 225.083,
+   "frames": [
+    "frames/S041_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S042",
+   "start": 225.083,
+   "end": 234.583,
+   "frames": [
+    "frames/S042_0.jpg",
+    "frames/S042_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S043",
+   "start": 234.583,
+   "end": 238.667,
+   "frames": [
+    "frames/S043_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S044",
+   "start": 238.667,
+   "end": 253.417,
+   "frames": [
+    "frames/S044_0.jpg",
+    "frames/S044_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S045",
+   "start": 253.417,
+   "end": 257.917,
+   "frames": [
+    "frames/S045_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S046",
+   "start": 257.917,
+   "end": 289.542,
+   "frames": [
+    "frames/S046_0.jpg",
+    "frames/S046_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S047",
+   "start": 289.542,
+   "end": 295.125,
+   "frames": [
+    "frames/S047_0.jpg",
+    "frames/S047_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S048",
+   "start": 295.125,
+   "end": 296.5,
+   "frames": [
+    "frames/S048_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S049",
+   "start": 296.5,
+   "end": 297.5,
+   "frames": [
+    "frames/S049_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S050",
+   "start": 297.5,
+   "end": 298.958,
+   "frames": [
+    "frames/S050_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S051",
+   "start": 298.958,
+   "end": 300.875,
+   "frames": [
+    "frames/S051_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "S052",
+   "start": 300.875,
+   "end": 302.708,
+   "frames": [
+    "frames/S052_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S053",
+   "start": 302.708,
+   "end": 307.708,
+   "frames": [
+    "frames/S053_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S054",
+   "start": 307.708,
+   "end": 310.583,
+   "frames": [
+    "frames/S054_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S055",
+   "start": 310.583,
+   "end": 312.375,
+   "frames": [
+    "frames/S055_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S056",
+   "start": 312.375,
+   "end": 315.375,
+   "frames": [
+    "frames/S056_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S057",
+   "start": 315.375,
+   "end": 319.958,
+   "frames": [
+    "frames/S057_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S058",
+   "start": 319.958,
+   "end": 322.208,
+   "frames": [
+    "frames/S058_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S059",
+   "start": 322.208,
+   "end": 324.083,
+   "frames": [
+    "frames/S059_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S060",
+   "start": 324.083,
+   "end": 328.458,
+   "frames": [
+    "frames/S060_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S061",
+   "start": 328.458,
+   "end": 330.292,
+   "frames": [
+    "frames/S061_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S062",
+   "start": 330.292,
+   "end": 338.917,
+   "frames": [
+    "frames/S062_0.jpg",
+    "frames/S062_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S063",
+   "start": 338.917,
+   "end": 341.208,
+   "frames": [
+    "frames/S063_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S064",
+   "start": 341.208,
+   "end": 346.458,
+   "frames": [
+    "frames/S064_0.jpg",
+    "frames/S064_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S065",
+   "start": 346.458,
+   "end": 348.417,
+   "frames": [
+    "frames/S065_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.85
+   }
+  },
+  {
+   "id": "S066",
+   "start": 348.417,
+   "end": 350.208,
+   "frames": [
+    "frames/S066_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S067",
+   "start": 350.208,
+   "end": 352.708,
+   "frames": [
+    "frames/S067_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.85
+   }
+  },
+  {
+   "id": "S068",
+   "start": 352.708,
+   "end": 356.333,
+   "frames": [
+    "frames/S068_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S069",
+   "start": 356.333,
+   "end": 362.125,
+   "frames": [
+    "frames/S069_0.jpg",
+    "frames/S069_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S070",
+   "start": 362.125,
+   "end": 364.5,
+   "frames": [
+    "frames/S070_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S071",
+   "start": 364.5,
+   "end": 367.667,
+   "frames": [
+    "frames/S071_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S072",
+   "start": 367.667,
+   "end": 368.958,
+   "frames": [
+    "frames/S072_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S073",
+   "start": 368.958,
+   "end": 369.583,
+   "frames": [
+    "frames/S073_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.85
+   }
+  },
+  {
+   "id": "S074",
+   "start": 369.583,
+   "end": 371.625,
+   "frames": [
+    "frames/S074_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S075",
+   "start": 371.625,
+   "end": 373.875,
+   "frames": [
+    "frames/S075_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S076",
+   "start": 373.875,
+   "end": 376.0,
+   "frames": [
+    "frames/S076_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S077",
+   "start": 376.0,
+   "end": 377.208,
+   "frames": [
+    "frames/S077_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S078",
+   "start": 377.208,
+   "end": 378.0,
+   "frames": [
+    "frames/S078_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S079",
+   "start": 378.0,
+   "end": 380.0,
+   "frames": [
+    "frames/S079_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S080",
+   "start": 380.0,
+   "end": 383.125,
+   "frames": [
+    "frames/S080_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S081",
+   "start": 383.125,
+   "end": 385.417,
+   "frames": [
+    "frames/S081_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S082",
+   "start": 385.417,
+   "end": 386.958,
+   "frames": [
+    "frames/S082_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S083",
+   "start": 386.958,
+   "end": 388.958,
+   "frames": [
+    "frames/S083_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S084",
+   "start": 388.958,
+   "end": 390.167,
+   "frames": [
+    "frames/S084_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S085",
+   "start": 390.167,
+   "end": 392.5,
+   "frames": [
+    "frames/S085_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S086",
+   "start": 392.5,
+   "end": 399.0,
+   "frames": [
+    "frames/S086_0.jpg",
+    "frames/S086_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S087",
+   "start": 399.0,
+   "end": 400.417,
+   "frames": [
+    "frames/S087_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S088",
+   "start": 400.417,
+   "end": 404.042,
+   "frames": [
+    "frames/S088_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S089",
+   "start": 404.042,
+   "end": 409.083,
+   "frames": [
+    "frames/S089_0.jpg",
+    "frames/S089_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S090",
+   "start": 409.083,
+   "end": 411.875,
+   "frames": [
+    "frames/S090_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S091",
+   "start": 411.875,
+   "end": 415.0,
+   "frames": [
+    "frames/S091_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S092",
+   "start": 415.0,
+   "end": 416.625,
+   "frames": [
+    "frames/S092_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S093",
+   "start": 416.625,
+   "end": 418.792,
+   "frames": [
+    "frames/S093_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S094",
+   "start": 418.792,
+   "end": 425.5,
+   "frames": [
+    "frames/S094_0.jpg",
+    "frames/S094_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S095",
+   "start": 425.5,
+   "end": 427.792,
+   "frames": [
+    "frames/S095_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.85
+   }
+  },
+  {
+   "id": "S096",
+   "start": 427.792,
+   "end": 431.458,
+   "frames": [
+    "frames/S096_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S097",
+   "start": 431.458,
+   "end": 434.167,
+   "frames": [
+    "frames/S097_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S098",
+   "start": 434.167,
+   "end": 438.583,
+   "frames": [
+    "frames/S098_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S099",
+   "start": 438.583,
+   "end": 441.208,
+   "frames": [
+    "frames/S099_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S100",
+   "start": 441.208,
+   "end": 444.875,
+   "frames": [
+    "frames/S100_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S101",
+   "start": 444.875,
+   "end": 461.792,
+   "frames": [
+    "frames/S101_0.jpg",
+    "frames/S101_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S102",
+   "start": 461.792,
+   "end": 464.833,
+   "frames": [
+    "frames/S102_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S103",
+   "start": 464.833,
+   "end": 468.333,
+   "frames": [
+    "frames/S103_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S104",
+   "start": 468.333,
+   "end": 478.958,
+   "frames": [
+    "frames/S104_0.jpg",
+    "frames/S104_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S105",
+   "start": 478.958,
+   "end": 482.125,
+   "frames": [
+    "frames/S105_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S106",
+   "start": 482.125,
+   "end": 483.417,
+   "frames": [
+    "frames/S106_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S107",
+   "start": 483.417,
+   "end": 485.5,
+   "frames": [
+    "frames/S107_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S108",
+   "start": 485.5,
+   "end": 488.042,
+   "frames": [
+    "frames/S108_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S109",
+   "start": 488.042,
+   "end": 489.417,
+   "frames": [
+    "frames/S109_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S110",
+   "start": 489.417,
+   "end": 500.75,
+   "frames": [
+    "frames/S110_0.jpg",
+    "frames/S110_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S111",
+   "start": 500.75,
+   "end": 502.375,
+   "frames": [
+    "frames/S111_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S112",
+   "start": 502.375,
+   "end": 503.708,
+   "frames": [
+    "frames/S112_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S113",
+   "start": 503.708,
+   "end": 505.875,
+   "frames": [
+    "frames/S113_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S114",
+   "start": 505.875,
+   "end": 509.958,
+   "frames": [
+    "frames/S114_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S115",
+   "start": 509.958,
+   "end": 517.875,
+   "frames": [
+    "frames/S115_0.jpg",
+    "frames/S115_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S116",
+   "start": 517.875,
+   "end": 521.0,
+   "frames": [
+    "frames/S116_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S117",
+   "start": 521.0,
+   "end": 527.417,
+   "frames": [
+    "frames/S117_0.jpg",
+    "frames/S117_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S118",
+   "start": 527.417,
+   "end": 531.208,
+   "frames": [
+    "frames/S118_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S119",
+   "start": 531.208,
+   "end": 537.708,
+   "frames": [
+    "frames/S119_0.jpg",
+    "frames/S119_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S120",
+   "start": 537.708,
+   "end": 539.208,
+   "frames": [
+    "frames/S120_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S121",
+   "start": 539.208,
+   "end": 543.167,
+   "frames": [
+    "frames/S121_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S122",
+   "start": 543.167,
+   "end": 552.833,
+   "frames": [
+    "frames/S122_0.jpg",
+    "frames/S122_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S123",
+   "start": 552.833,
+   "end": 556.833,
+   "frames": [
+    "frames/S123_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S124",
+   "start": 556.833,
+   "end": 564.292,
+   "frames": [
+    "frames/S124_0.jpg",
+    "frames/S124_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S125",
+   "start": 564.292,
+   "end": 588.0,
+   "frames": [
+    "frames/S125_0.jpg",
+    "frames/S125_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S126",
+   "start": 588.0,
+   "end": 616.875,
+   "frames": [
+    "frames/S126_0.jpg",
+    "frames/S126_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S127",
+   "start": 616.875,
+   "end": 620.5,
+   "frames": [
+    "frames/S127_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "[withheld]",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S128",
+   "start": 620.5,
+   "end": 709.5,
+   "frames": [
+    "frames/S128_0.jpg",
+    "frames/S128_1.jpg"
+   ],
+   "facts": {
+    "key": "[withheld]",
+    "confidence": 0.3,
+    "parse_error": true
+   }
+  },
+  {
+   "id": "S129",
+   "start": 709.5,
+   "end": 730.333,
+   "frames": [
+    "frames/S129_0.jpg",
+    "frames/S129_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S130",
+   "start": 730.333,
+   "end": 734.167,
+   "frames": [
+    "frames/S130_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 1.0
+   }
+  }
+ ],
+ "dialogue": [
+  {
+   "start": 2.9,
+   "end": 11.1,
+   "text": "We have main engine start. Four, three, two, one."
+  },
+  {
+   "start": 22.85999870300293,
+   "end": 45.3,
+   "text": "You're a jerk, Tom. Look, Celia, we have to follow our passions. You have your robotics and I just want to be awesome in space. Why don't you just admit that you're freaked out by my robot hand? I'm not freaked out by it. It's... All right, fine. I'm freaked out. I'm having nightmares that I'm being chased by these giant robotic claws and Oh, whatever, Tom. We're done."
+  },
+  {
+   "start": 50.019996643066406,
+   "end": 53.7,
+   "text": "Robot's memory synced and locked."
+  },
+  {
+   "start": 60.0,
+   "end": 62.4,
+   "text": "This is pretty freaky."
+  },
+  {
+   "start": 90.0,
+   "end": 91.4000015258789,
+   "text": "[withheld]"
+  },
+  {
+   "start": 114.86000061035156,
+   "end": 116.36000061035156,
+   "text": "[withheld]"
+  },
+  {
+   "start": 117.50000762939453,
+   "end": 118.7,
+   "text": "[withheld]"
+  },
+  {
+   "start": 129.9199981689453,
+   "end": 133.0,
+   "text": "[withheld]"
+  },
+  {
+   "start": 136.16000366210938,
+   "end": 137.55999755859375,
+   "text": "[withheld]"
+  },
+  {
+   "start": 157.55999755859375,
+   "end": 159.05999755859375,
+   "text": "[withheld]"
+  },
+  {
+   "start": 190.02000427246094,
+   "end": 194.8,
+   "text": "[withheld]"
+  },
+  {
+   "start": 196.74000549316406,
+   "end": 200.7,
+   "text": "[withheld]"
+  },
+  {
+   "start": 201.3800048828125,
+   "end": 208.44000244140625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 209.57998657226562,
+   "end": 214.82000732421875,
+   "text": "[withheld]"
+  },
+  {
+   "start": 215.71998596191406,
+   "end": 216.36000061035156,
+   "text": "[withheld]"
+  },
+  {
+   "start": 222.57998657226562,
+   "end": 226.1,
+   "text": "[withheld]"
+  },
+  {
+   "start": 230.25997924804688,
+   "end": 230.89999389648438,
+   "text": "[withheld]"
+  },
+  {
+   "start": 231.72000122070312,
+   "end": 233.86000061035156,
+   "text": "[withheld]"
+  },
+  {
+   "start": 234.91998291015625,
+   "end": 242.5,
+   "text": "[withheld]"
+  },
+  {
+   "start": 243.13999938964844,
+   "end": 244.3,
+   "text": "[withheld]"
+  },
+  {
+   "start": 245.18002319335938,
+   "end": 247.8800048828125,
+   "text": "[withheld]"
+  },
+  {
+   "start": 291.8399963378906,
+   "end": 294.70001220703125,
+   "text": "[withheld]"
+  },
+  {
+   "start": 296.2200012207031,
+   "end": 300.7,
+   "text": "[withheld]"
+  },
+  {
+   "start": 301.6000061035156,
+   "end": 305.32000732421875,
+   "text": "[withheld]"
+  },
+  {
+   "start": 315.34002685546875,
+   "end": 316.8,
+   "text": "[withheld]"
+  },
+  {
+   "start": 317.6400146484375,
+   "end": 322.9,
+   "text": "[withheld]"
+  },
+  {
+   "start": 323.7799987792969,
+   "end": 327.9,
+   "text": "[withheld]"
+  },
+  {
+   "start": 338.6999816894531,
+   "end": 343.8,
+   "text": "[withheld]"
+  },
+  {
+   "start": 344.65997314453125,
+   "end": 350.0,
+   "text": "[withheld]"
+  },
+  {
+   "start": 355.6199951171875,
+   "end": 363.2,
+   "text": "[withheld]"
+  },
+  {
+   "start": 364.53997802734375,
+   "end": 368.6,
+   "text": "[withheld]"
+  },
+  {
+   "start": 371.79998779296875,
+   "end": 372.44000244140625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 373.260009765625,
+   "end": 374.4599914550781,
+   "text": "[withheld]"
+  },
+  {
+   "start": 378.8599853515625,
+   "end": 379.5,
+   "text": "[withheld]"
+  },
+  {
+   "start": 380.6199951171875,
+   "end": 381.260009765625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 381.8999938964844,
+   "end": 392.7,
+   "text": "[withheld]"
+  },
+  {
+   "start": 398.63995361328125,
+   "end": 399.47998046875,
+   "text": "[withheld]"
+  },
+  {
+   "start": 406.239990234375,
+   "end": 408.1000061035156,
+   "text": "[withheld]"
+  },
+  {
+   "start": 409.17999267578125,
+   "end": 410.91998291015625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 418.72003173828125,
+   "end": 420.2,
+   "text": "[withheld]"
+  },
+  {
+   "start": 421.760009765625,
+   "end": 423.0,
+   "text": "[withheld]"
+  },
+  {
+   "start": 428.08001708984375,
+   "end": 431.32000732421875,
+   "text": "[withheld]"
+  },
+  {
+   "start": 467.6600036621094,
+   "end": 469.1600036621094,
+   "text": "[withheld]"
+  },
+  {
+   "start": 480.6600036621094,
+   "end": 482.1600036621094,
+   "text": "[withheld]"
+  },
+  {
+   "start": 491.9599914550781,
+   "end": 494.44000244140625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 497.4599914550781,
+   "end": 498.97998046875,
+   "text": "[withheld]"
+  },
+  {
+   "start": 502.7599792480469,
+   "end": 508.17999267578125,
+   "text": "[withheld]"
+  },
+  {
+   "start": 518.5999145507812,
+   "end": 520.3399658203125,
+   "text": "[withheld]"
+  },
+  {
+   "start": 533.8200073242188,
+   "end": 535.9600219726562,
+   "text": "[withheld]"
+  },
+  {
+   "start": 537.6400146484375,
+   "end": 539.219970703125,
+   "text": "[withheld]"
+  },
+  {
+   "start": 557.719970703125,
+   "end": 559.4400024414062,
+   "text": "[withheld]"
+  },
+  {
+   "start": 560.6799926757812,
+   "end": 563.7,
+   "text": "[withheld]"
+  },
+  {
+   "start": 565.739990234375,
+   "end": 567.7799682617188,
+   "text": "[withheld]"
+  },
+  {
+   "start": 597.0399780273438,
+   "end": 598.8199462890625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 626.7799682617188,
+   "end": 627.739990234375,
+   "text": "[withheld]"
+  },
+  {
+   "start": 628.5999755859375,
+   "end": 630.0999755859375,
+   "text": "[withheld]"
+  },
+  {
+   "start": 662.0399780273438,
+   "end": 663.6399536132812,
+   "text": "[withheld]"
+  },
+  {
+   "start": 687.4199829101562,
+   "end": 689.0399780273438,
+   "text": "[withheld]"
+  },
+  {
+   "start": 716.7799682617188,
+   "end": 718.9199829101562,
+   "text": "[withheld]"
+  }
+ ],
+ "dialogue_asr": [
+  {
+   "start": 3.3199996948242188,
+   "end": 9.539999961853027,
+   "text": "We have main engine start. Four, three, two, one."
+  },
+  {
+   "start": 22.85999870300293,
+   "end": 35.79999923706055,
+   "text": "You're a jerk, Tom. Look, Celia, we have to follow our passions. You have your robotics and I just want to be awesome in space. Why don't you just admit that you're freaked out by my robot hand? I'm not freaked out by it."
+  },
+  {
+   "start": 36.41999816894531,
+   "end": 43.279998779296875,
+   "text": "It's... All right, fine. I'm freaked out. I'm having nightmares that I'm being chased by these giant robotic claws and Oh, whatever, Tom."
+  },
+  {
+   "start": 43.97999954223633,
+   "end": 44.86000061035156,
+   "text": "We're done."
+  },
+  {
+   "start": 50.019996643066406,
+   "end": 53.58000183105469,
+   "text": "Robot's memory synced and locked."
+  },
+  {
+   "start": 60.0,
+   "end": 62.220001220703125,
+   "text": "This is pretty freaky."
+  },
+  {
+   "start": 90.0,
+   "end": 91.4000015258789,
+   "text": "[withheld]"
+  },
+  {
+   "start": 114.86000061035156,
+   "end": 116.36000061035156,
+   "text": "[withheld]"
+  },
+  {
+   "start": 117.50000762939453,
+   "end": 118.5199966430664,
+   "text": "[withheld]"
+  },
+  {
+   "start": 129.9199981689453,
+   "end": 132.77999877929688,
+   "text": "[withheld]"
+  },
+  {
+   "start": 136.16000366210938,
+   "end": 137.55999755859375,
+   "text": "[withheld]"
+  },
+  {
+   "start": 157.55999755859375,
+   "end": 159.05999755859375,
+   "text": "[withheld]"
+  },
+  {
+   "start": 190.02000427246094,
+   "end": 194.44000244140625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 196.74000549316406,
+   "end": 200.32000732421875,
+   "text": "[withheld]"
+  },
+  {
+   "start": 201.3800048828125,
+   "end": 202.63999938964844,
+   "text": "[withheld]"
+  },
+  {
+   "start": 203.39999389648438,
+   "end": 208.44000244140625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 209.57998657226562,
+   "end": 214.82000732421875,
+   "text": "[withheld]"
+  },
+  {
+   "start": 215.71998596191406,
+   "end": 216.36000061035156,
+   "text": "[withheld]"
+  },
+  {
+   "start": 222.57998657226562,
+   "end": 225.86000061035156,
+   "text": "[withheld]"
+  },
+  {
+   "start": 230.25997924804688,
+   "end": 230.89999389648438,
+   "text": "[withheld]"
+  },
+  {
+   "start": 231.72000122070312,
+   "end": 233.86000061035156,
+   "text": "[withheld]"
+  },
+  {
+   "start": 234.91998291015625,
+   "end": 238.36000061035156,
+   "text": "[withheld]"
+  },
+  {
+   "start": 238.96002197265625,
+   "end": 240.52000427246094,
+   "text": "[withheld]"
+  },
+  {
+   "start": 241.1800079345703,
+   "end": 241.9600067138672,
+   "text": "[withheld]"
+  },
+  {
+   "start": 243.13999938964844,
+   "end": 244.13999938964844,
+   "text": "[withheld]"
+  },
+  {
+   "start": 245.18002319335938,
+   "end": 247.8800048828125,
+   "text": "[withheld]"
+  },
+  {
+   "start": 291.8399963378906,
+   "end": 294.70001220703125,
+   "text": "[withheld]"
+  },
+  {
+   "start": 296.2200012207031,
+   "end": 298.1000061035156,
+   "text": "[withheld]"
+  },
+  {
+   "start": 298.72003173828125,
+   "end": 300.3999938964844,
+   "text": "[withheld]"
+  },
+  {
+   "start": 301.6000061035156,
+   "end": 304.0,
+   "text": "[withheld]"
+  },
+  {
+   "start": 304.6600036621094,
+   "end": 305.32000732421875,
+   "text": "[withheld]"
+  },
+  {
+   "start": 315.34002685546875,
+   "end": 316.6199951171875,
+   "text": "[withheld]"
+  },
+  {
+   "start": 317.6400146484375,
+   "end": 320.0199890136719,
+   "text": "[withheld]"
+  },
+  {
+   "start": 320.739990234375,
+   "end": 322.44000244140625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 323.7799987792969,
+   "end": 327.6000061035156,
+   "text": "[withheld]"
+  },
+  {
+   "start": 338.6999816894531,
+   "end": 341.9200134277344,
+   "text": "[withheld]"
+  },
+  {
+   "start": 342.65997314453125,
+   "end": 343.6400146484375,
+   "text": "[withheld]"
+  },
+  {
+   "start": 344.65997314453125,
+   "end": 345.8800048828125,
+   "text": "[withheld]"
+  },
+  {
+   "start": 346.55999755859375,
+   "end": 349.8599853515625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 355.6199951171875,
+   "end": 362.8399963378906,
+   "text": "[withheld]"
+  },
+  {
+   "start": 364.53997802734375,
+   "end": 365.760009765625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 366.55999755859375,
+   "end": 368.4200134277344,
+   "text": "[withheld]"
+  },
+  {
+   "start": 371.79998779296875,
+   "end": 372.44000244140625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 373.260009765625,
+   "end": 374.4599914550781,
+   "text": "[withheld]"
+  },
+  {
+   "start": 378.8599853515625,
+   "end": 379.5,
+   "text": "[withheld]"
+  },
+  {
+   "start": 380.6199951171875,
+   "end": 381.260009765625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 381.8999938964844,
+   "end": 384.8399963378906,
+   "text": "[withheld]"
+  },
+  {
+   "start": 385.55999755859375,
+   "end": 388.47998046875,
+   "text": "[withheld]"
+  },
+  {
+   "start": 389.0799865722656,
+   "end": 392.05999755859375,
+   "text": "[withheld]"
+  },
+  {
+   "start": 398.63995361328125,
+   "end": 399.47998046875,
+   "text": "[withheld]"
+  },
+  {
+   "start": 406.239990234375,
+   "end": 408.1000061035156,
+   "text": "[withheld]"
+  },
+  {
+   "start": 409.17999267578125,
+   "end": 410.91998291015625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 418.72003173828125,
+   "end": 419.9599914550781,
+   "text": "[withheld]"
+  },
+  {
+   "start": 421.760009765625,
+   "end": 422.739990234375,
+   "text": "[withheld]"
+  },
+  {
+   "start": 428.08001708984375,
+   "end": 429.29998779296875,
+   "text": "[withheld]"
+  },
+  {
+   "start": 430.0,
+   "end": 431.32000732421875,
+   "text": "[withheld]"
+  },
+  {
+   "start": 467.6600036621094,
+   "end": 469.1600036621094,
+   "text": "[withheld]"
+  },
+  {
+   "start": 480.6600036621094,
+   "end": 482.1600036621094,
+   "text": "[withheld]"
+  },
+  {
+   "start": 491.9599914550781,
+   "end": 494.44000244140625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 497.4599914550781,
+   "end": 498.97998046875,
+   "text": "[withheld]"
+  },
+  {
+   "start": 502.7599792480469,
+   "end": 508.17999267578125,
+   "text": "[withheld]"
+  },
+  {
+   "start": 518.5999145507812,
+   "end": 520.3399658203125,
+   "text": "[withheld]"
+  },
+  {
+   "start": 533.8200073242188,
+   "end": 535.9600219726562,
+   "text": "[withheld]"
+  },
+  {
+   "start": 537.6400146484375,
+   "end": 539.219970703125,
+   "text": "[withheld]"
+  },
+  {
+   "start": 557.719970703125,
+   "end": 559.4400024414062,
+   "text": "[withheld]"
+  },
+  {
+   "start": 560.6799926757812,
+   "end": 563.5399780273438,
+   "text": "[withheld]"
+  },
+  {
+   "start": 565.739990234375,
+   "end": 567.7799682617188,
+   "text": "[withheld]"
+  },
+  {
+   "start": 597.0399780273438,
+   "end": 598.8199462890625,
+   "text": "[withheld]"
+  },
+  {
+   "start": 626.7799682617188,
+   "end": 627.739990234375,
+   "text": "[withheld]"
+  },
+  {
+   "start": 628.5999755859375,
+   "end": 630.0999755859375,
+   "text": "[withheld]"
+  },
+  {
+   "start": 662.0399780273438,
+   "end": 663.6399536132812,
+   "text": "[withheld]"
+  },
+  {
+   "start": 687.4199829101562,
+   "end": 689.0399780273438,
+   "text": "[withheld]"
+  },
+  {
+   "start": 716.7799682617188,
+   "end": 718.9199829101562,
+   "text": "[withheld]"
+  }
+ ],
+ "speech_vad": [
+  {
+   "start": 2.9,
+   "end": 3.7
+  },
+  {
+   "start": 4.7,
+   "end": 6.6
+  },
+  {
+   "start": 6.8,
+   "end": 10.1
+  },
+  {
+   "start": 10.7,
+   "end": 11.1
+  },
+  {
+   "start": 24.6,
+   "end": 36.1
+  },
+  {
+   "start": 37.6,
+   "end": 43.7
+  },
+  {
+   "start": 44.3,
+   "end": 45.3
+  },
+  {
+   "start": 50.2,
+   "end": 51.9
+  },
+  {
+   "start": 52.1,
+   "end": 52.8
+  },
+  {
+   "start": 53.3,
+   "end": 53.7
+  },
+  {
+   "start": 60.9,
+   "end": 62.4
+  },
+  {
+   "start": 117.7,
+   "end": 118.7
+  },
+  {
+   "start": 131.5,
+   "end": 133.0
+  },
+  {
+   "start": 136.6,
+   "end": 137.5
+  },
+  {
+   "start": 192.9,
+   "end": 194.8
+  },
+  {
+   "start": 197.2,
+   "end": 198.4
+  },
+  {
+   "start": 198.8,
+   "end": 200.7
+  },
+  {
+   "start": 201.7,
+   "end": 202.9
+  },
+  {
+   "start": 203.6,
+   "end": 204.7
+  },
+  {
+   "start": 205.1,
+   "end": 208.2
+  },
+  {
+   "start": 210.9,
+   "end": 211.5
+  },
+  {
+   "start": 213.1,
+   "end": 214.6
+  },
+  {
+   "start": 222.9,
+   "end": 223.9
+  },
+  {
+   "start": 224.6,
+   "end": 226.1
+  },
+  {
+   "start": 237.6,
+   "end": 238.5
+  },
+  {
+   "start": 239.7,
+   "end": 240.6
+  },
+  {
+   "start": 241.5,
+   "end": 242.5
+  },
+  {
+   "start": 243.7,
+   "end": 244.3
+  },
+  {
+   "start": 245.8,
+   "end": 246.4
+  },
+  {
+   "start": 247.1,
+   "end": 247.7
+  },
+  {
+   "start": 297.2,
+   "end": 298.4
+  },
+  {
+   "start": 299.7,
+   "end": 300.7
+  },
+  {
+   "start": 302.1,
+   "end": 303.2
+  },
+  {
+   "start": 303.7,
+   "end": 304.2
+  },
+  {
+   "start": 316.3,
+   "end": 316.8
+  },
+  {
+   "start": 318.5,
+   "end": 320.3
+  },
+  {
+   "start": 321.4,
+   "end": 322.9
+  },
+  {
+   "start": 325.9,
+   "end": 327.9
+  },
+  {
+   "start": 339.6,
+   "end": 340.0
+  },
+  {
+   "start": 340.3,
+   "end": 341.4
+  },
+  {
+   "start": 341.7,
+   "end": 342.2
+  },
+  {
+   "start": 342.9,
+   "end": 343.8
+  },
+  {
+   "start": 344.9,
+   "end": 346.4
+  },
+  {
+   "start": 347.0,
+   "end": 350.0
+  },
+  {
+   "start": 356.9,
+   "end": 357.8
+  },
+  {
+   "start": 358.1,
+   "end": 359.2
+  },
+  {
+   "start": 360.0,
+   "end": 360.8
+  },
+  {
+   "start": 361.3,
+   "end": 363.2
+  },
+  {
+   "start": 365.0,
+   "end": 366.0
+  },
+  {
+   "start": 367.1,
+   "end": 368.6
+  },
+  {
+   "start": 383.9,
+   "end": 385.5
+  },
+  {
+   "start": 387.1,
+   "end": 388.8
+  },
+  {
+   "start": 389.5,
+   "end": 389.8
+  },
+  {
+   "start": 390.5,
+   "end": 392.7
+  },
+  {
+   "start": 419.6,
+   "end": 420.2
+  },
+  {
+   "start": 422.4,
+   "end": 423.0
+  },
+  {
+   "start": 429.1,
+   "end": 429.5
+  },
+  {
+   "start": 562.6,
+   "end": 563.7
+  },
+  {
+   "start": 566.2,
+   "end": 566.9
+  }
+ ],
+ "gaps": [
+  {
+   "start": 0.3,
+   "end": 2.6
+  },
+  {
+   "start": 11.35,
+   "end": 22.56
+  },
+  {
+   "start": 45.55,
+   "end": 49.72
+  },
+  {
+   "start": 53.95,
+   "end": 59.7
+  },
+  {
+   "start": 62.65,
+   "end": 89.7
+  },
+  {
+   "start": 91.65,
+   "end": 114.56
+  },
+  {
+   "start": 118.95,
+   "end": 129.62
+  },
+  {
+   "start": 133.25,
+   "end": 135.86
+  },
+  {
+   "start": 137.81,
+   "end": 157.26
+  },
+  {
+   "start": 159.31,
+   "end": 189.72
+  },
+  {
+   "start": 195.05,
+   "end": 196.44
+  },
+  {
+   "start": 216.61,
+   "end": 222.28
+  },
+  {
+   "start": 226.35,
+   "end": 229.96
+  },
+  {
+   "start": 248.13,
+   "end": 291.54
+  },
+  {
+   "start": 305.57,
+   "end": 315.04
+  },
+  {
+   "start": 328.15,
+   "end": 338.4
+  },
+  {
+   "start": 350.25,
+   "end": 355.32
+  },
+  {
+   "start": 368.85,
+   "end": 371.5
+  },
+  {
+   "start": 374.71,
+   "end": 378.56
+  },
+  {
+   "start": 392.95,
+   "end": 398.34
+  },
+  {
+   "start": 399.73,
+   "end": 405.94
+  },
+  {
+   "start": 411.17,
+   "end": 418.42
+  },
+  {
+   "start": 423.25,
+   "end": 427.78
+  },
+  {
+   "start": 431.57,
+   "end": 467.36
+  },
+  {
+   "start": 469.41,
+   "end": 480.36
+  },
+  {
+   "start": 482.41,
+   "end": 491.66
+  },
+  {
+   "start": 494.69,
+   "end": 497.16
+  },
+  {
+   "start": 499.23,
+   "end": 502.46
+  },
+  {
+   "start": 508.43,
+   "end": 518.3
+  },
+  {
+   "start": 520.59,
+   "end": 533.52
+  },
+  {
+   "start": 536.21,
+   "end": 537.34
+  },
+  {
+   "start": 539.47,
+   "end": 557.42
+  },
+  {
+   "start": 563.95,
+   "end": 565.44
+  },
+  {
+   "start": 568.03,
+   "end": 596.74
+  },
+  {
+   "start": 599.07,
+   "end": 626.48
+  },
+  {
+   "start": 630.35,
+   "end": 661.74
+  },
+  {
+   "start": 663.89,
+   "end": 687.12
+  },
+  {
+   "start": 689.29,
+   "end": 716.48
+  },
+  {
+   "start": 719.17,
+   "end": 733.967
+  }
+ ],
+ "slots": [
+  {
+   "start": 0.3,
+   "end": 2.6,
+   "shots": [
+    "S001"
+   ],
+   "prev": []
+  },
+  {
+   "start": 11.35,
+   "end": 18.417,
+   "shots": [
+    "S002",
+    "S003"
+   ],
+   "prev": [
+    "S001"
+   ]
+  },
+  {
+   "start": 18.417,
+   "end": 22.56,
+   "shots": [
+    "S004"
+   ],
+   "prev": [
+    "S003"
+   ]
+  },
+  {
+   "start": 45.55,
+   "end": 49.72,
+   "shots": [
+    "S008"
+   ],
+   "prev": [
+    "S007"
+   ]
+  },
+  {
+   "start": 53.95,
+   "end": 59.7,
+   "shots": [
+    "S011",
+    "S012"
+   ],
+   "prev": [
+    "S010"
+   ]
+  },
+  {
+   "start": 62.65,
+   "end": 69.917,
+   "shots": [
+    "S012",
+    "S013"
+   ],
+   "prev": []
+  },
+  {
+   "start": 69.917,
+   "end": 74.083,
+   "shots": [
+    "S014"
+   ],
+   "prev": [
+    "S013"
+   ]
+  },
+  {
+   "start": 74.083,
+   "end": 79.375,
+   "shots": [
+    "S015"
+   ],
+   "prev": [
+    "S014"
+   ]
+  },
+  {
+   "start": 79.375,
+   "end": 82.125,
+   "shots": [
+    "S016"
+   ],
+   "prev": [
+    "S015"
+   ]
+  },
+  {
+   "start": 82.125,
+   "end": 84.833,
+   "shots": [
+    "S017"
+   ],
+   "prev": [
+    "S016"
+   ]
+  },
+  {
+   "start": 84.833,
+   "end": 89.7,
+   "shots": [
+    "S018"
+   ],
+   "prev": [
+    "S017"
+   ]
+  },
+  {
+   "start": 91.65,
+   "end": 95.417,
+   "shots": [
+    "S018",
+    "S019"
+   ],
+   "prev": []
+  },
+  {
+   "start": 95.417,
+   "end": 98.208,
+   "shots": [
+    "S020"
+   ],
+   "prev": [
+    "S019"
+   ]
+  },
+  {
+   "start": 98.208,
+   "end": 102.417,
+   "shots": [
+    "S021"
+   ],
+   "prev": [
+    "S020"
+   ]
+  },
+  {
+   "start": 102.417,
+   "end": 114.56,
+   "shots": [
+    "S022"
+   ],
+   "prev": [
+    "S021"
+   ]
+  },
+  {
+   "start": 118.95,
+   "end": 129.62,
+   "shots": [
+    "S023",
+    "S024"
+   ],
+   "prev": [
+    "S022"
+   ]
+  },
+  {
+   "start": 133.25,
+   "end": 135.86,
+   "shots": [
+    "S024",
+    "S025"
+   ],
+   "prev": []
+  },
+  {
+   "start": 137.81,
+   "end": 143.292,
+   "shots": [
+    "S025",
+    "S026"
+   ],
+   "prev": []
+  },
+  {
+   "start": 143.292,
+   "end": 145.792,
+   "shots": [
+    "S027"
+   ],
+   "prev": [
+    "S026"
+   ]
+  },
+  {
+   "start": 145.792,
+   "end": 152.875,
+   "shots": [
+    "S028"
+   ],
+   "prev": [
+    "S027"
+   ]
+  },
+  {
+   "start": 152.875,
+   "end": 157.26,
+   "shots": [
+    "S029"
+   ],
+   "prev": [
+    "S028"
+   ]
+  },
+  {
+   "start": 159.31,
+   "end": 172.292,
+   "shots": [
+    "S030"
+   ],
+   "prev": [
+    "S029"
+   ]
+  },
+  {
+   "start": 172.292,
+   "end": 183.25,
+   "shots": [
+    "S031"
+   ],
+   "prev": [
+    "S030"
+   ]
+  },
+  {
+   "start": 183.25,
+   "end": 189.72,
+   "shots": [
+    "S032",
+    "S033"
+   ],
+   "prev": [
+    "S031"
+   ]
+  },
+  {
+   "start": 195.05,
+   "end": 196.44,
+   "shots": [
+    "S034"
+   ],
+   "prev": [
+    "S033"
+   ]
+  },
+  {
+   "start": 216.61,
+   "end": 222.28,
+   "shots": [
+    "S040"
+   ],
+   "prev": []
+  },
+  {
+   "start": 226.35,
+   "end": 229.96,
+   "shots": [
+    "S042"
+   ],
+   "prev": [
+    "S041"
+   ]
+  },
+  {
+   "start": 248.13,
+   "end": 253.417,
+   "shots": [
+    "S044"
+   ],
+   "prev": []
+  },
+  {
+   "start": 253.417,
+   "end": 257.917,
+   "shots": [
+    "S045"
+   ],
+   "prev": [
+    "S044"
+   ]
+  },
+  {
+   "start": 257.917,
+   "end": 291.54,
+   "shots": [
+    "S046",
+    "S047"
+   ],
+   "prev": [
+    "S045"
+   ]
+  },
+  {
+   "start": 305.57,
+   "end": 310.583,
+   "shots": [
+    "S053",
+    "S054"
+   ],
+   "prev": []
+  },
+  {
+   "start": 310.583,
+   "end": 315.04,
+   "shots": [
+    "S055",
+    "S056"
+   ],
+   "prev": [
+    "S054"
+   ]
+  },
+  {
+   "start": 328.15,
+   "end": 338.4,
+   "shots": [
+    "S060",
+    "S061",
+    "S062"
+   ],
+   "prev": []
+  },
+  {
+   "start": 350.25,
+   "end": 355.32,
+   "shots": [
+    "S067",
+    "S068"
+   ],
+   "prev": [
+    "S065",
+    "S066"
+   ]
+  },
+  {
+   "start": 368.85,
+   "end": 371.5,
+   "shots": [
+    "S073",
+    "S074"
+   ],
+   "prev": [
+    "S071",
+    "S072"
+   ]
+  },
+  {
+   "start": 374.71,
+   "end": 378.56,
+   "shots": [
+    "S076",
+    "S077",
+    "S078",
+    "S079"
+   ],
+   "prev": [
+    "S075"
+   ]
+  },
+  {
+   "start": 392.95,
+   "end": 398.34,
+   "shots": [
+    "S086"
+   ],
+   "prev": [
+    "S085"
+   ]
+  },
+  {
+   "start": 399.73,
+   "end": 405.94,
+   "shots": [
+    "S087",
+    "S088",
+    "S089"
+   ],
+   "prev": [
+    "S086"
+   ]
+  },
+  {
+   "start": 411.17,
+   "end": 415.0,
+   "shots": [
+    "S090",
+    "S091"
+   ],
+   "prev": [
+    "S089"
+   ]
+  },
+  {
+   "start": 415.0,
+   "end": 418.42,
+   "shots": [
+    "S092",
+    "S093"
+   ],
+   "prev": [
+    "S091"
+   ]
+  },
+  {
+   "start": 423.25,
+   "end": 427.78,
+   "shots": [
+    "S094",
+    "S095"
+   ],
+   "prev": []
+  },
+  {
+   "start": 431.57,
+   "end": 434.167,
+   "shots": [
+    "S097"
+   ],
+   "prev": [
+    "S096"
+   ]
+  },
+  {
+   "start": 434.167,
+   "end": 438.583,
+   "shots": [
+    "S098"
+   ],
+   "prev": [
+    "S097"
+   ]
+  },
+  {
+   "start": 438.583,
+   "end": 441.208,
+   "shots": [
+    "S099"
+   ],
+   "prev": [
+    "S098"
+   ]
+  },
+  {
+   "start": 441.208,
+   "end": 444.875,
+   "shots": [
+    "S100"
+   ],
+   "prev": [
+    "S099"
+   ]
+  },
+  {
+   "start": 444.875,
+   "end": 461.792,
+   "shots": [
+    "S101"
+   ],
+   "prev": [
+    "S100"
+   ]
+  },
+  {
+   "start": 461.792,
+   "end": 464.833,
+   "shots": [
+    "S102"
+   ],
+   "prev": [
+    "S101"
+   ]
+  },
+  {
+   "start": 464.833,
+   "end": 467.36,
+   "shots": [
+    "S103"
+   ],
+   "prev": [
+    "S102"
+   ]
+  },
+  {
+   "start": 469.41,
+   "end": 480.36,
+   "shots": [
+    "S104",
+    "S105"
+   ],
+   "prev": [
+    "S103"
+   ]
+  },
+  {
+   "start": 482.41,
+   "end": 485.5,
+   "shots": [
+    "S106",
+    "S107"
+   ],
+   "prev": [
+    "S105"
+   ]
+  },
+  {
+   "start": 485.5,
+   "end": 488.042,
+   "shots": [
+    "S108"
+   ],
+   "prev": [
+    "S106",
+    "S107"
+   ]
+  },
+  {
+   "start": 488.042,
+   "end": 491.66,
+   "shots": [
+    "S109",
+    "S110"
+   ],
+   "prev": [
+    "S108"
+   ]
+  },
+  {
+   "start": 494.69,
+   "end": 497.16,
+   "shots": [
+    "S110"
+   ],
+   "prev": []
+  },
+  {
+   "start": 499.23,
+   "end": 502.46,
+   "shots": [
+    "S110",
+    "S111"
+   ],
+   "prev": []
+  },
+  {
+   "start": 508.43,
+   "end": 518.3,
+   "shots": [
+    "S114",
+    "S115",
+    "S116"
+   ],
+   "prev": []
+  },
+  {
+   "start": 520.59,
+   "end": 527.417,
+   "shots": [
+    "S116",
+    "S117"
+   ],
+   "prev": []
+  },
+  {
+   "start": 527.417,
+   "end": 531.208,
+   "shots": [
+    "S118"
+   ],
+   "prev": [
+    "S117"
+   ]
+  },
+  {
+   "start": 531.208,
+   "end": 533.52,
+   "shots": [
+    "S119"
+   ],
+   "prev": [
+    "S118"
+   ]
+  },
+  {
+   "start": 536.21,
+   "end": 537.34,
+   "shots": [
+    "S119"
+   ],
+   "prev": []
+  },
+  {
+   "start": 539.47,
+   "end": 543.167,
+   "shots": [
+    "S121"
+   ],
+   "prev": [
+    "S119",
+    "S120"
+   ]
+  },
+  {
+   "start": 543.167,
+   "end": 552.833,
+   "shots": [
+    "S122"
+   ],
+   "prev": [
+    "S121"
+   ]
+  },
+  {
+   "start": 552.833,
+   "end": 557.42,
+   "shots": [
+    "S123",
+    "S124"
+   ],
+   "prev": [
+    "S122"
+   ]
+  },
+  {
+   "start": 563.95,
+   "end": 565.44,
+   "shots": [
+    "S124",
+    "S125"
+   ],
+   "prev": []
+  },
+  {
+   "start": 568.03,
+   "end": 588.0,
+   "shots": [
+    "S125"
+   ],
+   "prev": []
+  },
+  {
+   "start": 588.0,
+   "end": 596.74,
+   "shots": [
+    "S126"
+   ],
+   "prev": [
+    "S125"
+   ]
+  },
+  {
+   "start": 599.07,
+   "end": 616.875,
+   "shots": [
+    "S126"
+   ],
+   "prev": []
+  },
+  {
+   "start": 616.875,
+   "end": 620.5,
+   "shots": [
+    "S127"
+   ],
+   "prev": [
+    "S126"
+   ]
+  },
+  {
+   "start": 620.5,
+   "end": 626.48,
+   "shots": [
+    "S128"
+   ],
+   "prev": [
+    "S127"
+   ]
+  },
+  {
+   "start": 630.35,
+   "end": 661.74,
+   "shots": [
+    "S128"
+   ],
+   "prev": []
+  },
+  {
+   "start": 663.89,
+   "end": 687.12,
+   "shots": [
+    "S128"
+   ],
+   "prev": []
+  },
+  {
+   "start": 689.29,
+   "end": 709.5,
+   "shots": [
+    "S128"
+   ],
+   "prev": []
+  },
+  {
+   "start": 709.5,
+   "end": 716.48,
+   "shots": [
+    "S129"
+   ],
+   "prev": [
+    "S128"
+   ]
+  },
+  {
+   "start": 719.17,
+   "end": 730.333,
+   "shots": [
+    "S129"
+   ],
+   "prev": []
+  },
+  {
+   "start": 730.333,
+   "end": 733.967,
+   "shots": [
+    "S130"
+   ],
+   "prev": [
+    "S129"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "AD001",
+   "start": 0.3,
+   "window_end": 2.6,
+   "avail": 2.3,
+   "text": "White text on black background.",
+   "duration": 1.66,
+   "speed": 1.0,
+   "budget_words": 5,
+   "attempts": [
+    {
+     "text": "A caption: Blender Foundation Presents.",
+     "seconds": null,
+     "fit": false,
+     "reason": "style: credits"
+    },
+    {
+     "text": "White text on black background.",
+     "seconds": 1.66,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S001"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD001.wav",
+   "verify_shots": [
+    "S001"
+   ]
+  },
+  {
+   "id": "AD002",
+   "start": 11.35,
+   "window_end": 18.417,
+   "avail": 7.07,
+   "text": "Bright white and orange flames shoot vertically from three large engine nozzles.",
+   "duration": 4.45,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "Bright white and orange flames shoot vertically from three large engine nozzles.",
+     "seconds": 4.45,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S002",
+    "S003"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD002.wav",
+   "verify_shots": [
+    "S002",
+    "S003"
+   ]
+  },
+  {
+   "id": "AD003",
+   "start": 18.42,
+   "window_end": 22.56,
+   "avail": 4.14,
+   "text": "A bright beam of light shoots vertically into the sky.",
+   "duration": 2.7,
+   "speed": 1.0,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "A bright beam of light shoots vertically into the sky.",
+     "seconds": 2.7,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S004"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD003.wav",
+   "verify_shots": [
+    "S004"
+   ]
+  },
+  {
+   "id": "AD004",
+   "start": 45.55,
+   "window_end": 49.72,
+   "avail": 4.17,
+   "text": "A caption: Forty years later.",
+   "duration": 1.62,
+   "speed": 1.0,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "A caption: Forty years later.",
+     "seconds": 1.62,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S008"
+   ],
+   "text_read": [
+    "40 YEARS LATER"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD004.wav",
+   "verify_shots": [
+    "S007",
+    "S008"
+   ]
+  },
+  {
+   "id": "AD005",
+   "start": 53.95,
+   "window_end": 59.7,
+   "avail": 5.75,
+   "text": "A caption: Simulation ready. The old man adjusts a glowing brain model.",
+   "duration": 4.43,
+   "speed": 1.0,
+   "budget_words": 14,
+   "attempts": [
+    {
+     "text": "A caption: Simulation ready. The old man adjusts a glowing brain model.",
+     "seconds": 4.43,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S011",
+    "S012"
+   ],
+   "text_read": [
+    "SIMULATION READY..."
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD005.wav",
+   "verify_shots": [
+    "S011",
+    "S012"
+   ]
+  },
+  {
+   "id": "AD006",
+   "start": 62.65,
+   "window_end": 69.917,
+   "avail": 7.27,
+   "text": "The old man manipulates a brain model connected to a glowing interface. A title card: Tears of Steel.",
+   "duration": 6.44,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "The old man manipulates a brain model connected to a glowing interface. A title card: Tears of Steel.",
+     "seconds": 6.44,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S012",
+    "S013"
+   ],
+   "text_read": [
+    "TEARS OF STEEL"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD006.wav",
+   "verify_shots": [
+    "S012",
+    "S013"
+   ]
+  },
+  {
+   "id": "AD007",
+   "start": 69.92,
+   "window_end": 74.083,
+   "avail": 4.17,
+   "text": "A wide view of a smoky city skyline with a large mechanical structure.",
+   "duration": 4.07,
+   "speed": 1.08,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "A wide view of a smoky city skyline with a large mechanical structure.",
+     "seconds": 4.27,
+     "fit": true,
+     "speed": 1.08,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S014"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD007.wav",
+   "verify_shots": [
+    "S014"
+   ]
+  },
+  {
+   "id": "AD008",
+   "start": 74.79,
+   "window_end": 79.375,
+   "avail": 4.59,
+   "text": "A person lies motionless on the floor.",
+   "duration": 2.12,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "A person lies motionless on the floor.",
+     "seconds": 2.12,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S015"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD008.wav",
+   "verify_shots": [
+    "S015"
+   ]
+  },
+  {
+   "id": "AD009",
+   "start": 79.38,
+   "window_end": 82.125,
+   "avail": 2.75,
+   "text": "[withheld]",
+   "duration": 2.64,
+   "speed": 1.08,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.79,
+     "fit": true,
+     "speed": 1.08,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S016"
+   ],
+   "text_read": [
+    "[withheld]"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD009.wav",
+   "verify_shots": [
+    "S016"
+   ]
+  },
+  {
+   "id": "AD010",
+   "start": 82.81,
+   "window_end": 84.833,
+   "avail": 2.02,
+   "text": "[withheld]",
+   "duration": 1.46,
+   "speed": 1.0,
+   "budget_words": 5,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.46,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S017"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD010.wav",
+   "verify_shots": [
+    "S017"
+   ]
+  },
+  {
+   "id": "AD011",
+   "start": 85.07,
+   "window_end": 89.7,
+   "avail": 4.63,
+   "text": "[withheld]",
+   "duration": 3.43,
+   "speed": 1.0,
+   "budget_words": 12,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 3.43,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S018"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD011.wav",
+   "verify_shots": [
+    "S018"
+   ]
+  },
+  {
+   "id": "AD012",
+   "start": 95.42,
+   "window_end": 98.208,
+   "avail": 2.79,
+   "text": "[withheld]",
+   "duration": 1.69,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.69,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S020"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD012.wav",
+   "verify_shots": [
+    "S020"
+   ]
+  },
+  {
+   "id": "AD013",
+   "start": 98.21,
+   "window_end": 102.417,
+   "avail": 4.21,
+   "text": "[withheld]",
+   "duration": 1.66,
+   "speed": 1.0,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.66,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S021"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD013.wav",
+   "verify_shots": [
+    "S021"
+   ]
+  },
+  {
+   "id": "AD014",
+   "start": 102.42,
+   "window_end": 114.56,
+   "avail": 12.14,
+   "text": "[withheld]",
+   "duration": 2.32,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.32,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S022"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD014.wav",
+   "verify_shots": [
+    "S022"
+   ]
+  },
+  {
+   "id": "AD015",
+   "start": 118.95,
+   "window_end": 129.62,
+   "avail": 10.67,
+   "text": "[withheld]",
+   "duration": 5.38,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 5.38,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S023",
+    "S024"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD015.wav",
+   "verify_shots": [
+    "S023",
+    "S024"
+   ]
+  },
+  {
+   "id": "AD016",
+   "start": 133.25,
+   "window_end": 135.86,
+   "avail": 2.61,
+   "text": "[withheld]",
+   "duration": 1.6,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.6,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S024",
+    "S025"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": false,
+    "unsupported": [
+     "[withheld]"
+    ]
+   },
+   "flags": [
+    "[withheld]"
+   ],
+   "review": "pending",
+   "audio": "lines/AD016.wav",
+   "verify_shots": [
+    "S024"
+   ]
+  },
+  {
+   "id": "AD017",
+   "start": 137.81,
+   "window_end": 143.292,
+   "avail": 5.48,
+   "text": "[withheld]",
+   "duration": 4.0,
+   "speed": 1.0,
+   "budget_words": 14,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 4.0,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S025",
+    "S026"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD017.wav",
+   "verify_shots": [
+    "S025",
+    "S026"
+   ]
+  },
+  {
+   "id": "AD018",
+   "start": 143.29,
+   "window_end": 145.792,
+   "avail": 2.5,
+   "text": "[withheld]",
+   "duration": 1.33,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.33,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S027"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD018.wav",
+   "verify_shots": [
+    "S027"
+   ]
+  },
+  {
+   "id": "AD019",
+   "start": 145.79,
+   "window_end": 152.875,
+   "avail": 7.08,
+   "text": "[withheld]",
+   "duration": 5.83,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 5.83,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S028"
+   ],
+   "text_read": [
+    "[withheld]"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD019.wav",
+   "verify_shots": [
+    "S028"
+   ]
+  },
+  {
+   "id": "AD020",
+   "start": 152.88,
+   "window_end": 157.26,
+   "avail": 4.38,
+   "text": "[withheld]",
+   "duration": 3.5,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 3.5,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S029"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD020.wav",
+   "verify_shots": [
+    "S029"
+   ]
+  },
+  {
+   "id": "AD021",
+   "start": 159.31,
+   "window_end": 172.292,
+   "avail": 12.98,
+   "text": "[withheld]",
+   "duration": 5.21,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 5.21,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S030"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD021.wav",
+   "verify_shots": [
+    "S030"
+   ]
+  },
+  {
+   "id": "AD022",
+   "start": 172.29,
+   "window_end": 183.25,
+   "avail": 10.96,
+   "text": "[withheld]",
+   "duration": 4.93,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 4.93,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S031"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD022.wav",
+   "verify_shots": [
+    "S031"
+   ]
+  },
+  {
+   "id": "AD023",
+   "start": 183.25,
+   "window_end": 189.72,
+   "avail": 6.47,
+   "text": "[withheld]",
+   "duration": 5.14,
+   "speed": 1.0,
+   "budget_words": 16,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 5.14,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S032",
+    "S033"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": false,
+    "unsupported": [
+     "[withheld]",
+     "[withheld]"
+    ]
+   },
+   "flags": [
+    "[withheld]"
+   ],
+   "review": "pending",
+   "audio": "lines/AD023.wav",
+   "verify_shots": [
+    "S032"
+   ]
+  },
+  {
+   "id": "AD024",
+   "start": 195.05,
+   "window_end": 196.44,
+   "avail": 1.39,
+   "text": "[withheld]",
+   "duration": 1.09,
+   "speed": 1.0,
+   "budget_words": 3,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.09,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S034"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD024.wav",
+   "verify_shots": [
+    "S034"
+   ]
+  },
+  {
+   "id": "AD025",
+   "start": 216.61,
+   "window_end": 222.28,
+   "avail": 5.67,
+   "text": "[withheld]",
+   "duration": 5.45,
+   "speed": 1.15,
+   "budget_words": 14,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 6.1,
+     "fit": true,
+     "speed": 1.15,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S040"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD025.wav",
+   "verify_shots": [
+    "S040"
+   ]
+  },
+  {
+   "id": "AD026",
+   "start": 226.35,
+   "window_end": 229.96,
+   "avail": 3.61,
+   "text": "[withheld]",
+   "duration": 2.08,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.08,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S042"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD026.wav",
+   "verify_shots": [
+    "S042"
+   ]
+  },
+  {
+   "id": "AD027",
+   "start": 248.13,
+   "window_end": 253.417,
+   "avail": 5.29,
+   "text": "[withheld]",
+   "duration": 3.75,
+   "speed": 1.0,
+   "budget_words": 13,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 3.75,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S044"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD027.wav",
+   "verify_shots": [
+    "S044"
+   ]
+  },
+  {
+   "id": "AD028",
+   "start": 253.42,
+   "window_end": 257.917,
+   "avail": 4.5,
+   "text": "[withheld]",
+   "duration": 3.48,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 3.48,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S045"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD028.wav",
+   "verify_shots": [
+    "S045"
+   ]
+  },
+  {
+   "id": "AD029",
+   "start": 257.92,
+   "window_end": 291.54,
+   "avail": 33.62,
+   "text": "[withheld]",
+   "duration": 4.63,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 4.63,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S046",
+    "S047"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD029.wav",
+   "verify_shots": [
+    "S046"
+   ]
+  },
+  {
+   "id": "AD030",
+   "start": 305.57,
+   "window_end": 310.583,
+   "avail": 5.01,
+   "text": "[withheld]",
+   "duration": 4.37,
+   "speed": 1.0,
+   "budget_words": 13,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 4.37,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S053",
+    "S054"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD030.wav",
+   "verify_shots": [
+    "S053",
+    "S054"
+   ]
+  },
+  {
+   "id": "AD031",
+   "start": 310.74,
+   "window_end": 315.04,
+   "avail": 4.3,
+   "text": "[withheld]",
+   "duration": 2.92,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.92,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S055",
+    "S056"
+   ],
+   "text_read": [
+    "[withheld]"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD031.wav",
+   "verify_shots": [
+    "S055",
+    "S056"
+   ]
+  },
+  {
+   "id": "AD032",
+   "start": 328.15,
+   "window_end": 338.4,
+   "avail": 10.25,
+   "text": "[withheld]",
+   "duration": 4.57,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 4.57,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S060",
+    "S061",
+    "S062"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD032.wav",
+   "verify_shots": [
+    "S060",
+    "S061",
+    "S062"
+   ]
+  },
+  {
+   "id": "AD033",
+   "start": 350.25,
+   "window_end": 355.32,
+   "avail": 5.07,
+   "text": "[withheld]",
+   "duration": 2.63,
+   "speed": 1.0,
+   "budget_words": 13,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.63,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S067",
+    "S068"
+   ],
+   "text_read": [
+    "[withheld]"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD033.wav",
+   "verify_shots": [
+    "S067",
+    "S068"
+   ]
+  },
+  {
+   "id": "AD034",
+   "start": 368.85,
+   "window_end": 371.5,
+   "avail": 2.65,
+   "text": "[withheld]",
+   "duration": 2.11,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.11,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S073",
+    "S074"
+   ],
+   "text_read": [
+    "[withheld]",
+    "[withheld]"
+   ],
+   "verify": {
+    "supported": false,
+    "unsupported": [
+     "[withheld]"
+    ]
+   },
+   "flags": [
+    "[withheld]"
+   ],
+   "review": "pending",
+   "audio": "lines/AD034.wav",
+   "verify_shots": [
+    "S072",
+    "S073",
+    "S074"
+   ]
+  },
+  {
+   "id": "AD035",
+   "start": 374.71,
+   "window_end": 378.56,
+   "avail": 3.85,
+   "text": "[withheld]",
+   "duration": 2.18,
+   "speed": 1.0,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.18,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S076",
+    "S077",
+    "S078",
+    "S079"
+   ],
+   "text_read": [
+    "[withheld]",
+    "[withheld]"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD035.wav",
+   "verify_shots": [
+    "S076",
+    "S077"
+   ]
+  },
+  {
+   "id": "AD036",
+   "start": 392.95,
+   "window_end": 398.34,
+   "avail": 5.39,
+   "text": "[withheld]",
+   "duration": 3.47,
+   "speed": 1.0,
+   "budget_words": 14,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 3.47,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S086"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD036.wav",
+   "verify_shots": [
+    "S086"
+   ]
+  },
+  {
+   "id": "AD037",
+   "start": 399.73,
+   "window_end": 405.94,
+   "avail": 6.21,
+   "text": "[withheld]",
+   "duration": 2.16,
+   "speed": 1.0,
+   "budget_words": 16,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.16,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S087",
+    "S088",
+    "S089"
+   ],
+   "text_read": [
+    "[withheld]"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD037.wav",
+   "verify_shots": [
+    "S087",
+    "S088"
+   ]
+  },
+  {
+   "id": "AD038",
+   "start": 411.17,
+   "window_end": 415.0,
+   "avail": 3.83,
+   "text": "[withheld]",
+   "duration": 2.19,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.19,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S090",
+    "S091"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD038.wav",
+   "verify_shots": [
+    "S090",
+    "S091"
+   ]
+  },
+  {
+   "id": "AD039",
+   "start": 415.0,
+   "window_end": 418.42,
+   "avail": 3.42,
+   "text": "[withheld]",
+   "duration": 2.46,
+   "speed": 1.0,
+   "budget_words": 8,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.46,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S092",
+    "S093"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD039.wav",
+   "verify_shots": [
+    "S092",
+    "S093"
+   ]
+  },
+  {
+   "id": "AD040",
+   "start": 423.25,
+   "window_end": 427.78,
+   "avail": 4.53,
+   "text": "[withheld]",
+   "duration": 1.55,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": null,
+     "fit": false,
+     "reason": "text gate: on-screen text not read"
+    },
+    {
+     "text": "[withheld]",
+     "seconds": 1.55,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S094",
+    "S095"
+   ],
+   "text_read": [
+    "[withheld]"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD040.wav",
+   "verify_shots": [
+    "S094"
+   ]
+  },
+  {
+   "id": "AD041",
+   "start": 431.57,
+   "window_end": 434.167,
+   "avail": 2.6,
+   "text": "[withheld]",
+   "duration": 1.46,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.46,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S097"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD041.wav",
+   "verify_shots": [
+    "S097"
+   ]
+  },
+  {
+   "id": "AD042",
+   "start": 434.17,
+   "window_end": 438.583,
+   "avail": 4.42,
+   "text": "[withheld]",
+   "duration": 3.84,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 3.84,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S098"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD042.wav",
+   "verify_shots": [
+    "S098"
+   ]
+  },
+  {
+   "id": "AD043",
+   "start": 438.81,
+   "window_end": 441.208,
+   "avail": 2.4,
+   "text": "[withheld]",
+   "duration": 1.58,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.58,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S099"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD043.wav",
+   "verify_shots": [
+    "S099"
+   ]
+  },
+  {
+   "id": "AD044",
+   "start": 441.21,
+   "window_end": 444.875,
+   "avail": 3.67,
+   "text": "[withheld]",
+   "duration": 3.51,
+   "speed": 1.08,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 3.74,
+     "fit": true,
+     "speed": 1.08,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S100"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD044.wav",
+   "verify_shots": [
+    "S100"
+   ]
+  },
+  {
+   "id": "AD045",
+   "start": 445.52,
+   "window_end": 461.792,
+   "avail": 16.27,
+   "text": "[withheld]",
+   "duration": 4.91,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 4.91,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S101"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD045.wav",
+   "verify_shots": [
+    "S101"
+   ]
+  },
+  {
+   "id": "AD046",
+   "start": 461.79,
+   "window_end": 464.833,
+   "avail": 3.04,
+   "text": "[withheld]",
+   "duration": 1.82,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.82,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S102"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD046.wav",
+   "verify_shots": [
+    "S102"
+   ]
+  },
+  {
+   "id": "AD047",
+   "start": 464.83,
+   "window_end": 467.36,
+   "avail": 2.53,
+   "text": "[withheld]",
+   "duration": 1.54,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.54,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S103"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD047.wav",
+   "verify_shots": [
+    "S103"
+   ]
+  },
+  {
+   "id": "AD048",
+   "start": 469.41,
+   "window_end": 480.36,
+   "avail": 10.95,
+   "text": "[withheld]",
+   "duration": 4.95,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 4.95,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S104",
+    "S105"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD048.wav",
+   "verify_shots": [
+    "S104"
+   ]
+  },
+  {
+   "id": "AD049",
+   "start": 482.41,
+   "window_end": 485.5,
+   "avail": 3.09,
+   "text": "[withheld]",
+   "duration": 1.58,
+   "speed": 1.0,
+   "budget_words": 8,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.58,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S106",
+    "S107"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD049.wav",
+   "verify_shots": [
+    "S106",
+    "S107"
+   ]
+  },
+  {
+   "id": "AD050",
+   "start": 485.5,
+   "window_end": 488.042,
+   "avail": 2.54,
+   "text": "[withheld]",
+   "duration": 2.23,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.23,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S108"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD050.wav",
+   "verify_shots": [
+    "S108"
+   ]
+  },
+  {
+   "id": "AD051",
+   "start": 488.53,
+   "window_end": 491.66,
+   "avail": 3.13,
+   "text": "[withheld]",
+   "duration": 3.04,
+   "speed": 1.0,
+   "budget_words": 8,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 3.04,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S109",
+    "S110"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD051.wav",
+   "verify_shots": [
+    "S109",
+    "S110"
+   ]
+  },
+  {
+   "id": "AD052",
+   "start": 494.69,
+   "window_end": 497.16,
+   "avail": 2.47,
+   "text": "[withheld]",
+   "duration": 2.36,
+   "speed": 1.08,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.49,
+     "fit": true,
+     "speed": 1.08,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S110"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD052.wav",
+   "verify_shots": [
+    "S110"
+   ]
+  },
+  {
+   "id": "AD053",
+   "start": 499.23,
+   "window_end": 502.46,
+   "avail": 3.23,
+   "text": "[withheld]",
+   "duration": 2.13,
+   "speed": 1.0,
+   "budget_words": 8,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.13,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S110",
+    "S111"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD053.wav",
+   "verify_shots": [
+    "S110",
+    "S111"
+   ]
+  },
+  {
+   "id": "AD054",
+   "start": 508.43,
+   "window_end": 518.3,
+   "avail": 9.87,
+   "text": "[withheld]",
+   "duration": 6.48,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 6.48,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S114",
+    "S115",
+    "S116"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD054.wav",
+   "verify_shots": [
+    "S114",
+    "S115"
+   ]
+  },
+  {
+   "id": "AD055",
+   "start": 520.59,
+   "window_end": 527.417,
+   "avail": 6.83,
+   "text": "[withheld]",
+   "duration": 5.46,
+   "speed": 1.0,
+   "budget_words": 17,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 5.46,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S116",
+    "S117"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD055.wav",
+   "verify_shots": [
+    "S116",
+    "S117"
+   ]
+  },
+  {
+   "id": "AD056",
+   "start": 527.42,
+   "window_end": 531.208,
+   "avail": 3.79,
+   "text": "[withheld]",
+   "duration": 2.52,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.52,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S118"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD056.wav",
+   "verify_shots": [
+    "S118"
+   ]
+  },
+  {
+   "id": "AD057",
+   "start": 531.21,
+   "window_end": 533.52,
+   "avail": 2.31,
+   "text": "[withheld]",
+   "duration": 1.21,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.21,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S119"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD057.wav",
+   "verify_shots": [
+    "S119"
+   ]
+  },
+  {
+   "id": "AD058",
+   "start": 539.47,
+   "window_end": 543.167,
+   "avail": 3.7,
+   "text": "[withheld]",
+   "duration": 3.62,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 3.62,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S121"
+   ],
+   "text_read": [
+    "[withheld]"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD058.wav",
+   "verify_shots": [
+    "S121"
+   ]
+  },
+  {
+   "id": "AD059",
+   "start": 543.89,
+   "window_end": 552.833,
+   "avail": 8.94,
+   "text": "[withheld]",
+   "duration": 4.43,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 4.43,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S122"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD059.wav",
+   "verify_shots": [
+    "S122"
+   ]
+  },
+  {
+   "id": "AD060",
+   "start": 552.83,
+   "window_end": 557.42,
+   "avail": 4.59,
+   "text": "[withheld]",
+   "duration": 3.66,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 3.66,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S123",
+    "S124"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD060.wav",
+   "verify_shots": [
+    "S123"
+   ]
+  },
+  {
+   "id": "AD061",
+   "start": 563.95,
+   "window_end": 565.44,
+   "avail": 1.49,
+   "text": "[withheld]",
+   "duration": 1.19,
+   "speed": 1.0,
+   "budget_words": 3,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.19,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S124",
+    "S125"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD061.wav",
+   "verify_shots": [
+    "S124",
+    "S125"
+   ]
+  },
+  {
+   "id": "AD062",
+   "start": 568.03,
+   "window_end": 588.0,
+   "avail": 19.97,
+   "text": "[withheld]",
+   "duration": 5.74,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 5.74,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S125"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD062.wav",
+   "verify_shots": [
+    "S125"
+   ]
+  },
+  {
+   "id": "AD063",
+   "start": 588.0,
+   "window_end": 596.74,
+   "avail": 8.74,
+   "text": "[withheld]",
+   "duration": 1.12,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.12,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S126"
+   ],
+   "text_read": [
+    "[withheld]"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD063.wav",
+   "verify_shots": [
+    "S126"
+   ]
+  },
+  {
+   "id": "AD064",
+   "start": 599.07,
+   "window_end": 616.875,
+   "avail": 17.8,
+   "text": "[withheld]",
+   "duration": 5.69,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 5.69,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S126"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD064.wav",
+   "verify_shots": [
+    "S126"
+   ]
+  },
+  {
+   "id": "AD065",
+   "start": 616.88,
+   "window_end": 620.5,
+   "avail": 3.62,
+   "text": "[withheld]",
+   "duration": 2.72,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": null,
+     "fit": false,
+     "reason": "text gate: on-screen text not read"
+    },
+    {
+     "text": "[withheld]",
+     "seconds": 4.02,
+     "fit": false,
+     "speed": null,
+     "reason": "overflow 4.0s > 3.6s"
+    },
+    {
+     "text": "[withheld]",
+     "seconds": 2.72,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S127"
+   ],
+   "text_read": [
+    "[withheld]"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD065.wav",
+   "verify_shots": [
+    "S127"
+   ]
+  },
+  {
+   "id": "AD066",
+   "start": 620.5,
+   "window_end": 626.48,
+   "avail": 5.98,
+   "text": "[withheld]",
+   "duration": 2.63,
+   "speed": 1.0,
+   "budget_words": 15,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": null,
+     "fit": false,
+     "reason": "style: credits"
+    },
+    {
+     "text": "[withheld]",
+     "seconds": 2.63,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S128"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "[withheld]"
+   ],
+   "review": "pending",
+   "audio": "lines/AD066.wav",
+   "verify_shots": [
+    "S128"
+   ]
+  },
+  {
+   "id": "AD067",
+   "start": 630.35,
+   "window_end": 661.74,
+   "avail": 31.39,
+   "text": "[withheld]",
+   "duration": 2.49,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": null,
+     "fit": false,
+     "reason": "style: credits"
+    },
+    {
+     "text": "[withheld]",
+     "seconds": 2.49,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S128"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": false,
+    "unsupported": [
+     "[withheld]",
+     "[withheld]"
+    ]
+   },
+   "flags": [
+    "[withheld]",
+    "[withheld]"
+   ],
+   "review": "pending",
+   "audio": "lines/AD067.wav",
+   "verify_shots": [
+    "S128"
+   ]
+  },
+  {
+   "id": "AD068",
+   "start": 663.89,
+   "window_end": 687.12,
+   "avail": 23.23,
+   "text": "[withheld]",
+   "duration": 2.95,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": null,
+     "fit": false,
+     "reason": "style: credits"
+    },
+    {
+     "text": "[withheld]",
+     "seconds": 2.95,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S128"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": false,
+    "unsupported": [
+     "[withheld]",
+     "[withheld]"
+    ]
+   },
+   "flags": [
+    "[withheld]",
+    "[withheld]"
+   ],
+   "review": "pending",
+   "audio": "lines/AD068.wav",
+   "verify_shots": [
+    "S128"
+   ]
+  },
+  {
+   "id": "AD069",
+   "start": 689.29,
+   "window_end": 709.5,
+   "avail": 20.21,
+   "text": "[withheld]",
+   "duration": 6.28,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": null,
+     "fit": false,
+     "reason": "style: credits"
+    },
+    {
+     "text": "[withheld]",
+     "seconds": 6.28,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S128"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "[withheld]"
+   ],
+   "review": "pending",
+   "audio": "lines/AD069.wav",
+   "verify_shots": [
+    "S128"
+   ]
+  },
+  {
+   "id": "AD070",
+   "start": 709.5,
+   "window_end": 716.48,
+   "avail": 6.98,
+   "text": "[withheld]",
+   "duration": 4.51,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 4.51,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S129"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD070.wav",
+   "verify_shots": [
+    "S129"
+   ]
+  },
+  {
+   "id": "AD071",
+   "start": 719.17,
+   "window_end": 730.333,
+   "avail": 11.16,
+   "text": "[withheld]",
+   "duration": 4.77,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 4.77,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S129"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD071.wav",
+   "verify_shots": [
+    "S129"
+   ]
+  }
+ ],
+ "metrics": {
+  "clip_seconds": 734.2,
+  "shots": 130,
+  "dialogue_spans": 59,
+  "gaps": 39,
+  "speech_seconds_asr": 171.0,
+  "speech_seconds_vad": 85.7,
+  "speech_seconds_merged": 188.8,
+  "usable_gap_seconds": 503.1,
+  "slots": 74,
+  "lines": 71,
+  "lines_placed": 71,
+  "skipped_repeats": 2,
+  "write_mode": "parallel chains",
+  "write_chains": 39,
+  "write_chains_rewritten_with_context": 4,
+  "fit_mode": "on",
+  "overflow_lines": 0,
+  "overflow_seconds": 0.0,
+  "first_try_fit": 59,
+  "fit_after_loop": 71,
+  "mean_attempts": 1.11,
+  "rewrites": 8,
+  "ad_seconds": 231.1,
+  "ad_overlap_with_detected_dialogue_s": 0.0,
+  "flagged_lines": 7,
+  "unsupported_flags": 5,
+  "rescued_by_speed": 5,
+  "rescued_by_rewrite": 1,
+  "style_or_text_gate_rewrites": 7,
+  "shots_covered": 89,
+  "processing_seconds": 216.1,
+  "seconds_per_content_minute": 17.7,
+  "stages": {
+   "prepare": 29.2,
+   "dialogue_map": 19.01,
+   "load_models": 7.97,
+   "shots": 27.24,
+   "shot_facts": 100.37,
+   "write_fit_verify": 33.41,
+   "verify": 14.3,
+   "mix": 24.12
+  },
+  "stages_overlapped": [
+   "shots beside dialogue_map + load_models",
+   "mix beside verify"
+  ],
+  "llm": {
+   "calls": 291,
+   "seconds": 2113.6,
+   "prompt_tokens": 130718,
+   "gen_tokens": 17425,
+   "degenerate_replies": 0,
+   "retried_ok": 0,
+   "resent_after_error": 0,
+   "gave_up": 0,
+   "server_recoveries": 0,
+   "server_restarts": 0,
+   "restart_failures": 0,
+   "recovery_seconds": 0.0,
+   "servers": [
+    {
+     "calls": 291,
+     "benched": 0
+    },
+    {
+     "calls": 0,
+     "benched": 0
+    }
+   ],
+   "moved_to_another_server": 0
+  },
+  "tts": {
+   "calls": 90,
+   "audio_seconds": 288.5,
+   "device": "cpu",
+   "workers": 4
+  },
+  "reference_dialogue_cues": 76,
+  "ad_overlap_with_reference_subtitles_s": 2.44
+ }
+}

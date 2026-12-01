@@ -1,0 +1,85 @@
+1796096574.568 gapcaster: switched off OpenVINO usage telemetry for this user (/root/intel/openvino_telemetry = 0, as OpenVINO's `opt_in_out --opt_out` does), so nothing is sent off this machine. GAPCASTER_ALLOW_OPENVINO_TELEMETRY=1 keeps OpenVINO's default.
+1796096580.536 clip 82.1s
+1796096588.162 4 dialogue spans (ASR 5, VAD 11), 5 gaps, 42.2s usable
+1796096597.482 16 shots
+1796096610.313 shot facts done (16 VLM calls)
+1796096614.361      45.5s [fit] A caption: Forty years later.
+1796096614.850       0.3s [fit] White text on black background.
+1796096614.889      11.3s [fit] Multiple large engines ignite, shooting bright plumes of fire downward.
+1796096615.055      54.0s [fit] A caption: Simulation ready. The old man examines a glowing brain model.
+1796096615.217      62.6s [fit] The old man studies a brain model with a glowing ring. A title card: Tears of Steel.
+1796096616.050      18.4s [fit] The rocket rises vertically, trailing bright smoke.
+1796096616.076      69.9s [fit] Smoke rises over a dark city skyline.
+1796096617.247      74.1s [fit] A person lies still on a bed in a cluttered, dimly lit room.
+1796096619.664      79.4s [fit] Roboticist creates killer robots
+1796096619.681 9 lines written (parallel chains, 5 runs of silences)
+1796096622.830 {
+1796096622.831  "clip_seconds": 82.1,
+1796096622.831  "shots": 16,
+1796096622.831  "dialogue_spans": 4,
+1796096622.831  "gaps": 5,
+1796096622.831  "speech_seconds_asr": 33.7,
+1796096622.831  "speech_seconds_vad": 29.3,
+1796096622.831  "speech_seconds_merged": 37.2,
+1796096622.831  "usable_gap_seconds": 42.2,
+1796096622.831  "slots": 9,
+1796096622.831  "lines": 9,
+1796096622.831  "lines_placed": 9,
+1796096622.831  "skipped_repeats": 0,
+1796096622.831  "write_mode": "parallel chains",
+1796096622.831  "write_chains": 5,
+1796096622.831  "write_chains_rewritten_with_context": 0,
+1796096622.831  "fit_mode": "on",
+1796096622.831  "overflow_lines": 0,
+1796096622.831  "overflow_seconds": 0.0,
+1796096622.831  "first_try_fit": 7,
+1796096622.831  "fit_after_loop": 9,
+1796096622.831  "mean_attempts": 1.22,
+1796096622.831  "rewrites": 2,
+1796096622.831  "ad_seconds": 27.1,
+1796096622.831  "ad_overlap_with_detected_dialogue_s": 0.0,
+1796096622.831  "flagged_lines": 0,
+1796096622.831  "unsupported_flags": 0,
+1796096622.831  "rescued_by_speed": 0,
+1796096622.831  "rescued_by_rewrite": 1,
+1796096622.831  "style_or_text_gate_rewrites": 1,
+1796096622.831  "shots_covered": 11,
+1796096622.831  "processing_seconds": 47.7,
+1796096622.831  "seconds_per_content_minute": 34.8,
+1796096622.831  "stages": {
+1796096622.831   "prepare": 5.67,
+1796096622.831   "shots": 6.54,
+1796096622.831   "dialogue_map": 7.62,
+1796096622.831   "load_models": 11.24,
+1796096622.831   "shot_facts": 12.83,
+1796096622.831   "write_fit_verify": 7.45,
+1796096622.831   "verify": 2.1,
+1796096622.831   "mix": 2.86
+1796096622.831  },
+1796096622.831  "stages_overlapped": [
+1796096622.831   "shots beside dialogue_map + load_models",
+1796096622.831   "mix beside verify"
+1796096622.831  ],
+1796096622.831  "llm": {
+1796096622.831   "calls": 36,
+1796096622.831   "seconds": 221.1,
+1796096622.831   "prompt_tokens": 16763,
+1796096622.831   "gen_tokens": 2207,
+1796096622.831   "degenerate_replies": 0,
+1796096622.831   "retried_ok": 0,
+1796096622.831   "resent_after_error": 0,
+1796096622.831   "gave_up": 0,
+1796096622.831   "server_recoveries": 0,
+1796096622.831   "server_restarts": 0,
+1796096622.831   "restart_failures": 0,
+1796096622.831   "recovery_seconds": 0.0
+1796096622.831  },
+1796096622.831  "tts": {
+1796096622.831   "calls": 13,
+1796096622.831   "audio_seconds": 37.5,
+1796096622.831   "device": "cpu",
+1796096622.831   "workers": 4
+1796096622.831  },
+1796096622.831  "reference_dialogue_cues": 11,
+1796096622.831  "ad_overlap_with_reference_subtitles_s": 0.35
+1796096622.831 }

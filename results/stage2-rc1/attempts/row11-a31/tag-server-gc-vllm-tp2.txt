@@ -1,0 +1,2 @@
+privileged=true devices=/dev/dri cap_add=[] image=sha256:be3a9aea234be64ffc2816ac561c597e0f0b1f44a61a7f4912780e4d77450086 created=2026-11-25T03:25:40.79812678Z
+dri_nodes=card0 card1 card2 renderD128 renderD129 

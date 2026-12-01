@@ -1,0 +1,168 @@
+clip 464.1s
+24 dialogue spans (ASR 24, VAD 0), 20 gaps, 412.6s usable
+94 shots
+shot facts done (94 VLM calls)
+    244.1s [fit] A tattered figure hangs in the mist.
+    185.1s [fit] A large skeletal ribcage shifts in the mist.
+    369.0s [fit] A water droplet falls from an icicle.
+    216.2s [fit] A young man looks down at swirling blue mist.
+    340.2s [fit] Green streaks fly through smoke in a foggy mountain valley.
+     41.6s [fit] A tiny figure stands on a high, rocky mountain ridge.
+    284.2s [fit] A small dog stands on a path as a glowing blue ghost appears.
+    128.8s [fit] A small creature lies motionless on the foggy forest floor.
+    111.0s [fit] A small dog stands alone on a rocky, misty forest floor.
+      2.6s [fit] A caption: The End. A dripping animal spine hangs in a dark room.
+    394.5s [fit] A boy in a red shirt stands on a rocky slope, holding a tall plant.
+    317.9s [fit] A woman in a red coat holds a glowing staff, looking worried in a misty forest.
+    154.7s [fit] A young woman with braids stands in a dark, rocky area as a blurry shape moves past her.
+     62.7s [fit] A person in a red shirt stands on a rocky ridge above a sea of clouds, a small dog sniffing nearby.
+    326.1s [fit] She smiles.
+    246.8s [fit] A girl smiles, holding a glowing staff.
+    220.4s [fit] Three pale eggs rest on the seabed.
+    289.3s [fit] The animal stares at the glowing object.
+    345.8s [fit] A sea of clouds fills the valley.
+    314.9s [fit] Glowing light and flowers swirl.
+     48.2s [fit] A scruffy dog runs toward the viewer carrying a stick.
+      7.5s [fit] A wall of hanging icicles and brown organic shapes.
+    271.6s [fit] A boy lies on rocky ground watching a small grey dog. A girl in a red tunic stares at a glowing blue light with wide, worried eyes.
+    121.0s [fit] A small figure in red stands before a large creature's head.
+    133.2s [fit] A girl in a red tunic holds a staff, her face tight with worry.
+    189.2s [fit] A girl with a braid stands in a dark cave, holding a wooden staff.
+    402.4s [fit] A string of dried, brownish-yellow pods hangs vertically from a twisted cord.
+    162.2s [fit] Mist swirls around a tall, bare tree trunk in a dark forest.
+     71.1s [fit] A person in an orange coat stands on a ridge, a small dog nearby.
+    292.3s [fit] The girl looks worried.
+    329.9s [fit] A girl smiles at her glowing staff.
+    125.3s [fit] The creature lies still.
+    194.1s [fit] A three-eyed creature face fills the frame.
+     12.0s [fit] Translucent icicles hang from a dark surface.
+    334.4s [fit] A spiky creature floats in the misty water.
+    250.4s [fit] A person holds a glowing orange staff in a misty forest.
+    348.8s [fit] A boy holds a glowing staff before a rising cloud of smoke.
+    452.2s [fit] A dark, rocky landscape stretches beneath a cloudy sky.
+     52.3s [fit] A woman in a red tunic looks down at a small brown animal.
+    222.9s [fit] The girl touches a glowing blue spirit hand, then pulls back as it recedes.
+    371.8s [fit] Sunlit rocky landscape with scattered boulders and sparse vegetation.
+     77.0s [fit] A bird's nest with eggs sits on a branch in a dark, foggy forest.
+    407.6s [fit] A tiny figure in a hat stands on a massive, plant-covered cliff face, looking upward.
+    167.1s [fit] A boy in a red tunic looks up from a rocky forest floor as blue mist and sparks erupt nearby.
+     57.2s [fit] The dog sniffs the rocky ground.
+    197.0s [fit] A person kneels before a massive ribcage.
+    294.9s [fit] A giant, dark, clawed foot dangles in the foggy air.
+    417.9s [fit] A caption: Spring.
+    376.5s [fit] Purple foxglove blooms in sunlight.
+    354.6s [fit] Tall poles emit thick smoke in the valley.
+    255.4s [fit] A boy in a red tunic looks up, frightened.
+    229.5s [fit] The girl holds a glowing flame in her cupped hands.
+     15.6s [fit] Frost-covered sausages hang from a rack, dripping with melting ice.
+    259.0s [fit] A blue light flashes in the dark.
+    379.3s [fit] Sunlight filters through dense forest canopy.
+    358.2s [fit] A flock of white creatures flies across the valley.
+    298.6s [fit] The girl grips a staff, her face twisted in pain.
+    425.0s [fit] A dark, rocky landscape stretches beneath a cloudy sky.
+     91.0s [fit] A close-up of a plant stem covered in frost and ice, with a dark, rocky background.
+    176.1s [fit] A person in an orange jacket faces a giant skeletal creature in the mist.
+    361.6s [fit] Grey smoke drifts across the foreground.
+    235.4s [fit] A child with a torch faces a giant creature.
+    262.2s [fit] A large, dark creature emerges from the fog.
+    304.4s [fit] The girl looks up at her staff’s orange glow.
+     98.4s [fit] A girl in a red tunic holds a staff, looking up.
+     23.0s [fit] A deep blue alpine lake sits in a valley, low white clouds drifting across its surface.
+    364.4s [fit] Sun shines through bare branches.
+    238.7s [fit] A fire burns in a cloud of smoke.
+    382.6s [fit] A girl in a red coat and a small black dog stand on a rocky peak overlooking a vast valley.
+    200.6s [fit] A massive ribcage interior surrounds a small, curled object in the lower right.
+    309.2s [fit] The girl stares at a swirling mass of glowing light and flowers.
+    265.3s [fit] A small grey dog sits beside a boy lying on the ground.
+    103.5s [fit] The woman covers her mouth, looking up with a worried expression.
+     29.8s [fit] A tiny figure stands on a high, rocky mountain ridge surrounded by clouds.
+    207.8s [fit] A dark, twisted hook stands vertically.
+    210.8s [fit] A girl holds a staff, looking worried.
+  (the run of silences at 41.6s repeats the line before it: rewriting it with that line)
+     41.6s [fit] A scruffy grey dog walks along a dirt path, then lowers its head to sniff a stick.
+     48.2s [fit] The dog runs toward the viewer, stick in its mouth.
+     52.3s [fit] The woman looks down, worried, at the small animal beside her.
+     57.2s [fit] The person stands on a rocky mountain ridge.
+  (the run of silences at 314.9s repeats the line before it: rewriting it with that line)
+    314.9s [fit] The woman holds a glowing staff.
+  (the run of silences at 452.2s repeats the line before it: rewriting it with that line)
+75 lines written (parallel chains, 20 runs of silences)
+{
+ "clip_seconds": 464.1,
+ "shots": 94,
+ "dialogue_spans": 24,
+ "gaps": 20,
+ "speech_seconds_asr": 35.1,
+ "speech_seconds_vad": 0,
+ "speech_seconds_merged": 35.1,
+ "usable_gap_seconds": 412.6,
+ "slots": 76,
+ "lines": 75,
+ "lines_placed": 75,
+ "skipped_repeats": 1,
+ "write_mode": "parallel chains",
+ "write_chains": 20,
+ "write_chains_rewritten_with_context": 3,
+ "fit_mode": "on",
+ "overflow_lines": 0,
+ "overflow_seconds": 0.0,
+ "first_try_fit": 72,
+ "fit_after_loop": 75,
+ "mean_attempts": 1.03,
+ "rewrites": 2,
+ "ad_seconds": 230.8,
+ "ad_overlap_with_detected_dialogue_s": 0.0,
+ "flagged_lines": 11,
+ "unsupported_flags": 5,
+ "rescued_by_speed": 2,
+ "rescued_by_rewrite": 1,
+ "style_or_text_gate_rewrites": 1,
+ "shots_covered": 94,
+ "processing_seconds": 220.8,
+ "seconds_per_content_minute": 28.5,
+ "stages": {
+  "prepare": 41.64,
+  "dialogue_map": 11.97,
+  "load_models": 12.23,
+  "shots": 28.84,
+  "shot_facts": 102.32,
+  "write_fit_verify": 28.95,
+  "verify": 13.54,
+  "mix": 17.27
+ },
+ "stages_overlapped": [
+  "shots beside dialogue_map + load_models",
+  "mix beside verify"
+ ],
+ "llm": {
+  "calls": 254,
+  "seconds": 2019.0,
+  "prompt_tokens": 93011,
+  "gen_tokens": 12352,
+  "degenerate_replies": 0,
+  "retried_ok": 0,
+  "resent_after_error": 0,
+  "gave_up": 0,
+  "server_recoveries": 0,
+  "server_restarts": 0,
+  "restart_failures": 0,
+  "recovery_seconds": 0.0,
+  "servers": [
+   {
+    "calls": 254,
+    "benched": 0
+   },
+   {
+    "calls": 0,
+    "benched": 0
+   }
+  ],
+  "moved_to_another_server": 0
+ },
+ "tts": {
+  "calls": 90,
+  "audio_seconds": 274.5,
+  "device": "cpu",
+  "workers": 4
+ }
+}

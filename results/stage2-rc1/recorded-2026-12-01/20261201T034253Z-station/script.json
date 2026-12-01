@@ -1,0 +1,949 @@
+{
+ "source": {
+  "file": "tears_of_steel_720p.mov",
+  "start": 0.0,
+  "end": 82.083333
+ },
+ "settings": {
+  "lang": "en",
+  "dialogue_lang": "en",
+  "merge_pause": 0.6,
+  "lead": 0.25,
+  "tail": 0.3,
+  "min_slot": 1.1,
+  "breath": 0.8,
+  "max_slot": 7.0,
+  "words_per_sec": 2.6,
+  "chars_per_sec": 4.0,
+  "speeds": [
+   1.0,
+   1.08,
+   1.15
+  ],
+  "max_rewrites": 3,
+  "whisper_model": "mlx-community/whisper-large-v3-turbo",
+  "vlm_model": "lmstudio-community/Qwen3.8-27B-MLX-8bit",
+  "tts_model": "mlx-community/Kokoro-82M-bf16",
+  "tts_voice": "af_heart",
+  "llm_backend": "openai",
+  "llm_base_url": "http://127.0.0.1:8000/v1",
+  "llm_model_name": "qwen",
+  "concurrency": 32,
+  "write_parallel": true,
+  "write_workers": 16,
+  "fit": true,
+  "llm_route": "spread",
+  "llm_recover_timeout": 900.0,
+  "asr_backend": "openvino",
+  "asr_ov_model": "whisper-large-v3-turbo-int8-ov",
+  "asr_device": "GPU",
+  "tts_backend": "kokoro",
+  "tts_device": "cpu",
+  "tts_workers": 4,
+  "tts_threads": 8,
+  "extra": {},
+  "llm_restart_cmd_set": false
+ },
+ "cast": [
+  {
+   "name": "Celia",
+   "name_zh": "希莉亞",
+   "look": "young woman, red hair tied back, blue jacket under a dark vest, a robotic hand",
+   "named_from": 25
+  },
+  {
+   "name": "Thom",
+   "name_zh": "湯姆",
+   "look": "young man, dark hair, black leather jacket over a printed T-shirt",
+   "named_from": 23
+  },
+  {
+   "name": "[withheld]",
+   "name_zh": "[withheld]",
+   "look": "[withheld]"
+  },
+  {
+   "name": "the old man",
+   "name_zh": "老人",
+   "look": "older man, shoulder-length grey hair, dark checked jacket"
+  }
+ ],
+ "shots": [
+  {
+   "id": "S001",
+   "start": 0.0,
+   "end": 8.917,
+   "frames": [
+    "frames/S001_0.jpg",
+    "frames/S001_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a black screen",
+    "action": "White text appears on the black background, first reading 'Blender Foundation Presents' and then changing to 'the Mango Open Movie project'.",
+    "text": "Blender Foundation Presents the Mango Open Movie project",
+    "key": "The shot consists of title cards identifying the production company and project name.",
+    "confidence": 1.0
+   }
+  },
+  {
+   "id": "S002",
+   "start": 8.917,
+   "end": 13.458,
+   "frames": [
+    "frames/S002_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "the underside of a large, complex mechanical structure, likely a spaceship or industrial vehicle, surrounded by metal scaffolding and pipes",
+    "action": "Multiple large engines ignite simultaneously, shooting bright, glowing plumes of fire downward",
+    "text": "",
+    "key": "The massive engines fire up, producing intense light and heat as the vehicle prepares to launch",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S003",
+   "start": 13.458,
+   "end": 18.417,
+   "frames": [
+    "frames/S003_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a large industrial structure or engine bay",
+    "action": "Multiple large cylindrical engines ignite simultaneously, shooting bright white and orange flames downward in a powerful burst of light and heat.",
+    "text": "",
+    "key": "The engines are firing, producing a blindingly bright, vertical column of light and flame.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S004",
+   "start": 18.417,
+   "end": 25.0,
+   "frames": [
+    "frames/S004_0.jpg",
+    "frames/S004_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A wide view of a large, industrial spaceport or launch facility with many tall towers and structures under a cloudy sky.",
+    "action": "A rocket launches vertically from the center of the facility, rising into the sky while emitting a bright, vertical plume of light and smoke.",
+    "text": "This film is supported by the Netherlands Film Fund",
+    "key": "A rocket is launching from a large industrial spaceport.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S005",
+   "start": 25.0,
+   "end": 40.25,
+   "frames": [
+    "frames/S005_0.jpg",
+    "frames/S005_1.jpg"
+   ],
+   "facts": {
+    "who": "Thom and Celia",
+    "where": "on a bridge with a green metal railing, overlooking a canal with trees and buildings in the background",
+    "action": "Thom and Celia stand facing each other, leaning against the bridge railing. Celia gestures with her robotic hand while speaking to Thom, who listens with his hands on the railing.",
+    "text": "",
+    "key": "Celia is gesturing with her robotic hand while talking to Thom on a bridge.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S006",
+   "start": 40.25,
+   "end": 42.083,
+   "frames": [
+    "frames/S006_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a cluttered, industrial interior filled with machinery and debris",
+    "action": "Two glowing, wireframe humanoid figures stand facing each other; the orange figure on the left and the blue figure on the right gesture with their hands as if interacting",
+    "text": "",
+    "key": "The shot shows two translucent, neon-outlined digital avatars (one orange, one blue) in a junkyard-like setting, not the live-action characters from the cast sheet.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S007",
+   "start": 42.083,
+   "end": 45.625,
+   "frames": [
+    "frames/S007_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, dilapidated urban environment with ruined buildings and overgrown vegetation",
+    "action": "The camera holds a static wide shot of the scene, which features a glowing pink holographic brain on the left and a blue holographic figure on the right",
+    "text": "40 YEARS LATER",
+    "key": "The on-screen text '40 YEARS LATER' indicates a significant time jump in the narrative",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S008",
+   "start": 45.625,
+   "end": 49.792,
+   "frames": [
+    "frames/S008_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, cluttered space with glowing neon elements",
+    "action": "the camera shows a static view of a dark environment featuring a glowing orange chair-like structure on the left and a glowing blue object on the right, with pink and green neon lights in the background",
+    "text": "",
+    "key": "the scene is a dark, abstract space dominated by glowing neon shapes, including an orange chair and a blue object",
+    "confidence": 0.8
+   }
+  },
+  {
+   "id": "S009",
+   "start": 49.792,
+   "end": 51.125,
+   "frames": [
+    "frames/S009_0.jpg"
+   ],
+   "facts": {
+    "who": "a hand",
+    "where": "a complex electronic control panel with glowing displays",
+    "action": "A hand reaches in to press a button on the central circuit board of a high-tech console",
+    "text": "LOCK-IN 10 Hz - 100 kHz, 98% RT, 00:00:03",
+    "key": "A hand interacts with a complex, glowing control panel featuring various dials and digital readouts",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S010",
+   "start": 51.125,
+   "end": 53.667,
+   "frames": [
+    "frames/S010_0.jpg"
+   ],
+   "facts": {
+    "who": "a man with curly dark hair and glasses, two people in white coats seen from behind",
+    "where": "a high-tech laboratory or control room with glowing screens and equipment",
+    "action": "The man in the center looks down at a glowing green console while the two people in white coats stand on either side of him",
+    "text": "",
+    "key": "A man in a lab setting is focused on a glowing green interface while two colleagues in white coats stand beside him",
+    "confidence": 0.85
+   }
+  },
+  {
+   "id": "S011",
+   "start": 53.667,
+   "end": 56.667,
+   "frames": [
+    "frames/S011_0.jpg"
+   ],
+   "facts": {
+    "who": "a young man with long reddish hair tied back in a white lab coat, and an older man with shoulder-length grey hair in a dark checked jacket",
+    "where": "a cluttered laboratory or workshop filled with electronic equipment and glowing screens",
+    "action": "The young man looks down at a workbench while the older man sits with his back to the camera, facing a glowing green console",
+    "text": "SIMULATION READY...",
+    "key": "The word SIMULATION appears in large glowing letters on a screen behind the characters",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S012",
+   "start": 56.667,
+   "end": 64.458,
+   "frames": [
+    "frames/S012_0.jpg",
+    "frames/S012_1.jpg"
+   ],
+   "facts": {
+    "who": "the old man",
+    "where": "a dimly lit room with purple lighting",
+    "action": "The old man leans over a table, staring intently at a large, realistic model of a human brain that is mounted on a stand with wires and small components attached to it. A glowing, holographic purple ring surrounds the brain. The man wears a circular, mechanical device over his right eye.",
+    "text": "",
+    "key": "A man with a cybernetic eye implant is examining a physical brain model that is connected to a glowing digital interface.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S013",
+   "start": 64.458,
+   "end": 69.917,
+   "frames": [
+    "frames/S013_0.jpg",
+    "frames/S013_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a black screen",
+    "action": "The title card for the film is displayed.",
+    "text": "TEARS OF STEEL",
+    "key": "The film's title, 'TEARS OF STEEL', appears in white text on a black background.",
+    "confidence": 1.0
+   }
+  },
+  {
+   "id": "S014",
+   "start": 69.917,
+   "end": 74.083,
+   "frames": [
+    "frames/S014_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A wide, high-angle view of a dense city with European-style architecture, including a prominent church tower, under a dark, smoky sky.",
+    "action": "The camera holds a static wide shot of the city skyline. Smoke rises from the left side of the frame, and the atmosphere is dark and overcast.",
+    "text": "",
+    "key": "The shot establishes a dark, smoky cityscape with a large church tower, suggesting a setting of conflict or disaster.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S015",
+   "start": 74.083,
+   "end": 79.375,
+   "frames": [
+    "frames/S015_0.jpg",
+    "frames/S015_1.jpg"
+   ],
+   "facts": {
+    "who": "a person lying on a bed",
+    "where": "a dimly lit, cluttered room with large windows looking out onto a foggy, industrial exterior",
+    "action": "The camera moves slowly forward through a dark foreground filled with hanging cables and machinery, revealing a person lying still on a bed in the background",
+    "text": "",
+    "key": "The shot reveals a person lying on a bed in a room that appears to be part of a larger, complex mechanical structure",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S016",
+   "start": 79.375,
+   "end": 82.083,
+   "frames": [
+    "frames/S016_0.jpg"
+   ],
+   "facts": {
+    "who": "a hand",
+    "where": "indoor, close-up",
+    "action": "A hand holds a newspaper open, displaying a front page headline.",
+    "text": "De Amsteldam, ROBOTICIST CREATES KILLER ROBOTS, PANIC IN THE STREETS AS ANGRY CROWDS PROTEST, FLAMENHOF'S PLAN TO BUILD A ROBOT ARMY IS CAUSING CHAOS",
+    "key": "The newspaper headline announces that a roboticist has created killer robots, causing panic and protests.",
+    "confidence": 0.95
+   }
+  }
+ ],
+ "dialogue": [
+  {
+   "start": 2.9,
+   "end": 11.1,
+   "text": "We have main engine start. Four, three, two, one."
+  },
+  {
+   "start": 22.739999771118164,
+   "end": 45.3,
+   "text": "You're a jerk, Tom. Look, Celia, we have to follow our passions. You have your robotics and I just want to be awesome in space. Why don't you just admit that you're freaked out by my robot hand? I'm not freaked out by... It's... Alright, fine. I'm freaked out. I'm having nightmares that I'm being chased by these giant robotic claws... Oh, whatever, Tom. We're done."
+  },
+  {
+   "start": 50.04000473022461,
+   "end": 53.7,
+   "text": "Robot's memory synced and... locked."
+  },
+  {
+   "start": 59.599998474121094,
+   "end": 62.4,
+   "text": "This is pretty freaky."
+  }
+ ],
+ "dialogue_asr": [
+  {
+   "start": 3.3199996948242188,
+   "end": 9.539999961853027,
+   "text": "We have main engine start. Four, three, two, one."
+  },
+  {
+   "start": 22.739999771118164,
+   "end": 43.279998779296875,
+   "text": "You're a jerk, Tom. Look, Celia, we have to follow our passions. You have your robotics and I just want to be awesome in space. Why don't you just admit that you're freaked out by my robot hand? I'm not freaked out by... It's... Alright, fine. I'm freaked out. I'm having nightmares that I'm being chased by these giant robotic claws... Oh, whatever, Tom."
+  },
+  {
+   "start": 43.980003356933594,
+   "end": 44.86000061035156,
+   "text": "We're done."
+  },
+  {
+   "start": 50.04000473022461,
+   "end": 53.540000915527344,
+   "text": "Robot's memory synced and... locked."
+  },
+  {
+   "start": 59.599998474121094,
+   "end": 62.20000076293945,
+   "text": "This is pretty freaky."
+  }
+ ],
+ "speech_vad": [
+  {
+   "start": 2.9,
+   "end": 3.7
+  },
+  {
+   "start": 4.7,
+   "end": 6.6
+  },
+  {
+   "start": 6.8,
+   "end": 10.1
+  },
+  {
+   "start": 10.7,
+   "end": 11.1
+  },
+  {
+   "start": 24.6,
+   "end": 36.1
+  },
+  {
+   "start": 37.6,
+   "end": 43.7
+  },
+  {
+   "start": 44.3,
+   "end": 45.3
+  },
+  {
+   "start": 50.2,
+   "end": 51.9
+  },
+  {
+   "start": 52.1,
+   "end": 52.8
+  },
+  {
+   "start": 53.3,
+   "end": 53.7
+  },
+  {
+   "start": 60.9,
+   "end": 62.4
+  }
+ ],
+ "gaps": [
+  {
+   "start": 0.3,
+   "end": 2.6
+  },
+  {
+   "start": 11.35,
+   "end": 22.44
+  },
+  {
+   "start": 45.55,
+   "end": 49.74
+  },
+  {
+   "start": 53.95,
+   "end": 59.3
+  },
+  {
+   "start": 62.65,
+   "end": 81.883
+  }
+ ],
+ "slots": [
+  {
+   "start": 0.3,
+   "end": 2.6,
+   "shots": [
+    "S001"
+   ],
+   "prev": []
+  },
+  {
+   "start": 11.35,
+   "end": 18.417,
+   "shots": [
+    "S002",
+    "S003"
+   ],
+   "prev": [
+    "S001"
+   ]
+  },
+  {
+   "start": 18.417,
+   "end": 22.44,
+   "shots": [
+    "S004"
+   ],
+   "prev": [
+    "S003"
+   ]
+  },
+  {
+   "start": 45.55,
+   "end": 49.74,
+   "shots": [
+    "S008"
+   ],
+   "prev": [
+    "S007"
+   ]
+  },
+  {
+   "start": 53.95,
+   "end": 59.3,
+   "shots": [
+    "S011",
+    "S012"
+   ],
+   "prev": [
+    "S010"
+   ]
+  },
+  {
+   "start": 62.65,
+   "end": 69.917,
+   "shots": [
+    "S012",
+    "S013"
+   ],
+   "prev": []
+  },
+  {
+   "start": 69.917,
+   "end": 74.083,
+   "shots": [
+    "S014"
+   ],
+   "prev": [
+    "S013"
+   ]
+  },
+  {
+   "start": 74.083,
+   "end": 79.375,
+   "shots": [
+    "S015"
+   ],
+   "prev": [
+    "S014"
+   ]
+  },
+  {
+   "start": 79.375,
+   "end": 81.883,
+   "shots": [
+    "S016"
+   ],
+   "prev": [
+    "S015"
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "id": "AD001",
+   "start": 0.3,
+   "window_end": 2.6,
+   "avail": 2.3,
+   "text": "White text on black background.",
+   "duration": 1.66,
+   "speed": 1.0,
+   "budget_words": 5,
+   "attempts": [
+    {
+     "text": "A caption: Blender Foundation Presents.",
+     "seconds": null,
+     "fit": false,
+     "reason": "style: credits"
+    },
+    {
+     "text": "White text on black background.",
+     "seconds": 1.66,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S001"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD001.wav",
+   "verify_shots": [
+    "S001"
+   ]
+  },
+  {
+   "id": "AD002",
+   "start": 11.35,
+   "window_end": 18.417,
+   "avail": 7.07,
+   "text": "Multiple large engines ignite, shooting bright plumes of fire downward.",
+   "duration": 3.97,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "Multiple large engines ignite, shooting bright plumes of fire downward.",
+     "seconds": 3.97,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S002",
+    "S003"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD002.wav",
+   "verify_shots": [
+    "S002",
+    "S003"
+   ]
+  },
+  {
+   "id": "AD003",
+   "start": 18.42,
+   "window_end": 22.44,
+   "avail": 4.02,
+   "text": "The rocket rises vertically, trailing bright smoke.",
+   "duration": 2.79,
+   "speed": 1.0,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "The rocket rises vertically, trailing bright smoke.",
+     "seconds": 2.79,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S004"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD003.wav",
+   "verify_shots": [
+    "S004"
+   ]
+  },
+  {
+   "id": "AD004",
+   "start": 45.55,
+   "window_end": 49.74,
+   "avail": 4.19,
+   "text": "A caption: Forty years later.",
+   "duration": 1.62,
+   "speed": 1.0,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "A caption: Forty years later.",
+     "seconds": 1.62,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S008"
+   ],
+   "text_read": [
+    "40 YEARS LATER"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD004.wav",
+   "verify_shots": [
+    "S007",
+    "S008"
+   ]
+  },
+  {
+   "id": "AD005",
+   "start": 53.95,
+   "window_end": 59.3,
+   "avail": 5.35,
+   "text": "A caption: Simulation ready. The old man examines a glowing brain model.",
+   "duration": 4.66,
+   "speed": 1.0,
+   "budget_words": 13,
+   "attempts": [
+    {
+     "text": "A caption: Simulation ready. The old man examines a glowing brain model.",
+     "seconds": 4.66,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S011",
+    "S012"
+   ],
+   "text_read": [
+    "SIMULATION READY..."
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD005.wav",
+   "verify_shots": [
+    "S011",
+    "S012"
+   ]
+  },
+  {
+   "id": "AD006",
+   "start": 62.65,
+   "window_end": 69.917,
+   "avail": 7.27,
+   "text": "The old man studies a brain model with a glowing ring. A title card: Tears of Steel.",
+   "duration": 5.01,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "The old man studies a brain model with a glowing ring. A title card: Tears of Steel.",
+     "seconds": 5.01,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S012",
+    "S013"
+   ],
+   "text_read": [
+    "TEARS OF STEEL"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD006.wav",
+   "verify_shots": [
+    "S012",
+    "S013"
+   ]
+  },
+  {
+   "id": "AD007",
+   "start": 69.92,
+   "window_end": 74.083,
+   "avail": 4.17,
+   "text": "Smoke rises over a dark city skyline.",
+   "duration": 2.11,
+   "speed": 1.0,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "Smoke rises over a dark city skyline.",
+     "seconds": 2.11,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S014"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD007.wav",
+   "verify_shots": [
+    "S014"
+   ]
+  },
+  {
+   "id": "AD008",
+   "start": 74.08,
+   "window_end": 79.375,
+   "avail": 5.29,
+   "text": "A person lies still on a bed in a cluttered, dimly lit room.",
+   "duration": 3.37,
+   "speed": 1.0,
+   "budget_words": 13,
+   "attempts": [
+    {
+     "text": "A person lies still on a bed in a cluttered, dimly lit room.",
+     "seconds": 3.37,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S015"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD008.wav",
+   "verify_shots": [
+    "S015"
+   ]
+  },
+  {
+   "id": "AD009",
+   "start": 79.38,
+   "window_end": 81.883,
+   "avail": 2.51,
+   "text": "Roboticist creates killer robots",
+   "duration": 1.94,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "A newspaper headline: Roboticist creates killer robots.",
+     "seconds": 3.41,
+     "fit": false,
+     "speed": null,
+     "reason": "overflow 3.4s > 2.5s"
+    },
+    {
+     "text": "Roboticist creates killer robots",
+     "seconds": 1.94,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S016"
+   ],
+   "text_read": [
+    "De Amsteldam, ROBOTICIST CREATES KILLER ROBOTS, PANIC IN THE STREETS AS ANGRY CROWDS PROTE"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD009.wav",
+   "verify_shots": [
+    "S016"
+   ]
+  }
+ ],
+ "metrics": {
+  "clip_seconds": 82.1,
+  "shots": 16,
+  "dialogue_spans": 4,
+  "gaps": 5,
+  "speech_seconds_asr": 33.7,
+  "speech_seconds_vad": 29.3,
+  "speech_seconds_merged": 37.2,
+  "usable_gap_seconds": 42.2,
+  "slots": 9,
+  "lines": 9,
+  "lines_placed": 9,
+  "skipped_repeats": 0,
+  "write_mode": "parallel chains",
+  "write_chains": 5,
+  "write_chains_rewritten_with_context": 0,
+  "fit_mode": "on",
+  "overflow_lines": 0,
+  "overflow_seconds": 0.0,
+  "first_try_fit": 7,
+  "fit_after_loop": 9,
+  "mean_attempts": 1.22,
+  "rewrites": 2,
+  "ad_seconds": 27.1,
+  "ad_overlap_with_detected_dialogue_s": 0.0,
+  "flagged_lines": 0,
+  "unsupported_flags": 0,
+  "rescued_by_speed": 0,
+  "rescued_by_rewrite": 1,
+  "style_or_text_gate_rewrites": 1,
+  "shots_covered": 11,
+  "processing_seconds": 47.7,
+  "seconds_per_content_minute": 34.8,
+  "stages": {
+   "prepare": 5.67,
+   "shots": 6.54,
+   "dialogue_map": 7.62,
+   "load_models": 11.24,
+   "shot_facts": 12.83,
+   "write_fit_verify": 7.45,
+   "verify": 2.1,
+   "mix": 2.86
+  },
+  "stages_overlapped": [
+   "shots beside dialogue_map + load_models",
+   "mix beside verify"
+  ],
+  "llm": {
+   "calls": 36,
+   "seconds": 221.1,
+   "prompt_tokens": 16763,
+   "gen_tokens": 2207,
+   "degenerate_replies": 0,
+   "retried_ok": 0,
+   "resent_after_error": 0,
+   "gave_up": 0,
+   "server_recoveries": 0,
+   "server_restarts": 0,
+   "restart_failures": 0,
+   "recovery_seconds": 0.0
+  },
+  "tts": {
+   "calls": 13,
+   "audio_seconds": 37.5,
+   "device": "cpu",
+   "workers": 4
+  },
+  "reference_dialogue_cues": 11,
+  "ad_overlap_with_reference_subtitles_s": 0.35
+ }
+}

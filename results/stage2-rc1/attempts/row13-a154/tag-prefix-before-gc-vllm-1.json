@@ -1,0 +1,1 @@
+{"hits": 0.0, "queries": 0.0, "metrics": ["vllm:cache_config_info", "vllm:external_prefix_cache_hits_created", "vllm:external_prefix_cache_hits_total", "vllm:external_prefix_cache_queries_created", "vllm:external_prefix_cache_queries_total", "vllm:prefix_cache_hits_created", "vllm:prefix_cache_hits_total", "vllm:prefix_cache_queries_created", "vllm:prefix_cache_queries_total"]}

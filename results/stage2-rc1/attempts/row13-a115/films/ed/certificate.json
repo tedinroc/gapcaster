@@ -1,0 +1,49 @@
+{
+ "film": {
+  "file": "ED_1024.avi",
+  "from_s": 0.0,
+  "to_s": 653.791667,
+  "content_seconds": 653.8
+ },
+ "draft": {
+  "lines": 61,
+  "placed": 61,
+  "placed_and_fitting": 61,
+  "left_to_the_describer": 0,
+  "flagged": 8,
+  "flagged_unsupported_by_the_verifier": 7,
+  "skipped_repeats": 1,
+  "fit_mode": "on"
+ },
+ "timing": {
+  "overlap_with_detected_dialogue_s": 0.0,
+  "overlap_with_reference_subtitles_s": null,
+  "seconds_per_content_minute": 20.9,
+  "processing_seconds": 228.2
+ },
+ "verifier_on_planted_errors": "not run",
+ "model_server": {
+  "replies_rejected_by_the_canary": 0,
+  "server_recoveries": 0,
+  "servers": 2
+ },
+ "configuration": {
+  "narration": "en",
+  "dialogue_language": "en",
+  "model": "qwen",
+  "backend": "openai",
+  "concurrency": 16,
+  "write_mode": "parallel chains",
+  "speech_recognition": "openvino",
+  "voice": {
+   "runtime": "kokoro",
+   "calls": 80,
+   "audio_seconds": 245.1,
+   "device": "cpu",
+   "workers": 4
+  },
+  "checkpoint": "RedHatAI/Qwen3.8-27B-INT4@e45c27e8f463817db788d141a73a3c235a0a7c0c",
+  "image": "gapcaster-app:2 sha256:d2c39752fe72a0cb5c55b060af7657d566f3d93a153078e8e92a68833b0e7ff4",
+  "code": "32c5e5e47f4291a59aac31be0d79dc576dcfe611"
+ }
+}

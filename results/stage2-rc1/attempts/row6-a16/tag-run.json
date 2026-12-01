@@ -1,0 +1,54 @@
+{
+ "attempt": "16",
+ "row": "row6",
+ "slot": "1",
+ "class": "counted",
+ "reason": "exit 0",
+ "exit": "0",
+ "start_epoch": "1795572841.367",
+ "end_epoch": "1795573153.625",
+ "argv": "sudo -n docker run --rm --name gc-job-row6-a16 --net=host --ipc=host --device=/dev/dri/card1 --device=/dev/dri/renderD128 --cap-add SYS_NICE -v ~/media:/media:ro -v ~/models:/models -v ~/runs/stage2-rc1:/round -v <checkout>:/app:ro -v ~/runs/gpu-compiler-cache:/root/.cache/neo_compiler_cache -v ~/heldout.noindex:/heldout:ro -e ZE_ENABLE_PCI_ID_DEVICE_ORDER=1 -e HF_HOME=/models/.hf -e GAPCASTER_OV_WHISPER=/models/whisper-large-v3-turbo-int8-ov -e GAPCASTER_COMMIT=32c5e5e47f4291a59aac31be0d79dc576dcfe611 -e GAPCASTER_IMAGE=gapcaster-app:2\\ sha256:d2c39752fe72a0cb5c55b060af7657d566f3d93a153078e8e92a68833b0e7ff4 -e GAPCASTER_CHECKPOINT=RedHatAI/Qwen3.8-27B-INT4@e45c27e8f463817db788d141a73a3c235a0a7c0c -e ZE_AFFINITY_MASK=0 -e HF_ENDPOINT=http://127.0.0.1:9 --entrypoint bash gapcaster-app:2 -c source\\ /opt/intel/oneapi/setvars.sh\\ --force\\ \\>/dev/null\\ 2\\>\\&1\\;\\ cd\\ /app\\;\\ date\\ +%s.%N\\ \\>\\ /round/runs/row6-a16/tag-process-start\\;\\ numactl\\ --physcpubind=16-85\\,188-257\\ --membind=0\\,1\\ python3\\ -m\\ gapcaster.cli\\ run\\ /heldout/Sintel-demo/Sintel.2010.1080p.mkv\\ --inject\\ 40\\ --ref-srt\\ /heldout/Sintel/sintel_en.srt\\ --out\\ /round/runs/row6-a16\\ --base-url\\ http://127.0.0.1:8000/v1\\ --concurrency\\ 32\\ --backend\\ openai\\ --model\\ qwen\\ --write-workers\\ 16\\ --asr\\ openvino\\ --asr-device\\ GPU\\ --tts\\ kokoro\\ --tts-device\\ cpu\\ --tts-workers\\ 4\\ --tts-threads\\ 8\\ --llm-recover-timeout\\ 900\\ \\>\\ /round/runs/row6-a16/gapcaster.log\\ 2\\>\\&1\\;\\ ec=\\$\\?\\;\\ date\\ +%s.%N\\ \\>\\ /round/runs/row6-a16/tag-process-end\\;\\ echo\\ \\$ec\\ \\>\\ /round/runs/row6-a16/tag-exit\\;\\ exit\\ \\$ec",
+ "commit": "32c5e5e47f4291a59aac31be0d79dc576dcfe611",
+ "tag": "stage2-rc1",
+ "app_image_id": "sha256:d2c39752fe72a0cb5c55b060af7657d566f3d93a153078e8e92a68833b0e7ff4",
+ "vllm_image_id": "sha256:be3a9aea234be64ffc2816ac561c597e0f0b1f44a61a7f4912780e4d77450086",
+ "checkpoint": "RedHatAI/Qwen3.8-27B-INT4@e45c27e8f463817db788d141a73a3c235a0a7c0c",
+ "keep_gpu_cache": "1",
+ "process_start": 1795572842.3081217,
+ "process_end": 1795573153.3699532,
+ "device_check": {
+  "ZE_AFFINITY_MASK": "0",
+  "ZE_ENABLE_PCI_ID_DEVICE_ORDER": "1",
+  "dri_nodes": [
+   "card1",
+   "renderD128"
+  ],
+  "torch_xpu_device_count": 1,
+  "openvino_devices": [
+   "CPU",
+   "GPU"
+  ],
+  "openvino_gpus": [
+   "GPU"
+  ],
+  "one_card": true,
+  "one_render_node": true
+ },
+ "memory": {
+  "card0": {
+   "peak_mib": 25699.4,
+   "min_mib": 24537.5,
+   "samples": 312
+  },
+  "card1": {
+   "peak_mib": 44.1,
+   "min_mib": 44.1,
+   "samples": 312
+  },
+  "window": {
+   "start_epoch": 1795572841.367,
+   "end_epoch": 1795573153.625,
+   "seconds": 312.3
+  }
+ }
+}

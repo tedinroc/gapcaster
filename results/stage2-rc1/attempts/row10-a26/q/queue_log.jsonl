@@ -1,0 +1,4 @@
+{"job": "f1", "card": 0, "mode": "station", "start": 1795575710.893027, "end": 1795575939.7487195, "seconds": 228.9, "exit": 0, "clip_seconds": 734.2}
+{"job": "f2", "card": 1, "mode": "station", "start": 1795575710.8957753, "end": 1795575941.0327547, "seconds": 230.1, "exit": 0, "clip_seconds": 734.2}
+{"job": "f4", "card": 1, "mode": "station", "start": 1795575941.0383208, "end": 1795576164.7231128, "seconds": 223.7, "exit": 0, "clip_seconds": 734.2}
+{"job": "f3", "card": 0, "mode": "station", "start": 1795575939.7551978, "end": 1795576166.484478, "seconds": 226.7, "exit": 0, "clip_seconds": 734.2}

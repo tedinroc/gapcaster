@@ -1,0 +1,53 @@
+    0.000 step 0 {"do": "sleep", "s": 1}
+    1.002 step 1 {"do": "send", "text": "cd ~/gapcaster-rc1 && echo DESCRIBE=$(git describe --exact-match --tags HEAD) DIRTY=$(git status --porcelain | wc -l); echo SETUP-OK"}
+    1.002 step 2 {"do": "expect", "re": "DESCRIBE=stage2-rc1 DIRTY=0.*SETUP-OK\\r?\\n\\$ $", "timeout": 60}
+    1.017   expect -> True
+    1.017 step 3 {"do": "send", "text": "clear"}
+    1.017 step 4 {"do": "sleep", "s": 2}
+    3.019 step 5 {"do": "mark", "label": "env-start"}
+    3.019   MARK env-start
+    3.019 step 6 {"do": "type", "text": "xpu-smi discovery | grep \"Device Name\"", "cps": 11}
+    7.359 step 7 {"do": "expect", "re": "\\n\\$ $", "timeout": 60}
+    7.440   expect -> True
+    7.440 step 8 {"do": "sleep", "s": 3}
+   10.443 step 9 {"do": "mark", "label": "env-end"}
+   10.443   MARK env-end
+   10.443 step 10 {"do": "send", "text": "clear"}
+   10.443 step 11 {"do": "sleep", "s": 2}
+   12.446 step 12 {"do": "mark", "label": "station-take-start"}
+   12.446   MARK station-take-start
+   12.446 step 13 {"do": "type", "text": "scripts/demo.sh station tears_of_steel_720p.mov --start 0 --end 82.08", "cps": 11}
+   19.670 step 14 {"do": "expect", "re": "\\n\\$ $", "timeout": 1500}
+   71.106   expect -> True
+   71.106 step 15 {"do": "sleep", "s": 4}
+   75.110 step 16 {"do": "mark", "label": "station-take-end"}
+   75.110   MARK station-take-end
+   75.110 step 17 {"do": "send", "text": "echo TAKE1-RC=$?"}
+   75.110 step 18 {"do": "expect", "re": "TAKE1-RC=0", "timeout": 30}
+   75.111   expect -> True
+   75.111 step 19 {"do": "expect", "re": "\\n\\$ $", "timeout": 30}
+   75.111   expect -> True
+   75.111 step 20 {"do": "send", "text": "clear; scripts/demo.sh studio spring_commons.webm; echo WARM2-RC=$?"}
+   75.111 step 21 {"do": "expect", "re": "WARM2-RC=0", "timeout": 1800}
+  296.793   expect -> True
+  296.793 step 22 {"do": "expect", "re": "\\n\\$ $", "timeout": 30}
+  296.793   expect -> True
+  296.793 step 23 {"do": "send", "text": "clear"}
+  296.793 step 24 {"do": "sleep", "s": 2}
+  298.795 step 25 {"do": "mark", "label": "studio-take-start"}
+  298.796   MARK studio-take-start
+  298.796 step 26 {"do": "type", "text": "scripts/demo.sh studio --offline-at 60 spring_commons.webm spring_commons.webm", "cps": 11}
+  306.789 step 27 {"do": "expect", "re": "\\n\\$ $", "timeout": 1800}
+  532.499   expect -> True
+  532.499 step 28 {"do": "sleep", "s": 4}
+  536.503 step 29 {"do": "mark", "label": "studio-take-end"}
+  536.503   MARK studio-take-end
+  536.504 step 30 {"do": "send", "text": "echo TAKE2-RC=$?"}
+  536.504 step 31 {"do": "expect", "re": "TAKE2-RC=0", "timeout": 30, "required": false}
+  536.505   expect -> True
+  536.505 step 32 {"do": "expect", "re": "\\n\\$ $", "timeout": 30}
+  536.505   expect -> True
+  536.505 step 33 {"do": "send", "text": "scripts/demo.sh stop; echo STOP-OK"}
+  536.505 step 34 {"do": "expect", "re": "STOP-OK", "timeout": 180}
+  536.506   expect -> True
+  536.506 steps finished; closing

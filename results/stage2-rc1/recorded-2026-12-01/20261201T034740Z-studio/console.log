@@ -1,0 +1,12 @@
+[studio] card 0: 1-spring_commons (station)
+[studio] card 1: 2-spring_commons (station)
+[studio] card 1: 2-spring_commons done in 221 s
+[studio] card 0: 1-spring_commons done in 223 s
+{
+ "stations": 2,
+ "films_done": 2,
+ "films_failed": 0,
+ "wall_seconds": 222.8,
+ "content_seconds": 928.2,
+ "content_minutes_per_wall_minute": 4.17
+}

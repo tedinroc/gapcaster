@@ -1,0 +1,1 @@
+gapcaster: switched off OpenVINO usage telemetry for this user (/root/intel/openvino_telemetry = 0, as OpenVINO's `opt_in_out --opt_out` does), so nothing is sent off this machine. GAPCASTER_ALLOW_OPENVINO_TELEMETRY=1 keeps OpenVINO's default.

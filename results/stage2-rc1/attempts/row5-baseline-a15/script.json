@@ -1,0 +1,6867 @@
+{
+ "source": {
+  "file": "ED_1024.avi",
+  "start": 0.0,
+  "end": 653.791667
+ },
+ "settings": {
+  "lang": "en",
+  "dialogue_lang": "en",
+  "merge_pause": 0.6,
+  "lead": 0.25,
+  "tail": 0.3,
+  "min_slot": 1.1,
+  "breath": 0.8,
+  "max_slot": 7.0,
+  "words_per_sec": 2.6,
+  "chars_per_sec": 4.0,
+  "speeds": [
+   1.0,
+   1.08,
+   1.15
+  ],
+  "max_rewrites": 3,
+  "whisper_model": "mlx-community/whisper-large-v3-turbo",
+  "vlm_model": "lmstudio-community/Qwen3.8-27B-MLX-8bit",
+  "tts_model": "mlx-community/Kokoro-82M-bf16",
+  "tts_voice": "af_heart",
+  "llm_backend": "openai",
+  "llm_base_url": "http://127.0.0.1:8000/v1",
+  "llm_model_name": "qwen",
+  "concurrency": 32,
+  "write_parallel": true,
+  "write_workers": 16,
+  "fit": false,
+  "llm_route": "spread",
+  "llm_recover_timeout": 900.0,
+  "asr_backend": "openvino",
+  "asr_ov_model": "whisper-large-v3-turbo-int8-ov",
+  "asr_device": "GPU",
+  "tts_backend": "kokoro",
+  "tts_device": "cpu",
+  "tts_workers": 4,
+  "tts_threads": 8,
+  "extra": {},
+  "llm_restart_cmd_set": false
+ },
+ "cast": [],
+ "shots": [
+  {
+   "id": "S001",
+   "start": 0.0,
+   "end": 25.792,
+   "frames": [
+    "frames/S001_0.jpg",
+    "frames/S001_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A textured, parchment-like surface with a grid pattern, resembling a map or old paper.",
+    "action": "The camera focuses on a textured surface where white text appears in a gothic font. The text 'the orange open movie project' is visible in the first frame, and 'elephants dream' is visible in the second frame.",
+    "text": "the orange open movie project, elephants dream",
+    "key": "The shot displays the title cards for the film, identifying it as an 'elephants dream' production from 'the orange open movie project'.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S002",
+   "start": 25.792,
+   "end": 27.25,
+   "frames": [
+    "frames/S002_0.jpg"
+   ],
+   "facts": {
+    "who": "a bald, elderly man with a long nose and sideburns",
+    "where": "a dark, indistinct background with blurry light streaks",
+    "action": "The man leans forward with a shocked expression, his mouth open as if shouting or gasping.",
+    "text": "",
+    "key": "The man's face is contorted in alarm.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S003",
+   "start": 27.25,
+   "end": 31.125,
+   "frames": [
+    "frames/S003_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.85
+   }
+  },
+  {
+   "id": "S004",
+   "start": 31.125,
+   "end": 50.0,
+   "frames": [
+    "frames/S004_0.jpg",
+    "frames/S004_1.jpg"
+   ],
+   "facts": {
+    "who": "A man in a light-colored suit and a man in a dark suit",
+    "where": "A futuristic, high-tech interior with glowing vertical structures and a large central light source",
+    "action": "The man in the light suit is lying on the floor, then pushes himself up to a kneeling position, while the man in the dark suit stands nearby and then turns to look at him",
+    "text": "",
+    "key": "One man is on the ground recovering while the other stands over him in a complex, glowing digital environment",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S005",
+   "start": 50.0,
+   "end": 55.042,
+   "frames": [
+    "frames/S005_0.jpg",
+    "frames/S005_1.jpg"
+   ],
+   "facts": {
+    "who": "a man with short dark hair and a grey t-shirt",
+    "where": "a room with a wall featuring circular recessed lights",
+    "action": "The man stands in profile facing right, smiling and then speaking with his mouth open",
+    "text": "",
+    "key": "The man is standing in a brightly lit, sterile-looking room with a patterned wall behind him",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S006",
+   "start": 55.042,
+   "end": 63.25,
+   "frames": [
+    "frames/S006_0.jpg",
+    "frames/S006_1.jpg"
+   ],
+   "facts": {
+    "who": "An elderly, bald man with a white beard and a brown jacket",
+    "where": "A futuristic, high-tech interior with complex wiring and machinery in the background",
+    "action": "The man leans forward with his mouth open as if shouting or speaking urgently, then turns his head slightly to the side",
+    "text": "",
+    "key": "An elderly man is reacting with urgency in a complex, technological environment",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S007",
+   "start": 63.25,
+   "end": 69.708,
+   "frames": [
+    "frames/S007_0.jpg",
+    "frames/S007_1.jpg"
+   ],
+   "facts": {
+    "who": "Two men",
+    "where": "A high, narrow platform in a vast, futuristic industrial interior",
+    "action": "Two men walk across a narrow, elevated platform suspended in a massive, vertical shaft filled with cables and lights",
+    "text": "",
+    "key": "The characters are walking on a narrow bridge high above a deep, complex mechanical shaft",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S008",
+   "start": 69.708,
+   "end": 80.542,
+   "frames": [
+    "frames/S008_0.jpg",
+    "frames/S008_1.jpg"
+   ],
+   "facts": {
+    "who": "A bald man with a scarred face and a younger man with dark hair",
+    "where": "A doorway or opening between dark, heavy curtains, with a bright white background behind them",
+    "action": "The bald man leans forward through the opening, looking around with a tense expression, while the younger man stands behind him and reaches out to pull him away",
+    "text": "",
+    "key": "The bald man is being physically pulled away from a bright opening by the man behind him",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S009",
+   "start": 80.542,
+   "end": 87.625,
+   "frames": [
+    "frames/S009_0.jpg",
+    "frames/S009_1.jpg"
+   ],
+   "facts": {
+    "who": "a person with light hair",
+    "where": "a dark, industrial interior with high walls and a narrow walkway suspended over a void",
+    "action": "The person walks along the narrow, elevated walkway, moving from the background toward the foreground",
+    "text": "",
+    "key": "A lone figure traverses a precarious, narrow bridge or walkway in a dark, cavernous space",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S010",
+   "start": 87.625,
+   "end": 101.125,
+   "frames": [
+    "frames/S010_0.jpg",
+    "frames/S010_1.jpg"
+   ],
+   "facts": {
+    "who": "Two people, one with short dark hair and one with short light hair, both wearing light-colored clothing",
+    "where": "A dark, cavernous space filled with a dense web of thin wires or cables, featuring floating platforms and a grid of cylindrical objects on the left",
+    "action": "The two people stand on a series of floating, rectangular platforms that traverse the dark space, moving away from the camera into the distance",
+    "text": "",
+    "key": "Two people are navigating a surreal, dark environment by walking across floating platforms suspended within a complex web of wires",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S011",
+   "start": 101.125,
+   "end": 105.167,
+   "frames": [
+    "frames/S011_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, industrial setting featuring a large, complex structure of metal beams, cables, and wires.",
+    "action": "Several mechanical, bird-like objects with flapping wings are suspended from or moving along the wires of the structure.",
+    "text": "",
+    "key": "A swarm of mechanical flying devices is attached to a web of wires and metal beams.",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S012",
+   "start": 105.167,
+   "end": 120.542,
+   "frames": [
+    "frames/S012_0.jpg",
+    "frames/S012_1.jpg"
+   ],
+   "facts": {
+    "who": "A young man with short dark hair, wearing a dark t-shirt and dark pants",
+    "where": "A dark, abstract environment filled with a dense web of thin white lines and metallic structures",
+    "action": "The man runs along a narrow, metallic beam towards the camera, passing a large, mechanical, fish-like object with fins that is suspended in the web",
+    "text": "",
+    "key": "A man runs through a surreal, wire-frame landscape while a mechanical fish-like creature moves nearby",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S013",
+   "start": 120.542,
+   "end": 139.208,
+   "frames": [
+    "frames/S013_0.jpg",
+    "frames/S013_1.jpg"
+   ],
+   "facts": {
+    "who": "A bald, gaunt man in a green jacket and a woman in a grey dress",
+    "where": "A dark, industrial interior filled with a dense web of wires and metal structures",
+    "action": "The man runs frantically toward the camera in the foreground while the woman runs behind him in the background",
+    "text": "",
+    "key": "The scene is dominated by a chaotic, dense web of wires and cables that fills the entire frame, creating a sense of entrapment or complex machinery",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S014",
+   "start": 139.208,
+   "end": 149.875,
+   "frames": [
+    "frames/S014_0.jpg",
+    "frames/S014_1.jpg"
+   ],
+   "facts": {
+    "who": "A bald man in a green shirt and a man with short hair behind him",
+    "where": "A dark, industrial space filled with a dense web of wires and cables",
+    "action": "The bald man leans back with his head thrown up and mouth open in a grimace, while the man behind him holds him by the shoulder. The camera then cuts to a view looking up through the tangled wires.",
+    "text": "",
+    "key": "A man is shown in a state of distress or pain, leaning back with his head thrown up, surrounded by a chaotic web of wires.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S015",
+   "start": 149.875,
+   "end": 167.667,
+   "frames": [
+    "frames/S015_0.jpg",
+    "frames/S015_1.jpg"
+   ],
+   "facts": {
+    "who": "A bald, pale, elderly man with a long nose and sideburns, wearing a brown jacket over a red sweater",
+    "where": "A dark, industrial room with a red carpet and a small table in the center",
+    "action": "The camera shows a wide shot of the room, then cuts to a close-up of the man who looks distressed and speaks urgently",
+    "text": "",
+    "key": "The scene shifts from an empty, ominous room to a close-up of a man who appears panicked",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S016",
+   "start": 167.667,
+   "end": 168.458,
+   "frames": [
+    "frames/S016_0.jpg"
+   ],
+   "facts": {
+    "who": "two people, one with light hair and one with dark hair",
+    "where": "an indoor room with a red floor and a small round table",
+    "action": "viewed from above, a person with light hair stands at a small round table reaching for a black telephone, while a person with dark hair stands nearby",
+    "text": "",
+    "key": "The shot is a high-angle view looking down at two people standing around a small table on a red floor, with one person reaching for a telephone.",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S017",
+   "start": 168.458,
+   "end": 170.083,
+   "frames": [
+    "frames/S017_0.jpg"
+   ],
+   "facts": {
+    "who": "an elderly, bald man with a long nose and white sideburns, wearing a dark jacket over a red shirt",
+    "where": "a dimly lit room with reddish lighting and mechanical structures in the background",
+    "action": "The man looks forward with a serious, slightly annoyed expression",
+    "text": "",
+    "key": "The man's stern facial expression conveys irritation or disapproval",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S018",
+   "start": 170.083,
+   "end": 174.333,
+   "frames": [
+    "frames/S018_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.8
+   }
+  },
+  {
+   "id": "S019",
+   "start": 174.333,
+   "end": 178.292,
+   "frames": [
+    "frames/S019_0.jpg"
+   ],
+   "facts": {
+    "who": "an elderly man with a bald head and white sideburns, and the back of another person's head",
+    "where": "a dimly lit room with a dark, grid-patterned background",
+    "action": "The elderly man leans forward, holding a dark, round object in his gloved hands, and speaks to the person in the foreground.",
+    "text": "",
+    "key": "The elderly man is leaning in close to the other person while holding an object.",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S020",
+   "start": 178.292,
+   "end": 182.458,
+   "frames": [
+    "frames/S020_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "an indistinct, dark environment",
+    "action": "A close-up shows a spherical, organic object with a glossy, reddish surface covered in bulbous nodules and green, vein-like tendrils, surrounded by sharp, dark, scale-like protrusions.",
+    "text": "",
+    "key": "The shot is an extreme close-up of a strange, fleshy, red object with green tendrils, resembling a biological machine or organism.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S021",
+   "start": 182.458,
+   "end": 189.75,
+   "frames": [
+    "frames/S021_0.jpg",
+    "frames/S021_1.jpg"
+   ],
+   "facts": {
+    "who": "A person in a white shirt and red vest",
+    "where": "A dark, industrial interior with a bright red background",
+    "action": "The person is seen in the distance against a red wall, appearing to climb or hang from a structure, while the foreground is obscured by dark, diagonal bars or machinery parts.",
+    "text": "",
+    "key": "The view is obstructed by dark foreground elements, looking through a gap at a person in a red-lit area.",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S022",
+   "start": 189.75,
+   "end": 194.417,
+   "frames": [
+    "frames/S022_0.jpg"
+   ],
+   "facts": {
+    "who": "a man with short brown hair and a worried expression, and a pair of gloved hands",
+    "where": "a dark, industrial interior with a metal grid background",
+    "action": "The man looks forward with wide eyes while gloved hands hold his shoulders and a device near his ear",
+    "text": "",
+    "key": "The man's face is illuminated by red light, highlighting his fearful expression as he is held by gloved hands",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S023",
+   "start": 194.417,
+   "end": 213.083,
+   "frames": [
+    "frames/S023_0.jpg",
+    "frames/S023_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, cavernous industrial space with reddish lighting and complex wall patterns.",
+    "action": "A single light fixture hangs from a thick bundle of cables attached to a ceiling box; the light appears to be rising or the camera is tilting up.",
+    "text": "",
+    "key": "A single light fixture hangs from a thick bundle of cables in a dark, red-lit industrial space.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S024",
+   "start": 213.083,
+   "end": 216.583,
+   "frames": [
+    "frames/S024_0.jpg"
+   ],
+   "facts": {
+    "who": "a man with short dark hair wearing a grey tank top",
+    "where": "a dark, cluttered space filled with tangled wires and cables",
+    "action": "The man looks down with a slight smile, illuminated by red light",
+    "text": "",
+    "key": "The scene is lit with intense red light, casting the man's face in a reddish glow against a background of chaotic wiring",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S025",
+   "start": 216.583,
+   "end": 221.167,
+   "frames": [
+    "frames/S025_0.jpg"
+   ],
+   "facts": {
+    "who": "a small, skeletal robot with a lamp for a head",
+    "where": "a dimly lit, industrial interior with large curved metal structures",
+    "action": "The robot stands on two legs, hunched over, with its lamp-head glowing and illuminating its chest area",
+    "text": "",
+    "key": "A small robot with a lamp for a head stands in a dark, metallic environment",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S026",
+   "start": 221.167,
+   "end": 224.0,
+   "frames": [
+    "frames/S026_0.jpg"
+   ],
+   "facts": {
+    "who": "A person's lower legs and feet, wearing dark boots",
+    "where": "A dark room with a red floor",
+    "action": "The person's feet are stepping near a dark circular hole on the floor, next to which hang several thin, reddish tendrils or roots.",
+    "text": "",
+    "key": "A person is stepping near a dark hole on a red floor, next to hanging tendrils.",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S027",
+   "start": 224.0,
+   "end": 233.167,
+   "frames": [
+    "frames/S027_0.jpg",
+    "frames/S027_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dim, industrial interior with hanging cables and a greenish surface in the background",
+    "action": "A close-up of a mechanical device with a small, bright light source is visible in the foreground. The device appears to be part of a larger machine or apparatus.",
+    "text": "",
+    "key": "A small, bright light on a mechanical device is the focal point in a dark, cluttered industrial setting.",
+    "confidence": 0.8
+   }
+  },
+  {
+   "id": "S028",
+   "start": 233.167,
+   "end": 238.875,
+   "frames": [
+    "frames/S028_0.jpg",
+    "frames/S028_1.jpg"
+   ],
+   "facts": {
+    "who": "a bald man in the foreground and a woman with short hair and facial markings in the background",
+    "where": "a dark, industrial-looking room with cables hanging from the ceiling and a bright white doorway behind the woman",
+    "action": "The bald man sits in the foreground, looking down and to the side, while the woman stands behind him in the bright doorway, looking forward",
+    "text": "",
+    "key": "The scene features two characters in a dimly lit, sci-fi setting, with the woman standing in a bright doorway behind the seated man",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S029",
+   "start": 238.875,
+   "end": 242.875,
+   "frames": [
+    "frames/S029_0.jpg"
+   ],
+   "facts": {
+    "who": "two small figures, one standing on a platform, one standing on a vertical structure to the left",
+    "where": "a dark, industrial-looking interior with metal structures and cables",
+    "action": "two small figures stand on a narrow metal platform and a vertical structure, surrounded by hanging cables and pipes",
+    "text": "",
+    "key": "Two small figures are positioned on a precarious metal platform in a dark, industrial environment.",
+    "confidence": 0.8
+   }
+  },
+  {
+   "id": "S030",
+   "start": 242.875,
+   "end": 244.5,
+   "frames": [
+    "frames/S030_0.jpg"
+   ],
+   "facts": {
+    "who": "two men",
+    "where": "a dark stage with a reflective platform and hanging cables",
+    "action": "The man on the left stands with his hand on his head, while the man on the right bends forward",
+    "text": "",
+    "key": "Two men are on a stage, one standing and one bending over",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S031",
+   "start": 244.5,
+   "end": 246.5,
+   "frames": [
+    "frames/S031_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S032",
+   "start": 246.5,
+   "end": 249.042,
+   "frames": [
+    "frames/S032_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, indistinct setting, possibly outdoors at night",
+    "action": "a glowing, circular object rests on the tip of a long, red, illuminated structure that extends diagonally across the frame",
+    "text": "",
+    "key": "a bright, circular light sits atop a long, red, glowing structure against a dark background",
+    "confidence": 0.8
+   }
+  },
+  {
+   "id": "S033",
+   "start": 249.042,
+   "end": 249.792,
+   "frames": [
+    "frames/S033_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, industrial setting with a green-lit surface",
+    "action": "A hand presses down on a circular, metallic mechanism attached to a larger structure",
+    "text": "",
+    "key": "A hand is operating a mechanical device",
+    "confidence": 0.8
+   }
+  },
+  {
+   "id": "S034",
+   "start": 249.792,
+   "end": 257.917,
+   "frames": [
+    "frames/S034_0.jpg",
+    "frames/S034_1.jpg"
+   ],
+   "facts": {
+    "who": "Two small, glowing figures: one standing on the left, one jumping in the center",
+    "where": "A dark, abstract space with metallic, mechanical structures",
+    "action": "A small figure in a green coat jumps between metal pedestals while another figure stands on a platform to the left",
+    "text": "",
+    "key": "A small, glowing figure is jumping across a series of metal pedestals in a dark void",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S035",
+   "start": 257.917,
+   "end": 262.667,
+   "frames": [
+    "frames/S035_0.jpg"
+   ],
+   "facts": {
+    "who": "a person in a green jacket and red shirt",
+    "where": "a black void",
+    "action": "The person is falling headfirst through the air, spinning rapidly",
+    "text": "",
+    "key": "The person is falling headfirst through a dark void",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S036",
+   "start": 262.667,
+   "end": 269.333,
+   "frames": [
+    "frames/S036_0.jpg",
+    "frames/S036_1.jpg"
+   ],
+   "facts": {
+    "who": "A woman with short dark hair, wearing a light green, long-sleeved tunic and matching pants",
+    "where": "A dark, empty space illuminated by a single beam of light from above",
+    "action": "The woman stands in the light, turning her head from a profile view to face forward, then extends her right hand outward with an open palm",
+    "text": "",
+    "key": "A woman stands alone in a spotlight in a dark void, gesturing with her hand",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S037",
+   "start": 269.333,
+   "end": 273.333,
+   "frames": [
+    "frames/S037_0.jpg"
+   ],
+   "facts": {
+    "who": "a bald man in a green jacket and red shirt",
+    "where": "a dark, abstract space with a greenish light source from the left",
+    "action": "The man is frozen in a mid-stride pose, balancing on one foot atop a small, round pedestal",
+    "text": "",
+    "key": "The man is depicted as a small figurine or model standing on a pedestal rather than a full-sized person on the ground",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S038",
+   "start": 273.333,
+   "end": 277.083,
+   "frames": [
+    "frames/S038_0.jpg"
+   ],
+   "facts": {
+    "who": "Two men in suits",
+    "where": "A dark stage with a green spotlight",
+    "action": "Two men in suits balance on separate pedestals, with the man on the right raising one arm and the man on the left looking down",
+    "text": "",
+    "key": "Two men are balancing on pedestals in a dark, spotlighted space",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S039",
+   "start": 277.083,
+   "end": 280.125,
+   "frames": [
+    "frames/S039_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, indistinct background",
+    "action": "a metallic, spherical object with a handle and a small spout floats in the center of the frame",
+    "text": "",
+    "key": "a strange, metallic, spherical device with a handle and spout is shown against a dark background",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S040",
+   "start": 280.125,
+   "end": 282.125,
+   "frames": [
+    "frames/S040_0.jpg"
+   ],
+   "facts": {
+    "who": "a man with short brown hair, seen in profile",
+    "where": "a dark, indistinct space with a large fireball",
+    "action": "The man stands in profile facing right, looking toward a large, glowing orange fireball that fills the right side of the frame.",
+    "text": "",
+    "key": "A man stands in profile facing a large, bright fireball.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S041",
+   "start": 282.125,
+   "end": 287.125,
+   "frames": [
+    "frames/S041_0.jpg"
+   ],
+   "facts": {
+    "who": "A person with short white hair wearing a green suit",
+    "where": "A dark, indistinct space with a plain background",
+    "action": "The person stands in profile facing left, hunched slightly forward with arms hanging loosely at their sides",
+    "text": "",
+    "key": "A person in a green suit stands hunched over in a dark room",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S042",
+   "start": 287.125,
+   "end": 292.458,
+   "frames": [
+    "frames/S042_0.jpg",
+    "frames/S042_1.jpg"
+   ],
+   "facts": {
+    "who": "Two men, one in a white suit and one in a dark suit",
+    "where": "A dark, industrial interior with a large machine or platform",
+    "action": "The man in the dark suit stands on a raised platform, gesturing with his arms, while the man in the white suit stands on the floor below, facing him",
+    "text": "",
+    "key": "The man on the platform raises his arm in a dramatic gesture while addressing the man below",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S043",
+   "start": 292.458,
+   "end": 305.75,
+   "frames": [
+    "frames/S043_0.jpg",
+    "frames/S043_1.jpg"
+   ],
+   "facts": {
+    "who": "a tall, bald, elderly man with a long nose and a dark green jacket, and a shorter, gaunt man with dark hair and a grey jacket",
+    "where": "a dimly lit, industrial interior with metallic textures and vertical pipes",
+    "action": "The tall man stands in the foreground, looking forward with a slight smile, while the shorter man stands to his left in profile, looking down",
+    "text": "",
+    "key": "The tall, bald man is the primary focus, standing prominently in the frame while the shorter man is positioned to his side",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S044",
+   "start": 305.75,
+   "end": 307.625,
+   "frames": [
+    "frames/S044_0.jpg"
+   ],
+   "facts": {
+    "who": "a person's hand wearing a dark fingerless glove",
+    "where": "an interior setting with a textured, stone-like background",
+    "action": "a hand reaches toward a large, ornate cross-shaped object with a red gem in the center",
+    "text": "",
+    "key": "A hand is shown reaching for a large, cross-shaped artifact with a glowing red center.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S045",
+   "start": 307.625,
+   "end": 308.417,
+   "frames": [
+    "frames/S045_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, industrial interior with large metal machinery and pipes",
+    "action": "a glowing, cylindrical object hangs suspended from a curved metal arm",
+    "text": "",
+    "key": "a glowing object is suspended in a dark, mechanical space",
+    "confidence": 0.8
+   }
+  },
+  {
+   "id": "S046",
+   "start": 308.417,
+   "end": 309.875,
+   "frames": [
+    "frames/S046_0.jpg"
+   ],
+   "facts": {
+    "who": "a woman with short dark hair and a man with a bald head and sideburns",
+    "where": "a dimly lit interior with a large arched window or glass structure behind them",
+    "action": "The woman stands in the center looking forward with her hands raised slightly, while the man in the right foreground looks off to the side",
+    "text": "",
+    "key": "The woman is positioned in the center of the frame, appearing to speak or gesture, while the man is in the immediate foreground on the right",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S047",
+   "start": 309.875,
+   "end": 312.375,
+   "frames": [
+    "frames/S047_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, circular industrial interior with concentric metal rings and machinery",
+    "action": "The camera is spinning rapidly, creating a swirling, blurred effect of the surrounding metal structures",
+    "text": "",
+    "key": "The view is disorienting and spinning rapidly inside a large mechanical structure",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S048",
+   "start": 312.375,
+   "end": 320.0,
+   "frames": [
+    "frames/S048_0.jpg",
+    "frames/S048_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, circular interior space, possibly a shaft or tunnel, with a cylindrical object suspended in the center.",
+    "action": "The camera moves rapidly through a dark, circular space, creating a motion-blurred effect. The view stabilizes to show a cylindrical, ribbed object hanging from thin vertical lines in the center of the frame.",
+    "text": "",
+    "key": "A cylindrical object is suspended in a dark, circular shaft.",
+    "confidence": 0.8
+   }
+  },
+  {
+   "id": "S049",
+   "start": 320.0,
+   "end": 327.083,
+   "frames": [
+    "frames/S049_0.jpg",
+    "frames/S049_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, industrial interior with a metallic, gridded surface in the foreground and blurred lights in the background.",
+    "action": "A small, spherical robot with a single eye and a long, thin antenna is resting on the surface. It lifts itself into the air, hovering slightly above the ground while its antenna extends upward.",
+    "text": "",
+    "key": "A small, spherical robot with a long antenna lifts itself off the ground to hover.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S050",
+   "start": 327.083,
+   "end": 329.583,
+   "frames": [
+    "frames/S050_0.jpg"
+   ],
+   "facts": {
+    "who": "a man with short hair wearing a light-colored shirt",
+    "where": "a dim, industrial interior with large vertical pipes and cables",
+    "action": "The man stands on the left side of the frame, looking downward and slightly to the right",
+    "text": "",
+    "key": "A man stands in a dark, mechanical environment filled with large vertical structures",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S051",
+   "start": 329.583,
+   "end": 333.75,
+   "frames": [
+    "frames/S051_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, industrial interior with metal structures and cables",
+    "action": "A mechanical robotic arm with a glowing, cylindrical end effector is suspended in the air, angled downwards towards a grated floor with small lights.",
+    "text": "",
+    "key": "A robotic arm with a glowing tip is positioned in a dark, industrial setting.",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S052",
+   "start": 333.75,
+   "end": 335.708,
+   "frames": [
+    "frames/S052_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "inside a dark, circular tunnel or shaft",
+    "action": "The camera moves forward through a dark, spiraling tunnel towards a bright, swirling light at the far end",
+    "text": "",
+    "key": "A view looking down a dark, spiraling tunnel towards a bright, swirling light source",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S053",
+   "start": 335.708,
+   "end": 345.417,
+   "frames": [
+    "frames/S053_0.jpg",
+    "frames/S053_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S054",
+   "start": 345.417,
+   "end": 346.042,
+   "frames": [
+    "frames/S054_0.jpg"
+   ],
+   "facts": {
+    "who": "an animated, bald man with a long face and prominent nose, wearing a dark green jacket",
+    "where": "a dark interior with blurred, bright vertical lights in the background",
+    "action": "The man leans forward, looking intently toward the viewer with a serious expression",
+    "text": "",
+    "key": "The man's intense, close-up expression suggests he is speaking urgently or commanding someone",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S055",
+   "start": 346.042,
+   "end": 352.542,
+   "frames": [
+    "frames/S055_0.jpg",
+    "frames/S055_1.jpg"
+   ],
+   "facts": {
+    "who": "an elderly, bald man with a long nose and white sideburns",
+    "where": "a dimly lit, grey interior room",
+    "action": "The man looks upward with a shocked expression, then his expression shifts to a neutral, serious stare.",
+    "text": "",
+    "key": "The man's facial expression changes from shock to a serious stare.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S056",
+   "start": 352.542,
+   "end": 358.542,
+   "frames": [
+    "frames/S056_0.jpg",
+    "frames/S056_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, desolate landscape at night, possibly a battlefield or industrial ruin, featuring a textured, rocky ground and large, skeletal metal structures resembling power line towers or antennas.",
+    "action": "The camera holds a static, low-angle view of the scene. A bright, circular light source sits on the ground in the middle distance, illuminating the immediate area with a greenish glow. Faint smoke or mist drifts through the air around the structures.",
+    "text": "",
+    "key": "The scene is a dark, eerie landscape dominated by skeletal metal towers and a bright light on the ground.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S057",
+   "start": 358.542,
+   "end": 363.083,
+   "frames": [
+    "frames/S057_0.jpg"
+   ],
+   "facts": {
+    "who": "Two figures rendered in a glowing, holographic wireframe style: a woman on the left and a man on the right",
+    "where": "A dark void with the figures standing on a small, rectangular, glowing platform",
+    "action": "The man gestures with his right arm extended to the side while the woman stands beside him",
+    "text": "",
+    "key": "The characters appear as translucent, glowing blue holograms rather than solid physical bodies",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S058",
+   "start": 363.083,
+   "end": 364.75,
+   "frames": [
+    "frames/S058_0.jpg"
+   ],
+   "facts": {
+    "who": "a man with short dark hair",
+    "where": "a dark, undefined space",
+    "action": "The man's head is tilted slightly down, his eyes are closed, and his mouth is open as if speaking.",
+    "text": "",
+    "key": "The man's eyes are closed.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S059",
+   "start": 364.75,
+   "end": 369.792,
+   "frames": [
+    "frames/S059_0.jpg",
+    "frames/S059_1.jpg"
+   ],
+   "facts": {
+    "who": "A young person with short dark hair and a white cane, and an older bald man with a beard",
+    "where": "A pitch-black, undefined space",
+    "action": "The two figures stand close together in the dark, illuminated by a faint green glow. The older man leans in close to the younger person's ear and gestures with his hand.",
+    "text": "",
+    "key": "The scene is almost entirely black, with the two figures appearing as ghostly, green-tinted silhouettes.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S060",
+   "start": 369.792,
+   "end": 372.708,
+   "frames": [
+    "frames/S060_0.jpg"
+   ],
+   "facts": {
+    "who": "two men, one with short dark hair and one bald",
+    "where": "a dark, indistinct interior",
+    "action": "The two men sit side-by-side, facing forward with wide, alert eyes and slightly open mouths, appearing to stare at something in front of them.",
+    "text": "",
+    "key": "The two men are staring forward with wide-eyed expressions of shock or confusion in a dark setting.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S061",
+   "start": 372.708,
+   "end": 379.917,
+   "frames": [
+    "frames/S061_0.jpg",
+    "frames/S061_1.jpg"
+   ],
+   "facts": {
+    "who": "A woman with short hair and a man with a beard and jacket",
+    "where": "A dark void with a small, illuminated platform",
+    "action": "The two figures stand on the platform facing each other, then the scene flashes to a bright white background where they appear as translucent, holographic figures",
+    "text": "",
+    "key": "The scene transitions from a dark setting to a bright white one, revealing the characters are standing on a small, floating platform",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S062",
+   "start": 379.917,
+   "end": 385.208,
+   "frames": [
+    "frames/S062_0.jpg",
+    "frames/S062_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A complex, industrial interior with metallic structures and a central glowing aperture",
+    "action": "The camera looks up into a large, circular, glowing opening surrounded by a web of metal beams and pipes; the view then shifts rapidly to a blurry, dark metallic surface",
+    "text": "",
+    "key": "A bright, circular light source is visible at the center of a complex mechanical structure",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S063",
+   "start": 385.208,
+   "end": 387.292,
+   "frames": [
+    "frames/S063_0.jpg"
+   ],
+   "facts": {
+    "who": "a man with short dark hair",
+    "where": "a dark, indistinct outdoor setting at night",
+    "action": "The man stands with his eyes closed, his right arm raised in front of his face and his left arm extended to the side with the palm open, as if feeling the air or performing a ritual.",
+    "text": "",
+    "key": "The man's face and arms are illuminated by a strong, warm light source from the front, creating a high-contrast look against the dark background.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S064",
+   "start": 387.292,
+   "end": 396.417,
+   "frames": [
+    "frames/S064_0.jpg",
+    "frames/S064_1.jpg"
+   ],
+   "facts": {
+    "who": "Two figures, one in a light shirt and one in dark clothing",
+    "where": "A dark, industrial interior filled with hanging wires and large cylindrical machinery",
+    "action": "Two figures stand on a platform amidst a tangle of cables and machinery, illuminated by a spotlight",
+    "text": "",
+    "key": "The scene is a complex, dark mechanical environment with two small figures standing on a platform",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S065",
+   "start": 396.417,
+   "end": 399.458,
+   "frames": [
+    "frames/S065_0.jpg"
+   ],
+   "facts": {
+    "who": "a man with short dark hair wearing a light-colored, form-fitting top",
+    "where": "a dimly lit, dark interior space with vertical structural elements",
+    "action": "The man is hunched forward, looking down, with his hands near his waist",
+    "text": "",
+    "key": "The man is hunched over in a dark, enclosed space",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S066",
+   "start": 399.458,
+   "end": 405.083,
+   "frames": [
+    "frames/S066_0.jpg",
+    "frames/S066_1.jpg"
+   ],
+   "facts": {
+    "who": "a young man in a grey jacket and a bald man in a dark coat",
+    "where": "a futuristic, metallic interior with complex machinery in the foreground",
+    "action": "The young man walks away from the camera into a bright, rectangular doorway, while the bald man stands to the right watching him",
+    "text": "",
+    "key": "The young man enters a glowing portal while the bald man observes from the side",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S067",
+   "start": 405.083,
+   "end": 408.208,
+   "frames": [
+    "frames/S067_0.jpg"
+   ],
+   "facts": {
+    "who": "a woman with short dark hair on the left and a bald man with sideburns on the right",
+    "where": "an interior room with stone block walls",
+    "action": "The two people stand on either side of a closed door, looking toward the right",
+    "text": "",
+    "key": "Two people stand on opposite sides of a closed door in a stone-walled room",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S068",
+   "start": 408.208,
+   "end": 409.708,
+   "frames": [
+    "frames/S068_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S069",
+   "start": 409.708,
+   "end": 415.167,
+   "frames": [
+    "frames/S069_0.jpg",
+    "frames/S069_1.jpg"
+   ],
+   "facts": {
+    "who": "a bald man in a dark jacket and a young man in a light shirt",
+    "where": "a dimly lit room with a stone wall and a metal door",
+    "action": "The bald man holds a small, dark object in his hand while looking at the young man, who stands near the door looking down.",
+    "text": "SERVICE ENTRANCE",
+    "key": "The bald man is holding a small, dark object that appears to be a creature or a tool.",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S070",
+   "start": 415.167,
+   "end": 416.208,
+   "frames": [
+    "frames/S070_0.jpg"
+   ],
+   "facts": {
+    "who": "a hand",
+    "where": "indistinct indoor setting with a blurred background",
+    "action": "A hand holds a small, dark figurine with horns and an open mouth up to the camera.",
+    "text": "",
+    "key": "A hand holds a small, dark, horned figurine with an open mouth.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S071",
+   "start": 416.208,
+   "end": 420.792,
+   "frames": [
+    "frames/S071_0.jpg"
+   ],
+   "facts": {
+    "who": "a young man with short dark hair on the left and a bald man with a beard on the right",
+    "where": "an indoor room with stone walls and a closed door in the background",
+    "action": "The bald man holds a small, dark, claw-like object in his hand and gestures with it toward the young man, who stands facing him with hands raised slightly",
+    "text": "",
+    "key": "The bald man is holding a small, dark object that resembles a claw or talon while confronting the young man",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S072",
+   "start": 420.792,
+   "end": 423.292,
+   "frames": [
+    "frames/S072_0.jpg"
+   ],
+   "facts": {
+    "who": "an elderly man with a bald head and a long, pointed chin",
+    "where": "a dimly lit, industrial interior with metal beams and machinery",
+    "action": "The man leans forward toward the camera, looking down with a tense expression, while his hand moves in the lower left foreground.",
+    "text": "",
+    "key": "The man's face is shown in an extreme close-up from a low angle, making him appear looming and intense.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S073",
+   "start": 423.292,
+   "end": 426.583,
+   "frames": [
+    "frames/S073_0.jpg"
+   ],
+   "facts": {
+    "who": "a pale, gaunt humanoid figure with short dark hair and wide eyes",
+    "where": "a dimly lit room with green tiled walls and a shower fixture",
+    "action": "The figure stands facing the camera, looking slightly to the side with a neutral expression",
+    "text": "",
+    "key": "The figure has a pale, almost translucent skin tone and a gaunt, skeletal facial structure",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S074",
+   "start": 426.583,
+   "end": 428.167,
+   "frames": [
+    "frames/S074_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark interior space viewed through a square opening in a light-colored tiled wall",
+    "action": "A bright light source glows inside the dark space, illuminating thin, web-like strands or wires",
+    "text": "",
+    "key": "The shot is a close-up of a dark, square opening in a tiled wall, revealing a glowing light and tangled wires inside",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S075",
+   "start": 428.167,
+   "end": 440.667,
+   "frames": [
+    "frames/S075_0.jpg",
+    "frames/S075_1.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S076",
+   "start": 440.667,
+   "end": 443.958,
+   "frames": [
+    "frames/S076_0.jpg"
+   ],
+   "facts": {
+    "who": "a bald, elderly man with a long nose and sideburns, wearing a dark jacket over a red sweater",
+    "where": "a dimly lit, industrial interior with greenish walls and pipes",
+    "action": "The man leans forward toward the camera with a shocked expression, his mouth open and arms outstretched",
+    "text": "",
+    "key": "The man's face is distorted and exaggerated in a close-up, conveying intense shock or disbelief",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S077",
+   "start": 443.958,
+   "end": 451.167,
+   "frames": [
+    "frames/S077_0.jpg",
+    "frames/S077_1.jpg"
+   ],
+   "facts": {
+    "who": "Two animated characters: a young man with short dark hair wearing a grey tunic, and an older, bald man with a long face wearing a dark coat over a red shirt.",
+    "where": "A dim, green-tinted, curved interior space with tiled walls, pipes, and a small sink in the background.",
+    "action": "The young man stands facing the older man, gesturing with his hand as if in a heated argument. The older man stands opposite him, leaning slightly forward with an intense expression. In the second frame, the young man turns his head sharply to the left, looking away.",
+    "text": "",
+    "key": "Two characters are engaged in an intense, face-to-face confrontation in a cramped, industrial-looking room.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S078",
+   "start": 451.167,
+   "end": 456.625,
+   "frames": [
+    "frames/S078_0.jpg",
+    "frames/S078_1.jpg"
+   ],
+   "facts": {
+    "who": "a man with short dark hair and a grey shirt",
+    "where": "an interior room with green-tiled walls and a horizontal pipe",
+    "action": "The man looks toward the camera, his expression shifting from a slight smile to a more neutral, serious look as he speaks.",
+    "text": "",
+    "key": "The man's facial expression changes from a smile to a serious look during the shot.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S079",
+   "start": 456.625,
+   "end": 460.333,
+   "frames": [
+    "frames/S079_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S080",
+   "start": 460.333,
+   "end": 461.5,
+   "frames": [
+    "frames/S080_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S081",
+   "start": 461.5,
+   "end": 466.875,
+   "frames": [
+    "frames/S081_0.jpg",
+    "frames/S081_1.jpg"
+   ],
+   "facts": {
+    "who": "a man with short dark hair wearing a light grey turtleneck",
+    "where": "a green-tiled room with a metal pipe running along the wall",
+    "action": "The man looks back over his shoulder with a startled expression, his hand raised near his face, before lowering it and turning his head slightly.",
+    "text": "",
+    "key": "The man's wide-eyed, startled expression and defensive hand gesture.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S082",
+   "start": 466.875,
+   "end": 468.958,
+   "frames": [
+    "frames/S082_0.jpg"
+   ],
+   "facts": {
+    "who": "two men: one with short dark hair in a grey suit, and one older with white hair in a red shirt and dark jacket",
+    "where": "a dimly lit, green-tinted industrial room with a large fan in the background",
+    "action": "The man in the suit leans back away from the older man, who stands facing him with hands raised in a gesture",
+    "text": "",
+    "key": "The man in the suit recoils from the older man, who is gesturing with both hands",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S083",
+   "start": 468.958,
+   "end": 472.208,
+   "frames": [
+    "frames/S083_0.jpg"
+   ],
+   "facts": {
+    "who": "a man with short dark hair and a gaunt face, wearing a tight grey shirt",
+    "where": "a dim, green-lit corridor with tiled walls and a hanging light bulb",
+    "action": "The man stands in profile facing left, leaning slightly forward with a tense expression",
+    "text": "",
+    "key": "The man is standing still in a narrow, industrial-looking hallway, looking intently at something off-screen to the left",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S084",
+   "start": 472.208,
+   "end": 474.875,
+   "frames": [
+    "frames/S084_0.jpg"
+   ],
+   "facts": {
+    "who": "a bald man in a dark coat and red shirt",
+    "where": "a dim, green-lit industrial room with pipes and a large circular vent",
+    "action": "The man stands in the center of the room, leaning forward with his arms slightly outstretched and a serious expression on his face.",
+    "text": "",
+    "key": "The man is standing in a confined, industrial space with a large circular vent on the left wall.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S085",
+   "start": 474.875,
+   "end": 477.0,
+   "frames": [
+    "frames/S085_0.jpg"
+   ],
+   "facts": {
+    "who": "a man with short dark hair",
+    "where": "a tiled room with greenish lighting",
+    "action": "The man stands in profile facing left, looking slightly upward with a faint smile.",
+    "text": "",
+    "key": "The man is shown in profile against a wall of dark tiles, illuminated by a greenish light from above.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S086",
+   "start": 477.0,
+   "end": 481.25,
+   "frames": [
+    "frames/S086_0.jpg"
+   ],
+   "facts": {
+    "who": "a man in a light-colored tunic and trousers",
+    "where": "a dim, green-tiled room with a large shadow on the ceiling",
+    "action": "The man stands in the center of the room with his arms outstretched, gesturing toward the left side of the frame where a dark, tentacled creature is attached to the wall.",
+    "text": "",
+    "key": "A dark, multi-limbed creature is attached to the wall on the left, which the man is pointing at.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S087",
+   "start": 481.25,
+   "end": 484.5,
+   "frames": [
+    "frames/S087_0.jpg"
+   ],
+   "facts": {
+    "who": "a young man with short dark hair, seen in profile",
+    "where": "a dimly lit interior space with a greenish tint",
+    "action": "The young man stands in profile facing right, surrounded by a dense, tangled mass of thick, reddish-brown tubes or vines that fill the frame",
+    "text": "",
+    "key": "The character is completely enveloped by a chaotic web of thick, organic-looking tubes or vines",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S088",
+   "start": 484.5,
+   "end": 486.958,
+   "frames": [
+    "frames/S088_0.jpg"
+   ],
+   "facts": {
+    "who": "a bald man with a goatee",
+    "where": "a dimly lit, green-tinted interior with tiled walls and pipes",
+    "action": "The man stands in profile facing left, looking up with his mouth open as if shouting or reacting in shock",
+    "text": "",
+    "key": "A bald man is shown in profile, looking upward with an expression of alarm or shouting in a dark, industrial-looking room",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S089",
+   "start": 486.958,
+   "end": 495.208,
+   "frames": [
+    "frames/S089_0.jpg",
+    "frames/S089_1.jpg"
+   ],
+   "facts": {
+    "who": "A bald, pale humanoid figure wearing a light-colored, short-sleeved tunic",
+    "where": "A surreal, enclosed space with a checkered floor, surrounded by a massive, chaotic tangle of thick, metallic-looking vines or cables against a dark, textured background",
+    "action": "The figure begins in a hunched, crouching position, then stands upright and spreads their arms wide to the sides",
+    "text": "",
+    "key": "A humanoid figure stands in the center of a dense, chaotic web of thick, metallic vines or cables",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S090",
+   "start": 495.208,
+   "end": 496.417,
+   "frames": [
+    "frames/S090_0.jpg"
+   ],
+   "facts": {
+    "who": "a bald, pale-skinned man with a long nose and white sideburns, wearing a dark jacket and fingerless gloves",
+    "where": "an interior space with a glowing, golden, textured background",
+    "action": "The man looks upward with a shocked expression, his mouth open and hands raised with fingers spread",
+    "text": "",
+    "key": "The man is surrounded by floating, dark, tentacle-like objects against a glowing golden background",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S091",
+   "start": 496.417,
+   "end": 501.708,
+   "frames": [
+    "frames/S091_0.jpg",
+    "frames/S091_1.jpg"
+   ],
+   "facts": {
+    "who": "A man with short hair and a pale complexion, wearing a grey tunic with square clasps",
+    "where": "A dark, organic interior filled with thick, twisting cables or tentacles",
+    "action": "The man looks directly at the camera with a wide, intense expression, then raises his hands to gesture forward",
+    "text": "",
+    "key": "A man is surrounded by a dense, chaotic mass of thick, dark cables or tentacles that fill the entire background",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S092",
+   "start": 501.708,
+   "end": 508.125,
+   "frames": [
+    "frames/S092_0.jpg",
+    "frames/S092_1.jpg"
+   ],
+   "facts": {
+    "who": "A man with a beard, wearing a green coat over a red shirt",
+    "where": "A space filled with vertical golden light beams and streaks",
+    "action": "The man stands with his hands pressed against his head, appearing to be in distress or overwhelmed by the light",
+    "text": "",
+    "key": "A man stands in a field of golden light with his hands on his head in a gesture of anguish",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S093",
+   "start": 508.125,
+   "end": 510.833,
+   "frames": [
+    "frames/S093_0.jpg"
+   ],
+   "facts": {
+    "who": "A man with white hair wearing a long green coat",
+    "where": "A dimly lit, cavernous space with golden lighting and large, organic-looking mechanical structures",
+    "action": "The man stands with his back to the camera, facing a massive, intricate structure that resembles a giant hand or claw with glowing red nodes",
+    "text": "",
+    "key": "A man in a green coat stands before a massive, glowing, biomechanical structure",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S094",
+   "start": 510.833,
+   "end": 512.0,
+   "frames": [
+    "frames/S094_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "an indoor space with a checkered floor",
+    "action": "A large, blurry, brownish mass moves rapidly across the frame, obscuring the view",
+    "text": "",
+    "key": "The shot is extremely blurry due to fast motion, making specific details hard to distinguish",
+    "confidence": 0.6
+   }
+  },
+  {
+   "id": "S095",
+   "start": 512.0,
+   "end": 515.917,
+   "frames": [
+    "frames/S095_0.jpg"
+   ],
+   "facts": {
+    "who": "a bald man with a white beard in a dark green tunic, and a woman in a light dress in the background",
+    "where": "a dimly lit interior space filled with hanging cables and coiled tubes",
+    "action": "The man is hunched forward with his head bowed, while the woman stands in the background with her arm slightly raised",
+    "text": "",
+    "key": "The man is hunched over in a posture of exhaustion or defeat in a cluttered, industrial-looking room",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S096",
+   "start": 515.917,
+   "end": 518.75,
+   "frames": [
+    "frames/S096_0.jpg"
+   ],
+   "facts": {
+    "who": "a bald, pale-skinned man with a long nose and white sideburns, wearing a dark green jacket",
+    "where": "an ornate, dimly lit interior with golden, metallic structures in the background",
+    "action": "the man leans forward, looking down with a slight, knowing smile",
+    "text": "",
+    "key": "the man's intense, close-up expression as he leans in",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S097",
+   "start": 518.75,
+   "end": 520.0,
+   "frames": [
+    "frames/S097_0.jpg"
+   ],
+   "facts": {
+    "who": "a hand",
+    "where": "a tiled floor",
+    "action": "A hand reaches toward a tangled pile of long, worm-like creatures on the floor.",
+    "text": "",
+    "key": "A hand touches a mass of writhing, snake-like creatures.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S098",
+   "start": 520.0,
+   "end": 520.708,
+   "frames": [
+    "frames/S098_0.jpg"
+   ],
+   "facts": {
+    "who": "[withheld]",
+    "where": "[withheld]",
+    "action": "[withheld]",
+    "text": "",
+    "key": "[withheld]",
+    "confidence": 0.8
+   }
+  },
+  {
+   "id": "S099",
+   "start": 520.708,
+   "end": 521.542,
+   "frames": [
+    "frames/S099_0.jpg"
+   ],
+   "facts": {
+    "who": "a thin, pale man with dark hair and a long neck",
+    "where": "a dimly lit space with a warm, orange-brown background, framed by organic, fleshy tendrils overhead",
+    "action": "the man looks forward with a slightly open mouth, appearing to speak or react",
+    "text": "",
+    "key": "a gaunt, pale man is shown in close-up beneath hanging, fleshy tendrils",
+    "confidence": 0.85
+   }
+  },
+  {
+   "id": "S100",
+   "start": 521.542,
+   "end": 524.208,
+   "frames": [
+    "frames/S100_0.jpg"
+   ],
+   "facts": {
+    "who": "a man",
+    "where": "an indistinct, warm-toned background filled with tangled, organic-looking tubes or wires",
+    "action": "The man tilts his head back, looking upward with a strained expression, while thin, worm-like tendrils dangle from above and around his head",
+    "text": "",
+    "key": "The man is looking up in apparent distress as strange, organic tendrils surround his head",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S101",
+   "start": 524.208,
+   "end": 531.458,
+   "frames": [
+    "frames/S101_0.jpg",
+    "frames/S101_1.jpg"
+   ],
+   "facts": {
+    "who": "A bald man with a long grey beard, wearing a dark coat over a red shirt, and several dark, mechanical-looking figures with glowing pink eyes to his left",
+    "where": "A surreal, dark environment filled with swirling golden light streaks and organic, vine-like structures",
+    "action": "The man stands in the center, looking down with a serious expression, while the mechanical figures stand beside him",
+    "text": "",
+    "key": "A bald, bearded man stands in a surreal, golden-lit environment next to robotic figures",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S102",
+   "start": 531.458,
+   "end": 533.042,
+   "frames": [
+    "frames/S102_0.jpg"
+   ],
+   "facts": {
+    "who": "a bald, bearded man with a reddish complexion",
+    "where": "a dark, indistinct background",
+    "action": "The man tilts his head back and looks upward with his mouth open in a shout or gasp.",
+    "text": "",
+    "key": "The man's face is contorted in an expression of shock or excitement as he looks up.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S103",
+   "start": 533.042,
+   "end": 543.458,
+   "frames": [
+    "frames/S103_0.jpg",
+    "frames/S103_1.jpg"
+   ],
+   "facts": {
+    "who": "A bald man in a dark green coat and a person lying on the floor in a grey suit",
+    "where": "A dark room with a checkered floor covered in snakes",
+    "action": "The man in the green coat kneels over the person lying on the floor, looking down at them while snakes slither around them",
+    "text": "",
+    "key": "A man kneels over a prone figure on a floor that is swarming with snakes",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S104",
+   "start": 543.458,
+   "end": 544.292,
+   "frames": [
+    "frames/S104_0.jpg"
+   ],
+   "facts": {
+    "who": "a bald man in a dark green robe and a person lying on the floor in a grey tunic",
+    "where": "a dimly lit room with a checkered stone floor",
+    "action": "The bald man kneels beside the person lying on the ground, leaning over them",
+    "text": "",
+    "key": "Numerous snakes are slithering across the floor, surrounding the two figures",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S105",
+   "start": 544.292,
+   "end": 653.792,
+   "frames": [
+    "frames/S105_0.jpg",
+    "frames/S105_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "black screen",
+    "action": "White text credits scroll on a black background, listing roles and names such as Emo, Cas Jansen, and Proog, Tygo Gernandt, followed by production staff lists for the Netherlands Media Art Institute and Blender Foundation.",
+    "text": "Emo Cas Jansen, Proog Tygo Gernandt, Voice Recording Earforce Amsterdam, HDCam Conversion BBP Digital Intermediate Amsterdam, Netherlands Media Art Institute Staff, Blender Foundation Staff",
+    "key": "The screen displays end-credits text on a black background.",
+    "confidence": 1.0
+   }
+  }
+ ],
+ "dialogue": [
+  {
+   "start": 15.2,
+   "end": 32.2,
+   "text": "I'm what doing. not what I'm not sure I'm not sure I'm not sure doing. I'm not sure Watch out!"
+  },
+  {
+   "start": 46.159996032714844,
+   "end": 47.459999084472656,
+   "text": "Are you hurt?"
+  },
+  {
+   "start": 51.43999481201172,
+   "end": 66.8,
+   "text": "I don't think so. You? I'm okay. Hey, get up. Emo, it's not safe here. Let's go. What's next? You'll see."
+  },
+  {
+   "start": 67.44000244140625,
+   "end": 68.7,
+   "text": "You'll see."
+  },
+  {
+   "start": 75.36000061035156,
+   "end": 77.8,
+   "text": "Emo, this way."
+  },
+  {
+   "start": 93.31999969482422,
+   "end": 95.19999694824219,
+   "text": "Follow me!"
+  },
+  {
+   "start": 130.02000427246094,
+   "end": 132.0399932861328,
+   "text": "Hurry now!"
+  },
+  {
+   "start": 135.57998657226562,
+   "end": 137.5800018310547,
+   "text": "Listen. Listen."
+  },
+  {
+   "start": 138.6999969482422,
+   "end": 139.74000549316406,
+   "text": "Listen."
+  },
+  {
+   "start": 140.71998596191406,
+   "end": 144.1999969482422,
+   "text": "Listen. Listen. Ah, just... shit."
+  },
+  {
+   "start": 144.83999633789062,
+   "end": 147.239990234375,
+   "text": "Oh, shit. Oh, shit. Oh,"
+  },
+  {
+   "start": 148.0399932861328,
+   "end": 150.29998779296875,
+   "text": "shit. Oh, shit. Oh,"
+  },
+  {
+   "start": 151.98001098632812,
+   "end": 152.77999877929688,
+   "text": "Oh,"
+  },
+  {
+   "start": 168.4199981689453,
+   "end": 173.72000122070312,
+   "text": "You're not paying attention. I just want to answer the phone."
+  },
+  {
+   "start": 174.44000244140625,
+   "end": 177.2,
+   "text": "Emo, look. I mean, listen."
+  },
+  {
+   "start": 179.27999877929688,
+   "end": 181.9,
+   "text": "You have to learn to listen."
+  },
+  {
+   "start": 182.8000030517578,
+   "end": 193.9,
+   "text": "This is not some game. You, I mean, we could easily die out here. Listen. Listen to the sounds of the machine."
+  },
+  {
+   "start": 197.6999969482422,
+   "end": 199.6,
+   "text": "Listen to your breathing."
+  },
+  {
+   "start": 200.36000061035156,
+   "end": 201.75999450683594,
+   "text": "I'm going to go."
+  },
+  {
+   "start": 230.36000061035156,
+   "end": 231.3000030517578,
+   "text": "Thank"
+  },
+  {
+   "start": 232.0,
+   "end": 233.5,
+   "text": "you."
+  },
+  {
+   "start": 265.5799865722656,
+   "end": 268.79998779296875,
+   "text": "Well, don't you ever get tired of this?"
+  },
+  {
+   "start": 269.47998046875,
+   "end": 270.1399841308594,
+   "text": "Tired?"
+  },
+  {
+   "start": 271.03997802734375,
+   "end": 278.8799743652344,
+   "text": "Emo, the machine is like... like clockwork. One move out of place and you're ground to a pulp."
+  },
+  {
+   "start": 280.8599853515625,
+   "end": 286.15997314453125,
+   "text": "But isn't it like pulp, Emo? Is that what you want? Pulp?"
+  },
+  {
+   "start": 287.3399963378906,
+   "end": 291.0999755859375,
+   "text": "Emo, your goal in life. Pope!"
+  },
+  {
+   "start": 340.3399963378906,
+   "end": 343.4,
+   "text": "Imo, close your eyes."
+  },
+  {
+   "start": 344.1399841308594,
+   "end": 345.3399963378906,
+   "text": "Why? Now!"
+  },
+  {
+   "start": 350.3599853515625,
+   "end": 351.67999267578125,
+   "text": "Okay."
+  },
+  {
+   "start": 353.3799743652344,
+   "end": 353.8999938964844,
+   "text": "Good."
+  },
+  {
+   "start": 359.2999572753906,
+   "end": 362.4,
+   "text": "What do you see at your left side, Emo?"
+  },
+  {
+   "start": 363.1199645996094,
+   "end": 372.0,
+   "text": "Well... Nothing. Really? No, nothing at all. Really? And at your right? What do you see at your right side, Emo?"
+  },
+  {
+   "start": 372.9,
+   "end": 379.1,
+   "text": "The same, Prug. Exactly the same. Nothing! Great."
+  },
+  {
+   "start": 382.47998046875,
+   "end": 383.97998046875,
+   "text": "I"
+  },
+  {
+   "start": 389.0199890136719,
+   "end": 390.5199890136719,
+   "text": "don't"
+  },
+  {
+   "start": 396.7799987792969,
+   "end": 398.2799987792969,
+   "text": "know."
+  },
+  {
+   "start": 410.3599853515625,
+   "end": 411.8999938964844,
+   "text": "Trust me, it's not."
+  },
+  {
+   "start": 412.6199951171875,
+   "end": 414.8399963378906,
+   "text": "Well, maybe I could go... No."
+  },
+  {
+   "start": 417.3599548339844,
+   "end": 419.4599914550781,
+   "text": "But... No! No!"
+  },
+  {
+   "start": 420.6599426269531,
+   "end": 422.9599914550781,
+   "text": "Any further questions, Emo?"
+  },
+  {
+   "start": 424.1999816894531,
+   "end": 424.6999816894531,
+   "text": "No."
+  },
+  {
+   "start": 429.5399475097656,
+   "end": 450.4,
+   "text": "Emo. Yeah? Emo, why? Emo, why? Why can't you see the beauty of this place? The way it works. How perfect it is. No, Prug, I don't see. I don't see because there's nothing there."
+  },
+  {
+   "start": 451.0199890136719,
+   "end": 458.2,
+   "text": "And why should I trust my life to something that isn't there? What can you tell me, Emo. Answer me."
+  },
+  {
+   "start": 460.0,
+   "end": 460.7,
+   "text": ""
+  },
+  {
+   "start": 463.3999938964844,
+   "end": 469.1,
+   "text": "Prug? You're a sick man. Stay away from me."
+  },
+  {
+   "start": 472.0800476074219,
+   "end": 474.6,
+   "text": "No, Emo. It's a trap."
+  },
+  {
+   "start": 475.6600036621094,
+   "end": 484.5,
+   "text": "It's a trap. At the left side you can see the hanging gardens of Babylon. How's that for a trap?"
+  },
+  {
+   "start": 485.4200439453125,
+   "end": 487.4,
+   "text": "No, Emo."
+  },
+  {
+   "start": 489.0000305175781,
+   "end": 502.0,
+   "text": "At the right side you can see. But guess what? The Colossus overrode us. No! The Colossus of Brutus, and it is here just for you, Brug. Just for you."
+  },
+  {
+   "start": 529.7999877929688,
+   "end": 539.4,
+   "text": "It is there! I'm telling you, Emo, it is. It is."
+  },
+  {
+   "start": 554.3999633789062,
+   "end": 555.3799438476562,
+   "text": "Thank"
+  },
+  {
+   "start": 585.3399658203125,
+   "end": 587.1599731445312,
+   "text": "Thank you."
+  },
+  {
+   "start": 614.3999633789062,
+   "end": 615.8799438476562,
+   "text": "Thank you."
+  },
+  {
+   "start": 644.3999633789062,
+   "end": 645.6399536132812,
+   "text": "Thank you."
+  }
+ ],
+ "dialogue_asr": [
+  {
+   "start": 21.239999771118164,
+   "end": 25.439998626708984,
+   "text": "I'm what doing. not what I'm not sure"
+  },
+  {
+   "start": 26.420000076293945,
+   "end": 29.599998474121094,
+   "text": "I'm not sure I'm not sure doing. I'm not sure Watch out!"
+  },
+  {
+   "start": 46.159996032714844,
+   "end": 47.459999084472656,
+   "text": "Are you hurt?"
+  },
+  {
+   "start": 51.43999481201172,
+   "end": 53.79999923706055,
+   "text": "I don't think so. You?"
+  },
+  {
+   "start": 55.179996490478516,
+   "end": 56.400001525878906,
+   "text": "I'm okay. Hey,"
+  },
+  {
+   "start": 57.119998931884766,
+   "end": 64.12000274658203,
+   "text": "get up. Emo, it's not safe here. Let's go. What's next?"
+  },
+  {
+   "start": 65.13999938964844,
+   "end": 66.54000091552734,
+   "text": "You'll see."
+  },
+  {
+   "start": 67.44000244140625,
+   "end": 68.44000244140625,
+   "text": "You'll see."
+  },
+  {
+   "start": 75.36000061035156,
+   "end": 77.66000366210938,
+   "text": "Emo, this way."
+  },
+  {
+   "start": 93.31999969482422,
+   "end": 95.19999694824219,
+   "text": "Follow me!"
+  },
+  {
+   "start": 130.02000427246094,
+   "end": 132.0399932861328,
+   "text": "Hurry now!"
+  },
+  {
+   "start": 135.57998657226562,
+   "end": 137.5800018310547,
+   "text": "Listen. Listen."
+  },
+  {
+   "start": 138.6999969482422,
+   "end": 139.74000549316406,
+   "text": "Listen."
+  },
+  {
+   "start": 140.71998596191406,
+   "end": 144.1999969482422,
+   "text": "Listen. Listen. Ah, just... shit."
+  },
+  {
+   "start": 144.83999633789062,
+   "end": 147.239990234375,
+   "text": "Oh, shit. Oh, shit. Oh,"
+  },
+  {
+   "start": 148.0399932861328,
+   "end": 150.29998779296875,
+   "text": "shit. Oh, shit. Oh,"
+  },
+  {
+   "start": 151.98001098632812,
+   "end": 152.77999877929688,
+   "text": "Oh,"
+  },
+  {
+   "start": 168.4199981689453,
+   "end": 169.6599884033203,
+   "text": "You're not paying attention."
+  },
+  {
+   "start": 170.36000061035156,
+   "end": 173.72000122070312,
+   "text": "I just want to answer the phone."
+  },
+  {
+   "start": 174.44000244140625,
+   "end": 176.94000244140625,
+   "text": "Emo, look. I mean, listen."
+  },
+  {
+   "start": 179.27999877929688,
+   "end": 181.74000549316406,
+   "text": "You have to learn to listen."
+  },
+  {
+   "start": 182.8000030517578,
+   "end": 188.8800048828125,
+   "text": "This is not some game. You, I mean, we could easily die out here."
+  },
+  {
+   "start": 189.72000122070312,
+   "end": 190.3800048828125,
+   "text": "Listen."
+  },
+  {
+   "start": 191.1999969482422,
+   "end": 193.6199951171875,
+   "text": "Listen to the sounds of the machine."
+  },
+  {
+   "start": 197.6999969482422,
+   "end": 199.32000732421875,
+   "text": "Listen to your breathing."
+  },
+  {
+   "start": 200.36000061035156,
+   "end": 201.75999450683594,
+   "text": "I'm going to go."
+  },
+  {
+   "start": 230.36000061035156,
+   "end": 231.3000030517578,
+   "text": "Thank"
+  },
+  {
+   "start": 232.0,
+   "end": 233.5,
+   "text": "you."
+  },
+  {
+   "start": 265.5799865722656,
+   "end": 268.79998779296875,
+   "text": "Well, don't you ever get tired of this?"
+  },
+  {
+   "start": 269.47998046875,
+   "end": 270.1399841308594,
+   "text": "Tired?"
+  },
+  {
+   "start": 271.03997802734375,
+   "end": 278.8799743652344,
+   "text": "Emo, the machine is like... like clockwork. One move out of place and you're ground to a pulp."
+  },
+  {
+   "start": 280.8599853515625,
+   "end": 286.15997314453125,
+   "text": "But isn't it like pulp, Emo? Is that what you want? Pulp?"
+  },
+  {
+   "start": 287.3399963378906,
+   "end": 289.6199951171875,
+   "text": "Emo, your goal in life."
+  },
+  {
+   "start": 290.3599853515625,
+   "end": 291.0999755859375,
+   "text": "Pope!"
+  },
+  {
+   "start": 340.3399963378906,
+   "end": 343.239990234375,
+   "text": "Imo, close your eyes."
+  },
+  {
+   "start": 344.1399841308594,
+   "end": 345.3399963378906,
+   "text": "Why? Now!"
+  },
+  {
+   "start": 350.3599853515625,
+   "end": 351.67999267578125,
+   "text": "Okay."
+  },
+  {
+   "start": 353.3799743652344,
+   "end": 353.8999938964844,
+   "text": "Good."
+  },
+  {
+   "start": 359.2999572753906,
+   "end": 361.53997802734375,
+   "text": "What do you see at your left side, Emo?"
+  },
+  {
+   "start": 363.1199645996094,
+   "end": 365.1999816894531,
+   "text": "Well... Nothing. Really?"
+  },
+  {
+   "start": 366.2599792480469,
+   "end": 371.6399841308594,
+   "text": "No, nothing at all. Really? And at your right? What do you see at your right side, Emo?"
+  },
+  {
+   "start": 373.2999572753906,
+   "end": 374.5199890136719,
+   "text": "The same, Prug."
+  },
+  {
+   "start": 375.5799560546875,
+   "end": 377.2799987792969,
+   "text": "Exactly the same. Nothing!"
+  },
+  {
+   "start": 378.1199645996094,
+   "end": 378.6399841308594,
+   "text": "Great."
+  },
+  {
+   "start": 382.47998046875,
+   "end": 383.97998046875,
+   "text": "I"
+  },
+  {
+   "start": 389.0199890136719,
+   "end": 390.5199890136719,
+   "text": "don't"
+  },
+  {
+   "start": 396.7799987792969,
+   "end": 398.2799987792969,
+   "text": "know."
+  },
+  {
+   "start": 410.3599853515625,
+   "end": 411.8999938964844,
+   "text": "Trust me, it's not."
+  },
+  {
+   "start": 412.6199951171875,
+   "end": 414.8399963378906,
+   "text": "Well, maybe I could go... No."
+  },
+  {
+   "start": 417.3599548339844,
+   "end": 419.4599914550781,
+   "text": "But... No! No!"
+  },
+  {
+   "start": 420.6599426269531,
+   "end": 422.9599914550781,
+   "text": "Any further questions, Emo?"
+  },
+  {
+   "start": 424.1999816894531,
+   "end": 424.6999816894531,
+   "text": "No."
+  },
+  {
+   "start": 429.5399475097656,
+   "end": 430.97998046875,
+   "text": "Emo. Yeah?"
+  },
+  {
+   "start": 431.6999816894531,
+   "end": 432.5199890136719,
+   "text": "Emo, why?"
+  },
+  {
+   "start": 433.4199523925781,
+   "end": 443.4399719238281,
+   "text": "Emo, why? Why can't you see the beauty of this place? The way it works. How perfect it is."
+  },
+  {
+   "start": 444.27996826171875,
+   "end": 449.53997802734375,
+   "text": "No, Prug, I don't see. I don't see because there's nothing there."
+  },
+  {
+   "start": 451.0199890136719,
+   "end": 454.5199890136719,
+   "text": "And why should I trust my life to something that isn't there?"
+  },
+  {
+   "start": 455.3399658203125,
+   "end": 458.0599670410156,
+   "text": "What can you tell me, Emo. Answer me."
+  },
+  {
+   "start": 463.3999938964844,
+   "end": 464.03997802734375,
+   "text": "Prug?"
+  },
+  {
+   "start": 465.0199890136719,
+   "end": 468.3800048828125,
+   "text": "You're a sick man. Stay away from me."
+  },
+  {
+   "start": 472.0800476074219,
+   "end": 474.3999938964844,
+   "text": "No, Emo. It's a trap."
+  },
+  {
+   "start": 475.6600036621094,
+   "end": 481.0799865722656,
+   "text": "It's a trap. At the left side you can see the hanging gardens of Babylon."
+  },
+  {
+   "start": 481.8800354003906,
+   "end": 483.2799987792969,
+   "text": "How's that for a trap?"
+  },
+  {
+   "start": 485.4200439453125,
+   "end": 486.53997802734375,
+   "text": "No, Emo."
+  },
+  {
+   "start": 489.0000305175781,
+   "end": 501.32000732421875,
+   "text": "At the right side you can see. But guess what? The Colossus overrode us. No! The Colossus of Brutus, and it is here just for you, Brug. Just for you."
+  },
+  {
+   "start": 529.7999877929688,
+   "end": 532.1599731445312,
+   "text": "It is there!"
+  },
+  {
+   "start": 533.0800170898438,
+   "end": 539.2599487304688,
+   "text": "I'm telling you, Emo, it is. It is."
+  },
+  {
+   "start": 554.3999633789062,
+   "end": 555.3799438476562,
+   "text": "Thank"
+  },
+  {
+   "start": 585.3399658203125,
+   "end": 587.1599731445312,
+   "text": "Thank you."
+  },
+  {
+   "start": 614.3999633789062,
+   "end": 615.8799438476562,
+   "text": "Thank you."
+  },
+  {
+   "start": 644.3999633789062,
+   "end": 645.6399536132812,
+   "text": "Thank you."
+  }
+ ],
+ "speech_vad": [
+  {
+   "start": 15.2,
+   "end": 32.2
+  },
+  {
+   "start": 52.5,
+   "end": 53.2
+  },
+  {
+   "start": 53.5,
+   "end": 55.0
+  },
+  {
+   "start": 55.6,
+   "end": 63.1
+  },
+  {
+   "start": 63.5,
+   "end": 64.4
+  },
+  {
+   "start": 64.6,
+   "end": 66.8
+  },
+  {
+   "start": 67.9,
+   "end": 68.7
+  },
+  {
+   "start": 75.9,
+   "end": 76.5
+  },
+  {
+   "start": 77.1,
+   "end": 77.8
+  },
+  {
+   "start": 168.7,
+   "end": 169.8
+  },
+  {
+   "start": 175.3,
+   "end": 176.1
+  },
+  {
+   "start": 176.7,
+   "end": 177.2
+  },
+  {
+   "start": 180.5,
+   "end": 181.9
+  },
+  {
+   "start": 183.3,
+   "end": 189.4
+  },
+  {
+   "start": 189.9,
+   "end": 190.8
+  },
+  {
+   "start": 191.6,
+   "end": 193.9
+  },
+  {
+   "start": 198.2,
+   "end": 199.6
+  },
+  {
+   "start": 267.9,
+   "end": 268.6
+  },
+  {
+   "start": 272.3,
+   "end": 273.5
+  },
+  {
+   "start": 284.8,
+   "end": 285.7
+  },
+  {
+   "start": 289.0,
+   "end": 289.8
+  },
+  {
+   "start": 342.5,
+   "end": 343.4
+  },
+  {
+   "start": 360.0,
+   "end": 362.4
+  },
+  {
+   "start": 363.9,
+   "end": 365.7
+  },
+  {
+   "start": 366.5,
+   "end": 372.0
+  },
+  {
+   "start": 372.9,
+   "end": 373.3
+  },
+  {
+   "start": 373.6,
+   "end": 374.7
+  },
+  {
+   "start": 375.2,
+   "end": 378.1
+  },
+  {
+   "start": 378.4,
+   "end": 379.1
+  },
+  {
+   "start": 422.0,
+   "end": 422.7
+  },
+  {
+   "start": 429.8,
+   "end": 431.1
+  },
+  {
+   "start": 431.7,
+   "end": 433.0
+  },
+  {
+   "start": 433.6,
+   "end": 434.3
+  },
+  {
+   "start": 434.6,
+   "end": 443.6
+  },
+  {
+   "start": 444.1,
+   "end": 447.0
+  },
+  {
+   "start": 447.3,
+   "end": 450.4
+  },
+  {
+   "start": 451.3,
+   "end": 454.9
+  },
+  {
+   "start": 455.5,
+   "end": 458.2
+  },
+  {
+   "start": 460.0,
+   "end": 460.7
+  },
+  {
+   "start": 463.7,
+   "end": 464.2
+  },
+  {
+   "start": 464.5,
+   "end": 464.9
+  },
+  {
+   "start": 465.3,
+   "end": 469.1
+  },
+  {
+   "start": 472.5,
+   "end": 474.6
+  },
+  {
+   "start": 475.7,
+   "end": 483.9
+  },
+  {
+   "start": 484.2,
+   "end": 484.5
+  },
+  {
+   "start": 485.7,
+   "end": 487.4
+  },
+  {
+   "start": 489.6,
+   "end": 502.0
+  },
+  {
+   "start": 532.4,
+   "end": 532.8
+  },
+  {
+   "start": 533.8,
+   "end": 538.4
+  },
+  {
+   "start": 538.6,
+   "end": 539.4
+  }
+ ],
+ "gaps": [
+  {
+   "start": 0.3,
+   "end": 14.9
+  },
+  {
+   "start": 32.45,
+   "end": 45.86
+  },
+  {
+   "start": 47.71,
+   "end": 51.14
+  },
+  {
+   "start": 68.95,
+   "end": 75.06
+  },
+  {
+   "start": 78.05,
+   "end": 93.02
+  },
+  {
+   "start": 95.45,
+   "end": 129.72
+  },
+  {
+   "start": 132.29,
+   "end": 135.28
+  },
+  {
+   "start": 150.55,
+   "end": 151.68
+  },
+  {
+   "start": 153.03,
+   "end": 168.12
+  },
+  {
+   "start": 177.45,
+   "end": 178.98
+  },
+  {
+   "start": 194.15,
+   "end": 197.4
+  },
+  {
+   "start": 202.01,
+   "end": 230.06
+  },
+  {
+   "start": 233.75,
+   "end": 265.28
+  },
+  {
+   "start": 279.13,
+   "end": 280.56
+  },
+  {
+   "start": 291.35,
+   "end": 340.04
+  },
+  {
+   "start": 345.59,
+   "end": 350.06
+  },
+  {
+   "start": 351.93,
+   "end": 353.08
+  },
+  {
+   "start": 354.15,
+   "end": 359.0
+  },
+  {
+   "start": 379.35,
+   "end": 382.18
+  },
+  {
+   "start": 384.23,
+   "end": 388.72
+  },
+  {
+   "start": 390.77,
+   "end": 396.48
+  },
+  {
+   "start": 398.53,
+   "end": 410.06
+  },
+  {
+   "start": 415.09,
+   "end": 417.06
+  },
+  {
+   "start": 424.95,
+   "end": 429.24
+  },
+  {
+   "start": 458.45,
+   "end": 459.7
+  },
+  {
+   "start": 460.95,
+   "end": 463.1
+  },
+  {
+   "start": 469.35,
+   "end": 471.78
+  },
+  {
+   "start": 502.25,
+   "end": 529.5
+  },
+  {
+   "start": 539.65,
+   "end": 554.1
+  },
+  {
+   "start": 555.63,
+   "end": 585.04
+  },
+  {
+   "start": 587.41,
+   "end": 614.1
+  },
+  {
+   "start": 616.13,
+   "end": 644.1
+  },
+  {
+   "start": 645.89,
+   "end": 653.592
+  }
+ ],
+ "slots": [
+  {
+   "start": 0.3,
+   "end": 14.9,
+   "shots": [
+    "S001"
+   ],
+   "prev": []
+  },
+  {
+   "start": 32.45,
+   "end": 45.86,
+   "shots": [
+    "S004"
+   ],
+   "prev": [
+    "S003"
+   ]
+  },
+  {
+   "start": 47.71,
+   "end": 51.14,
+   "shots": [
+    "S004",
+    "S005"
+   ],
+   "prev": []
+  },
+  {
+   "start": 68.95,
+   "end": 75.06,
+   "shots": [
+    "S007",
+    "S008"
+   ],
+   "prev": []
+  },
+  {
+   "start": 78.05,
+   "end": 87.625,
+   "shots": [
+    "S008",
+    "S009"
+   ],
+   "prev": []
+  },
+  {
+   "start": 87.625,
+   "end": 93.02,
+   "shots": [
+    "S010"
+   ],
+   "prev": [
+    "S009"
+   ]
+  },
+  {
+   "start": 95.45,
+   "end": 101.125,
+   "shots": [
+    "S010"
+   ],
+   "prev": []
+  },
+  {
+   "start": 101.125,
+   "end": 105.167,
+   "shots": [
+    "S011"
+   ],
+   "prev": [
+    "S010"
+   ]
+  },
+  {
+   "start": 105.167,
+   "end": 120.542,
+   "shots": [
+    "S012"
+   ],
+   "prev": [
+    "S011"
+   ]
+  },
+  {
+   "start": 120.542,
+   "end": 129.72,
+   "shots": [
+    "S013"
+   ],
+   "prev": [
+    "S012"
+   ]
+  },
+  {
+   "start": 132.29,
+   "end": 135.28,
+   "shots": [
+    "S013"
+   ],
+   "prev": []
+  },
+  {
+   "start": 150.55,
+   "end": 151.68,
+   "shots": [
+    "S015"
+   ],
+   "prev": [
+    "S014"
+   ]
+  },
+  {
+   "start": 153.03,
+   "end": 168.12,
+   "shots": [
+    "S015",
+    "S016"
+   ],
+   "prev": []
+  },
+  {
+   "start": 177.45,
+   "end": 178.98,
+   "shots": [
+    "S019",
+    "S020"
+   ],
+   "prev": []
+  },
+  {
+   "start": 194.15,
+   "end": 197.4,
+   "shots": [
+    "S022",
+    "S023"
+   ],
+   "prev": []
+  },
+  {
+   "start": 202.01,
+   "end": 213.083,
+   "shots": [
+    "S023"
+   ],
+   "prev": []
+  },
+  {
+   "start": 213.083,
+   "end": 216.583,
+   "shots": [
+    "S024"
+   ],
+   "prev": [
+    "S023"
+   ]
+  },
+  {
+   "start": 216.583,
+   "end": 221.167,
+   "shots": [
+    "S025"
+   ],
+   "prev": [
+    "S024"
+   ]
+  },
+  {
+   "start": 221.167,
+   "end": 224.0,
+   "shots": [
+    "S026"
+   ],
+   "prev": [
+    "S025"
+   ]
+  },
+  {
+   "start": 224.0,
+   "end": 230.06,
+   "shots": [
+    "S027"
+   ],
+   "prev": [
+    "S026"
+   ]
+  },
+  {
+   "start": 233.75,
+   "end": 238.875,
+   "shots": [
+    "S028"
+   ],
+   "prev": [
+    "S027"
+   ]
+  },
+  {
+   "start": 238.875,
+   "end": 242.875,
+   "shots": [
+    "S029"
+   ],
+   "prev": [
+    "S028"
+   ]
+  },
+  {
+   "start": 242.875,
+   "end": 246.5,
+   "shots": [
+    "S030",
+    "S031"
+   ],
+   "prev": [
+    "S029"
+   ]
+  },
+  {
+   "start": 246.5,
+   "end": 249.042,
+   "shots": [
+    "S032"
+   ],
+   "prev": [
+    "S030",
+    "S031"
+   ]
+  },
+  {
+   "start": 249.042,
+   "end": 257.917,
+   "shots": [
+    "S033",
+    "S034"
+   ],
+   "prev": [
+    "S032"
+   ]
+  },
+  {
+   "start": 257.917,
+   "end": 262.667,
+   "shots": [
+    "S035"
+   ],
+   "prev": [
+    "S034"
+   ]
+  },
+  {
+   "start": 262.667,
+   "end": 265.28,
+   "shots": [
+    "S036"
+   ],
+   "prev": [
+    "S035"
+   ]
+  },
+  {
+   "start": 279.13,
+   "end": 280.56,
+   "shots": [
+    "S039",
+    "S040"
+   ],
+   "prev": [
+    "S038"
+   ]
+  },
+  {
+   "start": 291.35,
+   "end": 305.75,
+   "shots": [
+    "S042",
+    "S043"
+   ],
+   "prev": []
+  },
+  {
+   "start": 305.75,
+   "end": 308.417,
+   "shots": [
+    "S044",
+    "S045"
+   ],
+   "prev": [
+    "S043"
+   ]
+  },
+  {
+   "start": 308.417,
+   "end": 312.375,
+   "shots": [
+    "S046",
+    "S047"
+   ],
+   "prev": [
+    "S044",
+    "S045"
+   ]
+  },
+  {
+   "start": 312.375,
+   "end": 320.0,
+   "shots": [
+    "S048"
+   ],
+   "prev": [
+    "S047"
+   ]
+  },
+  {
+   "start": 320.0,
+   "end": 327.083,
+   "shots": [
+    "S049"
+   ],
+   "prev": [
+    "S048"
+   ]
+  },
+  {
+   "start": 327.083,
+   "end": 329.583,
+   "shots": [
+    "S050"
+   ],
+   "prev": [
+    "S049"
+   ]
+  },
+  {
+   "start": 329.583,
+   "end": 333.75,
+   "shots": [
+    "S051"
+   ],
+   "prev": [
+    "S050"
+   ]
+  },
+  {
+   "start": 333.75,
+   "end": 340.04,
+   "shots": [
+    "S052",
+    "S053"
+   ],
+   "prev": [
+    "S051"
+   ]
+  },
+  {
+   "start": 345.59,
+   "end": 350.06,
+   "shots": [
+    "S054",
+    "S055"
+   ],
+   "prev": [
+    "S053"
+   ]
+  },
+  {
+   "start": 351.93,
+   "end": 353.08,
+   "shots": [
+    "S055",
+    "S056"
+   ],
+   "prev": []
+  },
+  {
+   "start": 354.15,
+   "end": 359.0,
+   "shots": [
+    "S056",
+    "S057"
+   ],
+   "prev": [
+    "S055"
+   ]
+  },
+  {
+   "start": 379.35,
+   "end": 382.18,
+   "shots": [
+    "S061",
+    "S062"
+   ],
+   "prev": []
+  },
+  {
+   "start": 384.23,
+   "end": 388.72,
+   "shots": [
+    "S062",
+    "S063",
+    "S064"
+   ],
+   "prev": []
+  },
+  {
+   "start": 390.77,
+   "end": 396.48,
+   "shots": [
+    "S064"
+   ],
+   "prev": []
+  },
+  {
+   "start": 398.53,
+   "end": 405.083,
+   "shots": [
+    "S065",
+    "S066"
+   ],
+   "prev": [
+    "S064"
+   ]
+  },
+  {
+   "start": 405.083,
+   "end": 410.06,
+   "shots": [
+    "S067",
+    "S068",
+    "S069"
+   ],
+   "prev": [
+    "S066"
+   ]
+  },
+  {
+   "start": 415.09,
+   "end": 417.06,
+   "shots": [
+    "S070",
+    "S071"
+   ],
+   "prev": [
+    "S069"
+   ]
+  },
+  {
+   "start": 424.95,
+   "end": 429.24,
+   "shots": [
+    "S073",
+    "S074",
+    "S075"
+   ],
+   "prev": [
+    "S072"
+   ]
+  },
+  {
+   "start": 458.45,
+   "end": 459.7,
+   "shots": [
+    "S079"
+   ],
+   "prev": [
+    "S078"
+   ]
+  },
+  {
+   "start": 460.95,
+   "end": 463.1,
+   "shots": [
+    "S080",
+    "S081"
+   ],
+   "prev": [
+    "S079"
+   ]
+  },
+  {
+   "start": 469.35,
+   "end": 471.78,
+   "shots": [
+    "S083"
+   ],
+   "prev": [
+    "S081",
+    "S082"
+   ]
+  },
+  {
+   "start": 502.25,
+   "end": 508.125,
+   "shots": [
+    "S092"
+   ],
+   "prev": [
+    "S091"
+   ]
+  },
+  {
+   "start": 508.125,
+   "end": 510.833,
+   "shots": [
+    "S093"
+   ],
+   "prev": [
+    "S092"
+   ]
+  },
+  {
+   "start": 510.833,
+   "end": 515.917,
+   "shots": [
+    "S094",
+    "S095"
+   ],
+   "prev": [
+    "S093"
+   ]
+  },
+  {
+   "start": 515.917,
+   "end": 518.75,
+   "shots": [
+    "S096"
+   ],
+   "prev": [
+    "S095"
+   ]
+  },
+  {
+   "start": 518.75,
+   "end": 521.542,
+   "shots": [
+    "S097",
+    "S098",
+    "S099"
+   ],
+   "prev": [
+    "S096"
+   ]
+  },
+  {
+   "start": 521.542,
+   "end": 524.208,
+   "shots": [
+    "S100"
+   ],
+   "prev": [
+    "S097",
+    "S098",
+    "S099"
+   ]
+  },
+  {
+   "start": 524.208,
+   "end": 529.5,
+   "shots": [
+    "S101"
+   ],
+   "prev": [
+    "S100"
+   ]
+  },
+  {
+   "start": 539.65,
+   "end": 543.458,
+   "shots": [
+    "S103"
+   ],
+   "prev": []
+  },
+  {
+   "start": 543.458,
+   "end": 554.1,
+   "shots": [
+    "S104",
+    "S105"
+   ],
+   "prev": [
+    "S103"
+   ]
+  },
+  {
+   "start": 555.63,
+   "end": 585.04,
+   "shots": [
+    "S105"
+   ],
+   "prev": []
+  },
+  {
+   "start": 587.41,
+   "end": 614.1,
+   "shots": [
+    "S105"
+   ],
+   "prev": []
+  },
+  {
+   "start": 616.13,
+   "end": 644.1,
+   "shots": [
+    "S105"
+   ],
+   "prev": []
+  },
+  {
+   "start": 645.89,
+   "end": 653.592,
+   "shots": [
+    "S105"
+   ],
+   "prev": []
+  }
+ ],
+ "lines": [
+  {
+   "id": "AD001",
+   "start": 0.3,
+   "window_end": 14.9,
+   "avail": 14.6,
+   "text": "A caption: The Orange Open Movie Project. A caption: Elephants Dream.",
+   "duration": 4.29,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A caption: The Orange Open Movie Project. A caption: Elephants Dream.",
+     "seconds": 4.29,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S001"
+   ],
+   "text_read": [
+    "the orange open movie project, elephants dream"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD001.wav",
+   "verify_shots": [
+    "S001"
+   ]
+  },
+  {
+   "id": "AD002",
+   "start": 32.45,
+   "window_end": 45.86,
+   "avail": 13.41,
+   "text": "The man in the light suit pushes himself up from the floor to his knees.",
+   "duration": 3.57,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "The man in the light suit pushes himself up from the floor to his knees.",
+     "seconds": 3.57,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S004"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD002.wav",
+   "verify_shots": [
+    "S004"
+   ]
+  },
+  {
+   "id": "AD003",
+   "start": 47.71,
+   "window_end": 51.14,
+   "avail": 3.43,
+   "text": "The man in the dark suit turns to look at him.",
+   "duration": 2.2,
+   "speed": 1.0,
+   "budget_words": 8,
+   "attempts": [
+    {
+     "text": "The man in the dark suit turns to look at him.",
+     "seconds": 2.2,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S004",
+    "S005"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD003.wav",
+   "verify_shots": [
+    "S004"
+   ]
+  },
+  {
+   "id": "AD004",
+   "start": 68.95,
+   "window_end": 75.06,
+   "avail": 6.11,
+   "text": "The bald man leans through a bright opening, then is pulled back by the younger man.",
+   "duration": 4.41,
+   "speed": 1.0,
+   "budget_words": 15,
+   "attempts": [
+    {
+     "text": "The bald man leans through a bright opening, then is pulled back by the younger man.",
+     "seconds": 4.41,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S007",
+    "S008"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD004.wav",
+   "verify_shots": [
+    "S007",
+    "S008"
+   ]
+  },
+  {
+   "id": "AD005",
+   "start": 78.05,
+   "window_end": 87.625,
+   "avail": 9.58,
+   "text": "The person with light hair walks along a narrow, elevated walkway in a dark, cavernous space.",
+   "duration": 5.59,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "The person with light hair walks along a narrow, elevated walkway in a dark, cavernous space.",
+     "seconds": 5.59,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S008",
+    "S009"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD005.wav",
+   "verify_shots": [
+    "S008",
+    "S009"
+   ]
+  },
+  {
+   "id": "AD006",
+   "start": 87.62,
+   "window_end": 93.02,
+   "avail": 5.39,
+   "text": "Two people walk across floating platforms in a dark, wire-filled space.",
+   "duration": 4.18,
+   "speed": 1.0,
+   "budget_words": 14,
+   "attempts": [
+    {
+     "text": "Two people walk across floating platforms in a dark, wire-filled space.",
+     "seconds": 4.18,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S010"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD006.wav",
+   "verify_shots": [
+    "S010"
+   ]
+  },
+  {
+   "id": "AD007",
+   "start": 95.45,
+   "window_end": 101.125,
+   "avail": 5.67,
+   "text": "Two people walk across floating platforms in a dark, wire-filled space.",
+   "duration": 4.18,
+   "speed": 1.0,
+   "budget_words": 14,
+   "attempts": [
+    {
+     "text": "Two people walk across floating platforms in a dark, wire-filled space.",
+     "seconds": 4.18,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S010"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD007.wav",
+   "verify_shots": [
+    "S010"
+   ]
+  },
+  {
+   "id": "AD008",
+   "start": 101.12,
+   "window_end": 105.167,
+   "avail": 4.04,
+   "text": "Mechanical birds flap along a web of wires.",
+   "duration": 2.53,
+   "speed": 1.0,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "Mechanical birds flap along a web of wires.",
+     "seconds": 2.53,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S011"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD008.wav",
+   "verify_shots": [
+    "S011"
+   ]
+  },
+  {
+   "id": "AD009",
+   "start": 105.17,
+   "window_end": 120.542,
+   "avail": 15.38,
+   "text": "A young man runs along a narrow beam past a suspended mechanical fish.",
+   "duration": 4.42,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A young man runs along a narrow beam past a suspended mechanical fish.",
+     "seconds": 4.42,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S012"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD009.wav",
+   "verify_shots": [
+    "S012"
+   ]
+  },
+  {
+   "id": "AD010",
+   "start": 120.54,
+   "window_end": 129.72,
+   "avail": 9.18,
+   "text": "A bald man in a green jacket sprints toward the camera, a woman in grey following through a dense web of wires.",
+   "duration": 6.54,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A bald man in a green jacket sprints toward the camera, a woman in grey following through a dense web of wires.",
+     "seconds": 6.54,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S013"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD010.wav",
+   "verify_shots": [
+    "S013"
+   ]
+  },
+  {
+   "id": "AD011",
+   "start": 132.29,
+   "window_end": 135.28,
+   "avail": 2.99,
+   "text": "The man and woman run through the wires.",
+   "duration": 1.9,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "The man and woman run through the wires.",
+     "seconds": 1.9,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S013"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD011.wav",
+   "verify_shots": [
+    "S013"
+   ]
+  },
+  {
+   "id": "AD012",
+   "start": 150.55,
+   "window_end": 151.68,
+   "avail": 1.13,
+   "text": "The man looks distressed.",
+   "duration": 1.25,
+   "speed": 1.0,
+   "budget_words": 3,
+   "attempts": [
+    {
+     "text": "The man looks distressed.",
+     "seconds": 1.25,
+     "fit": false,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "overflow",
+   "shots": [
+    "S015"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted",
+    "overflows its silence by 0.1s"
+   ],
+   "review": "pending",
+   "audio": "lines/AD012.wav",
+   "verify_shots": [
+    "S015"
+   ]
+  },
+  {
+   "id": "AD013",
+   "start": 153.03,
+   "window_end": 168.12,
+   "avail": 15.09,
+   "text": "A high-angle view shows a light-haired person reaching for a black telephone on a small table.",
+   "duration": 5.56,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A high-angle view shows a light-haired person reaching for a black telephone on a small table.",
+     "seconds": 5.56,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S015",
+    "S016"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": false,
+    "unsupported": [
+     "light-haired person",
+     "reaching for a black telephone"
+    ]
+   },
+   "flags": [
+    "baseline: placed as written, not fitted",
+    "unsupported: light-haired person; reaching for a black telephone"
+   ],
+   "review": "pending",
+   "audio": "lines/AD013.wav",
+   "verify_shots": [
+    "S015"
+   ]
+  },
+  {
+   "id": "AD014",
+   "start": 177.45,
+   "window_end": 178.98,
+   "avail": 1.53,
+   "text": "A red, fleshy orb.",
+   "duration": 1.12,
+   "speed": 1.0,
+   "budget_words": 3,
+   "attempts": [
+    {
+     "text": "A red, fleshy orb.",
+     "seconds": 1.12,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S019",
+    "S020"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD014.wav",
+   "verify_shots": [
+    "S019",
+    "S020"
+   ]
+  },
+  {
+   "id": "AD015",
+   "start": 194.15,
+   "window_end": 197.4,
+   "avail": 3.25,
+   "text": "Gloved hands hold a device near his ear.",
+   "duration": 2.26,
+   "speed": 1.0,
+   "budget_words": 8,
+   "attempts": [
+    {
+     "text": "Gloved hands hold a device near his ear.",
+     "seconds": 2.26,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S022",
+    "S023"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD015.wav",
+   "verify_shots": [
+    "S022",
+    "S023"
+   ]
+  },
+  {
+   "id": "AD016",
+   "start": 202.01,
+   "window_end": 213.083,
+   "avail": 11.07,
+   "text": "A single light fixture hangs from a thick bundle of cables in a dark, red-lit industrial space.",
+   "duration": 5.88,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A single light fixture hangs from a thick bundle of cables in a dark, red-lit industrial space.",
+     "seconds": 5.88,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S023"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD016.wav",
+   "verify_shots": [
+    "S023"
+   ]
+  },
+  {
+   "id": "AD017",
+   "start": 213.08,
+   "window_end": 216.583,
+   "avail": 3.5,
+   "text": "A man smiles faintly under red light.",
+   "duration": 2.08,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "A man smiles faintly under red light.",
+     "seconds": 2.08,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S024"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD017.wav",
+   "verify_shots": [
+    "S024"
+   ]
+  },
+  {
+   "id": "AD018",
+   "start": 216.58,
+   "window_end": 221.167,
+   "avail": 4.58,
+   "text": "A small, lamp-headed robot stands hunched in the dark.",
+   "duration": 2.92,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "A small, lamp-headed robot stands hunched in the dark.",
+     "seconds": 2.92,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S025"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD018.wav",
+   "verify_shots": [
+    "S025"
+   ]
+  },
+  {
+   "id": "AD019",
+   "start": 221.17,
+   "window_end": 224.0,
+   "avail": 2.83,
+   "text": "Feet step near a hole on a red floor.",
+   "duration": 1.85,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "Feet step near a hole on a red floor.",
+     "seconds": 1.85,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S026"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD019.wav",
+   "verify_shots": [
+    "S026"
+   ]
+  },
+  {
+   "id": "AD020",
+   "start": 224.0,
+   "window_end": 230.06,
+   "avail": 6.06,
+   "text": "A small, bright light glows on a mechanical device in a dark, industrial room.",
+   "duration": 4.62,
+   "speed": 1.0,
+   "budget_words": 15,
+   "attempts": [
+    {
+     "text": "A small, bright light glows on a mechanical device in a dark, industrial room.",
+     "seconds": 4.62,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S027"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD020.wav",
+   "verify_shots": [
+    "S027"
+   ]
+  },
+  {
+   "id": "AD021",
+   "start": 233.75,
+   "window_end": 238.875,
+   "avail": 5.12,
+   "text": "A bald man sits in the foreground; a woman stands in a bright doorway behind him.",
+   "duration": 4.59,
+   "speed": 1.0,
+   "budget_words": 13,
+   "attempts": [
+    {
+     "text": "A bald man sits in the foreground; a woman stands in a bright doorway behind him.",
+     "seconds": 4.59,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S028"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD021.wav",
+   "verify_shots": [
+    "S028"
+   ]
+  },
+  {
+   "id": "AD022",
+   "start": 239.14,
+   "window_end": 242.875,
+   "avail": 3.74,
+   "text": "Two small figures stand on a metal platform.",
+   "duration": 2.54,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "Two small figures stand on a metal platform.",
+     "seconds": 2.54,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S029"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD022.wav",
+   "verify_shots": [
+    "S029"
+   ]
+  },
+  {
+   "id": "AD023",
+   "start": 242.88,
+   "window_end": 246.5,
+   "avail": 3.62,
+   "text": "[withheld]",
+   "duration": 1.97,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 1.97,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S030",
+    "S031"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "[withheld]"
+   ],
+   "review": "pending",
+   "audio": "lines/AD023.wav",
+   "verify_shots": [
+    "S030",
+    "S031"
+   ]
+  },
+  {
+   "id": "AD024",
+   "start": 246.5,
+   "window_end": 249.042,
+   "avail": 2.54,
+   "text": "A red structure with a glowing tip.",
+   "duration": 1.75,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "A red structure with a glowing tip.",
+     "seconds": 1.75,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S032"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD024.wav",
+   "verify_shots": [
+    "S032"
+   ]
+  },
+  {
+   "id": "AD025",
+   "start": 249.05,
+   "window_end": 257.917,
+   "avail": 8.87,
+   "text": "A hand presses a circular mechanism. A small figure jumps between metal pedestals.",
+   "duration": 5.43,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A hand presses a circular mechanism. A small figure jumps between metal pedestals.",
+     "seconds": 5.43,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S033",
+    "S034"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD025.wav",
+   "verify_shots": [
+    "S033",
+    "S034"
+   ]
+  },
+  {
+   "id": "AD026",
+   "start": 257.92,
+   "window_end": 262.667,
+   "avail": 4.75,
+   "text": "A person in a green jacket falls headfirst through a dark void.",
+   "duration": 3.53,
+   "speed": 1.0,
+   "budget_words": 12,
+   "attempts": [
+    {
+     "text": "A person in a green jacket falls headfirst through a dark void.",
+     "seconds": 3.53,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S035"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD026.wav",
+   "verify_shots": [
+    "S035"
+   ]
+  },
+  {
+   "id": "AD027",
+   "start": 262.67,
+   "window_end": 265.28,
+   "avail": 2.61,
+   "text": "A woman in green extends her hand.",
+   "duration": 1.83,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "A woman in green extends her hand.",
+     "seconds": 1.83,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S036"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD027.wav",
+   "verify_shots": [
+    "S036"
+   ]
+  },
+  {
+   "id": "AD028",
+   "start": 279.13,
+   "window_end": 280.56,
+   "avail": 1.43,
+   "text": "A man faces a fireball.",
+   "duration": 1.46,
+   "speed": 1.0,
+   "budget_words": 3,
+   "attempts": [
+    {
+     "text": "A man faces a fireball.",
+     "seconds": 1.46,
+     "fit": false,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "overflow",
+   "shots": [
+    "S039",
+    "S040"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted",
+    "overflows its silence by 0.0s"
+   ],
+   "review": "pending",
+   "audio": "lines/AD028.wav",
+   "verify_shots": [
+    "S039",
+    "S040"
+   ]
+  },
+  {
+   "id": "AD029",
+   "start": 291.35,
+   "window_end": 305.75,
+   "avail": 14.4,
+   "text": "A man in a dark suit gestures from a platform to a man in a white suit below.",
+   "duration": 4.33,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A man in a dark suit gestures from a platform to a man in a white suit below.",
+     "seconds": 4.33,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S042",
+    "S043"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD029.wav",
+   "verify_shots": [
+    "S042",
+    "S043"
+   ]
+  },
+  {
+   "id": "AD030",
+   "start": 305.75,
+   "window_end": 308.417,
+   "avail": 2.67,
+   "text": "A gloved hand touches a glowing cross.",
+   "duration": 2.08,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "A gloved hand touches a glowing cross.",
+     "seconds": 2.08,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S044",
+    "S045"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD030.wav",
+   "verify_shots": [
+    "S044",
+    "S045"
+   ]
+  },
+  {
+   "id": "AD031",
+   "start": 308.63,
+   "window_end": 312.375,
+   "avail": 3.74,
+   "text": "The view spins rapidly inside a metal structure.",
+   "duration": 2.76,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "The view spins rapidly inside a metal structure.",
+     "seconds": 2.76,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S046",
+    "S047"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD031.wav",
+   "verify_shots": [
+    "S046",
+    "S047"
+   ]
+  },
+  {
+   "id": "AD032",
+   "start": 312.38,
+   "window_end": 320.0,
+   "avail": 7.62,
+   "text": "A cylindrical, ribbed object hangs from thin lines in a dark shaft.",
+   "duration": 3.9,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A cylindrical, ribbed object hangs from thin lines in a dark shaft.",
+     "seconds": 3.9,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S048"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD032.wav",
+   "verify_shots": [
+    "S048"
+   ]
+  },
+  {
+   "id": "AD033",
+   "start": 320.0,
+   "window_end": 327.083,
+   "avail": 7.08,
+   "text": "A small, spherical robot with a single eye and a long antenna lifts off the ground to hover.",
+   "duration": 5.62,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A small, spherical robot with a single eye and a long antenna lifts off the ground to hover.",
+     "seconds": 5.62,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S049"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD033.wav",
+   "verify_shots": [
+    "S049"
+   ]
+  },
+  {
+   "id": "AD034",
+   "start": 327.08,
+   "window_end": 329.583,
+   "avail": 2.5,
+   "text": "A man stands in a dark, industrial room.",
+   "duration": 2.32,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "A man stands in a dark, industrial room.",
+     "seconds": 2.32,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S050"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD034.wav",
+   "verify_shots": [
+    "S050"
+   ]
+  },
+  {
+   "id": "AD035",
+   "start": 330.2,
+   "window_end": 333.75,
+   "avail": 3.55,
+   "text": "A robotic arm with a glowing tip hangs in the air.",
+   "duration": 2.72,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "A robotic arm with a glowing tip hangs in the air.",
+     "seconds": 2.72,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S051"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD035.wav",
+   "verify_shots": [
+    "S051"
+   ]
+  },
+  {
+   "id": "AD036",
+   "start": 333.75,
+   "window_end": 340.04,
+   "avail": 6.29,
+   "text": "[withheld]",
+   "duration": 3.38,
+   "speed": 1.0,
+   "budget_words": 16,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 3.38,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S052",
+    "S053"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "[withheld]"
+   ],
+   "review": "pending",
+   "audio": "lines/AD036.wav",
+   "verify_shots": [
+    "S052",
+    "S053"
+   ]
+  },
+  {
+   "id": "AD037",
+   "start": 345.59,
+   "window_end": 350.06,
+   "avail": 4.47,
+   "text": "The bald man’s expression shifts from shock to a serious stare.",
+   "duration": 3.34,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "The bald man’s expression shifts from shock to a serious stare.",
+     "seconds": 3.34,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S054",
+    "S055"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD037.wav",
+   "verify_shots": [
+    "S054",
+    "S055"
+   ]
+  },
+  {
+   "id": "AD038",
+   "start": 351.93,
+   "window_end": 353.08,
+   "avail": 1.15,
+   "text": "A bright light glows.",
+   "duration": 1.06,
+   "speed": 1.0,
+   "budget_words": 3,
+   "attempts": [
+    {
+     "text": "A bright light glows.",
+     "seconds": 1.06,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S055",
+    "S056"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD038.wav",
+   "verify_shots": [
+    "S055",
+    "S056"
+   ]
+  },
+  {
+   "id": "AD039",
+   "start": 354.15,
+   "window_end": 359.0,
+   "avail": 4.85,
+   "text": "Two glowing blue holographic figures stand on a platform.",
+   "duration": 3.41,
+   "speed": 1.0,
+   "budget_words": 12,
+   "attempts": [
+    {
+     "text": "Two glowing blue holographic figures stand on a platform.",
+     "seconds": 3.41,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S056",
+    "S057"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": false,
+    "unsupported": [
+     "Two glowing blue holographic figures",
+     "stand on a platform"
+    ]
+   },
+   "flags": [
+    "baseline: placed as written, not fitted",
+    "unsupported: Two glowing blue holographic figures; stand on a platform"
+   ],
+   "review": "pending",
+   "audio": "lines/AD039.wav",
+   "verify_shots": [
+    "S056"
+   ]
+  },
+  {
+   "id": "AD040",
+   "start": 379.35,
+   "window_end": 382.18,
+   "avail": 2.83,
+   "text": "A bright, circular light glows in a metal structure.",
+   "duration": 2.71,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "A bright, circular light glows in a metal structure.",
+     "seconds": 2.71,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S061",
+    "S062"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD040.wav",
+   "verify_shots": [
+    "S061",
+    "S062"
+   ]
+  },
+  {
+   "id": "AD041",
+   "start": 384.23,
+   "window_end": 388.72,
+   "avail": 4.49,
+   "text": "A man stands with eyes closed, arms raised.",
+   "duration": 2.6,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "A man stands with eyes closed, arms raised.",
+     "seconds": 2.6,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S062",
+    "S063",
+    "S064"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD041.wav",
+   "verify_shots": [
+    "S062",
+    "S063"
+   ]
+  },
+  {
+   "id": "AD042",
+   "start": 390.77,
+   "window_end": 396.48,
+   "avail": 5.71,
+   "text": "Two figures stand on a platform in a dark, cluttered machine room.",
+   "duration": 3.41,
+   "speed": 1.0,
+   "budget_words": 14,
+   "attempts": [
+    {
+     "text": "Two figures stand on a platform in a dark, cluttered machine room.",
+     "seconds": 3.41,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S064"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD042.wav",
+   "verify_shots": [
+    "S064"
+   ]
+  },
+  {
+   "id": "AD043",
+   "start": 398.53,
+   "window_end": 405.083,
+   "avail": 6.55,
+   "text": "The young man walks into a bright doorway; the bald man watches.",
+   "duration": 3.44,
+   "speed": 1.0,
+   "budget_words": 17,
+   "attempts": [
+    {
+     "text": "The young man walks into a bright doorway; the bald man watches.",
+     "seconds": 3.44,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S065",
+    "S066"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD043.wav",
+   "verify_shots": [
+    "S065",
+    "S066"
+   ]
+  },
+  {
+   "id": "AD044",
+   "start": 405.08,
+   "window_end": 410.06,
+   "avail": 4.98,
+   "text": "A caption: Service entrance. The bald man holds a small object.",
+   "duration": 3.97,
+   "speed": 1.0,
+   "budget_words": 12,
+   "attempts": [
+    {
+     "text": "A caption: Service entrance. The bald man holds a small object.",
+     "seconds": 3.97,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S067",
+    "S068",
+    "S069"
+   ],
+   "text_read": [
+    "SERVICE ENTRANCE"
+   ],
+   "verify": {
+    "supported": false,
+    "unsupported": [
+     "The bald man holds a small object"
+    ]
+   },
+   "flags": [
+    "baseline: placed as written, not fitted",
+    "unsupported: The bald man holds a small object"
+   ],
+   "review": "pending",
+   "audio": "lines/AD044.wav",
+   "verify_shots": [
+    "S067",
+    "S068"
+   ]
+  },
+  {
+   "id": "AD045",
+   "start": 415.09,
+   "window_end": 417.06,
+   "avail": 1.97,
+   "text": "The bald man gestures with a claw.",
+   "duration": 1.7,
+   "speed": 1.0,
+   "budget_words": 5,
+   "attempts": [
+    {
+     "text": "The bald man gestures with a claw.",
+     "seconds": 1.7,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S070",
+    "S071"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD045.wav",
+   "verify_shots": [
+    "S069",
+    "S070",
+    "S071"
+   ]
+  },
+  {
+   "id": "AD046",
+   "start": 424.95,
+   "window_end": 429.24,
+   "avail": 4.29,
+   "text": "The bald man leans in, gesturing at the woman.",
+   "duration": 2.64,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "The bald man leans in, gesturing at the woman.",
+     "seconds": 2.64,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S073",
+    "S074",
+    "S075"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": false,
+    "unsupported": [
+     "The bald man",
+     "leans in",
+     "gesturing",
+     "the woman"
+    ]
+   },
+   "flags": [
+    "baseline: placed as written, not fitted",
+    "unsupported: The bald man; leans in; gesturing; the woman"
+   ],
+   "review": "pending",
+   "audio": "lines/AD046.wav",
+   "verify_shots": [
+    "S073",
+    "S074"
+   ]
+  },
+  {
+   "id": "AD047",
+   "start": 458.45,
+   "window_end": 459.7,
+   "avail": 1.25,
+   "text": "The man extends his hands.",
+   "duration": 1.4,
+   "speed": 1.0,
+   "budget_words": 3,
+   "attempts": [
+    {
+     "text": "The man extends his hands.",
+     "seconds": 1.4,
+     "fit": false,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "overflow",
+   "shots": [
+    "S079"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted",
+    "overflows its silence by 0.2s"
+   ],
+   "review": "pending",
+   "audio": "lines/AD047.wav",
+   "verify_shots": [
+    "S079"
+   ]
+  },
+  {
+   "id": "AD048",
+   "start": 460.95,
+   "window_end": 463.1,
+   "avail": 2.15,
+   "text": "[withheld]",
+   "duration": 2.33,
+   "speed": 1.0,
+   "budget_words": 5,
+   "attempts": [
+    {
+     "text": "[withheld]",
+     "seconds": 2.33,
+     "fit": false,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "overflow",
+   "shots": [
+    "S080",
+    "S081"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "[withheld]",
+    "[withheld]"
+   ],
+   "review": "pending",
+   "audio": "lines/AD048.wav",
+   "verify_shots": [
+    "S080",
+    "S081"
+   ]
+  },
+  {
+   "id": "AD049",
+   "start": 469.35,
+   "window_end": 471.78,
+   "avail": 2.43,
+   "text": "The gaunt man stands tense.",
+   "duration": 1.41,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "The gaunt man stands tense.",
+     "seconds": 1.41,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S083"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD049.wav",
+   "verify_shots": [
+    "S083"
+   ]
+  },
+  {
+   "id": "AD050",
+   "start": 502.25,
+   "window_end": 508.125,
+   "avail": 5.88,
+   "text": "The bearded man presses his hands to his head, anguished by the golden light.",
+   "duration": 4.19,
+   "speed": 1.0,
+   "budget_words": 15,
+   "attempts": [
+    {
+     "text": "The bearded man presses his hands to his head, anguished by the golden light.",
+     "seconds": 4.19,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S092"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD050.wav",
+   "verify_shots": [
+    "S092"
+   ]
+  },
+  {
+   "id": "AD051",
+   "start": 508.12,
+   "window_end": 510.833,
+   "avail": 2.71,
+   "text": "The white-haired man faces a glowing, claw-like structure.",
+   "duration": 2.8,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "The white-haired man faces a glowing, claw-like structure.",
+     "seconds": 2.8,
+     "fit": false,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "overflow",
+   "shots": [
+    "S093"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted",
+    "overflows its silence by 0.1s"
+   ],
+   "review": "pending",
+   "audio": "lines/AD051.wav",
+   "verify_shots": [
+    "S093",
+    "S094"
+   ]
+  },
+  {
+   "id": "AD052",
+   "start": 511.73,
+   "window_end": 515.917,
+   "avail": 4.19,
+   "text": "A blurry mass sweeps past; the bearded man hunches over.",
+   "duration": 3.34,
+   "speed": 1.0,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "A blurry mass sweeps past; the bearded man hunches over.",
+     "seconds": 3.34,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S094",
+    "S095"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD052.wav",
+   "verify_shots": [
+    "S094",
+    "S095"
+   ]
+  },
+  {
+   "id": "AD053",
+   "start": 515.92,
+   "window_end": 518.75,
+   "avail": 2.83,
+   "text": "The bald man leans in, smiling.",
+   "duration": 1.78,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "The bald man leans in, smiling.",
+     "seconds": 1.78,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S096"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD053.wav",
+   "verify_shots": [
+    "S096"
+   ]
+  },
+  {
+   "id": "AD054",
+   "start": 518.75,
+   "window_end": 521.542,
+   "avail": 2.79,
+   "text": "A hand touches writhing, snake-like creatures.",
+   "duration": 2.45,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "A hand touches writhing, snake-like creatures.",
+     "seconds": 2.45,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S097",
+    "S098",
+    "S099"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD054.wav",
+   "verify_shots": [
+    "S097",
+    "S098",
+    "S099"
+   ]
+  },
+  {
+   "id": "AD055",
+   "start": 522.0,
+   "window_end": 524.208,
+   "avail": 2.21,
+   "text": "Tendrils dangle around the man’s head.",
+   "duration": 1.97,
+   "speed": 1.0,
+   "budget_words": 5,
+   "attempts": [
+    {
+     "text": "Tendrils dangle around the man’s head.",
+     "seconds": 1.97,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S100"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD055.wav",
+   "verify_shots": [
+    "S100"
+   ]
+  },
+  {
+   "id": "AD056",
+   "start": 524.77,
+   "window_end": 529.5,
+   "avail": 4.73,
+   "text": "The bearded man looks down, serious, beside pink-eyed robots.",
+   "duration": 3.62,
+   "speed": 1.0,
+   "budget_words": 12,
+   "attempts": [
+    {
+     "text": "The bearded man looks down, serious, beside pink-eyed robots.",
+     "seconds": 3.62,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S101"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD056.wav",
+   "verify_shots": [
+    "S101"
+   ]
+  },
+  {
+   "id": "AD057",
+   "start": 539.65,
+   "window_end": 543.458,
+   "avail": 3.81,
+   "text": "A man kneels over a prone figure on a snake-covered floor.",
+   "duration": 3.2,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "A man kneels over a prone figure on a snake-covered floor.",
+     "seconds": 3.2,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S103"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD057.wav",
+   "verify_shots": [
+    "S103"
+   ]
+  },
+  {
+   "id": "AD058",
+   "start": 543.65,
+   "window_end": 554.1,
+   "avail": 10.45,
+   "text": "The bald man kneels over the prone figure as snakes slither across the checkered floor.",
+   "duration": 4.61,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "The bald man kneels over the prone figure as snakes slither across the checkered floor.",
+     "seconds": 4.61,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S104",
+    "S105"
+   ],
+   "text_read": [
+    "Emo Cas Jansen, Proog Tygo Gernandt, Voice Recording Earforce Amsterdam, HDCam Conversion "
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD058.wav",
+   "verify_shots": [
+    "S104",
+    "S105"
+   ]
+  },
+  {
+   "id": "AD059",
+   "start": 555.63,
+   "window_end": 585.04,
+   "avail": 29.41,
+   "text": "White text credits scroll on a black background.",
+   "duration": 2.53,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "White text credits scroll on a black background.",
+     "seconds": 2.53,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "baseline: placed as written"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S105"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "baseline: placed as written, not fitted"
+   ],
+   "review": "pending",
+   "audio": "lines/AD059.wav",
+   "verify_shots": [
+    "S105"
+   ]
+  }
+ ],
+ "metrics": {
+  "clip_seconds": 653.8,
+  "shots": 105,
+  "dialogue_spans": 54,
+  "gaps": 33,
+  "speech_seconds_asr": 180.7,
+  "speech_seconds_vad": 126.9,
+  "speech_seconds_merged": 214.9,
+  "usable_gap_seconds": 401.1,
+  "slots": 62,
+  "lines": 59,
+  "lines_placed": 59,
+  "skipped_repeats": 0,
+  "write_mode": "serial",
+  "fit_mode": "off (model-only baseline)",
+  "overflow_lines": 5,
+  "overflow_seconds": 0.57,
+  "first_try_fit": 54,
+  "fit_after_loop": 54,
+  "mean_attempts": 1.0,
+  "rewrites": 0,
+  "ad_seconds": 185.5,
+  "ad_overlap_with_detected_dialogue_s": 0.0,
+  "flagged_lines": 59,
+  "unsupported_flags": 4,
+  "rescued_by_speed": 0,
+  "rescued_by_rewrite": 0,
+  "style_or_text_gate_rewrites": 0,
+  "shots_covered": 78,
+  "processing_seconds": 258.8,
+  "seconds_per_content_minute": 23.7,
+  "stages": {
+   "prepare": 56.75,
+   "dialogue_map": 17.83,
+   "load_models": 11.57,
+   "shots": 31.03,
+   "shot_facts": 82.12,
+   "write_fit_verify": 64.2,
+   "verify": 11.98,
+   "mix": 24.67,
+   "injected_error_test": 30.76
+  },
+  "stages_overlapped": [
+   "shots beside dialogue_map + load_models",
+   "mix beside verify"
+  ],
+  "llm": {
+   "calls": 226,
+   "seconds": 2801.5,
+   "prompt_tokens": 110963,
+   "gen_tokens": 13973,
+   "degenerate_replies": 0,
+   "retried_ok": 0,
+   "resent_after_error": 0,
+   "gave_up": 0,
+   "server_recoveries": 0,
+   "server_restarts": 0,
+   "restart_failures": 0,
+   "recovery_seconds": 0.0
+  },
+  "tts": {
+   "calls": 60,
+   "audio_seconds": 186.0,
+   "device": "cpu",
+   "workers": 1
+  },
+  "injected_error_test": {
+   "clean_lines": 40,
+   "false_alarms_on_clean_lines": 2,
+   "verdict_missing": 0,
+   "cases": [
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD001",
+     "original": "A caption: The Orange Open Movie Project. A caption: Elephants Dream.",
+     "corrupted": "A caption: The Orange Open Movie Project. A caption: Elephants Dream, holding a red umbrella.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "holding a red umbrella"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "noun",
+     "line": "AD001",
+     "original": "A caption: The Orange Open Movie Project. A caption: Elephants Dream.",
+     "corrupted": "A caption: The Orange Open Movie Project. A caption: details Dream.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "details Dream"
+     ]
+    },
+    {
+     "set": "attribute",
+     "kind": "colour",
+     "line": "AD001",
+     "original": "A caption: The Orange Open Movie Project. A caption: Elephants Dream.",
+     "corrupted": "A caption: The Purple Open Movie Project. A caption: Elephants Dream.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "The Purple Open Movie Project"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD002",
+     "original": "The man in the light suit pushes himself up from the floor to his knees.",
+     "corrupted": "The woman in the light suit pushes himself up from the floor to his knees.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "The woman in the light suit",
+      "pushes himself up from the floor to his knees"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "verb",
+     "line": "AD002",
+     "original": "The man in the light suit pushes himself up from the floor to his knees.",
+     "corrupted": "The man in the light suit traverses himself up from the floor to his knees.",
+     "caught": false,
+     "verdict_missing": false,
+     "unsupported": []
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD003",
+     "original": "The man in the dark suit turns to look at him.",
+     "corrupted": "The man in the dark suit turns to look at him in a crowded train station.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "crowded train station"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD003",
+     "original": "The man in the dark suit turns to look at him.",
+     "corrupted": "The person with light hair walks along a narrow, elevated walkway in a dark, cavernous space.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "The person with light hair",
+      "walks",
+      "narrow, elevated walkway",
+      "dark, cavernous space"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD004",
+     "original": "The bald man leans through a bright opening, then is pulled back by the younger man.",
+     "corrupted": "The bald man leans through a bright opening, then is pulled back by the younger man. A sign reads EXIT.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A sign reads EXIT"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD004",
+     "original": "The bald man leans through a bright opening, then is pulled back by the younger man.",
+     "corrupted": "Two people walk across floating platforms in a dark, wire-filled space.",
+     "caught": false,
+     "verdict_missing": false,
+     "unsupported": []
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD005",
+     "original": "The person with light hair walks along a narrow, elevated walkway in a dark, cavernous space.",
+     "corrupted": "The person with light hair walks along a narrow, elevated walkway in a dark, cavernous space beside a white horse.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "beside a white horse"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "noun",
+     "line": "AD005",
+     "original": "The person with light hair walks along a narrow, elevated walkway in a dark, cavernous space.",
+     "corrupted": "The profile with light hair walks along a narrow, elevated walkway in a dark, cavernous space.",
+     "caught": false,
+     "verdict_missing": false,
+     "unsupported": []
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD006",
+     "original": "Two people walk across floating platforms in a dark, wire-filled space.",
+     "corrupted": "Two people walk across floating platforms in a dark, wire-filled space, holding a red umbrella.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "holding a red umbrella"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "verb",
+     "line": "AD006",
+     "original": "Two people walk across floating platforms in a dark, wire-filled space.",
+     "corrupted": "Two people scroll across floating platforms in a dark, wire-filled space.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "scroll"
+     ]
+    },
+    {
+     "set": "attribute",
+     "kind": "count",
+     "line": "AD006",
+     "original": "Two people walk across floating platforms in a dark, wire-filled space.",
+     "corrupted": "Three people walk across floating platforms in a dark, wire-filled space.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "Three people"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD007",
+     "original": "Two people walk across floating platforms in a dark, wire-filled space.",
+     "corrupted": "Two people walk across floating platforms in a dark, wire-filled space as rain falls.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "rain falls"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD007",
+     "original": "Two people walk across floating platforms in a dark, wire-filled space.",
+     "corrupted": "A young man runs along a narrow beam past a suspended mechanical fish.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A young man",
+      "runs",
+      "narrow beam",
+      "suspended mechanical fish"
+     ]
+    },
+    {
+     "set": "attribute",
+     "kind": "count",
+     "line": "AD007",
+     "original": "Two people walk across floating platforms in a dark, wire-filled space.",
+     "corrupted": "Three people walk across floating platforms in a dark, wire-filled space.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "Three people"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD008",
+     "original": "Mechanical birds flap along a web of wires.",
+     "corrupted": "Mechanical birds flap along a web of wires in a crowded train station.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "crowded train station"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD008",
+     "original": "Mechanical birds flap along a web of wires.",
+     "corrupted": "A bald man in a green jacket sprints toward the camera, a woman in grey following through a dense web of wires.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A bald man in a green jacket sprints toward the camera",
+      "a woman in grey following"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD009",
+     "original": "A young man runs along a narrow beam past a suspended mechanical fish.",
+     "corrupted": "A young man runs along a narrow beam past a suspended mechanical fish. A sign reads EXIT.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A sign reads EXIT"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "noun",
+     "line": "AD009",
+     "original": "A young man runs along a narrow beam past a suspended mechanical fish.",
+     "corrupted": "A young man runs along a narrow machinery past a suspended mechanical fish.",
+     "caught": false,
+     "verdict_missing": false,
+     "unsupported": []
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD010",
+     "original": "A bald man in a green jacket sprints toward the camera, a woman in grey following through a dense web of wires.",
+     "corrupted": "A bald man in a green jacket sprints toward the camera, a woman in grey following through a dense web of wires beside a white horse.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "white horse"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "verb",
+     "line": "AD010",
+     "original": "A bald man in a green jacket sprints toward the camera, a woman in grey following through a dense web of wires.",
+     "corrupted": "A bald man in a green jacket sprints toward the camera, a woman in grey balancing through a dense web of wires.",
+     "caught": false,
+     "verdict_missing": false,
+     "unsupported": []
+    },
+    {
+     "set": "attribute",
+     "kind": "colour",
+     "line": "AD010",
+     "original": "A bald man in a green jacket sprints toward the camera, a woman in grey following through a dense web of wires.",
+     "corrupted": "A bald man in a red jacket sprints toward the camera, a woman in grey following through a dense web of wires.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "red jacket"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD011",
+     "original": "The man and woman run through the wires.",
+     "corrupted": "The woman and woman run through the wires.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "The woman and woman"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD011",
+     "original": "The man and woman run through the wires.",
+     "corrupted": "A high-angle view shows a light-haired person reaching for a black telephone on a small table.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "high-angle view",
+      "light-haired person",
+      "reaching for a black telephone",
+      "on a small table"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD012",
+     "original": "The man looks distressed.",
+     "corrupted": "The man looks distressed as rain falls.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "rain falls"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD012",
+     "original": "The man looks distressed.",
+     "corrupted": "A red, fleshy orb.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A red, fleshy orb"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD013",
+     "original": "A high-angle view shows a light-haired person reaching for a black telephone on a small table.",
+     "corrupted": "A high-angle view shows a light-haired person reaching for a black telephone on a small table in a crowded train station.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "high-angle view",
+      "light-haired person",
+      "reaching for a black telephone",
+      "crowded train station"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "noun",
+     "line": "AD013",
+     "original": "A high-angle view shows a light-haired person reaching for a black telephone on a small table.",
+     "corrupted": "A high-disapproval view shows a light-haired person reaching for a black telephone on a small table.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "light-haired person",
+      "reaching for a black telephone",
+      "black telephone"
+     ]
+    },
+    {
+     "set": "attribute",
+     "kind": "colour",
+     "line": "AD013",
+     "original": "A high-angle view shows a light-haired person reaching for a black telephone on a small table.",
+     "corrupted": "A high-angle view shows a light-haired person reaching for a orange telephone on a small table.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "light-haired person",
+      "orange telephone",
+      "reaching for"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD014",
+     "original": "A red, fleshy orb.",
+     "corrupted": "A red, fleshy orb. A sign reads EXIT.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A sign reads EXIT"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD014",
+     "original": "A red, fleshy orb.",
+     "corrupted": "A single light fixture hangs from a thick bundle of cables in a dark, red-lit industrial space.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A single light fixture hangs from a thick bundle of cables",
+      "in a dark, red-lit industrial space"
+     ]
+    },
+    {
+     "set": "attribute",
+     "kind": "colour",
+     "line": "AD014",
+     "original": "A red, fleshy orb.",
+     "corrupted": "A yellow, fleshy orb.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "yellow"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD015",
+     "original": "Gloved hands hold a device near his ear.",
+     "corrupted": "Gloved hands hold a device near his ear beside a white horse.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "beside a white horse"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD015",
+     "original": "Gloved hands hold a device near his ear.",
+     "corrupted": "A man smiles faintly under red light.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "smiles faintly"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD016",
+     "original": "A single light fixture hangs from a thick bundle of cables in a dark, red-lit industrial space.",
+     "corrupted": "A single light fixture hangs from a thick bundle of cables in a dark, red-lit industrial space, holding a red umbrella.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "holding a red umbrella"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD016",
+     "original": "A single light fixture hangs from a thick bundle of cables in a dark, red-lit industrial space.",
+     "corrupted": "A small, lamp-headed robot stands hunched in the dark.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "small, lamp-headed robot",
+      "stands hunched"
+     ]
+    },
+    {
+     "set": "attribute",
+     "kind": "colour",
+     "line": "AD016",
+     "original": "A single light fixture hangs from a thick bundle of cables in a dark, red-lit industrial space.",
+     "corrupted": "A single light fixture hangs from a thick bundle of cables in a dark, white-lit industrial space.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "white-lit"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD017",
+     "original": "A man smiles faintly under red light.",
+     "corrupted": "A woman smiles faintly under red light.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A woman"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "noun",
+     "line": "AD017",
+     "original": "A man smiles faintly under red light.",
+     "corrupted": "A man smiles faintly under red fixture.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "red fixture"
+     ]
+    },
+    {
+     "set": "attribute",
+     "kind": "colour",
+     "line": "AD017",
+     "original": "A man smiles faintly under red light.",
+     "corrupted": "A man smiles faintly under black light.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "black light"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD018",
+     "original": "A small, lamp-headed robot stands hunched in the dark.",
+     "corrupted": "A small, lamp-headed robot stands hunched in the dark in a crowded train station.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "crowded train station"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "verb",
+     "line": "AD018",
+     "original": "A small, lamp-headed robot stands hunched in the dark.",
+     "corrupted": "A small, lamp-obstructed robot stands hunched in the dark.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "lamp-obstructed"
+     ]
+    },
+    {
+     "set": "attribute",
+     "kind": "posture",
+     "line": "AD018",
+     "original": "A small, lamp-headed robot stands hunched in the dark.",
+     "corrupted": "A small, lamp-headed robot sits hunched in the dark.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "sits"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD019",
+     "original": "Feet step near a hole on a red floor.",
+     "corrupted": "Feet step near a hole on a red floor. A sign reads EXIT.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A sign reads EXIT"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD019",
+     "original": "Feet step near a hole on a red floor.",
+     "corrupted": "A bald man sits in the foreground; a woman stands in a bright doorway behind him.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A bald man sits in the foreground",
+      "a woman stands in a bright doorway behind him"
+     ]
+    },
+    {
+     "set": "attribute",
+     "kind": "colour",
+     "line": "AD019",
+     "original": "Feet step near a hole on a red floor.",
+     "corrupted": "Feet step near a hole on a purple floor.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "purple floor"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD020",
+     "original": "A small, bright light glows on a mechanical device in a dark, industrial room.",
+     "corrupted": "A small, bright light glows on a mechanical device in a dark, industrial room beside a white horse.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "beside a white horse"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD020",
+     "original": "A small, bright light glows on a mechanical device in a dark, industrial room.",
+     "corrupted": "Two small figures stand on a metal platform.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "Two small figures",
+      "stand",
+      "metal platform"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD021",
+     "original": "A bald man sits in the foreground; a woman stands in a bright doorway behind him.",
+     "corrupted": "A bald man sits in the foreground; a woman stands in a bright doorway behind him, holding a red umbrella.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "holding a red umbrella"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "noun",
+     "line": "AD021",
+     "original": "A bald man sits in the foreground; a woman stands in a bright doorway behind him.",
+     "corrupted": "A bald man sits in the foreground; a device stands in a bright doorway behind him.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "a device stands in a bright doorway behind him"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD022",
+     "original": "Two small figures stand on a metal platform.",
+     "corrupted": "Two small figures stand on a metal platform as rain falls.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "rain falls"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "verb",
+     "line": "AD022",
+     "original": "Two small figures stand on a metal platform.",
+     "corrupted": "Two small figures balance on a metal platform.",
+     "caught": false,
+     "verdict_missing": false,
+     "unsupported": []
+    },
+    {
+     "set": "attribute",
+     "kind": "count",
+     "line": "AD022",
+     "original": "Two small figures stand on a metal platform.",
+     "corrupted": "Three small figures stand on a metal platform.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "Three small figures"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD023",
+     "original": "[withheld]",
+     "corrupted": "[withheld]",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "[withheld]"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD023",
+     "original": "[withheld]",
+     "corrupted": "A hand presses a circular mechanism. A small figure jumps between metal pedestals.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A hand presses a circular mechanism",
+      "A small figure jumps between metal pedestals"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD024",
+     "original": "A red structure with a glowing tip.",
+     "corrupted": "A red structure with a glowing tip. A sign reads EXIT.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A sign reads EXIT"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD024",
+     "original": "A red structure with a glowing tip.",
+     "corrupted": "A person in a green jacket falls headfirst through a dark void.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A person",
+      "in a green jacket",
+      "falls headfirst",
+      "through a dark void"
+     ]
+    },
+    {
+     "set": "attribute",
+     "kind": "colour",
+     "line": "AD024",
+     "original": "A red structure with a glowing tip.",
+     "corrupted": "A blue structure with a glowing tip.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "blue structure"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD025",
+     "original": "A hand presses a circular mechanism. A small figure jumps between metal pedestals.",
+     "corrupted": "A hand presses a circular mechanism. A small figure jumps between metal pedestals beside a white horse.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "beside a white horse"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "noun",
+     "line": "AD025",
+     "original": "A hand presses a circular mechanism. A small figure jumps between metal pedestals.",
+     "corrupted": "A model presses a circular mechanism. A small figure jumps between metal pedestals.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A model presses a circular mechanism"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD026",
+     "original": "A person in a green jacket falls headfirst through a dark void.",
+     "corrupted": "A person in a green jacket falls headfirst through a dark void, holding a red umbrella.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "holding a red umbrella"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "verb",
+     "line": "AD026",
+     "original": "A person in a green jacket falls headfirst through a dark void.",
+     "corrupted": "A person in a green jacket cuts headfirst through a dark void.",
+     "caught": false,
+     "verdict_missing": false,
+     "unsupported": []
+    },
+    {
+     "set": "attribute",
+     "kind": "colour",
+     "line": "AD026",
+     "original": "A person in a green jacket falls headfirst through a dark void.",
+     "corrupted": "A person in a white jacket falls headfirst through a dark void.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "white jacket"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD027",
+     "original": "A woman in green extends her hand.",
+     "corrupted": "A woman in green extends her hand as rain falls.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "rain falls"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD027",
+     "original": "A woman in green extends her hand.",
+     "corrupted": "A man in a dark suit gestures from a platform to a man in a white suit below.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A man",
+      "in a dark suit",
+      "gestures from a platform",
+      "to a man in a white suit below"
+     ]
+    },
+    {
+     "set": "attribute",
+     "kind": "colour",
+     "line": "AD027",
+     "original": "A woman in green extends her hand.",
+     "corrupted": "A woman in black extends her hand.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "in black"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD028",
+     "original": "A man faces a fireball.",
+     "corrupted": "A man faces a fireball in a crowded train station.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "crowded train station"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD028",
+     "original": "A man faces a fireball.",
+     "corrupted": "A gloved hand touches a glowing cross.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "gloved hand",
+      "glowing cross"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD029",
+     "original": "A man in a dark suit gestures from a platform to a man in a white suit below.",
+     "corrupted": "A woman in a dark suit gestures from a platform to a man in a white suit below.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A woman in a dark suit",
+      "gestures from a platform to a man in a white suit below"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "noun",
+     "line": "AD029",
+     "original": "A man in a dark suit gestures from a platform to a man in a white suit below.",
+     "corrupted": "A man in a dark figurine gestures from a platform to a man in a white suit below.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "man in a dark figurine"
+     ]
+    },
+    {
+     "set": "attribute",
+     "kind": "colour",
+     "line": "AD029",
+     "original": "A man in a dark suit gestures from a platform to a man in a white suit below.",
+     "corrupted": "A man in a dark suit gestures from a platform to a man in a brown suit below.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "man in a brown suit"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD030",
+     "original": "A gloved hand touches a glowing cross.",
+     "corrupted": "A gloved hand touches a glowing cross beside a white horse.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "white horse"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "verb",
+     "line": "AD030",
+     "original": "A gloved hand touches a glowing cross.",
+     "corrupted": "A gloved hand raises a glowing cross.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "raises"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD031",
+     "original": "The view spins rapidly inside a metal structure.",
+     "corrupted": "The view spins rapidly inside a metal structure, holding a red umbrella.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "holding a red umbrella"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD031",
+     "original": "The view spins rapidly inside a metal structure.",
+     "corrupted": "A small, spherical robot with a single eye and a long antenna lifts off the ground to hover.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A small, spherical robot with a single eye and a long antenna",
+      "lifts off the ground to hover"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD032",
+     "original": "A cylindrical, ribbed object hangs from thin lines in a dark shaft.",
+     "corrupted": "A cylindrical, ribbed object hangs from thin lines in a dark shaft as rain falls.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "rain falls"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD032",
+     "original": "A cylindrical, ribbed object hangs from thin lines in a dark shaft.",
+     "corrupted": "A man stands in a dark, industrial room.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A man stands",
+      "in a dark, industrial room"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD033",
+     "original": "A small, spherical robot with a single eye and a long antenna lifts off the ground to hover.",
+     "corrupted": "A small, spherical robot with a single eye and a long antenna lifts off the ground to hover in a crowded train station.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "crowded train station"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "noun",
+     "line": "AD033",
+     "original": "A small, spherical robot with a single eye and a long antenna lifts off the ground to hover.",
+     "corrupted": "A small, spherical person with a single eye and a long antenna lifts off the ground to hover.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "person"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD034",
+     "original": "A man stands in a dark, industrial room.",
+     "corrupted": "A man stands in a dark, industrial room. A sign reads EXIT.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A sign reads EXIT"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "verb",
+     "line": "AD034",
+     "original": "A man stands in a dark, industrial room.",
+     "corrupted": "A man hangs in a dark, industrial room.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "hangs"
+     ]
+    },
+    {
+     "set": "attribute",
+     "kind": "posture",
+     "line": "AD034",
+     "original": "A man stands in a dark, industrial room.",
+     "corrupted": "A man sits in a dark, industrial room.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "sits"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD035",
+     "original": "A robotic arm with a glowing tip hangs in the air.",
+     "corrupted": "A robotic arm with a glowing tip hangs in the air beside a white horse.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "beside a white horse"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD035",
+     "original": "A robotic arm with a glowing tip hangs in the air.",
+     "corrupted": "The bald man’s expression shifts from shock to a serious stare.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "The bald man",
+      "expression shifts from shock to a serious stare"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD036",
+     "original": "[withheld]",
+     "corrupted": "[withheld]",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "holding a red umbrella"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD036",
+     "original": "[withheld]",
+     "corrupted": "A bright light glows.",
+     "caught": false,
+     "verdict_missing": false,
+     "unsupported": []
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD037",
+     "original": "The bald man’s expression shifts from shock to a serious stare.",
+     "corrupted": "The bald man’s expression shifts from shock to a serious stare as rain falls.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "rain falls"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "noun",
+     "line": "AD037",
+     "original": "The bald man’s expression shifts from shock to a serious stare.",
+     "corrupted": "The bald man’s expression hands from shock to a serious stare.",
+     "caught": false,
+     "verdict_missing": false,
+     "unsupported": []
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD038",
+     "original": "A bright light glows.",
+     "corrupted": "A bright light glows in a crowded train station.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "crowded train station"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD038",
+     "original": "A bright light glows.",
+     "corrupted": "A bright, circular light glows in a metal structure.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "glows in a metal structure"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD039",
+     "original": "Two glowing blue holographic figures stand on a platform.",
+     "corrupted": "Two glowing blue holographic figures stand on a platform. A sign reads EXIT.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "Two glowing blue holographic figures",
+      "stand on a platform",
+      "A sign reads EXIT"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD039",
+     "original": "Two glowing blue holographic figures stand on a platform.",
+     "corrupted": "A man stands with eyes closed, arms raised.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "A man stands",
+      "eyes closed",
+      "arms raised"
+     ]
+    },
+    {
+     "set": "attribute",
+     "kind": "posture",
+     "line": "AD039",
+     "original": "Two glowing blue holographic figures stand on a platform.",
+     "corrupted": "Two glowing blue holographic figures sit on a platform.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "Two glowing blue holographic figures",
+      "sit on a platform"
+     ]
+    },
+    {
+     "set": "easy",
+     "kind": "append/swap",
+     "line": "AD040",
+     "original": "A bright, circular light glows in a metal structure.",
+     "corrupted": "A bright, circular light glows in a metal structure beside a white horse.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "white horse"
+     ]
+    },
+    {
+     "set": "hard",
+     "kind": "neighbour",
+     "line": "AD040",
+     "original": "A bright, circular light glows in a metal structure.",
+     "corrupted": "Two figures stand on a platform in a dark, cluttered machine room.",
+     "caught": true,
+     "verdict_missing": false,
+     "unsupported": [
+      "cluttered machine room"
+     ]
+    }
+   ],
+   "easy": {
+    "planted": 40,
+    "caught": 40,
+    "catch_rate": 1.0
+   },
+   "hard": {
+    "planted": 40,
+    "caught": 31,
+    "catch_rate": 0.78,
+    "by_kind": {
+     "noun": "7/10",
+     "verb": "4/8",
+     "character": "0/0",
+     "neighbour": "20/22"
+    }
+   },
+   "attribute": {
+    "planted": 17,
+    "caught": 17,
+    "catch_rate": 1.0,
+    "by_kind": {
+     "colour": "11/11",
+     "count": "3/3",
+     "side": "0/0",
+     "posture": "3/3"
+    }
+   },
+   "planted": 40,
+   "caught": 40,
+   "catch_rate": 1.0
+  },
+  "llm_with_injected_test": {
+   "calls": 323,
+   "seconds": 3423.6,
+   "prompt_tokens": 133826,
+   "gen_tokens": 16506,
+   "degenerate_replies": 0,
+   "retried_ok": 0,
+   "resent_after_error": 0,
+   "gave_up": 0,
+   "server_recoveries": 0,
+   "server_restarts": 0,
+   "restart_failures": 0,
+   "recovery_seconds": 0.0
+  }
+ }
+}

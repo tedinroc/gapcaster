@@ -1,0 +1,82 @@
+[
+ {
+  "id": "AD001",
+  "attempt": 1,
+  "reply": "wrong — The frame is plain black with no white text anywhere, so the line describes text that isn't on screen."
+ },
+ {
+  "id": "AD002",
+  "attempt": 1,
+  "reply": "accurate — The frame shows rocket engine nozzles from below, with bright, glowing columns of exhaust shooting downward, which matches engines igniting."
+ },
+ {
+  "id": "AD003",
+  "attempt": 1,
+  "reply": "accurate. A bright vertical shaft of light rises from the middle of the skyline, among the towers, which matches the line."
+ },
+ {
+  "id": "AD004",
+  "attempt": 1,
+  "reply": "wrong. The line describes an on-screen caption reading \"Forty years later,\" but this frame has no visible text, only orange and blue wireframe hologram figures in a dark industrial setting."
+ },
+ {
+  "id": "AD005",
+  "attempt": 1,
+  "reply": "wrong. \"Simulation ready\" does appear on screen, but the person looking down at the devices on the table looks like the dreadlocked man in the white coat (Barley in *Tears of Steel*, judging from memory), so calling them \"Celia\" names the wrong character and gender."
+ },
+ {
+  "id": "AD006",
+  "attempt": 1,
+  "reply": "wrong. The frame shows no caption or title text, only a man with a glowing eyepiece leaning over a brain, so the line describes something that is not on screen."
+ },
+ {
+  "id": "AD007",
+  "attempt": 1,
+  "reply": "accurate. Dark smoke plumes rise above a gloomy, overcast city skyline in this frame. The line leaves out the large machine structure, but leaving something out does not make it wrong."
+ },
+ {
+  "id": "AD008",
+  "attempt": 1,
+  "reply": "minor: The dim room overlooking a foggy industrial skyline of cranes and ships matches the frame, and a figure does lie on the floor, but there is no actual bed (only blankets or a sleeping bag on the floor), so \"in a bed\" is imprecise."
+ },
+ {
+  "id": "AD009",
+  "attempt": 1,
+  "reply": "[withheld]"
+ },
+ {
+  "id": "AD010",
+  "attempt": 1,
+  "reply": "[withheld]"
+ },
+ {
+  "id": "AD011",
+  "attempt": 1,
+  "reply": "[withheld]"
+ },
+ {
+  "id": "AD012",
+  "attempt": 1,
+  "reply": "[withheld]"
+ },
+ {
+  "id": "AD013",
+  "attempt": 1,
+  "reply": "[withheld]"
+ },
+ {
+  "id": "AD014",
+  "attempt": 1,
+  "reply": "[withheld]"
+ },
+ {
+  "id": "AD015",
+  "attempt": 1,
+  "reply": "[withheld]"
+ },
+ {
+  "id": "AD016",
+  "attempt": 1,
+  "reply": "[withheld]"
+ }
+]

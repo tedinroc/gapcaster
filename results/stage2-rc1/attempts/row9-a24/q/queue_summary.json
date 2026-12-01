@@ -1,0 +1,30 @@
+{
+ "stations": 2,
+ "films_done": 2,
+ "films_failed": 0,
+ "wall_seconds": 247.6,
+ "content_seconds": 1468.4,
+ "content_minutes_per_wall_minute": 5.93,
+ "films": [
+  {
+   "job": "tos.1-en",
+   "card": 0,
+   "mode": "station",
+   "start": 1795575206.4795256,
+   "end": 1795575428.102825,
+   "seconds": 221.6,
+   "exit": 0,
+   "clip_seconds": 734.2
+  },
+  {
+   "job": "tos.2-zh-TW",
+   "card": 1,
+   "mode": "station",
+   "start": 1795575206.481805,
+   "end": 1795575452.7878098,
+   "seconds": 246.3,
+   "exit": 0,
+   "clip_seconds": 734.2
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+blocked https://huggingface.co URLError
+blocked https://pypi.org URLError
+blocked http://1.1.1.1 URLError

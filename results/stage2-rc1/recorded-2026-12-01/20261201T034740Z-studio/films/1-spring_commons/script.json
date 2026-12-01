@@ -1,0 +1,5419 @@
+{
+ "source": {
+  "file": "spring_commons.webm",
+  "start": 0.0,
+  "end": 464.127792
+ },
+ "settings": {
+  "lang": "en",
+  "dialogue_lang": "en",
+  "merge_pause": 0.6,
+  "lead": 0.25,
+  "tail": 0.3,
+  "min_slot": 1.1,
+  "breath": 0.8,
+  "max_slot": 7.0,
+  "words_per_sec": 2.6,
+  "chars_per_sec": 4.0,
+  "speeds": [
+   1.0,
+   1.08,
+   1.15
+  ],
+  "max_rewrites": 3,
+  "whisper_model": "mlx-community/whisper-large-v3-turbo",
+  "vlm_model": "lmstudio-community/Qwen3.8-27B-MLX-8bit",
+  "tts_model": "mlx-community/Kokoro-82M-bf16",
+  "tts_voice": "af_heart",
+  "llm_backend": "openai",
+  "llm_base_url": "http://127.0.0.1:8000/v1,http://127.0.0.1:8001/v1",
+  "llm_model_name": "qwen",
+  "concurrency": 16,
+  "write_parallel": true,
+  "write_workers": 16,
+  "fit": true,
+  "llm_route": "pin",
+  "llm_recover_timeout": 900.0,
+  "asr_backend": "openvino",
+  "asr_ov_model": "whisper-large-v3-turbo-int8-ov",
+  "asr_device": "GPU",
+  "tts_backend": "kokoro",
+  "tts_device": "cpu",
+  "tts_workers": 4,
+  "tts_threads": 8,
+  "extra": {},
+  "llm_restart_cmd_set": false
+ },
+ "cast": [],
+ "shots": [
+  {
+   "id": "S001",
+   "start": 0.0,
+   "end": 7.0,
+   "frames": [
+    "frames/S001_0.jpg",
+    "frames/S001_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, industrial or slaughterhouse-like setting with rows of hanging carcasses in the background",
+    "action": "A vertical animal spine with attached ribs hangs in the center of the frame, illuminated by dim light, with liquid dripping from it",
+    "text": "The End",
+    "key": "The shot focuses on a hanging animal spine with ribs, suggesting a slaughterhouse or meat processing environment",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S002",
+   "start": 7.0,
+   "end": 12.0,
+   "frames": [
+    "frames/S002_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, cavernous space with vertical formations",
+    "action": "The camera holds a static view of a wall covered in hanging icicles and embedded organic shapes",
+    "text": "",
+    "key": "A vertical wall is densely covered with long, hanging icicles and irregular, brownish organic shapes that resemble frozen limbs or roots",
+    "confidence": 0.8
+   }
+  },
+  {
+   "id": "S003",
+   "start": 12.0,
+   "end": 15.625,
+   "frames": [
+    "frames/S003_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A close-up view of a dark, textured surface, likely a roof or overhang, covered in hanging ice formations.",
+    "action": "Icicles of varying lengths hang vertically from the top of the frame. The icicles are translucent and glisten with light, set against a dark, out-of-focus background.",
+    "text": "",
+    "key": "A cluster of sharp, hanging icicles is shown in close-up.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S004",
+   "start": 15.625,
+   "end": 16.917,
+   "frames": [
+    "frames/S004_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "an outdoor, cold setting, likely a porch or yard",
+    "action": "Sausages hang from a rack, covered in frost and dripping with melting ice",
+    "text": "",
+    "key": "Frost-covered sausages are hanging up to be cured or smoked in the cold",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S005",
+   "start": 16.917,
+   "end": 22.958,
+   "frames": [
+    "frames/S005_0.jpg",
+    "frames/S005_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a black screen",
+    "action": "A line of white text is displayed in the center of the screen.",
+    "text": "Blender Animation Studio presents",
+    "key": "The screen is black with the text 'Blender Animation Studio presents' in the center.",
+    "confidence": 1.0
+   }
+  },
+  {
+   "id": "S006",
+   "start": 22.958,
+   "end": 29.75,
+   "frames": [
+    "frames/S006_0.jpg",
+    "frames/S006_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A high-altitude mountain landscape featuring a deep blue alpine lake nestled in a valley surrounded by rugged, rocky peaks.",
+    "action": "The camera holds a static, high-angle view of the landscape. A layer of low-lying white clouds or fog drifts slowly across the surface of the lake and fills the lower valley, partially obscuring the water.",
+    "text": "",
+    "key": "The shot establishes a vast, serene mountain environment with a lake partially obscured by drifting clouds.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S007",
+   "start": 29.75,
+   "end": 42.917,
+   "frames": [
+    "frames/S007_0.jpg",
+    "frames/S007_1.jpg"
+   ],
+   "facts": {
+    "who": "a distant figure on a ridge",
+    "where": "a high mountain ridge with rocky outcrops and grassy slopes, surrounded by clouds",
+    "action": "The camera pans across a mountain landscape, revealing a small figure standing on the ridge",
+    "text": "",
+    "key": "A vast, high-altitude mountain landscape with a tiny figure visible on the ridge",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S008",
+   "start": 42.917,
+   "end": 48.25,
+   "frames": [
+    "frames/S008_0.jpg",
+    "frames/S008_1.jpg"
+   ],
+   "facts": {
+    "who": "a small, scruffy grey dog",
+    "where": "a dirt path in a dry, grassy field",
+    "action": "The dog walks toward the camera, then lowers its head to sniff a stick on the ground.",
+    "text": "",
+    "key": "The dog transitions from walking to sniffing a stick on the path.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S009",
+   "start": 48.25,
+   "end": 52.333,
+   "frames": [
+    "frames/S009_0.jpg"
+   ],
+   "facts": {
+    "who": "a small scruffy dog, a person in a red shirt (back to camera, foreground)",
+    "where": "a rocky, grassy outdoor area with a dirt path",
+    "action": "The dog runs toward the camera carrying a stick in its mouth, while the person in the red shirt stands in the foreground with their back to the viewer.",
+    "text": "",
+    "key": "A small dog runs toward the viewer carrying a stick in its mouth.",
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "S010",
+   "start": 52.333,
+   "end": 57.167,
+   "frames": [
+    "frames/S010_0.jpg"
+   ],
+   "facts": {
+    "who": "a young woman with dark hair in a red tunic, and a small brown animal",
+    "where": "a rocky mountain landscape",
+    "action": "The woman looks down with a worried expression at the animal beside her.",
+    "text": "",
+    "key": "The woman's concerned facial expression as she looks at the animal.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S011",
+   "start": 57.167,
+   "end": 63.125,
+   "frames": [
+    "frames/S011_0.jpg",
+    "frames/S011_1.jpg"
+   ],
+   "facts": {
+    "who": "a person in a red shirt and a small dog",
+    "where": "a rocky mountain ridge overlooking a sea of clouds",
+    "action": "The person stands in the foreground looking out, while the small dog sniffs the ground nearby",
+    "text": "",
+    "key": "The setting is a high altitude mountain peak above a thick layer of clouds",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S012",
+   "start": 63.125,
+   "end": 71.083,
+   "frames": [
+    "frames/S012_0.jpg",
+    "frames/S012_1.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with dark hair and green eyes, wearing a red tunic",
+    "where": "an outdoor rocky landscape with dry grass",
+    "action": "The girl stands holding a gnarled wooden staff, looking forward with a concerned expression",
+    "text": "",
+    "key": "The girl's worried facial expression and the rustic wooden staff she is holding",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S013",
+   "start": 71.083,
+   "end": 77.0,
+   "frames": [
+    "frames/S013_0.jpg",
+    "frames/S013_1.jpg"
+   ],
+   "facts": {
+    "who": "a person in an orange coat holding a staff, and a small dog",
+    "where": "a grassy mountain ridge overlooking a valley filled with clouds",
+    "action": "The person stands on the ridge looking out over the sea of clouds, while the dog stands nearby",
+    "text": "",
+    "key": "The character stands on a high vantage point looking down into a valley completely obscured by a thick layer of clouds or fog",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S014",
+   "start": 77.0,
+   "end": 91.0,
+   "frames": [
+    "frames/S014_0.jpg",
+    "frames/S014_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, foggy forest",
+    "action": "The scene is static, showing a bird's nest with eggs on a tree branch",
+    "text": "",
+    "key": "A bird's nest containing eggs is visible on a branch in a misty, dark forest",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S015",
+   "start": 91.0,
+   "end": 98.375,
+   "frames": [
+    "frames/S015_0.jpg",
+    "frames/S015_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, cold outdoor environment with frost-covered vegetation",
+    "action": "The camera focuses on a plant stem covered in frost and ice, then racks focus to reveal a dark, rocky background",
+    "text": "",
+    "key": "A close-up of a plant stem covered in frost and ice",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S016",
+   "start": 98.375,
+   "end": 103.458,
+   "frames": [
+    "frames/S016_0.jpg",
+    "frames/S016_1.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with dark hair in a red tunic",
+    "where": "a dark, misty forest with twisted roots and rocks",
+    "action": "The girl stands holding a wooden staff and looks up",
+    "text": "",
+    "key": "The girl looks up from the ground to the sky while holding a staff",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S017",
+   "start": 103.458,
+   "end": 107.458,
+   "frames": [
+    "frames/S017_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, foggy forest with bare trees",
+    "action": "The camera looks up through the branches of leafless trees into a thick, blue-grey fog",
+    "text": "",
+    "key": "The scene is a low-angle view of a dense, foggy forest with no people visible",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S018",
+   "start": 107.458,
+   "end": 110.958,
+   "frames": [
+    "frames/S018_0.jpg"
+   ],
+   "facts": {
+    "who": "a young woman with dark hair in a red tunic",
+    "where": "a dark, rocky area with ferns",
+    "action": "The woman holds a staff in one hand and covers her mouth with the other, looking up with a worried expression.",
+    "text": "",
+    "key": "The woman's expression of shock or fear as she looks upward.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S019",
+   "start": 110.958,
+   "end": 121.042,
+   "frames": [
+    "frames/S019_0.jpg",
+    "frames/S019_1.jpg"
+   ],
+   "facts": {
+    "who": "a small dog",
+    "where": "a rocky, misty forest floor with large tree roots",
+    "action": "The dog stands on the rocks, then the camera pulls back to reveal the vast, foggy landscape.",
+    "text": "",
+    "key": "A small dog is alone in a dark, misty, rocky forest environment.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S020",
+   "start": 121.042,
+   "end": 124.542,
+   "frames": [
+    "frames/S020_0.jpg"
+   ],
+   "facts": {
+    "who": "a small figure in red clothing",
+    "where": "a dark, rocky forest floor with exposed tree roots",
+    "action": "The figure stands still in the distance while a large, dark creature's head is visible in the right foreground",
+    "text": "",
+    "key": "The vast distance between the small figure and the large creature's head in the foreground",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S021",
+   "start": 124.542,
+   "end": 131.208,
+   "frames": [
+    "frames/S021_0.jpg",
+    "frames/S021_1.jpg"
+   ],
+   "facts": {
+    "who": "a small, furry creature",
+    "where": "a misty, dark forest floor",
+    "action": "The small creature lies on the ground near the base of a large, textured rock or tree trunk.",
+    "text": "",
+    "key": "A small animal is lying motionless on the ground in a dark, foggy forest.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S022",
+   "start": 131.208,
+   "end": 133.208,
+   "frames": [
+    "frames/S022_0.jpg"
+   ],
+   "facts": {
+    "who": "a young boy with dark hair wearing a red tunic and holding a wooden staff",
+    "where": "a dark, rocky outdoor area with exposed tree roots and dirt",
+    "action": "The boy stands on a rock, looking up and to the right while holding a staff vertically",
+    "text": "",
+    "key": "The boy is looking up at something or someone off-screen to the right",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S023",
+   "start": 133.208,
+   "end": 148.167,
+   "frames": [
+    "frames/S023_0.jpg",
+    "frames/S023_1.jpg"
+   ],
+   "facts": {
+    "who": "A young girl with dark blue braided hair, green eyes, wearing a red tunic and a grey scarf",
+    "where": "A dark, dimly lit forest with twisted trees and branches",
+    "action": "The girl holds a wooden staff with a spiral top, looking off to the side with a concerned expression",
+    "text": "",
+    "key": "The girl is holding a staff and looking intently at something off-screen in a dark forest",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S024",
+   "start": 148.167,
+   "end": 150.667,
+   "frames": [
+    "frames/S024_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, foggy forest with bare trees and a large rock formation on the right",
+    "action": "The camera looks up through the mist at the silhouettes of tall, leafless trees",
+    "text": "",
+    "key": "The scene is a dark, atmospheric forest obscured by heavy fog",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S025",
+   "start": 150.667,
+   "end": 162.25,
+   "frames": [
+    "frames/S025_0.jpg",
+    "frames/S025_1.jpg"
+   ],
+   "facts": {
+    "who": "a young woman with dark hair in braids, seen in profile",
+    "where": "a dark, rocky area with dense vegetation and roots",
+    "action": "The woman stands in profile facing left, looking toward the rocks. A blurry, dark shape moves quickly across the upper left of the frame.",
+    "text": "",
+    "key": "A blurry figure or object moves rapidly past the woman in a dark, rocky setting.",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S026",
+   "start": 162.25,
+   "end": 167.083,
+   "frames": [
+    "frames/S026_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, foggy forest",
+    "action": "The camera looks up at a tall, bare tree trunk surrounded by mist and other silhouetted trees.",
+    "text": "",
+    "key": "The scene is a dark, atmospheric view of a foggy forest with bare trees.",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S027",
+   "start": 167.083,
+   "end": 169.083,
+   "frames": [
+    "frames/S027_0.jpg"
+   ],
+   "facts": {
+    "who": "a young boy with dark hair wearing a red tunic",
+    "where": "a dark, rocky forest floor with exposed roots and sparse vegetation",
+    "action": "The boy stands on a rock, looking up towards the camera",
+    "text": "",
+    "key": "A high-angle shot looking down at a boy standing alone in a dark, root-covered forest",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S028",
+   "start": 169.083,
+   "end": 176.083,
+   "frames": [
+    "frames/S028_0.jpg",
+    "frames/S028_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, foggy outdoor setting with bare tree branches and diagonal structural beams.",
+    "action": "A central, dark mass emits a cloud of blue mist and small, glowing sparks that drift outward.",
+    "text": "",
+    "key": "A mysterious, glowing object or creature is surrounded by expanding blue smoke and sparks in a dark, misty environment.",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S029",
+   "start": 176.083,
+   "end": 178.083,
+   "frames": [
+    "frames/S029_0.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with dark hair in a red tunic",
+    "where": "a rocky, mossy outdoor area",
+    "action": "The girl stands on a rock, looking up at the camera while holding a staff",
+    "text": "",
+    "key": "The girl looks up from below, appearing small in the frame",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S030",
+   "start": 178.083,
+   "end": 181.417,
+   "frames": [
+    "frames/S030_0.jpg"
+   ],
+   "facts": {
+    "who": "a person in an orange jacket holding a staff, and a small dark animal next to them",
+    "where": "a dark, misty cave or rocky grotto",
+    "action": "the person stands on a rock ledge facing a giant skeletal creature emerging from the fog",
+    "text": "",
+    "key": "a massive, ribbed skeletal creature looms in the misty background, dwarfing the small human figure in the foreground",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S031",
+   "start": 181.417,
+   "end": 189.167,
+   "frames": [
+    "frames/S031_0.jpg",
+    "frames/S031_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, misty environment with a blue-green tint",
+    "action": "A large skeletal structure with rib-like bones is visible in the fog, appearing to expand or shift slightly",
+    "text": "",
+    "key": "A large, skeletal ribcage structure is visible in the mist",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S032",
+   "start": 189.167,
+   "end": 194.125,
+   "frames": [
+    "frames/S032_0.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with dark hair in a braid, wearing a red tunic",
+    "where": "a dark, rocky cave or grotto",
+    "action": "The girl stands with her eyes closed, holding a gnarled wooden staff",
+    "text": "",
+    "key": "The girl appears to be meditating or concentrating while holding a staff in a dark cave",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S033",
+   "start": 194.125,
+   "end": 196.625,
+   "frames": [
+    "frames/S033_0.jpg"
+   ],
+   "facts": {
+    "who": "a large, textured creature face",
+    "where": "a dark, close-up setting",
+    "action": "The camera holds a close-up of a creature's face, which appears to be made of stone or rough skin, with three visible eyes. A dark, clawed hand or limb is visible on the right side.",
+    "text": "",
+    "key": "A close-up of a three-eyed, textured creature face with a dark clawed limb nearby.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S034",
+   "start": 196.625,
+   "end": 200.625,
+   "frames": [
+    "frames/S034_0.jpg"
+   ],
+   "facts": {
+    "who": "a person kneeling on the ground",
+    "where": "a dark, cavernous space with large skeletal remains",
+    "action": "A person kneels on a rocky surface, holding a staff vertically in front of them, facing a massive ribcage structure in the background.",
+    "text": "",
+    "key": "A person kneels before the massive ribcage of a giant creature in a dark cave.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S035",
+   "start": 200.625,
+   "end": 207.833,
+   "frames": [
+    "frames/S035_0.jpg",
+    "frames/S035_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "Inside the ribcage of a massive creature",
+    "action": "The camera pans across the interior of a giant ribcage, revealing the scale of the bones and a small, curled object in the lower right.",
+    "text": "",
+    "key": "The shot reveals the interior of a massive skeleton, emphasizing the scale of the creature.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S036",
+   "start": 207.833,
+   "end": 210.833,
+   "frames": [
+    "frames/S036_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a blue, misty interior with large skeletal rib structures",
+    "action": "A dark, twisted, hook-shaped object stands vertically in the center foreground",
+    "text": "",
+    "key": "A dark, twisted, hook-shaped object stands vertically in the center foreground",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S037",
+   "start": 210.833,
+   "end": 215.458,
+   "frames": [
+    "frames/S037_0.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with dark hair in a red tunic",
+    "where": "a dark, misty rocky area",
+    "action": "The girl stands holding a wooden staff, looking forward with a worried expression",
+    "text": "",
+    "key": "The girl holds a staff and looks concerned in a dark, foggy environment",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S038",
+   "start": 215.458,
+   "end": 218.542,
+   "frames": [
+    "frames/S038_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "an abstract, blue-tinted environment",
+    "action": "A row of translucent, bulbous shapes hangs from a structure above a dark, indistinct form in the foreground.",
+    "text": "",
+    "key": "The shot is a close-up of a strange, organic-looking structure with a row of clear, pod-like objects.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S039",
+   "start": 218.542,
+   "end": 220.375,
+   "frames": [
+    "frames/S039_0.jpg"
+   ],
+   "facts": {
+    "who": "a young man with dark hair and green eyes",
+    "where": "a dark, textured environment, possibly outdoors at night",
+    "action": "The man looks down at a swirling, glowing blue mist that fills the foreground",
+    "text": "",
+    "key": "A glowing blue mist or magical effect swirls in the foreground, partially obscuring the view",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S040",
+   "start": 220.375,
+   "end": 222.917,
+   "frames": [
+    "frames/S040_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "Underwater, on a sandy or rocky seabed",
+    "action": "Three pale, oval-shaped objects rest on the bottom, surrounded by ripples in the sediment",
+    "text": "",
+    "key": "Three pale, egg-like objects are visible on the underwater floor",
+    "confidence": 0.85
+   }
+  },
+  {
+   "id": "S041",
+   "start": 222.917,
+   "end": 229.458,
+   "frames": [
+    "frames/S041_0.jpg",
+    "frames/S041_1.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with dark hair and green eyes",
+    "where": "a dark, rocky cave or cavern",
+    "action": "The girl reaches out to touch a glowing blue, ghostly hand that extends from the darkness, then pulls her hand back as the spirit recedes.",
+    "text": "",
+    "key": "A glowing blue spirit hand reaches out and makes contact with the girl's hand.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S042",
+   "start": 229.458,
+   "end": 235.417,
+   "frames": [
+    "frames/S042_0.jpg",
+    "frames/S042_1.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with dark hair in a red tunic",
+    "where": "a misty, rocky outdoor setting",
+    "action": "The girl holds a glowing, flame-like object in her cupped hands and looks at it with wide eyes.",
+    "text": "",
+    "key": "A young girl holds a glowing, magical flame in her hands.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S043",
+   "start": 235.417,
+   "end": 236.125,
+   "frames": [
+    "frames/S043_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a textured, sandy surface",
+    "action": "A wooden stake stands vertically in the ground, surrounded by scattered pebbles and debris",
+    "text": "",
+    "key": "A wooden stake is planted in the ground",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S044",
+   "start": 236.125,
+   "end": 238.167,
+   "frames": [
+    "frames/S044_0.jpg"
+   ],
+   "facts": {
+    "who": "a small child holding a torch and a small monkey",
+    "where": "a dark, cavernous environment with a large creature emerging from the mist",
+    "action": "The child stands on a rocky ledge holding a lit torch, facing a massive, glowing-eyed creature that looms in the darkness. A small monkey sits on the rocks nearby.",
+    "text": "",
+    "key": "A small child holding a torch confronts a giant, shadowy creature in a dark cave.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S045",
+   "start": 238.167,
+   "end": 242.167,
+   "frames": [
+    "frames/S045_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, outdoor setting with bare trees visible in the background, likely a forest or field at night.",
+    "action": "A bright orange fire or explosion burns intensely in the center, sending sparks upward into a thick cloud of grey smoke that billows outward.",
+    "text": "",
+    "key": "A fire burns in the center of a large, billowing cloud of smoke.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S046",
+   "start": 242.167,
+   "end": 245.125,
+   "frames": [
+    "frames/S046_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, foggy forest at night with bare trees",
+    "action": "The camera holds a static shot of the misty woods, where faint glowing lights and a circular structure are visible in the background",
+    "text": "",
+    "key": "The scene is a dark, atmospheric forest with mysterious glowing lights and a large circular object in the distance",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S047",
+   "start": 245.125,
+   "end": 246.833,
+   "frames": [
+    "frames/S047_0.jpg"
+   ],
+   "facts": {
+    "who": "a large, dark, tattered figure hanging in the air",
+    "where": "a dark, misty forest",
+    "action": "A large, dark, tattered figure hangs suspended in the air in the middle of a misty forest.",
+    "text": "",
+    "key": "A large, dark, tattered figure is suspended in the air in a dark, misty forest.",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S048",
+   "start": 246.833,
+   "end": 248.167,
+   "frames": [
+    "frames/S048_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, misty forest with tall trees and a grassy, sloping ground",
+    "action": "The camera holds a static shot of the foggy woods.",
+    "text": "",
+    "key": "The scene is an empty, atmospheric forest landscape shrouded in mist.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S049",
+   "start": 248.167,
+   "end": 250.375,
+   "frames": [
+    "frames/S049_0.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with brown hair in a braid",
+    "where": "a dim, rocky cave or forest interior",
+    "action": "holding a glowing wooden staff and looking up at it with a smile",
+    "text": "",
+    "key": "The girl holds a staff that emits a bright, warm orange glow, illuminating her face and the immediate surroundings.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S050",
+   "start": 250.375,
+   "end": 255.375,
+   "frames": [
+    "frames/S050_0.jpg"
+   ],
+   "facts": {
+    "who": "a person with dark hair in a bun, seen from behind",
+    "where": "a dark, misty forest with rocky terrain",
+    "action": "The person holds a staff with a glowing orange, winged head, looking out over the landscape",
+    "text": "",
+    "key": "A glowing orange staff is held up in a dark, blue-tinted forest",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S051",
+   "start": 255.375,
+   "end": 257.667,
+   "frames": [
+    "frames/S051_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, misty forest with tall, bare trees",
+    "action": "The camera looks up at the tree trunks, which are marked with red streaks",
+    "text": "",
+    "key": "Red streaks or markings are visible on the trunks of the trees in the foggy forest",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S052",
+   "start": 257.667,
+   "end": 258.958,
+   "frames": [
+    "frames/S052_0.jpg"
+   ],
+   "facts": {
+    "who": "a young boy in a red tunic and dark hat",
+    "where": "a forest floor covered in dirt, roots, and dead leaves",
+    "action": "The boy looks up at the camera with a frightened expression, holding a wooden staff in his left hand",
+    "text": "",
+    "key": "The boy looks up with a frightened expression while holding a staff",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S053",
+   "start": 258.958,
+   "end": 260.375,
+   "frames": [
+    "frames/S053_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, rocky ground surface",
+    "action": "A glowing, orange, elongated object floats vertically in the center of the frame",
+    "text": "",
+    "key": "A glowing orange object hovers above a dark, rocky surface",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S054",
+   "start": 260.375,
+   "end": 262.208,
+   "frames": [
+    "frames/S054_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, blurry environment, possibly underwater or in heavy fog",
+    "action": "The camera moves rapidly, creating a blurred, streaky effect, with a bright blue light visible at the bottom center",
+    "text": "",
+    "key": "The scene is extremely blurry and dark, suggesting rapid movement or a transition, with a single bright blue light source",
+    "confidence": 0.8
+   }
+  },
+  {
+   "id": "S055",
+   "start": 262.208,
+   "end": 263.375,
+   "frames": [
+    "frames/S055_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, outdoor setting with foliage and branches visible in the background",
+    "action": "A large, textured, dark mass fills the frame, appearing to be a close-up of a creature's skin or a rock surface",
+    "text": "",
+    "key": "The shot is an extreme close-up of a dark, textured surface that resembles rough skin or bark, with no clear movement or identifiable features.",
+    "confidence": 0.85
+   }
+  },
+  {
+   "id": "S056",
+   "start": 263.375,
+   "end": 264.875,
+   "frames": [
+    "frames/S056_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, misty, blue-tinted environment",
+    "action": "A large, dark, textured creature with multiple glowing white spots on its side is visible in the fog.",
+    "text": "",
+    "key": "A large, indistinct creature is partially obscured by thick fog.",
+    "confidence": 0.6
+   }
+  },
+  {
+   "id": "S057",
+   "start": 264.875,
+   "end": 266.625,
+   "frames": [
+    "frames/S057_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, misty forest floor",
+    "action": "A small blue light glows in the distance among the rocks and roots",
+    "text": "",
+    "key": "A faint blue light is visible in the dark, foggy environment",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S058",
+   "start": 266.625,
+   "end": 272.292,
+   "frames": [
+    "frames/S058_0.jpg",
+    "frames/S058_1.jpg"
+   ],
+   "facts": {
+    "who": "a small grey dog and a young boy with dark hair wearing a red jacket",
+    "where": "a dark, rocky outdoor area with fallen logs and sparse vegetation",
+    "action": "The dog is shown in close-up, then the shot reveals the boy lying on the ground nearby, looking at the dog",
+    "text": "",
+    "key": "The scene shifts from a close-up of a dog to reveal a boy lying on the ground in a dark, rocky environment",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S059",
+   "start": 272.292,
+   "end": 280.625,
+   "frames": [
+    "frames/S059_0.jpg",
+    "frames/S059_1.jpg"
+   ],
+   "facts": {
+    "who": "a small dog and a young girl with dark hair in a red tunic",
+    "where": "a dark, rocky cave or forest floor",
+    "action": "The dog stands on the ground near a glowing blue light, then the girl looks down at her hands with a worried expression",
+    "text": "",
+    "key": "A glowing blue light appears in the dark environment",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S060",
+   "start": 280.625,
+   "end": 281.625,
+   "frames": [
+    "frames/S060_0.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with dark hair in braids and green eyes",
+    "where": "a dim, misty forest with rocky ground and tree trunks",
+    "action": "The girl looks forward with a worried, wide-eyed expression",
+    "text": "",
+    "key": "The girl's face shows an expression of shock or fear in a dark, eerie environment",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S061",
+   "start": 281.625,
+   "end": 284.625,
+   "frames": [
+    "frames/S061_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, misty forest clearing with bare trees",
+    "action": "The camera holds a static, high-angle view of a dimly lit, foggy forest floor",
+    "text": "",
+    "key": "The scene is a wide, high-angle shot of a dark, misty forest with no visible characters",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S062",
+   "start": 284.625,
+   "end": 289.292,
+   "frames": [
+    "frames/S062_0.jpg"
+   ],
+   "facts": {
+    "who": "a small dog",
+    "where": "a dark, rocky forest path",
+    "action": "A small dog stands in the center of a dirt path, looking directly forward. A glowing blue, ghost-like shape floats in the lower right foreground.",
+    "text": "",
+    "key": "A glowing blue spectral figure appears in the foreground while a dog watches from the middle ground.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S063",
+   "start": 289.292,
+   "end": 292.292,
+   "frames": [
+    "frames/S063_0.jpg"
+   ],
+   "facts": {
+    "who": "a small, dark, furry animal (possibly a rabbit or rodent)",
+    "where": "a rocky, outdoor terrain with sparse vegetation and a large boulder",
+    "action": "The animal sits hunched over on the ground, while a glowing, translucent object lies in the foreground.",
+    "text": "",
+    "key": "A glowing, greenish object rests on the rocky ground in the foreground, while a small dark animal sits in the background.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S064",
+   "start": 292.292,
+   "end": 294.917,
+   "frames": [
+    "frames/S064_0.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with dark hair and green eyes, wearing a red tunic and grey scarf",
+    "where": "a dark, misty forest with large tree trunks and exposed roots",
+    "action": "The girl looks forward with a worried expression, her arms slightly outstretched",
+    "text": "",
+    "key": "The girl's face is illuminated, contrasting with the dark, foggy forest background",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S065",
+   "start": 294.917,
+   "end": 296.083,
+   "frames": [
+    "frames/S065_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a foggy, desolate outdoor landscape with bare, dead trees",
+    "action": "a large, dark, clawed foot dangles in the air, moving slightly",
+    "text": "",
+    "key": "A giant, dark, clawed foot is suspended in the air above a bleak, foggy landscape.",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S066",
+   "start": 296.083,
+   "end": 298.583,
+   "frames": [
+    "frames/S066_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, misty outdoor setting with tall, thin vertical structures and bright, starburst-like lights in the background.",
+    "action": "A dark, angular object hangs suspended in the air, centered in the frame.",
+    "text": "",
+    "key": "A dark, unidentified object is suspended in a misty, blue-lit environment.",
+    "confidence": 0.8
+   }
+  },
+  {
+   "id": "S067",
+   "start": 298.583,
+   "end": 304.375,
+   "frames": [
+    "frames/S067_0.jpg",
+    "frames/S067_1.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with dark hair in a red top",
+    "where": "a dark, indistinct background",
+    "action": "The girl grips a wooden staff tightly, her face contorted in an expression of intense effort or pain as she looks downward.",
+    "text": "",
+    "key": "The girl's facial expression conveys significant physical strain or emotional distress while holding the staff.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S068",
+   "start": 304.375,
+   "end": 309.208,
+   "frames": [
+    "frames/S068_0.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with dark hair in a red coat",
+    "where": "a dark, rocky outdoor area with bare branches and a large rock overhead",
+    "action": "The girl stands holding a tall wooden staff whose top glows with an orange, flame-like light, looking up at it",
+    "text": "",
+    "key": "The girl holds a glowing staff that illuminates her face in the dark setting",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S069",
+   "start": 309.208,
+   "end": 311.75,
+   "frames": [
+    "frames/S069_0.jpg"
+   ],
+   "facts": {
+    "who": "a person with dark hair in a braid, wearing a red top and a backpack",
+    "where": "a misty, dark forest with tall trees",
+    "action": "the person stands facing a large, glowing, root-like structure hanging from a tree, holding a small glowing object in their hands",
+    "text": "",
+    "key": "a person in a dark forest holds a glowing object near a large, illuminated, root-like structure",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S070",
+   "start": 311.75,
+   "end": 316.667,
+   "frames": [
+    "frames/S070_0.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with dark hair in a braid and a red top",
+    "where": "a dark, indistinct background",
+    "action": "The girl looks at a glowing, swirling mass of light and flowers floating in front of her",
+    "text": "",
+    "key": "A magical, glowing object made of light and flowers floats in front of the girl",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S071",
+   "start": 316.667,
+   "end": 318.292,
+   "frames": [
+    "frames/S071_0.jpg"
+   ],
+   "facts": {
+    "who": "a young woman with dark hair in a red coat",
+    "where": "a dim, misty forest",
+    "action": "The woman holds a glowing staff and looks forward with a worried expression",
+    "text": "",
+    "key": "The woman holds a staff that glows with orange light at the top",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S072",
+   "start": 318.292,
+   "end": 319.417,
+   "frames": [
+    "frames/S072_0.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with dark hair in a red tunic, and a blurry dark figure in the foreground",
+    "where": "a dark, rocky outdoor setting",
+    "action": "The girl stands holding a staff with a glowing, feathered tip, looking with concern at the blurry figure in front of her.",
+    "text": "",
+    "key": "The girl holds a glowing staff while looking at a blurry figure in the foreground.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S073",
+   "start": 319.417,
+   "end": 323.917,
+   "frames": [
+    "frames/S073_0.jpg"
+   ],
+   "facts": {
+    "who": "a small, furry creature with large ears and a fluffy tail",
+    "where": "a rocky, outdoor environment with a large rock formation to the right",
+    "action": "The creature stands on all fours, facing right, with its head turned slightly toward the rock",
+    "text": "",
+    "key": "A small, dog-like creature stands near a large rock in a dim, rocky landscape",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S074",
+   "start": 323.917,
+   "end": 332.792,
+   "frames": [
+    "frames/S074_0.jpg",
+    "frames/S074_1.jpg"
+   ],
+   "facts": {
+    "who": "a young girl with dark hair and a red tunic",
+    "where": "a rocky clearing in a dark, misty forest",
+    "action": "The girl holds a glowing, leafy staff and looks up at it with a smile. The view then pulls back to show her standing alone on a rocky ledge surrounded by tall, bare trees.",
+    "text": "",
+    "key": "The girl is holding a magical, glowing staff in a dark forest.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S075",
+   "start": 332.792,
+   "end": 335.167,
+   "frames": [
+    "frames/S075_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, murky underwater environment",
+    "action": "A large, segmented creature with a ribbed, shell-like texture floats in the blue water, while a cluster of bubbles rises to the left.",
+    "text": "",
+    "key": "A large, segmented, ribbed creature is visible in the murky blue water.",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S076",
+   "start": 335.167,
+   "end": 337.792,
+   "frames": [
+    "frames/S076_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a dark, foggy, blue-tinted environment",
+    "action": "a large, spiky creature with a segmented spine and long, thin tendrils is visible in the foreground, facing left, while another similar, blurry shape stands in the background",
+    "text": "",
+    "key": "a large, spiky, alien-like creature is shown in a dark, misty setting",
+    "confidence": 0.8
+   }
+  },
+  {
+   "id": "S077",
+   "start": 337.792,
+   "end": 341.792,
+   "frames": [
+    "frames/S077_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A high-altitude mountain valley",
+    "action": "A thick layer of fog fills the valley floor, with sunlight illuminating the distant mountain peaks above the cloud line.",
+    "text": "",
+    "key": "The camera looks down over a vast sea of fog filling a valley, with sunlit mountains in the background.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S078",
+   "start": 341.792,
+   "end": 345.792,
+   "frames": [
+    "frames/S078_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A rocky mountain landscape with snow-capped peaks in the background",
+    "action": "A large cloud of grey smoke billows across the foreground while multiple glowing green streaks fly horizontally through the air from right to left",
+    "text": "",
+    "key": "Glowing green projectiles fly through a cloud of smoke in front of a mountain",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S079",
+   "start": 345.792,
+   "end": 348.792,
+   "frames": [
+    "frames/S079_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A high-altitude mountain valley with a sea of clouds filling the basin below the peaks.",
+    "action": "The camera holds a static wide shot of a green alpine meadow in the foreground, with a thick layer of white clouds flowing through the valley in the middle ground and jagged mountain peaks rising above the cloud line in the background.",
+    "text": "",
+    "key": "A vast mountain landscape where a sea of clouds fills the valley below the viewer's vantage point on a grassy slope.",
+    "confidence": 0.98
+   }
+  },
+  {
+   "id": "S080",
+   "start": 348.792,
+   "end": 354.625,
+   "frames": [
+    "frames/S080_0.jpg",
+    "frames/S080_1.jpg"
+   ],
+   "facts": {
+    "who": "A young boy holding a staff and a small dog",
+    "where": "A rocky, grassy hillside with mountains in the background",
+    "action": "The boy stands on a path holding a staff with a glowing, fiery tip, while a large cloud of smoke and debris billows up behind him",
+    "text": "",
+    "key": "A boy holds a glowing staff in front of a massive, rising cloud of smoke and debris",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S081",
+   "start": 354.625,
+   "end": 358.25,
+   "frames": [
+    "frames/S081_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A mountain valley with steep, grassy slopes and rocky cliffs",
+    "action": "A large cluster of tall, thin poles stands in the center of the valley, emitting thick smoke or steam that rises into the air",
+    "text": "",
+    "key": "Tall poles emitting smoke in a mountain valley",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S082",
+   "start": 358.25,
+   "end": 361.458,
+   "frames": [
+    "frames/S082_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "a high-altitude mountain landscape with steep, rocky slopes and green vegetation",
+    "action": "A flock of white, fluffy creatures with long necks flies across the foreground from right to left",
+    "text": "",
+    "key": "A large group of white, cloud-like creatures is flying through a mountain valley",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S083",
+   "start": 361.458,
+   "end": 364.292,
+   "frames": [
+    "frames/S083_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A mountainous landscape with a snow-capped peak in the background and a grassy foreground.",
+    "action": "Thick grey smoke billows from the left side of the frame, partially obscuring the view of the mountains.",
+    "text": "",
+    "key": "Heavy smoke drifts across the foreground, obscuring the view of the mountain range.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S084",
+   "start": 364.292,
+   "end": 367.792,
+   "frames": [
+    "frames/S084_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "outdoors, looking up at a sky with trees",
+    "action": "The sun shines brightly through a hazy sky, visible behind the dark, leafless branches of a tree.",
+    "text": "",
+    "key": "A bright sun is visible in a hazy sky, framed by the dark, bare branches of a tree.",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S085",
+   "start": 367.792,
+   "end": 371.792,
+   "frames": [
+    "frames/S085_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "outdoors, close-up of icicles hanging from an unseen structure",
+    "action": "Icicles hang vertically; a small drop of water drips from the tip of the left icicle",
+    "text": "",
+    "key": "A water droplet is falling from an icicle",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S086",
+   "start": 371.792,
+   "end": 375.792,
+   "frames": [
+    "frames/S086_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A rocky, outdoor terrain with scattered boulders, dirt, and patches of green grass, illuminated by warm sunlight.",
+    "action": "The camera holds a static view of the landscape.",
+    "text": "",
+    "key": "A sunlit, rocky landscape with scattered boulders and sparse vegetation.",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S087",
+   "start": 375.792,
+   "end": 378.792,
+   "frames": [
+    "frames/S087_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "an outdoor garden setting with a blurred, earthy background",
+    "action": "A purple foxglove flower stem arches across the frame, displaying open bell-shaped blooms on the left and a cluster of unopened buds on the right, illuminated by warm sunlight",
+    "text": "",
+    "key": "A close-up of a purple foxglove plant with open flowers and unopened buds",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S088",
+   "start": 378.792,
+   "end": 381.792,
+   "frames": [
+    "frames/S088_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A sunlit forest with large, moss-covered trees and dense undergrowth",
+    "action": "The camera holds a static view of the forest interior, where sunlight filters through the canopy and illuminates the textured bark of a large tree trunk in the center",
+    "text": "",
+    "key": "A large, moss-covered tree trunk stands prominently in the center of a sunlit forest",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S089",
+   "start": 381.792,
+   "end": 394.542,
+   "frames": [
+    "frames/S089_0.jpg",
+    "frames/S089_1.jpg"
+   ],
+   "facts": {
+    "who": "A girl with a ponytail wearing a red coat and a small black dog",
+    "where": "A rocky mountain peak overlooking a vast valley and distant snow-capped peaks",
+    "action": "The girl stands on the left holding a wooden staff, while the dog sits on a rock to the right, both facing away from the camera toward the landscape",
+    "text": "",
+    "key": "The girl and dog are positioned on a high vantage point looking out over a wide mountain range",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S090",
+   "start": 394.542,
+   "end": 402.417,
+   "frames": [
+    "frames/S090_0.jpg",
+    "frames/S090_1.jpg"
+   ],
+   "facts": {
+    "who": "a young boy in a red shirt and a small brown dog",
+    "where": "a rocky, grassy mountain slope",
+    "action": "The boy stands on a rocky outcrop holding a tall plant, while the dog sits on a path below him",
+    "text": "",
+    "key": "The boy is standing still on the rocks, looking up at the tall plant he is holding",
+    "confidence": 0.95
+   }
+  },
+  {
+   "id": "S091",
+   "start": 402.417,
+   "end": 407.042,
+   "frames": [
+    "frames/S091_0.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "outdoors, with a blurred background of foliage and a fence",
+    "action": "A string of dried, brownish-yellow pods hangs vertically from a twisted cord",
+    "text": "",
+    "key": "A close-up of a string of dried pods hanging from a cord",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S092",
+   "start": 407.042,
+   "end": 417.875,
+   "frames": [
+    "frames/S092_0.jpg",
+    "frames/S092_1.jpg"
+   ],
+   "facts": {
+    "who": "a small animated figure wearing a hat and holding a small creature",
+    "where": "a steep, rocky cliff face covered in hanging succulent plants",
+    "action": "The figure stands on the cliff face, looking upward as the camera pans up the rock wall",
+    "text": "",
+    "key": "The scale of the cliff face is revealed, showing the figure is tiny in comparison to the massive rock wall",
+    "confidence": 0.9
+   }
+  },
+  {
+   "id": "S093",
+   "start": 417.875,
+   "end": 425.0,
+   "frames": [
+    "frames/S093_0.jpg",
+    "frames/S093_1.jpg"
+   ],
+   "facts": {
+    "who": "none",
+    "where": "A dark, plain background",
+    "action": "The word 'Spring' is displayed in a stylized, wood-grain font with a small green leaf on the letter 'i'.",
+    "text": "Spring",
+    "key": "The title card displays the word 'Spring' in a wooden, organic font.",
+    "confidence": 1.0
+   }
+  },
+  {
+   "id": "S094",
+   "start": 425.0,
+   "end": 464.083,
+   "frames": [
+    "frames/S094_0.jpg",
+    "frames/S094_1.jpg"
+   ],
+   "facts": {
+    "key": "```json\n{\n  \"who\": \"none\",\n  \"where\": \"A dark, outdoor landscape featuring rocky terrain and a mountain range under a cloudy sky.\",\n  \"action\": \"The camera holds a static view of the landscape while w",
+    "confidence": 0.3,
+    "parse_error": true
+   }
+  }
+ ],
+ "dialogue": [
+  {
+   "start": 0.8599998950958252,
+   "end": 2.3999998569488525,
+   "text": "The End"
+  },
+  {
+   "start": 39.63999938964844,
+   "end": 41.380001068115234,
+   "text": "Oh, my"
+  },
+  {
+   "start": 60.41999816894531,
+   "end": 62.47999954223633,
+   "text": "I'm sorry."
+  },
+  {
+   "start": 108.72000122070312,
+   "end": 110.77999877929688,
+   "text": "Oh, my God."
+  },
+  {
+   "start": 127.05999755859375,
+   "end": 128.5800018310547,
+   "text": "I'm sorry."
+  },
+  {
+   "start": 150.0,
+   "end": 151.47999572753906,
+   "text": "I'm"
+  },
+  {
+   "start": 152.9600067138672,
+   "end": 154.4600067138672,
+   "text": "sorry."
+  },
+  {
+   "start": 180.5800018310547,
+   "end": 182.0800018310547,
+   "text": "I'm"
+  },
+  {
+   "start": 183.3000030517578,
+   "end": 184.8000030517578,
+   "text": "sorry."
+  },
+  {
+   "start": 214.17999267578125,
+   "end": 216.0,
+   "text": "I'm sorry."
+  },
+  {
+   "start": 241.44000244140625,
+   "end": 243.86000061035156,
+   "text": "I'm sorry."
+  },
+  {
+   "start": 270.0,
+   "end": 271.29998779296875,
+   "text": "Oh,"
+  },
+  {
+   "start": 281.239990234375,
+   "end": 281.4599914550781,
+   "text": "my"
+  },
+  {
+   "start": 282.5,
+   "end": 284.0,
+   "text": "God."
+  },
+  {
+   "start": 313.1600036621094,
+   "end": 314.6600036621094,
+   "text": "Ah!"
+  },
+  {
+   "start": 317.32000732421875,
+   "end": 317.6400146484375,
+   "text": "Ah!"
+  },
+  {
+   "start": 324.1000061035156,
+   "end": 324.79998779296875,
+   "text": "Ah! Ah!"
+  },
+  {
+   "start": 325.67999267578125,
+   "end": 325.8599853515625,
+   "text": "Ah!"
+  },
+  {
+   "start": 327.82000732421875,
+   "end": 329.6400146484375,
+   "text": "Ah! Ah! Ah! Ah!"
+  },
+  {
+   "start": 332.6600036621094,
+   "end": 334.1600036621094,
+   "text": "I'm"
+  },
+  {
+   "start": 338.5,
+   "end": 340.0,
+   "text": "sorry."
+  },
+  {
+   "start": 366.9599914550781,
+   "end": 368.7200012207031,
+   "text": "Thank you."
+  },
+  {
+   "start": 392.05999755859375,
+   "end": 394.2200012207031,
+   "text": "I'm sorry."
+  },
+  {
+   "start": 450.4800109863281,
+   "end": 451.9800109863281,
+   "text": "you"
+  }
+ ],
+ "dialogue_asr": [
+  {
+   "start": 0.8599998950958252,
+   "end": 2.3999998569488525,
+   "text": "The End"
+  },
+  {
+   "start": 39.63999938964844,
+   "end": 41.380001068115234,
+   "text": "Oh, my"
+  },
+  {
+   "start": 60.41999816894531,
+   "end": 62.47999954223633,
+   "text": "I'm sorry."
+  },
+  {
+   "start": 108.72000122070312,
+   "end": 110.77999877929688,
+   "text": "Oh, my God."
+  },
+  {
+   "start": 127.05999755859375,
+   "end": 128.5800018310547,
+   "text": "I'm sorry."
+  },
+  {
+   "start": 150.0,
+   "end": 151.47999572753906,
+   "text": "I'm"
+  },
+  {
+   "start": 152.9600067138672,
+   "end": 154.4600067138672,
+   "text": "sorry."
+  },
+  {
+   "start": 180.5800018310547,
+   "end": 182.0800018310547,
+   "text": "I'm"
+  },
+  {
+   "start": 183.3000030517578,
+   "end": 184.8000030517578,
+   "text": "sorry."
+  },
+  {
+   "start": 214.17999267578125,
+   "end": 216.0,
+   "text": "I'm sorry."
+  },
+  {
+   "start": 241.44000244140625,
+   "end": 243.86000061035156,
+   "text": "I'm sorry."
+  },
+  {
+   "start": 270.0,
+   "end": 271.29998779296875,
+   "text": "Oh,"
+  },
+  {
+   "start": 281.239990234375,
+   "end": 281.4599914550781,
+   "text": "my"
+  },
+  {
+   "start": 282.5,
+   "end": 284.0,
+   "text": "God."
+  },
+  {
+   "start": 313.1600036621094,
+   "end": 314.6600036621094,
+   "text": "Ah!"
+  },
+  {
+   "start": 317.32000732421875,
+   "end": 317.6400146484375,
+   "text": "Ah!"
+  },
+  {
+   "start": 324.1000061035156,
+   "end": 324.79998779296875,
+   "text": "Ah! Ah!"
+  },
+  {
+   "start": 325.67999267578125,
+   "end": 325.8599853515625,
+   "text": "Ah!"
+  },
+  {
+   "start": 327.82000732421875,
+   "end": 329.6400146484375,
+   "text": "Ah! Ah! Ah! Ah!"
+  },
+  {
+   "start": 332.6600036621094,
+   "end": 334.1600036621094,
+   "text": "I'm"
+  },
+  {
+   "start": 338.5,
+   "end": 340.0,
+   "text": "sorry."
+  },
+  {
+   "start": 366.9599914550781,
+   "end": 368.7200012207031,
+   "text": "Thank you."
+  },
+  {
+   "start": 392.05999755859375,
+   "end": 394.2200012207031,
+   "text": "I'm sorry."
+  },
+  {
+   "start": 450.4800109863281,
+   "end": 451.9800109863281,
+   "text": "you"
+  }
+ ],
+ "speech_vad": [],
+ "gaps": [
+  {
+   "start": 2.65,
+   "end": 39.34
+  },
+  {
+   "start": 41.63,
+   "end": 60.12
+  },
+  {
+   "start": 62.73,
+   "end": 108.42
+  },
+  {
+   "start": 111.03,
+   "end": 126.76
+  },
+  {
+   "start": 128.83,
+   "end": 149.7
+  },
+  {
+   "start": 154.71,
+   "end": 180.28
+  },
+  {
+   "start": 185.05,
+   "end": 213.88
+  },
+  {
+   "start": 216.25,
+   "end": 241.14
+  },
+  {
+   "start": 244.11,
+   "end": 269.7
+  },
+  {
+   "start": 271.55,
+   "end": 280.94
+  },
+  {
+   "start": 284.25,
+   "end": 312.86
+  },
+  {
+   "start": 314.91,
+   "end": 317.02
+  },
+  {
+   "start": 317.89,
+   "end": 323.8
+  },
+  {
+   "start": 326.11,
+   "end": 327.52
+  },
+  {
+   "start": 329.89,
+   "end": 332.36
+  },
+  {
+   "start": 334.41,
+   "end": 338.2
+  },
+  {
+   "start": 340.25,
+   "end": 366.66
+  },
+  {
+   "start": 368.97,
+   "end": 391.76
+  },
+  {
+   "start": 394.47,
+   "end": 450.18
+  },
+  {
+   "start": 452.23,
+   "end": 463.928
+  }
+ ],
+ "slots": [
+  {
+   "start": 2.65,
+   "end": 7.0,
+   "shots": [
+    "S001"
+   ],
+   "prev": []
+  },
+  {
+   "start": 7.0,
+   "end": 12.0,
+   "shots": [
+    "S002"
+   ],
+   "prev": [
+    "S001"
+   ]
+  },
+  {
+   "start": 12.0,
+   "end": 15.625,
+   "shots": [
+    "S003"
+   ],
+   "prev": [
+    "S002"
+   ]
+  },
+  {
+   "start": 15.625,
+   "end": 22.958,
+   "shots": [
+    "S004",
+    "S005"
+   ],
+   "prev": [
+    "S003"
+   ]
+  },
+  {
+   "start": 22.958,
+   "end": 29.75,
+   "shots": [
+    "S006"
+   ],
+   "prev": [
+    "S005"
+   ]
+  },
+  {
+   "start": 29.75,
+   "end": 39.34,
+   "shots": [
+    "S007"
+   ],
+   "prev": [
+    "S006"
+   ]
+  },
+  {
+   "start": 41.63,
+   "end": 48.25,
+   "shots": [
+    "S007",
+    "S008"
+   ],
+   "prev": []
+  },
+  {
+   "start": 48.25,
+   "end": 52.333,
+   "shots": [
+    "S009"
+   ],
+   "prev": [
+    "S008"
+   ]
+  },
+  {
+   "start": 52.333,
+   "end": 57.167,
+   "shots": [
+    "S010"
+   ],
+   "prev": [
+    "S009"
+   ]
+  },
+  {
+   "start": 57.167,
+   "end": 60.12,
+   "shots": [
+    "S011"
+   ],
+   "prev": [
+    "S010"
+   ]
+  },
+  {
+   "start": 62.73,
+   "end": 71.083,
+   "shots": [
+    "S011",
+    "S012"
+   ],
+   "prev": []
+  },
+  {
+   "start": 71.083,
+   "end": 77.0,
+   "shots": [
+    "S013"
+   ],
+   "prev": [
+    "S012"
+   ]
+  },
+  {
+   "start": 77.0,
+   "end": 91.0,
+   "shots": [
+    "S014"
+   ],
+   "prev": [
+    "S013"
+   ]
+  },
+  {
+   "start": 91.0,
+   "end": 98.375,
+   "shots": [
+    "S015"
+   ],
+   "prev": [
+    "S014"
+   ]
+  },
+  {
+   "start": 98.375,
+   "end": 103.458,
+   "shots": [
+    "S016"
+   ],
+   "prev": [
+    "S015"
+   ]
+  },
+  {
+   "start": 103.458,
+   "end": 108.42,
+   "shots": [
+    "S017",
+    "S018"
+   ],
+   "prev": [
+    "S016"
+   ]
+  },
+  {
+   "start": 111.03,
+   "end": 121.042,
+   "shots": [
+    "S019"
+   ],
+   "prev": [
+    "S018"
+   ]
+  },
+  {
+   "start": 121.042,
+   "end": 124.542,
+   "shots": [
+    "S020"
+   ],
+   "prev": [
+    "S019"
+   ]
+  },
+  {
+   "start": 124.542,
+   "end": 126.76,
+   "shots": [
+    "S021"
+   ],
+   "prev": [
+    "S020"
+   ]
+  },
+  {
+   "start": 128.83,
+   "end": 133.208,
+   "shots": [
+    "S021",
+    "S022"
+   ],
+   "prev": []
+  },
+  {
+   "start": 133.208,
+   "end": 149.7,
+   "shots": [
+    "S023",
+    "S024"
+   ],
+   "prev": [
+    "S021",
+    "S022"
+   ]
+  },
+  {
+   "start": 154.71,
+   "end": 162.25,
+   "shots": [
+    "S025"
+   ],
+   "prev": []
+  },
+  {
+   "start": 162.25,
+   "end": 167.083,
+   "shots": [
+    "S026"
+   ],
+   "prev": [
+    "S025"
+   ]
+  },
+  {
+   "start": 167.083,
+   "end": 176.083,
+   "shots": [
+    "S027",
+    "S028"
+   ],
+   "prev": [
+    "S026"
+   ]
+  },
+  {
+   "start": 176.083,
+   "end": 180.28,
+   "shots": [
+    "S029",
+    "S030"
+   ],
+   "prev": [
+    "S028"
+   ]
+  },
+  {
+   "start": 185.05,
+   "end": 189.167,
+   "shots": [
+    "S031"
+   ],
+   "prev": []
+  },
+  {
+   "start": 189.167,
+   "end": 194.125,
+   "shots": [
+    "S032"
+   ],
+   "prev": [
+    "S031"
+   ]
+  },
+  {
+   "start": 194.125,
+   "end": 196.625,
+   "shots": [
+    "S033"
+   ],
+   "prev": [
+    "S032"
+   ]
+  },
+  {
+   "start": 196.625,
+   "end": 200.625,
+   "shots": [
+    "S034"
+   ],
+   "prev": [
+    "S033"
+   ]
+  },
+  {
+   "start": 200.625,
+   "end": 207.833,
+   "shots": [
+    "S035"
+   ],
+   "prev": [
+    "S034"
+   ]
+  },
+  {
+   "start": 207.833,
+   "end": 210.833,
+   "shots": [
+    "S036"
+   ],
+   "prev": [
+    "S035"
+   ]
+  },
+  {
+   "start": 210.833,
+   "end": 213.88,
+   "shots": [
+    "S037"
+   ],
+   "prev": [
+    "S036"
+   ]
+  },
+  {
+   "start": 216.25,
+   "end": 220.375,
+   "shots": [
+    "S038",
+    "S039"
+   ],
+   "prev": [
+    "S037"
+   ]
+  },
+  {
+   "start": 220.375,
+   "end": 222.917,
+   "shots": [
+    "S040"
+   ],
+   "prev": [
+    "S038",
+    "S039"
+   ]
+  },
+  {
+   "start": 222.917,
+   "end": 229.458,
+   "shots": [
+    "S041"
+   ],
+   "prev": [
+    "S040"
+   ]
+  },
+  {
+   "start": 229.458,
+   "end": 235.417,
+   "shots": [
+    "S042"
+   ],
+   "prev": [
+    "S041"
+   ]
+  },
+  {
+   "start": 235.417,
+   "end": 238.167,
+   "shots": [
+    "S043",
+    "S044"
+   ],
+   "prev": [
+    "S042"
+   ]
+  },
+  {
+   "start": 238.167,
+   "end": 241.14,
+   "shots": [
+    "S045"
+   ],
+   "prev": [
+    "S043",
+    "S044"
+   ]
+  },
+  {
+   "start": 244.11,
+   "end": 246.833,
+   "shots": [
+    "S046",
+    "S047"
+   ],
+   "prev": [
+    "S045"
+   ]
+  },
+  {
+   "start": 246.833,
+   "end": 250.375,
+   "shots": [
+    "S048",
+    "S049"
+   ],
+   "prev": [
+    "S046",
+    "S047"
+   ]
+  },
+  {
+   "start": 250.375,
+   "end": 255.375,
+   "shots": [
+    "S050"
+   ],
+   "prev": [
+    "S048",
+    "S049"
+   ]
+  },
+  {
+   "start": 255.375,
+   "end": 258.958,
+   "shots": [
+    "S051",
+    "S052"
+   ],
+   "prev": [
+    "S050"
+   ]
+  },
+  {
+   "start": 258.958,
+   "end": 262.208,
+   "shots": [
+    "S053",
+    "S054"
+   ],
+   "prev": [
+    "S051",
+    "S052"
+   ]
+  },
+  {
+   "start": 262.208,
+   "end": 264.875,
+   "shots": [
+    "S055",
+    "S056"
+   ],
+   "prev": [
+    "S053",
+    "S054"
+   ]
+  },
+  {
+   "start": 264.875,
+   "end": 269.7,
+   "shots": [
+    "S057",
+    "S058"
+   ],
+   "prev": [
+    "S055",
+    "S056"
+   ]
+  },
+  {
+   "start": 271.55,
+   "end": 280.94,
+   "shots": [
+    "S058",
+    "S059",
+    "S060"
+   ],
+   "prev": []
+  },
+  {
+   "start": 284.25,
+   "end": 289.292,
+   "shots": [
+    "S061",
+    "S062"
+   ],
+   "prev": []
+  },
+  {
+   "start": 289.292,
+   "end": 292.292,
+   "shots": [
+    "S063"
+   ],
+   "prev": [
+    "S062"
+   ]
+  },
+  {
+   "start": 292.292,
+   "end": 294.917,
+   "shots": [
+    "S064"
+   ],
+   "prev": [
+    "S063"
+   ]
+  },
+  {
+   "start": 294.917,
+   "end": 298.583,
+   "shots": [
+    "S065",
+    "S066"
+   ],
+   "prev": [
+    "S064"
+   ]
+  },
+  {
+   "start": 298.583,
+   "end": 304.375,
+   "shots": [
+    "S067"
+   ],
+   "prev": [
+    "S066"
+   ]
+  },
+  {
+   "start": 304.375,
+   "end": 309.208,
+   "shots": [
+    "S068"
+   ],
+   "prev": [
+    "S067"
+   ]
+  },
+  {
+   "start": 309.208,
+   "end": 312.86,
+   "shots": [
+    "S069",
+    "S070"
+   ],
+   "prev": [
+    "S068"
+   ]
+  },
+  {
+   "start": 314.91,
+   "end": 317.02,
+   "shots": [
+    "S070",
+    "S071"
+   ],
+   "prev": []
+  },
+  {
+   "start": 317.89,
+   "end": 323.8,
+   "shots": [
+    "S071",
+    "S072",
+    "S073"
+   ],
+   "prev": [
+    "S070"
+   ]
+  },
+  {
+   "start": 326.11,
+   "end": 327.52,
+   "shots": [
+    "S074"
+   ],
+   "prev": [
+    "S073"
+   ]
+  },
+  {
+   "start": 329.89,
+   "end": 332.36,
+   "shots": [
+    "S074"
+   ],
+   "prev": []
+  },
+  {
+   "start": 334.41,
+   "end": 338.2,
+   "shots": [
+    "S075",
+    "S076",
+    "S077"
+   ],
+   "prev": [
+    "S074"
+   ]
+  },
+  {
+   "start": 340.25,
+   "end": 345.792,
+   "shots": [
+    "S077",
+    "S078"
+   ],
+   "prev": [
+    "S076"
+   ]
+  },
+  {
+   "start": 345.792,
+   "end": 348.792,
+   "shots": [
+    "S079"
+   ],
+   "prev": [
+    "S078"
+   ]
+  },
+  {
+   "start": 348.792,
+   "end": 354.625,
+   "shots": [
+    "S080"
+   ],
+   "prev": [
+    "S079"
+   ]
+  },
+  {
+   "start": 354.625,
+   "end": 358.25,
+   "shots": [
+    "S081"
+   ],
+   "prev": [
+    "S080"
+   ]
+  },
+  {
+   "start": 358.25,
+   "end": 361.458,
+   "shots": [
+    "S082"
+   ],
+   "prev": [
+    "S081"
+   ]
+  },
+  {
+   "start": 361.458,
+   "end": 364.292,
+   "shots": [
+    "S083"
+   ],
+   "prev": [
+    "S082"
+   ]
+  },
+  {
+   "start": 364.292,
+   "end": 366.66,
+   "shots": [
+    "S084"
+   ],
+   "prev": [
+    "S083"
+   ]
+  },
+  {
+   "start": 368.97,
+   "end": 371.792,
+   "shots": [
+    "S085"
+   ],
+   "prev": [
+    "S084"
+   ]
+  },
+  {
+   "start": 371.792,
+   "end": 375.792,
+   "shots": [
+    "S086"
+   ],
+   "prev": [
+    "S085"
+   ]
+  },
+  {
+   "start": 375.792,
+   "end": 378.792,
+   "shots": [
+    "S087"
+   ],
+   "prev": [
+    "S086"
+   ]
+  },
+  {
+   "start": 378.792,
+   "end": 381.792,
+   "shots": [
+    "S088"
+   ],
+   "prev": [
+    "S087"
+   ]
+  },
+  {
+   "start": 381.792,
+   "end": 391.76,
+   "shots": [
+    "S089"
+   ],
+   "prev": [
+    "S088"
+   ]
+  },
+  {
+   "start": 394.47,
+   "end": 402.417,
+   "shots": [
+    "S090"
+   ],
+   "prev": [
+    "S089"
+   ]
+  },
+  {
+   "start": 402.417,
+   "end": 407.042,
+   "shots": [
+    "S091"
+   ],
+   "prev": [
+    "S090"
+   ]
+  },
+  {
+   "start": 407.042,
+   "end": 417.875,
+   "shots": [
+    "S092"
+   ],
+   "prev": [
+    "S091"
+   ]
+  },
+  {
+   "start": 417.875,
+   "end": 425.0,
+   "shots": [
+    "S093"
+   ],
+   "prev": [
+    "S092"
+   ]
+  },
+  {
+   "start": 425.0,
+   "end": 450.18,
+   "shots": [
+    "S094"
+   ],
+   "prev": [
+    "S093"
+   ]
+  },
+  {
+   "start": 452.23,
+   "end": 463.928,
+   "shots": [
+    "S094"
+   ],
+   "prev": []
+  }
+ ],
+ "lines": [
+  {
+   "id": "AD001",
+   "start": 2.65,
+   "window_end": 7.0,
+   "avail": 4.35,
+   "text": "A caption: The End. A dripping animal spine hangs in a dark room.",
+   "duration": 4.03,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "A caption: The End. A dripping animal spine hangs in a dark room.",
+     "seconds": 4.03,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S001"
+   ],
+   "text_read": [
+    "The End"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD001.wav",
+   "verify_shots": [
+    "S001"
+   ]
+  },
+  {
+   "id": "AD002",
+   "start": 7.48,
+   "window_end": 12.0,
+   "avail": 4.52,
+   "text": "A wall of hanging icicles and brown organic shapes.",
+   "duration": 2.95,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "A wall of hanging icicles and brown organic shapes.",
+     "seconds": 2.95,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S002"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD002.wav",
+   "verify_shots": [
+    "S002"
+   ]
+  },
+  {
+   "id": "AD003",
+   "start": 12.0,
+   "window_end": 15.625,
+   "avail": 3.62,
+   "text": "Translucent icicles hang from a dark surface.",
+   "duration": 2.8,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "Translucent icicles hang from a dark surface.",
+     "seconds": 2.8,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S003"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD003.wav",
+   "verify_shots": [
+    "S003"
+   ]
+  },
+  {
+   "id": "AD004",
+   "start": 15.62,
+   "window_end": 22.958,
+   "avail": 7.33,
+   "text": "Frost-covered sausages hang from a rack, dripping with melting ice.",
+   "duration": 3.86,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "Frost-covered sausages hang from a rack, dripping with melting ice.",
+     "seconds": 3.86,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S004",
+    "S005"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD004.wav",
+   "verify_shots": [
+    "S004",
+    "S005"
+   ]
+  },
+  {
+   "id": "AD005",
+   "start": 22.96,
+   "window_end": 29.75,
+   "avail": 6.79,
+   "text": "A deep blue alpine lake sits in a valley, low white clouds drifting across its surface.",
+   "duration": 4.82,
+   "speed": 1.0,
+   "budget_words": 17,
+   "attempts": [
+    {
+     "text": "A deep blue alpine lake sits in a valley, low white clouds drifting across its surface.",
+     "seconds": 4.82,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S006"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD005.wav",
+   "verify_shots": [
+    "S006"
+   ]
+  },
+  {
+   "id": "AD006",
+   "start": 29.75,
+   "window_end": 39.34,
+   "avail": 9.59,
+   "text": "A tiny figure stands on a high, rocky mountain ridge surrounded by clouds.",
+   "duration": 4.43,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A tiny figure stands on a high, rocky mountain ridge surrounded by clouds.",
+     "seconds": 4.43,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S007"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD006.wav",
+   "verify_shots": [
+    "S007"
+   ]
+  },
+  {
+   "id": "AD007",
+   "start": 41.63,
+   "window_end": 48.25,
+   "avail": 6.62,
+   "text": "A scruffy grey dog walks along a dirt path, then lowers its head to sniff a stick.",
+   "duration": 4.72,
+   "speed": 1.0,
+   "budget_words": 17,
+   "attempts": [
+    {
+     "text": "A scruffy grey dog walks along a dirt path, then lowers its head to sniff a stick.",
+     "seconds": 4.72,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S007",
+    "S008"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD007.wav",
+   "verify_shots": [
+    "S007",
+    "S008"
+   ]
+  },
+  {
+   "id": "AD008",
+   "start": 48.25,
+   "window_end": 52.333,
+   "avail": 4.08,
+   "text": "The dog runs toward the viewer, stick in its mouth.",
+   "duration": 2.42,
+   "speed": 1.0,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "The dog runs toward the viewer, stick in its mouth.",
+     "seconds": 2.42,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S009"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD008.wav",
+   "verify_shots": [
+    "S009"
+   ]
+  },
+  {
+   "id": "AD009",
+   "start": 52.33,
+   "window_end": 57.167,
+   "avail": 4.83,
+   "text": "The woman looks down, worried, at the small animal beside her.",
+   "duration": 3.36,
+   "speed": 1.0,
+   "budget_words": 12,
+   "attempts": [
+    {
+     "text": "The woman looks down, worried, at the small animal beside her.",
+     "seconds": 3.36,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S010"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "inner-state"
+   ],
+   "review": "pending",
+   "audio": "lines/AD009.wav",
+   "verify_shots": [
+    "S010"
+   ]
+  },
+  {
+   "id": "AD010",
+   "start": 57.17,
+   "window_end": 60.12,
+   "avail": 2.95,
+   "text": "The person stands on a rocky mountain ridge.",
+   "duration": 2.31,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "The person stands on a rocky mountain ridge.",
+     "seconds": 2.31,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S011"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD010.wav",
+   "verify_shots": [
+    "S011"
+   ]
+  },
+  {
+   "id": "AD011",
+   "start": 62.73,
+   "window_end": 71.083,
+   "avail": 8.35,
+   "text": "A person in a red shirt stands on a rocky ridge above a sea of clouds, a small dog sniffing nearby.",
+   "duration": 5.97,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A person in a red shirt stands on a rocky ridge above a sea of clouds, a small dog sniffing nearby.",
+     "seconds": 5.97,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S011",
+    "S012"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD011.wav",
+   "verify_shots": [
+    "S011",
+    "S012"
+   ]
+  },
+  {
+   "id": "AD012",
+   "start": 71.08,
+   "window_end": 77.0,
+   "avail": 5.92,
+   "text": "A person in an orange coat stands on a ridge, a small dog nearby.",
+   "duration": 4.04,
+   "speed": 1.0,
+   "budget_words": 15,
+   "attempts": [
+    {
+     "text": "A person in an orange coat stands on a ridge, a small dog nearby.",
+     "seconds": 4.04,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S013"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD012.wav",
+   "verify_shots": [
+    "S013"
+   ]
+  },
+  {
+   "id": "AD013",
+   "start": 77.0,
+   "window_end": 91.0,
+   "avail": 14.0,
+   "text": "A bird's nest with eggs sits on a branch in a dark, foggy forest.",
+   "duration": 3.81,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A bird's nest with eggs sits on a branch in a dark, foggy forest.",
+     "seconds": 3.81,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S014"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD013.wav",
+   "verify_shots": [
+    "S014"
+   ]
+  },
+  {
+   "id": "AD014",
+   "start": 91.0,
+   "window_end": 98.375,
+   "avail": 7.38,
+   "text": "A close-up of a plant stem covered in frost and ice, with a dark, rocky background.",
+   "duration": 4.84,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A close-up of a plant stem covered in frost and ice, with a dark, rocky background.",
+     "seconds": 4.84,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S015"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD014.wav",
+   "verify_shots": [
+    "S015"
+   ]
+  },
+  {
+   "id": "AD015",
+   "start": 98.38,
+   "window_end": 103.458,
+   "avail": 5.08,
+   "text": "A girl in a red tunic holds a staff, looking up.",
+   "duration": 2.66,
+   "speed": 1.0,
+   "budget_words": 13,
+   "attempts": [
+    {
+     "text": "A girl in a red tunic holds a staff, looking up.",
+     "seconds": 2.66,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S016"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD015.wav",
+   "verify_shots": [
+    "S016"
+   ]
+  },
+  {
+   "id": "AD016",
+   "start": 103.46,
+   "window_end": 108.42,
+   "avail": 4.96,
+   "text": "The woman covers her mouth, looking up with a worried expression.",
+   "duration": 3.24,
+   "speed": 1.0,
+   "budget_words": 12,
+   "attempts": [
+    {
+     "text": "The woman covers her mouth, looking up with a worried expression.",
+     "seconds": 3.24,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S017",
+    "S018"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": false,
+    "unsupported": [
+     "The woman",
+     "covers her mouth",
+     "looking up with a worried expression"
+    ]
+   },
+   "flags": [
+    "inner-state",
+    "unsupported: The woman; covers her mouth; looking up with a worried expression"
+   ],
+   "review": "pending",
+   "audio": "lines/AD016.wav",
+   "verify_shots": [
+    "S017"
+   ]
+  },
+  {
+   "id": "AD017",
+   "start": 111.03,
+   "window_end": 121.042,
+   "avail": 10.01,
+   "text": "A small dog stands alone on a rocky, misty forest floor.",
+   "duration": 3.21,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A small dog stands alone on a rocky, misty forest floor.",
+     "seconds": 3.21,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S019"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD017.wav",
+   "verify_shots": [
+    "S019"
+   ]
+  },
+  {
+   "id": "AD018",
+   "start": 121.04,
+   "window_end": 124.542,
+   "avail": 3.5,
+   "text": "A small figure in red stands before a large creature's head.",
+   "duration": 3.41,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "A small figure in red stands before a large creature's head.",
+     "seconds": 3.41,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S020"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD018.wav",
+   "verify_shots": [
+    "S020"
+   ]
+  },
+  {
+   "id": "AD019",
+   "start": 125.26,
+   "window_end": 126.76,
+   "avail": 1.5,
+   "text": "The creature lies still.",
+   "duration": 1.2,
+   "speed": 1.0,
+   "budget_words": 3,
+   "attempts": [
+    {
+     "text": "The creature lies still.",
+     "seconds": 1.2,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S021"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD019.wav",
+   "verify_shots": [
+    "S021"
+   ]
+  },
+  {
+   "id": "AD020",
+   "start": 128.83,
+   "window_end": 133.208,
+   "avail": 4.38,
+   "text": "A small creature lies motionless on the foggy forest floor.",
+   "duration": 3.24,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "A small creature lies motionless on the foggy forest floor.",
+     "seconds": 3.24,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S021",
+    "S022"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD020.wav",
+   "verify_shots": [
+    "S021",
+    "S022"
+   ]
+  },
+  {
+   "id": "AD021",
+   "start": 133.21,
+   "window_end": 149.7,
+   "avail": 16.49,
+   "text": "A girl in a red tunic holds a staff, her face tight with worry.",
+   "duration": 3.57,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A girl in a red tunic holds a staff, her face tight with worry.",
+     "seconds": 3.57,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S023",
+    "S024"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD021.wav",
+   "verify_shots": [
+    "S023"
+   ]
+  },
+  {
+   "id": "AD022",
+   "start": 154.71,
+   "window_end": 162.25,
+   "avail": 7.54,
+   "text": "A young woman with braids stands in a dark, rocky area as a blurry shape moves past her.",
+   "duration": 5.12,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A young woman with braids stands in a dark, rocky area as a blurry shape moves past her.",
+     "seconds": 5.12,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S025"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD022.wav",
+   "verify_shots": [
+    "S025"
+   ]
+  },
+  {
+   "id": "AD023",
+   "start": 162.25,
+   "window_end": 167.083,
+   "avail": 4.83,
+   "text": "Mist swirls around a tall, bare tree trunk in a dark forest.",
+   "duration": 3.47,
+   "speed": 1.0,
+   "budget_words": 12,
+   "attempts": [
+    {
+     "text": "Mist swirls around a tall, bare tree trunk in a dark forest.",
+     "seconds": 3.47,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S026"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD023.wav",
+   "verify_shots": [
+    "S026"
+   ]
+  },
+  {
+   "id": "AD024",
+   "start": 167.08,
+   "window_end": 176.083,
+   "avail": 9.0,
+   "text": "A boy in a red tunic looks up from a rocky forest floor as blue mist and sparks erupt nearby.",
+   "duration": 5.66,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A boy in a red tunic looks up from a rocky forest floor as blue mist and sparks erupt nearby.",
+     "seconds": 5.66,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S027",
+    "S028"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD024.wav",
+   "verify_shots": [
+    "S027",
+    "S028"
+   ]
+  },
+  {
+   "id": "AD025",
+   "start": 176.08,
+   "window_end": 180.28,
+   "avail": 4.2,
+   "text": "A person in an orange jacket faces a giant skeletal creature in the mist.",
+   "duration": 4.14,
+   "speed": 1.08,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "A person in an orange jacket faces a giant skeletal creature in the mist.",
+     "seconds": 4.32,
+     "fit": true,
+     "speed": 1.08,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S029",
+    "S030"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD025.wav",
+   "verify_shots": [
+    "S029",
+    "S030"
+   ]
+  },
+  {
+   "id": "AD026",
+   "start": 185.05,
+   "window_end": 189.167,
+   "avail": 4.12,
+   "text": "A large skeletal ribcage shifts in the mist.",
+   "duration": 2.41,
+   "speed": 1.0,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "A large skeletal ribcage shifts in the mist.",
+     "seconds": 2.41,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S031"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD026.wav",
+   "verify_shots": [
+    "S031"
+   ]
+  },
+  {
+   "id": "AD027",
+   "start": 189.17,
+   "window_end": 194.125,
+   "avail": 4.96,
+   "text": "A girl with a braid stands in a dark cave, holding a wooden staff.",
+   "duration": 3.61,
+   "speed": 1.0,
+   "budget_words": 12,
+   "attempts": [
+    {
+     "text": "A girl with a braid stands in a dark cave, holding a wooden staff.",
+     "seconds": 3.61,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S032"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD027.wav",
+   "verify_shots": [
+    "S032"
+   ]
+  },
+  {
+   "id": "AD028",
+   "start": 194.12,
+   "window_end": 196.625,
+   "avail": 2.5,
+   "text": "A three-eyed creature face fills the frame.",
+   "duration": 2.11,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "A three-eyed creature face fills the frame.",
+     "seconds": 2.11,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S033"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD028.wav",
+   "verify_shots": [
+    "S033"
+   ]
+  },
+  {
+   "id": "AD029",
+   "start": 197.04,
+   "window_end": 200.625,
+   "avail": 3.59,
+   "text": "A person kneels before a massive ribcage.",
+   "duration": 2.36,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "A person kneels before a massive ribcage.",
+     "seconds": 2.36,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S034"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD029.wav",
+   "verify_shots": [
+    "S034"
+   ]
+  },
+  {
+   "id": "AD030",
+   "start": 200.62,
+   "window_end": 207.833,
+   "avail": 7.21,
+   "text": "A massive ribcage interior surrounds a small, curled object in the lower right.",
+   "duration": 4.68,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "The camera pans across the interior of a massive ribcage, revealing a small, curled object in the lower right.",
+     "seconds": null,
+     "fit": false,
+     "reason": "style: camera-language"
+    },
+    {
+     "text": "A massive ribcage interior surrounds a small, curled object in the lower right.",
+     "seconds": 4.68,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S035"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD030.wav",
+   "verify_shots": [
+    "S035"
+   ]
+  },
+  {
+   "id": "AD031",
+   "start": 207.83,
+   "window_end": 210.833,
+   "avail": 3.0,
+   "text": "A dark, twisted hook stands vertically.",
+   "duration": 2.12,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "A dark, twisted hook stands vertically.",
+     "seconds": 2.12,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S036"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD031.wav",
+   "verify_shots": [
+    "S036"
+   ]
+  },
+  {
+   "id": "AD032",
+   "start": 210.83,
+   "window_end": 213.88,
+   "avail": 3.05,
+   "text": "A girl holds a staff, looking worried.",
+   "duration": 2.0,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "A girl holds a staff, looking worried.",
+     "seconds": 2.0,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S037"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "inner-state"
+   ],
+   "review": "pending",
+   "audio": "lines/AD032.wav",
+   "verify_shots": [
+    "S037"
+   ]
+  },
+  {
+   "id": "AD033",
+   "start": 216.25,
+   "window_end": 220.375,
+   "avail": 4.12,
+   "text": "A young man looks down at swirling blue mist.",
+   "duration": 2.25,
+   "speed": 1.0,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "A young man looks down at swirling blue mist.",
+     "seconds": 2.25,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S038",
+    "S039"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": false,
+    "unsupported": [
+     "A young man",
+     "looks down",
+     "swirling blue mist"
+    ]
+   },
+   "flags": [
+    "unsupported: A young man; looks down; swirling blue mist"
+   ],
+   "review": "pending",
+   "audio": "lines/AD033.wav",
+   "verify_shots": [
+    "S038"
+   ]
+  },
+  {
+   "id": "AD034",
+   "start": 220.38,
+   "window_end": 222.917,
+   "avail": 2.54,
+   "text": "Three pale eggs rest on the seabed.",
+   "duration": 1.75,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "Three pale eggs rest on the seabed.",
+     "seconds": 1.75,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S040"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD034.wav",
+   "verify_shots": [
+    "S040"
+   ]
+  },
+  {
+   "id": "AD035",
+   "start": 222.92,
+   "window_end": 229.458,
+   "avail": 6.54,
+   "text": "The girl touches a glowing blue spirit hand, then pulls back as it recedes.",
+   "duration": 4.36,
+   "speed": 1.0,
+   "budget_words": 16,
+   "attempts": [
+    {
+     "text": "The girl touches a glowing blue spirit hand, then pulls back as it recedes.",
+     "seconds": 4.36,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S041"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD035.wav",
+   "verify_shots": [
+    "S041"
+   ]
+  },
+  {
+   "id": "AD036",
+   "start": 229.46,
+   "window_end": 235.417,
+   "avail": 5.96,
+   "text": "The girl holds a glowing flame in her cupped hands.",
+   "duration": 2.56,
+   "speed": 1.0,
+   "budget_words": 15,
+   "attempts": [
+    {
+     "text": "The girl holds a glowing flame in her cupped hands.",
+     "seconds": 2.56,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S042"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD036.wav",
+   "verify_shots": [
+    "S042"
+   ]
+  },
+  {
+   "id": "AD037",
+   "start": 235.42,
+   "window_end": 238.167,
+   "avail": 2.75,
+   "text": "A child with a torch faces a giant creature.",
+   "duration": 2.49,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "A child with a torch faces a giant creature.",
+     "seconds": 2.49,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S043",
+    "S044"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD037.wav",
+   "verify_shots": [
+    "S043",
+    "S044"
+   ]
+  },
+  {
+   "id": "AD038",
+   "start": 238.71,
+   "window_end": 241.14,
+   "avail": 2.43,
+   "text": "A fire burns in a cloud of smoke.",
+   "duration": 1.75,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "A fire burns in a cloud of smoke.",
+     "seconds": 1.75,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S045"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD038.wav",
+   "verify_shots": [
+    "S045"
+   ]
+  },
+  {
+   "id": "AD039",
+   "start": 244.11,
+   "window_end": 246.833,
+   "avail": 2.72,
+   "text": "A tattered figure hangs in the mist.",
+   "duration": 1.87,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "A tattered figure hangs in the mist.",
+     "seconds": 1.87,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S046",
+    "S047"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD039.wav",
+   "verify_shots": [
+    "S046",
+    "S047"
+   ]
+  },
+  {
+   "id": "AD040",
+   "start": 246.83,
+   "window_end": 250.375,
+   "avail": 3.54,
+   "text": "A girl smiles, holding a glowing staff.",
+   "duration": 2.27,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "A girl smiles, holding a glowing staff.",
+     "seconds": 2.27,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S048",
+    "S049"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD040.wav",
+   "verify_shots": [
+    "S048",
+    "S049"
+   ]
+  },
+  {
+   "id": "AD041",
+   "start": 250.38,
+   "window_end": 255.375,
+   "avail": 5.0,
+   "text": "A person holds a glowing orange staff in a misty forest.",
+   "duration": 3.12,
+   "speed": 1.0,
+   "budget_words": 13,
+   "attempts": [
+    {
+     "text": "A person holds a glowing orange staff in a misty forest.",
+     "seconds": 3.12,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S050"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD041.wav",
+   "verify_shots": [
+    "S050"
+   ]
+  },
+  {
+   "id": "AD042",
+   "start": 255.38,
+   "window_end": 258.958,
+   "avail": 3.58,
+   "text": "A boy in a red tunic looks up, frightened.",
+   "duration": 2.09,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "A boy in a red tunic looks up, frightened.",
+     "seconds": 2.09,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S051",
+    "S052"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": false,
+    "unsupported": [
+     "A boy",
+     "in a red tunic",
+     "looks up, frightened"
+    ]
+   },
+   "flags": [
+    "unsupported: A boy; in a red tunic; looks up, frightened"
+   ],
+   "review": "pending",
+   "audio": "lines/AD042.wav",
+   "verify_shots": [
+    "S051"
+   ]
+  },
+  {
+   "id": "AD043",
+   "start": 258.96,
+   "window_end": 262.208,
+   "avail": 3.25,
+   "text": "A blue light flashes in the dark.",
+   "duration": 1.67,
+   "speed": 1.0,
+   "budget_words": 8,
+   "attempts": [
+    {
+     "text": "A blue light flashes in the dark.",
+     "seconds": 1.67,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S053",
+    "S054"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD043.wav",
+   "verify_shots": [
+    "S053",
+    "S054"
+   ]
+  },
+  {
+   "id": "AD044",
+   "start": 262.21,
+   "window_end": 264.875,
+   "avail": 2.67,
+   "text": "A large, dark creature emerges from the fog.",
+   "duration": 2.29,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "A large, dark creature emerges from the fog.",
+     "seconds": 2.29,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S055",
+    "S056"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD044.wav",
+   "verify_shots": [
+    "S055",
+    "S056"
+   ]
+  },
+  {
+   "id": "AD045",
+   "start": 265.3,
+   "window_end": 269.7,
+   "avail": 4.4,
+   "text": "A small grey dog sits beside a boy lying on the ground.",
+   "duration": 3.2,
+   "speed": 1.0,
+   "budget_words": 11,
+   "attempts": [
+    {
+     "text": "A small grey dog sits beside a boy lying on the ground.",
+     "seconds": 3.2,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S057",
+    "S058"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD045.wav",
+   "verify_shots": [
+    "S057",
+    "S058"
+   ]
+  },
+  {
+   "id": "AD046",
+   "start": 271.55,
+   "window_end": 280.94,
+   "avail": 9.39,
+   "text": "A boy lies on rocky ground watching a small grey dog. A girl in a red tunic stares at a glowing blue light with wide, worried eyes.",
+   "duration": 8.17,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A boy lies on rocky ground watching a small grey dog. A girl in a red tunic stares at a glowing blue light with wide, worried eyes.",
+     "seconds": 8.17,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S058",
+    "S059",
+    "S060"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "inner-state"
+   ],
+   "review": "pending",
+   "audio": "lines/AD046.wav",
+   "verify_shots": [
+    "S058",
+    "S059"
+   ]
+  },
+  {
+   "id": "AD047",
+   "start": 284.25,
+   "window_end": 289.292,
+   "avail": 5.04,
+   "text": "A small dog stands on a path as a glowing blue ghost appears.",
+   "duration": 3.7,
+   "speed": 1.0,
+   "budget_words": 13,
+   "attempts": [
+    {
+     "text": "A small dog stands on a path as a glowing blue ghost appears.",
+     "seconds": 3.7,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S061",
+    "S062"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD047.wav",
+   "verify_shots": [
+    "S061",
+    "S062"
+   ]
+  },
+  {
+   "id": "AD048",
+   "start": 289.29,
+   "window_end": 292.292,
+   "avail": 3.0,
+   "text": "The animal stares at the glowing object.",
+   "duration": 2.1,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "The animal stares at the glowing object.",
+     "seconds": 2.1,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S063"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": false,
+    "unsupported": [
+     "stares at"
+    ]
+   },
+   "flags": [
+    "unsupported: stares at"
+   ],
+   "review": "pending",
+   "audio": "lines/AD048.wav",
+   "verify_shots": [
+    "S063"
+   ]
+  },
+  {
+   "id": "AD049",
+   "start": 292.29,
+   "window_end": 294.917,
+   "avail": 2.62,
+   "text": "The girl looks worried.",
+   "duration": 1.1,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "The girl looks worried.",
+     "seconds": 1.1,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S064"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "inner-state"
+   ],
+   "review": "pending",
+   "audio": "lines/AD049.wav",
+   "verify_shots": [
+    "S064"
+   ]
+  },
+  {
+   "id": "AD050",
+   "start": 294.92,
+   "window_end": 298.583,
+   "avail": 3.67,
+   "text": "A giant, dark, clawed foot dangles in the foggy air.",
+   "duration": 2.91,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "A giant, dark, clawed foot dangles in the foggy air.",
+     "seconds": 2.91,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S065",
+    "S066"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD050.wav",
+   "verify_shots": [
+    "S065",
+    "S066"
+   ]
+  },
+  {
+   "id": "AD051",
+   "start": 298.63,
+   "window_end": 304.375,
+   "avail": 5.74,
+   "text": "The girl grips a staff, her face twisted in pain.",
+   "duration": 2.77,
+   "speed": 1.0,
+   "budget_words": 14,
+   "attempts": [
+    {
+     "text": "The girl grips a staff, her face twisted in pain.",
+     "seconds": 2.77,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S067"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD051.wav",
+   "verify_shots": [
+    "S067"
+   ]
+  },
+  {
+   "id": "AD052",
+   "start": 304.38,
+   "window_end": 309.208,
+   "avail": 4.83,
+   "text": "The girl looks up at her staff’s orange glow.",
+   "duration": 2.1,
+   "speed": 1.0,
+   "budget_words": 12,
+   "attempts": [
+    {
+     "text": "The girl looks up at her staff’s orange glow.",
+     "seconds": 2.1,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S068"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD052.wav",
+   "verify_shots": [
+    "S068"
+   ]
+  },
+  {
+   "id": "AD053",
+   "start": 309.21,
+   "window_end": 312.86,
+   "avail": 3.65,
+   "text": "The girl stares at a swirling mass of glowing light and flowers.",
+   "duration": 3.37,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "The girl stares at a swirling mass of glowing light and flowers.",
+     "seconds": 3.37,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S069",
+    "S070"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD053.wav",
+   "verify_shots": [
+    "S069",
+    "S070"
+   ]
+  },
+  {
+   "id": "AD054",
+   "start": 314.91,
+   "window_end": 317.02,
+   "avail": 2.11,
+   "text": "The woman holds a glowing staff.",
+   "duration": 1.62,
+   "speed": 1.0,
+   "budget_words": 5,
+   "attempts": [
+    {
+     "text": "The woman holds a glowing staff.",
+     "seconds": 1.62,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S070",
+    "S071"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": false,
+    "unsupported": [
+     "The woman",
+     "holds a glowing staff"
+    ]
+   },
+   "flags": [
+    "unsupported: The woman; holds a glowing staff"
+   ],
+   "review": "pending",
+   "audio": "lines/AD054.wav",
+   "verify_shots": [
+    "S070"
+   ]
+  },
+  {
+   "id": "AD055",
+   "start": 317.89,
+   "window_end": 323.8,
+   "avail": 5.91,
+   "text": "A woman in a red coat holds a glowing staff, looking worried in a misty forest.",
+   "duration": 4.36,
+   "speed": 1.0,
+   "budget_words": 15,
+   "attempts": [
+    {
+     "text": "A woman in a red coat holds a glowing staff, looking worried in a misty forest.",
+     "seconds": 4.36,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S071",
+    "S072",
+    "S073"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "inner-state"
+   ],
+   "review": "pending",
+   "audio": "lines/AD055.wav",
+   "verify_shots": [
+    "S071",
+    "S072",
+    "S073"
+   ]
+  },
+  {
+   "id": "AD056",
+   "start": 326.11,
+   "window_end": 327.52,
+   "avail": 1.41,
+   "text": "She smiles.",
+   "duration": 0.81,
+   "speed": 1.0,
+   "budget_words": 3,
+   "attempts": [
+    {
+     "text": "She smiles.",
+     "seconds": 0.81,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S074"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD056.wav",
+   "verify_shots": [
+    "S074"
+   ]
+  },
+  {
+   "id": "AD057",
+   "start": 329.89,
+   "window_end": 332.36,
+   "avail": 2.47,
+   "text": "A girl smiles at her glowing staff.",
+   "duration": 1.85,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "A girl smiles at her glowing staff.",
+     "seconds": 1.85,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S074"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD057.wav",
+   "verify_shots": [
+    "S074"
+   ]
+  },
+  {
+   "id": "AD058",
+   "start": 334.41,
+   "window_end": 338.2,
+   "avail": 3.79,
+   "text": "A spiky creature floats in the misty water.",
+   "duration": 2.26,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "A spiky creature floats in the misty water.",
+     "seconds": 2.26,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S075",
+    "S076",
+    "S077"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD058.wav",
+   "verify_shots": [
+    "S075",
+    "S076"
+   ]
+  },
+  {
+   "id": "AD059",
+   "start": 340.25,
+   "window_end": 345.792,
+   "avail": 5.54,
+   "text": "Green streaks fly through smoke in a foggy mountain valley.",
+   "duration": 2.88,
+   "speed": 1.0,
+   "budget_words": 14,
+   "attempts": [
+    {
+     "text": "Green streaks fly through smoke in a foggy mountain valley.",
+     "seconds": 2.88,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S077",
+    "S078"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD059.wav",
+   "verify_shots": [
+    "S077",
+    "S078"
+   ]
+  },
+  {
+   "id": "AD060",
+   "start": 345.79,
+   "window_end": 348.792,
+   "avail": 3.0,
+   "text": "A sea of clouds fills the valley.",
+   "duration": 1.62,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "A sea of clouds fills the valley.",
+     "seconds": 1.62,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S079"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD060.wav",
+   "verify_shots": [
+    "S079"
+   ]
+  },
+  {
+   "id": "AD061",
+   "start": 348.79,
+   "window_end": 354.625,
+   "avail": 5.83,
+   "text": "A boy holds a glowing staff before a rising cloud of smoke.",
+   "duration": 3.24,
+   "speed": 1.0,
+   "budget_words": 15,
+   "attempts": [
+    {
+     "text": "A boy holds a glowing staff before a rising cloud of smoke.",
+     "seconds": 3.24,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S080"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD061.wav",
+   "verify_shots": [
+    "S080"
+   ]
+  },
+  {
+   "id": "AD062",
+   "start": 354.62,
+   "window_end": 358.25,
+   "avail": 3.62,
+   "text": "Tall poles emit thick smoke in the valley.",
+   "duration": 2.05,
+   "speed": 1.0,
+   "budget_words": 9,
+   "attempts": [
+    {
+     "text": "Tall poles emit thick smoke in the valley.",
+     "seconds": 2.05,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S081"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD062.wav",
+   "verify_shots": [
+    "S081"
+   ]
+  },
+  {
+   "id": "AD063",
+   "start": 358.25,
+   "window_end": 361.458,
+   "avail": 3.21,
+   "text": "A flock of white creatures flies across the valley.",
+   "duration": 2.54,
+   "speed": 1.0,
+   "budget_words": 8,
+   "attempts": [
+    {
+     "text": "A flock of white creatures flies across the valley.",
+     "seconds": 2.54,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S082"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD063.wav",
+   "verify_shots": [
+    "S082"
+   ]
+  },
+  {
+   "id": "AD064",
+   "start": 361.59,
+   "window_end": 364.292,
+   "avail": 2.7,
+   "text": "Grey smoke drifts across the foreground.",
+   "duration": 2.02,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "Grey smoke drifts across the foreground.",
+     "seconds": 2.02,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S083"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD064.wav",
+   "verify_shots": [
+    "S083"
+   ]
+  },
+  {
+   "id": "AD065",
+   "start": 364.41,
+   "window_end": 366.66,
+   "avail": 2.25,
+   "text": "Sun shines through bare branches.",
+   "duration": 1.74,
+   "speed": 1.0,
+   "budget_words": 5,
+   "attempts": [
+    {
+     "text": "Sun shines through bare branches.",
+     "seconds": 1.74,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S084"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD065.wav",
+   "verify_shots": [
+    "S084"
+   ]
+  },
+  {
+   "id": "AD066",
+   "start": 368.97,
+   "window_end": 371.792,
+   "avail": 2.82,
+   "text": "A water droplet falls from an icicle.",
+   "duration": 2.07,
+   "speed": 1.0,
+   "budget_words": 7,
+   "attempts": [
+    {
+     "text": "A water droplet falls from an icicle.",
+     "seconds": 2.07,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S085"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD066.wav",
+   "verify_shots": [
+    "S085"
+   ]
+  },
+  {
+   "id": "AD067",
+   "start": 371.84,
+   "window_end": 375.792,
+   "avail": 3.96,
+   "text": "Sunlit rocky landscape with scattered boulders and sparse vegetation.",
+   "duration": 3.88,
+   "speed": 1.08,
+   "budget_words": 10,
+   "attempts": [
+    {
+     "text": "A sunlit, rocky landscape with scattered boulders and sparse vegetation.",
+     "seconds": 4.28,
+     "fit": false,
+     "speed": null,
+     "reason": "overflow 4.3s > 4.0s"
+    },
+    {
+     "text": "Sunlit rocky landscape with scattered boulders and sparse vegetation.",
+     "seconds": 4.14,
+     "fit": true,
+     "speed": 1.08,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S086"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD067.wav",
+   "verify_shots": [
+    "S086"
+   ]
+  },
+  {
+   "id": "AD068",
+   "start": 376.51,
+   "window_end": 378.792,
+   "avail": 2.28,
+   "text": "Purple foxglove blooms in sunlight.",
+   "duration": 2.03,
+   "speed": 1.0,
+   "budget_words": 5,
+   "attempts": [
+    {
+     "text": "Purple foxglove blooms in sunlight.",
+     "seconds": 2.03,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S087"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD068.wav",
+   "verify_shots": [
+    "S087"
+   ]
+  },
+  {
+   "id": "AD069",
+   "start": 379.35,
+   "window_end": 381.792,
+   "avail": 2.44,
+   "text": "Sunlight filters through dense forest canopy.",
+   "duration": 2.43,
+   "speed": 1.0,
+   "budget_words": 6,
+   "attempts": [
+    {
+     "text": "Sunlight filters through dense forest canopy.",
+     "seconds": 2.43,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S088"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD069.wav",
+   "verify_shots": [
+    "S088"
+   ]
+  },
+  {
+   "id": "AD070",
+   "start": 382.58,
+   "window_end": 391.76,
+   "avail": 9.18,
+   "text": "A girl in a red coat and a small black dog stand on a rocky peak overlooking a vast valley.",
+   "duration": 5.66,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A girl in a red coat and a small black dog stand on a rocky peak overlooking a vast valley.",
+     "seconds": 5.66,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S089"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD070.wav",
+   "verify_shots": [
+    "S089"
+   ]
+  },
+  {
+   "id": "AD071",
+   "start": 394.47,
+   "window_end": 402.417,
+   "avail": 7.95,
+   "text": "A boy in a red shirt stands on a rocky slope, holding a tall plant.",
+   "duration": 3.76,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A boy in a red shirt stands on a rocky slope, holding a tall plant.",
+     "seconds": 3.76,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S090"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD071.wav",
+   "verify_shots": [
+    "S089",
+    "S090"
+   ]
+  },
+  {
+   "id": "AD072",
+   "start": 402.42,
+   "window_end": 407.042,
+   "avail": 4.62,
+   "text": "A string of dried, brownish-yellow pods hangs vertically from a twisted cord.",
+   "duration": 4.41,
+   "speed": 1.0,
+   "budget_words": 12,
+   "attempts": [
+    {
+     "text": "A string of dried, brownish-yellow pods hangs vertically from a twisted cord.",
+     "seconds": 4.41,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S091"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD072.wav",
+   "verify_shots": [
+    "S091"
+   ]
+  },
+  {
+   "id": "AD073",
+   "start": 407.62,
+   "window_end": 417.875,
+   "avail": 10.25,
+   "text": "A tiny figure in a hat stands on a massive, plant-covered cliff face, looking upward.",
+   "duration": 4.91,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A tiny figure in a hat stands on a massive, plant-covered cliff face, looking upward.",
+     "seconds": 4.91,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S092"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD073.wav",
+   "verify_shots": [
+    "S092"
+   ]
+  },
+  {
+   "id": "AD074",
+   "start": 417.88,
+   "window_end": 425.0,
+   "avail": 7.12,
+   "text": "A caption: Spring.",
+   "duration": 1.16,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A caption: Spring.",
+     "seconds": 1.16,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S093"
+   ],
+   "text_read": [
+    "Spring"
+   ],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [],
+   "review": "pending",
+   "audio": "lines/AD074.wav",
+   "verify_shots": [
+    "S093"
+   ]
+  },
+  {
+   "id": "AD075",
+   "start": 425.0,
+   "window_end": 450.18,
+   "avail": 25.18,
+   "text": "A dark, rocky landscape stretches beneath a cloudy sky.",
+   "duration": 3.04,
+   "speed": 1.0,
+   "budget_words": 18,
+   "attempts": [
+    {
+     "text": "A dark, rocky landscape stretches beneath a cloudy sky.",
+     "seconds": 3.04,
+     "fit": true,
+     "speed": 1.0,
+     "reason": "fits"
+    }
+   ],
+   "status": "fit",
+   "shots": [
+    "S094"
+   ],
+   "text_read": [],
+   "verify": {
+    "supported": true,
+    "unsupported": []
+   },
+   "flags": [
+    "low vision confidence 0.30"
+   ],
+   "review": "pending",
+   "audio": "lines/AD075.wav",
+   "verify_shots": [
+    "S094"
+   ]
+  }
+ ],
+ "metrics": {
+  "clip_seconds": 464.1,
+  "shots": 94,
+  "dialogue_spans": 24,
+  "gaps": 20,
+  "speech_seconds_asr": 35.1,
+  "speech_seconds_vad": 0,
+  "speech_seconds_merged": 35.1,
+  "usable_gap_seconds": 412.6,
+  "slots": 76,
+  "lines": 75,
+  "lines_placed": 75,
+  "skipped_repeats": 1,
+  "write_mode": "parallel chains",
+  "write_chains": 20,
+  "write_chains_rewritten_with_context": 3,
+  "fit_mode": "on",
+  "overflow_lines": 0,
+  "overflow_seconds": 0.0,
+  "first_try_fit": 72,
+  "fit_after_loop": 75,
+  "mean_attempts": 1.03,
+  "rewrites": 2,
+  "ad_seconds": 230.8,
+  "ad_overlap_with_detected_dialogue_s": 0.0,
+  "flagged_lines": 11,
+  "unsupported_flags": 5,
+  "rescued_by_speed": 2,
+  "rescued_by_rewrite": 1,
+  "style_or_text_gate_rewrites": 1,
+  "shots_covered": 94,
+  "processing_seconds": 220.8,
+  "seconds_per_content_minute": 28.5,
+  "stages": {
+   "prepare": 41.64,
+   "dialogue_map": 11.97,
+   "load_models": 12.23,
+   "shots": 28.84,
+   "shot_facts": 102.32,
+   "write_fit_verify": 28.95,
+   "verify": 13.54,
+   "mix": 17.27
+  },
+  "stages_overlapped": [
+   "shots beside dialogue_map + load_models",
+   "mix beside verify"
+  ],
+  "llm": {
+   "calls": 254,
+   "seconds": 2019.0,
+   "prompt_tokens": 93011,
+   "gen_tokens": 12352,
+   "degenerate_replies": 0,
+   "retried_ok": 0,
+   "resent_after_error": 0,
+   "gave_up": 0,
+   "server_recoveries": 0,
+   "server_restarts": 0,
+   "restart_failures": 0,
+   "recovery_seconds": 0.0,
+   "servers": [
+    {
+     "calls": 254,
+     "benched": 0
+    },
+    {
+     "calls": 0,
+     "benched": 0
+    }
+   ],
+   "moved_to_another_server": 0
+  },
+  "tts": {
+   "calls": 90,
+   "audio_seconds": 274.5,
+   "device": "cpu",
+   "workers": 4
+  }
+ }
+}

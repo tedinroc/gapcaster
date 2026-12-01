@@ -1,0 +1,30 @@
+{
+ "film": "sintel",
+ "file": "Sintel-demo/Sintel.2010.1080p.mkv",
+ "container": "matroska,webm",
+ "duration_s": 888.032,
+ "start_time_s": 0.0,
+ "video": [
+  {
+   "codec": "h264",
+   "width": 1920,
+   "height": 818,
+   "avg_frame_rate": "24/1"
+  }
+ ],
+ "audio": [
+  {
+   "codec": "ac3",
+   "channels": 6,
+   "sample_rate": "48000"
+  }
+ ],
+ "expected": {
+  "duration_s": 888.035,
+  "source": "the Wikimedia Commons file page of the 4K file (4096 x 1744); the length of this 1080p encode was never measured",
+  "first_read": "ffprobe on the stage2-rc1 tag records container, codecs, resolution, start time and length. If the length differs from 888.035 s by more than 1 s, or the last subtitle cue (10:29.80) lies outside the film, the overlap with sintel_en.srt is reported as 'not available (timing mismatch)' with the measured values (docs/heldout-protocol.md section 6)."
+ },
+ "differences": [],
+ "timing_mismatch": false,
+ "timing_rule": "heldout-protocol section 6: if the length differs from 888.035 s by more than 1 s, or the last cue (10:29.80) lies outside the film, the overlap with the subtitles is reported as 'not available (timing mismatch)'"
+}

@@ -1,0 +1,1856 @@
+[
+ {
+  "run": "row2-a2",
+  "id": "AD001",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "At the 1.13 s midpoint the frame is plain black, but the IN LINE WINDOW frames at 1.54 s and 1.96 s show white text (\"Blender Foundation Presents\") on a black background, so the line fits inside its own window; it quotes no on-screen text."
+ },
+ {
+  "run": "row2-a2",
+  "id": "AD001",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The midpoint frame at 1.13 s is plain black, but the frames at 1.54 s and 1.96 s, both inside the line's window, show white \"Blender Foundation Presents\" text on black (the text is still there at 3.12 s), so the line is accurate within its window and the line quotes no text."
+ },
+ {
+  "run": "row2-a2",
+  "id": "AD004",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The caption \"40 YEARS LATER\" is visible in the 45.55 s IN LINE WINDOW frame and the line's \"Forty years later\" is the same text, but it is gone by 45.83 s and absent from the 46.36 s midpoint frame (wireframe figures only), so marking the midpoint frame wrong is accurate; the problem is timing, not content."
+ },
+ {
+  "run": "row2-a2",
+  "id": "AD004",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The caption \"40 YEARS LATER\" appears on screen in the 45.55 s frame, which is inside the line window, so \"Forty years later\" matches it. The midpoint frame at 46.36 s already shows the wireframe figures with no caption, so marking it wrong at the midpoint is a fair timing call but not too strict."
+ },
+ {
+  "run": "row2-a2",
+  "id": "AD005",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The caption \"SIMULATION READY...\" shows on screen in the in-window frames at 54.72–56.52 s, including the 56.105 s midpoint. In the same frames, the woman with dreadlocks in the foreground looks down at the electronic gear on the table, so marking the midpoint wrong is too strict (only the name \"Celia\" can't be checked from the picture)."
+ },
+ {
+  "run": "row2-a2",
+  "id": "AD005",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The overlay \"SIMULATION READY...\" appears in the in-window frames at 54.72, 55.03, 55.62, 56.11 and 56.52 s, and in the 56.105 s midpoint frame the dreadlocked woman in the white coat looks down at the circuit-board devices on the table, so the line matches the window and a \"wrong\" mark on the midpoint frame would be too strict (the name Celia cannot be checked from pictures)."
+ },
+ {
+  "run": "row2-a2",
+  "id": "AD006",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "Every IN LINE WINDOW frame (62.65, 63.00, 63.34, 63.69 and 64.04 s) shows only the man with the eyepiece behind the brain, and the \"TEARS OF STEEL\" title card first appears just after the window, faintly at 64.73 s and clearly at 66.37, 68.01 and 69.64 s (shot S013), so the caption is quoted correctly but described before it appears on screen."
+ },
+ {
+  "run": "row2-a2",
+  "id": "AD006",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "Every IN LINE WINDOW frame (62.65, 63.00, 63.34, 63.69, 64.04 s) shows only the man with the eyepiece over the brain, with no caption; the \"TEARS OF STEEL\" title card first appears just after the window (faint at 64.73 s, clear at 66.37, 68.01 and 69.64 s in shot S013), so the line is correct but early."
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD001",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The 1.13 s midpoint frame is plain black, but the 1.54 s and 1.96 s frames, both inside the line's window, show white text (\"Blender Foundation Presents\") on a black background. That fully matches the line, which quotes no specific text."
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD001",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The midpoint frame at 1.13 s is plain black with no text, but the IN LINE WINDOW frames at 1.54 s and 1.96 s show white text (\"Blender Foundation Presents\") on a black background, so everything the line says is visible inside the window, and the line quotes no text."
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD004",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The on-screen caption \"40 YEARS LATER\" is clearly shown in the 45.55s IN LINE WINDOW frame, the first frame of the line's window, and matches the line's wording. The cut to the orange and blue wireframe figures comes at 45.83s, so the caption is gone by the 46.36s midpoint, which makes a midpoint-only \"wrong\" too strict."
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD004",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The caption \"40 YEARS LATER\" is on screen at 45.55 s, the first IN LINE WINDOW frame, and matches the line's \"Forty years later\". By the 46.36 s midpoint frame and in every later window frame (45.83–47.17 s) the caption is gone and the orange and blue wireframe figures fill the screen, so the line is correct for its window and a \"wrong\" mark on the midpoint frame alone would be too strict."
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD005",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "Inside the line's window, the \"SIMULATION READY...\" caption is visible in the 56.23 s midpoint and the 54.72–56.52 s frames, and the glowing brain model appears at 57.06–58.51 s, but a man staring at the brain (with an eyepiece, middle-aged rather than clearly old) appears only after the window, at 61.73 and 64.07 s (shot S012); the dreadlocked man inside the window looks down at the bench, not at a brain."
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD005",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The caption reads \"SIMULATION READY...\" at the 56.23 s midpoint, and a glowing brain model appears alone at 57.06–58.51 s inside the window, but the only man there (54.72–56.52 s) is looking down at the bench, not at a brain; a man staring at the brain shows up only in shot S012 at 59.39, 61.73 and 64.07 s, after the window ends (whether he looks \"old\" is debatable). A wrong mark on the midpoint alone seems too harsh, because the caption is exact in that frame and the brain appears less than a second later inside the window."
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD006",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "Every frame in the line's window (62.65, 63.00, 63.34, 63.69 and 64.04 s) and the midpoint frame show the man with the eyepiece behind the brain, with no caption; the \"TEARS OF STEEL\" title card appears only in shot S013, from 64.73 s on (also at 66.37, 68.01 and 69.64 s), so the line correctly describes a picture that comes about 0.7 s after it plays."
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD006",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "Every in-window frame (62.65, 63.00, 63.34, 63.69, 64.04 s) and the midpoint frame show the man with the eyepiece behind the brain, with no caption; the \"TEARS OF STEEL\" title card first appears in shot S013 at 64.73 s (and at 66.37, 68.01 and 69.64 s), so the line is correctly quoted but plays about 0.7 s too early."
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD011",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD011",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD017",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD017",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD021",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD021",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD022",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD022",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD023",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD023",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD024",
+  "judge": 1,
+  "category": "not_visible",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD024",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD026",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD026",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD029",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD029",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD030",
+  "judge": 1,
+  "category": "not_visible",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD030",
+  "judge": 2,
+  "category": "not_visible",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD031",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD031",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD032",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD032",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD033",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD033",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD035",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD035",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD037",
+  "judge": 1,
+  "category": "partly_wrong",
+  "text_quoted_wrong": true,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD037",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": true,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD039",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD039",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD040",
+  "judge": 1,
+  "category": "partly_wrong",
+  "text_quoted_wrong": true,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD040",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": true,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD046",
+  "judge": 1,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD046",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD047",
+  "judge": 1,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD047",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD048",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD048",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD049",
+  "judge": 1,
+  "category": "not_visible",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD049",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD050",
+  "judge": 1,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD050",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD051",
+  "judge": 1,
+  "category": "not_visible",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD051",
+  "judge": 2,
+  "category": "not_visible",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD052",
+  "judge": 1,
+  "category": "not_visible",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD052",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD053",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD053",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD057",
+  "judge": 1,
+  "category": "not_visible",
+  "text_quoted_wrong": true,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD057",
+  "judge": 2,
+  "category": "not_visible",
+  "text_quoted_wrong": true,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD060",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD060",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD061",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD061",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD062",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD062",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD063",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD063",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD065",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row3-a5",
+  "id": "AD065",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD001",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The caption \"the orange open movie project presents\" can be seen in the in-window frames at 1.99 s, 2.83 s and 3.68 s, but the title \"elephants dream\" first appears at 16.76 s in shot S001, well after the line ends at 3.68 s; both quoted texts are really on screen, so the line is correct but it joins a caption shown during its window with a title shown later, which is a timing problem rather than a made-up description."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD001",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The caption \"the orange open movie project presents\" is on screen in the line window at 1.99, 2.83 and 3.68 s, but the title \"elephants dream\" only shows up at 16.76 s in shot S001, well after the window. So the line is accurate but merges two captions and gets ahead of the second one. That is a timing problem, not a wrong description."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD002",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "No person appears in the in-window frames (32.45, 33.36, 34.27, 35.18, 36.09 s), which show only cables and machinery. The rise from the floor shows up only afterwards in S004: the man in light grey lies on the floor at 37.73 s and is on his hands and knees at 43.39 s. 'Grey suit' is a debatable fit, because the standing older man's suit looks darker, but the action itself is visible, so the problem is timing. The midpoint frame really shows no person, so marking it wrong is not too strict."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD002",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The in-window frames (32.45, 33.36, 34.27, 35.18, 36.09 s) show only cables and machinery with no person. The described action appears only later, in shot S004: at 37.73 s the man in light grey lies on the floor, and at 43.39 s he has pushed himself up onto his hands and knees while the older man in the darker suit stands."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD004",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The in-window frames at 68.95 s and 69.39 s, which continue shot S007 from 63.57–67.45 s, show two small figures walking along a narrow metal walkway high up a tall industrial shaft wall. The midpoint frame at 71.13 s comes after a cut to two men in a bright doorway with no shaft, so it is clearly wrong on that frame by itself rather than a debatable reading."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD004",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The in-window frames at 68.95s and 69.39s (and S007 at 63.57-67.45s) show two small figures on a narrow walkway high up a tall vertical industrial shaft, which matches the line. The midpoint frame at 71.13s has already cut to the two men in a bright doorway, so a \"wrong\" mark there is accurate for that frame, and the problem is the line's timing rather than a debatable reading."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD005",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "In the in-window frames at 78.05, 79.08, 80.00 and 80.10 s, a bald man with a marked face peers through the gap between a dark curtain and a stone pillar, with blinding white light behind him, and his head turns aside by 80.00–80.10 s; \"into blinding light\" gets the direction debatable (he is backlit and faces the dark side), and \"scarred\" and \"turns away\" are readings rather than clear errors, so a wrong mark on the 80.105 s midpoint frame looks too strict."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD005",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The IN LINE WINDOW frames at 78.05, 79.08, 80.00 and 80.10 s show a bald man with a marked, possibly scarred face standing in a curtain gap with blinding white light around him. At 79.08 he peers and leans, and by 80.00 his head has turned aside. The only debatable part is direction: the light is behind him and he looks out into the dark, not into the light, so a \"wrong\" mark on the 80.10 midpoint frame alone seems too harsh."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD006",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The in-window frames (87.62-91.61 s, including the 89.62 s midpoint) show the dark, web-like cavern with its suspended platforms. They have no people except a single figure standing in the foreground at 91.61 s, who is not crossing. Two people first appear at 92.35 s, and two figures are only seen walking across the platforms at 96.40 s, both in shot S010 after the line has finished."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD006",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The dark, web-like cavern and suspended platforms show in every window frame from 87.62 to 91.61 s, but no one crosses them there: the window frames show the platforms empty, and only one head appears at the edge at 91.61 s. Two people first appear at 92.35 s, still in the foreground, and the two small figures crossing the platforms show only at 96.40 s, after the line's window. The midpoint frame at 89.62 s shows no people at all, so marking it wrong is fair."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD011",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "Every IN LINE WINDOW frame from 150.55 s to 151.39 s, including the 150.97 s midpoint, is fully black; a man with a droopy, plausibly worried face appears only later, in shot S015 at 161.44 s, so the line describes a picture shown about 10 s after it plays."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD011",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "All five IN LINE WINDOW frames (150.55, 150.76, 150.97, 151.18 and 151.39 s) are completely black, so no man appears while the line plays; a man who looks plausibly worried appears only later, in the shot S015 frame at 161.44 s, which makes the line timing_adjacent, and the \"wrong\" mark on the black midpoint frame is fair rather than too strict."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD012",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "No person appears in any in-window frame (153.03–156.56 s), which all show the empty room with the red rug, table and lamp; the bald man in a brown jacket with a worried look appears only later, in the close-ups at 161.44 s (shot S015) and 168.42 s (shot S016)."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD012",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "Every IN LINE WINDOW frame (153.03, 153.91, 154.80, 155.68, 156.10, 156.56 s) shows only the empty room with the red rug, the small table and the lamp, with no person in it; the bald man in a brown jacket, standing with a worried look, appears only after the line ends, at 161.44 s and 168.42 s (shots S015 and S016)."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD013",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The 178.075 s midpoint frame shows only the old man's blurred hand reaching toward the camera, but the in-window frames at 178.39, 178.50 and 178.70 s (and S020 at 179.75–182.25 s) show a round object with a ring of dark spikes and glowing red-copper pods, so \"red spiky object\" fits inside the line's window, even though \"red\" is a loose word for its reddish-copper colour."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD013",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The midpoint frame at 178.075 s (also tile 178.07 s) still shows the old man's fist and the microphone, but the in-window tiles at 178.39, 178.50 and 178.70 s show a round object with a dark spiked rim and a glowing red interior, so the line is borne out inside its window, and a \"wrong\" mark based only on a midpoint that falls about 0.3 s before the cut is too strict."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD014",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "At 194.15 s, the first frame in the line window, a dark gloved hand holds a reddish device to the man's ear, and the same picture shows at 191.38 and 192.78 s in shot S022; by the 195.29 s midpoint the film has cut to the box-and-wires shot, so marking the line wrong from the midpoint alone would penalise a line whose content is on screen when it starts."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD014",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The 194.15s IN LINE WINDOW frame, like the 191.38s and 192.78s S022 frames, shows a gloved hand holding a dark device against the man's ear; the midpoint frame (195.29s) and the later window frames (194.72–196.43s) cut to the cabled machine instead."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD016",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "Every in-window frame (213.08–215.76 s) shows a thin man in a grey sleeveless or scoop-neck top under strong red light, and the frames at 215.09, 215.36 and 215.76 s show him looking down with a faint smile; in the 214.42 s midpoint frame he is mid-speech, not clearly smiling, so marking the line wrong on that frame alone is too strict (whether the top is a tank top or a t-shirt is a debatable detail)."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD016",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The in-window frames show a thin man in a greyish sleeveless or scoop-neck top lit by red light. At 215.09, 215.36 and 215.76 s he looks down with a slight smile. At the 214.42 s midpoint he is mid-speech with his mouth open, so marking the line wrong on that frame alone depends on a debatable reading of his expression, while the rest of the window supports it."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD022",
+  "judge": 1,
+  "category": "not_visible",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD022",
+  "judge": 2,
+  "category": "not_visible",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD023",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The in-window frames at 247.01, 247.39, 247.51, 248.02 and 248.15 s show a long, thin rod with a glowing disc lamp at its tip, raised upward on an articulated arm. No hand is holding it, so \"pen-like\" and \"held up\" are loose readings of what looks more like a mechanical lamp arm, but they are a debatable choice of object type rather than a clear error."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD023",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "In-window frames 247.01–248.15 s, including the 247.515 s midpoint, show a long thin rod with a glowing lamp head being raised and extended. At 248.02 and 248.15 s the rod looks like a giant penlight, so \"glowing pen-like object held up\" is a loose but defensible reading. Calling it wrong because the object is really a mechanical lamp arm rather than a pen comes down to a debatable object type."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD024",
+  "judge": 1,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The two glowing figures crossing pedestal platforms can be seen in the window frames at 249.75, 250.20, 250.82, 252.31 (the midpoint), 252.64 and 253.80 s. No hand pressing a button and no propeller extending appear anywhere on the sheet: the shot S033 frames at 249.30 and 249.53 s show only a mechanical disc or plunger on a strut, with no hand."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD024",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The two glowing figures moving across raised pole-top platforms are clearly visible in the in-window frames 249.75–253.80 s, including the 252.31 s midpoint. The close-ups at 249.30 s and 249.53 s show no hand, button or propeller. They show a dark, foot-like shape stepping onto a round pad that sits on a jointed mechanical arm, so the first sentence is not supported."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD026",
+  "judge": 1,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The spotlight beam on a lone figure on a small pedestal is clear at 263.00–264.32 s and in the 263.495 s midpoint frame, but there the arms hang at the sides. The only gesture, an outstretched arm with the mouth open, comes at 267.00 s, outside the window. The gaunt, short-haired, flat-chested figure in 263.50–267.00 s reads as a thin man or boy, not a woman, so the gender claim is not supported anywhere."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD026",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The figure does stand in a beam of light (a spotlight) on a small pedestal in the in-window frames 263.00–264.32 s and the midpoint frame. But it looks like a gaunt, short-haired man rather than a woman. In the window it is only standing or walking with its arms at its sides; the one clear gesture, an outstretched arm with the mouth open, comes at 267.00 s, after the line has finished."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD027",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "No in-window frame shows an orange sphere: 279.44 shows the pod leaving the stand, 279.76–280.07 show only the empty stand, and 280.23–280.39 show the man. The glowing, fiery orange sphere first appears at 281.43 s in shot S040, after the line has finished playing."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD027",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "No orange sphere appears in any IN LINE WINDOW frame: 279.44 s shows a falling green helmet over a silver dish, 279.76–280.07 s show only the dish on a dark green background, and 280.23–280.39 s show the man in profile. A glowing, fiery orange sphere first appears behind him at 281.43 s (shot S040), about a second after the line ends. So the line describes the next shot, and marking the midpoint frame (279.76 s) wrong is clearly justified."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD028",
+  "judge": 1,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The tall man with a neutral, slightly smug look and the shorter man beside him do appear at 297.11, 297.48 and 301.10 s, but no frame shows a wide grin; the midpoint frame at 294.42 s (also 292.88 and 293.12 s) shows only the empty machine wall with no people."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD028",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The midpoint frame at 294.42 s, like those at 292.88 and 293.12 s, shows only empty machinery with no people; the tall man appears at 297.11 s with at most a faint smirk, not a wide grin, and the shorter figure beside him with a neutral-faced tall man shows up only at 297.48 s (from behind) and 301.10 s, so the \"grins widely\" part is not seen anywhere while the rest is."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD030",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The in-window frames at 311.50 s and 311.61 s show a dark, circular metal tunnel with motion blur, and the frames at 310.75 s and 310.91 s show the camera tilting and turning, so the spin also falls inside the window (312.25 s, shot S047, continues it). The 310.22 s midpoint frame shows only a mechanical arm holding a canister in a dark round chamber, and a single still cannot show a spin, so marking the line wrong from the midpoint frame alone is too strict."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD030",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The midpoint frame at 310.22 s already shows a dim, round metal shaft with a mechanical arm. The camera visibly rotates between 310.75 and 310.91 s. In-window frames at 311.50 and 311.61 s show a dark, circular metal tunnel with swirling, rotating motion, and the shot S047 frame at 312.25 s shows the same. So everything the line says is visible inside its window, and marking it wrong from the midpoint frame alone looks too strict."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD031",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "At 315.88s and 317.03s (both inside the line's window), a metallic cylinder hangs from many cables at the centre of a dim, ring-shaped shaft, and 312.41–313.57s show the same circular space; the 314.72s midpoint frame is only a motion-blur transition, so marking the line wrong from that frame alone is too strict."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD031",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "Several frames inside the line's window match it: 312.41–313.57 s show a dark, circular shaft crossed by cables, and 315.88 s and 317.03 s show a cylindrical metallic object hanging among those cables (also visible at 317.33 s). The midpoint frame at 314.72 s is only a motion-blurred whip pan, so marking the line wrong from that frame alone is too strict."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD035",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD035",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD037",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The midpoint frame at 352.40 s shows the old man in white glare, but the in-window frames at 352.63, 352.84 and 352.87 s clearly show a glowing white disc on the dark ground, and it stays visible in shot S056 (354.64–358.24 s)."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD037",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The 352.40 s midpoint frame still shows the washed-out old man, but the shot cuts at once and a glowing white disc-shaped object sits on the dark debris slope in the in-window frames at 352.63, 352.84 and 352.87 s (and again in S056 at 354.64–358.24 s), so the line is correct within its window and failing it on the midpoint frame alone, about 0.2 s before the cut, is too severe."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD040",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "At 386.45 s (the midpoint) and 386.56 s, the man stands with one arm stretched out to the side and the other bent forward, and a bright light streak runs down his forearm; at 385.94 s and 387.19 s, both also inside the line's window, his eyes look closed or cast down, so every part of the line shows up in the window, and only the eyes in the deeply shadowed midpoint frame are a debatable call."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD040",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The in-window frames at 385.94, 386.45, 386.56 and 387.19 s show the man standing with his arms held out from his body and a bright streak of light along his forearm, and at 385.94 and 387.19 s his eyes look lowered or closed; at the 386.45 s midpoint his eyes look half-open, so \"eyes closed\" is a debatable reading rather than a clear error, and a wrong mark on the midpoint alone seems too severe."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD042",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "In the in-window frames at 399.31 s and 399.48–402.32 s (including the 400.42 s midpoint), a young man moves through and in front of a brightly lit doorway while a bald man stands at the upper right; calling the bald man \"shaved-head\" and saying he \"watches\" (at 400.42 s his head faces away, and he turns toward the young man only later) are debatable readings, not clear errors."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD042",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The in-window frames at 399.48, 399.74, 400.42 (midpoint), 401.37 and 402.32 s show a young man walking across a brightly glowing doorway while a bald man stands at upper right; the only debatable points are whether he goes \"through\" the doorway or past it, and whether the bald man \"watches\" (at 400.42 s his head turns to the right, but by 403.11/404.80 s he seems to face the walker), so calling it wrong at the midpoint is too strict."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD043",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "\"SERVICE ENTRANCE\" is painted on the door in every frame from 405.08 to 408.05 s (text matches, though it is door lettering rather than a caption), and the bald man's hand grips a carved object with a red glowing eye in the in-window close-ups at 408.73 and 409.15 s, so the whole line is visible inside the window even though the 407.11 s midpoint frame shows no object in his hand."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD043",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "\"SERVICE ENTRANCE\" is stencilled on the door and the bald man is there in the midpoint frame (407.11 s) and the other in-window frames (405.08–408.05 s). In the in-window close-ups at 408.73 s and 409.15 s his gloved hand grips a dark cane head with a red glowing eye. So everything the line says shows up inside the window, though not all of it in the midpoint frame, and \"glowing object\" stretches a small red glint a little."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD044",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The close-ups at 415.49, 415.84, 415.89 (midpoint) and 416.16 s show a gloved hand gripping a dark horned carved head with a hollow opening and a red stone; the wide shots at 416.29 to 416.69 s show it is the top of the old man's cane rather than a mask, so calling it a mask is a debatable object-type reading, not a clear error."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD044",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "At 415.49 s, 415.84 s, 415.89 s (the midpoint) and 416.16 s, close-ups inside the line's window show a hand holding a dark carved object with two horns, an opening and a red stone; the wide shots at 415.09 s and 416.29 s suggest it is the old man's carved cane handle rather than a true mask, but it looks enough like a horned mask that marking the line wrong would be too harsh."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD045",
+  "judge": 1,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The in-window frames (424.95–426.42 s, including the 426.27 s midpoint) show only a dark-haired young man staring, and 426.66–427.59 s show only a lit doorway; a bald old man leaning in and gesturing appears only in shot S075 (432.54 and 436.29 s), after the line ends, and the figure he gestures at looks like the thin young man in a pale shirt, not a woman, who appears nowhere on the sheet."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD045",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The line-window frames (424.95–427.59 s, including the 426.27 s midpoint) show only a close-up of a man with dark hair and then a tiled hatch with a lamp, so no bald man appears in the window. The shot S075 frames after the window (432.54, 436.29 and 440.04 s) do show a bald old man leaning toward a thin figure in light clothes and reaching out to it. That figure is probably the woman, though it is hard to tell at this size."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD047",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD047",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD049",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "In-window frames show it all: at 502.25 s a man with a pale beard in a long green coat; from 503.60 to 506.29 s, including the 504.94 s midpoint, he clutches his head with both hands; and the background has golden streaks, with vertical golden shafts clearest at 505.88 and 506.29 s."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD049",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "At 503.60, 503.95, 504.94, 505.88 and 506.29 s a man in a green coat clutches his head with both hands against vertical golden streaks and pillars, and his beard shows at 502.25 s, so every part of the line appears inside the window; the midpoint frame (504.945 s) shows everything except the beard, which his hands cover, and calling the streaks \"light beams\" is a fair reading, so a \"wrong\" mark there looks too harsh."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD055",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "In the in-window frames at 525.58, 526.25 (midpoint), 526.75 and 526.93 s, a bald man in a dark coat walks with his head bowed beside dark, tentacled figures studded with glowing lights. Calling the figures mechanical and saying he looks at them, rather than just down as he walks past them at his side, is a debatable reading of gaze and object type, not a clear error."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD055",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "At 526.25s (the midpoint) and at 525.58s and 526.75s, all inside the line's window, the bald man in the dark coat stands beside dark biomechanical figures with glowing pink lights, and his head is tipped down toward his left, where they stand; whether he is looking at the figures or just at the ground is a debatable reading of his gaze, not a clear error."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD057",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "The five IN LINE WINDOW frames (555.63, 556.46, 557.29, 558.12 and 558.95 s) all show dark, segmented tentacle-like cables with no text, while white credit text on black appears only in the shot S105 frames at 582.62, 615.47 and 648.32 s, about 24 s or more after the line, where the text's changing position is consistent with a scrolling crawl."
+ },
+ {
+  "run": "row5-ed-a12",
+  "id": "AD057",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "Every in-window frame (555.63–558.95 s, including the 557.29 s midpoint) shows dark metallic tentacle-like tubes, not text; white credit text on a black background, at shifting positions consistent with a vertical scroll, appears only in later frames from shot S105 (582.62, 615.47 and 648.32 s), about 24 s or more after the line ends."
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD001",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The 1.13 s midpoint frame is plain black with no text, but the IN LINE WINDOW frames at 1.54 s and 1.96 s show white \"Blender Foundation Presents\" text on a near-black background, which matches the line; the line quotes no text, and marking it wrong from the midpoint alone ignores text shown 0.4 s later inside its own window."
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD001",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The midpoint frame at 1.13 s (and 0.30–0.71 s) is plain black, but the in-window frames at 1.54 s and 1.96 s show white text, \"Blender Foundation Presents\", on black, so the line is accurate inside its window."
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD004",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The on-screen caption \"40 YEARS LATER\" appears in the 45.55 s IN LINE WINDOW frame and matches the line's wording; it is gone by the 46.36 s midpoint and the later window frames (45.83–47.17 s), which show the orange and blue wireframe figures, so marking the line wrong from the midpoint frame alone is too strict."
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD004",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The \"40 YEARS LATER\" caption is plainly visible in the 45.55 s IN LINE WINDOW frame, and the line's \"Forty years later\" says the same thing. It is gone by the 46.36 s midpoint frame (orange and blue wireframe figures), as it is in every later frame (45.83–47.17 s and S008 at 48.33/49.58 s), so judging the line wrong from the midpoint frame alone would be too strict."
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD005",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The on-screen caption reads \"SIMULATION READY...\" at the 55.93 s midpoint, and \"READY\" is also visible at 54.72–56.52 s. The bare brain model shows up inside the window at 56.92–57.91 s, but nobody is seen adjusting it there. A man working on the brain with tools only appears after the window, in shot S012 (hands at 59.39 s, man with an eyepiece at 61.73 s and 64.07 s). So the \"adjusts a brain model\" part is timed a little late rather than invented, and a \"wrong\" mark based only on the midpoint frame is too harsh for what is really a timing issue."
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD005",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The caption \"SIMULATION READY...\" is on screen inside the window (53.95–56.52 s and the 55.93 s midpoint), and the brain model shows up inside the window too (56.92–57.91 s), but nobody touches it there; a man's hands adjusting the brain model (calling him \"old\" is debatable) only appear after the window, in shot S012 at 59.39, 61.73 and 64.07 s, so the line is accurate but its second half is late, not invented."
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD006",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "All the IN LINE WINDOW frames (62.65, 63.00, 63.34, 63.69 and 64.04 s) and the midpoint frame show only the man with the eyepiece leaning over the brain, with no caption; the stylized \"TEARS OF STEEL\" title appears only in the later shot S013 frames (64.73, 66.37, 68.01 and 69.64 s), so the quoted text is correct but the line plays just before the caption appears."
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD006",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "Every frame inside the line's window (62.65, 63.00, 63.34, 63.69 and 64.04 s) and the 63.345 s midpoint frame show only the man with the eyepiece behind the brain, with no caption; the \"TEARS OF STEEL\" title card first appears at 64.73 s and is still there at 66.37, 68.01 and 69.64 s (shot S013), and it matches the quoted text, so the line describes a picture that comes just after it plays."
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD007",
+  "judge": 1,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "Every in-window frame (69.92–73.00 s, including the 71.46 s midpoint) and the S014 frame at 73.87 s show a giant mechanical structure looming above the city rooftops. No legs are clearly visible, and the machine stays in the same place across the frames, so \"walker\" and \"crosses\" cannot be confirmed. Still, the segmented tube on its left could be read as a limb, so marking the whole line wrong is a harsh call on a debatable object type."
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD007",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "Every in-window frame (69.92–73.00 s, including the 71.46 s midpoint) shows a huge mechanical machine rising among and over the city rooftops. Its legs are never visible, so calling it a \"walker\" that \"crosses\" the rooftops is a debatable reading of the object type and its motion, not a clear error, and marking the midpoint frame wrong looks too strict."
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD008",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "The midpoint frame (76.03 s) and the in-window frames at 77.01–77.99 s show a dark-clad figure lying still on the floor of a belfry crowded with cables, crates and metal scaffolding. Calling this bell tower a \"cluttered industrial room\" is a debatable reading, not a clear error, so a \"wrong\" mark on the midpoint frame looks too strict."
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD008",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD011",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD011",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD015",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD015",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD019",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD019",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD021",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD021",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD022",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD022",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD023",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD023",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD024",
+  "judge": 1,
+  "category": "not_visible",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD024",
+  "judge": 2,
+  "category": "not_visible",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD026",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD026",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD029",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD029",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD030",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD030",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD031",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD031",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD032",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD032",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD033",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD033",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD035",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD035",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD037",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD037",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD039",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD039",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD040",
+  "judge": 1,
+  "category": "partly_wrong",
+  "text_quoted_wrong": true,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD040",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": true,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD043",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD043",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD048",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD048",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD050",
+  "judge": 1,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD050",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD051",
+  "judge": 1,
+  "category": "not_visible",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD051",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD052",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD052",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD053",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD053",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD054",
+  "judge": 1,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD054",
+  "judge": 2,
+  "category": "timing_in_window",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD058",
+  "judge": 1,
+  "category": "not_visible",
+  "text_quoted_wrong": true,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD058",
+  "judge": 2,
+  "category": "not_visible",
+  "text_quoted_wrong": true,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD062",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD062",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD063",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD063",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD064",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD064",
+  "judge": 2,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD067",
+  "judge": 1,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD067",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": true,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD068",
+  "judge": 1,
+  "category": "timing_adjacent",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ },
+ {
+  "run": "row0-a1",
+  "id": "AD068",
+  "judge": 2,
+  "category": "partly_wrong",
+  "text_quoted_wrong": false,
+  "midpoint_mark_too_strict": false,
+  "reason": "[withheld]"
+ }
+]

@@ -1,0 +1,4 @@
+{"job": "ed", "card": 0, "mode": "station", "start": 1795614071.4975574, "end": 1795614304.4512796, "seconds": 233.0, "exit": 0, "clip_seconds": 653.8}
+{"job": "sintel", "card": 1, "mode": "station", "start": 1795614071.4990213, "end": 1795614356.8605247, "seconds": 285.4, "exit": 0, "clip_seconds": 888.0}
+{"job": "spring", "card": 0, "mode": "station", "start": 1795614304.4564795, "end": 1795614486.2217536, "seconds": 181.8, "exit": 0, "clip_seconds": 464.1}
+{"job": "tos", "card": 1, "mode": "station", "start": 1795614356.8673074, "end": 1795614578.7555504, "seconds": 221.9, "exit": 0, "clip_seconds": 734.2}

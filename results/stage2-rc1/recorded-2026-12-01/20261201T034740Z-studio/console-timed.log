@@ -1,0 +1,12 @@
+1796096862.087 [studio] card 0: 1-spring_commons (station)
+1796096862.090 [studio] card 1: 2-spring_commons (station)
+1796097082.898 [studio] card 1: 2-spring_commons done in 221 s
+1796097084.740 [studio] card 0: 1-spring_commons done in 223 s
+1796097084.900 {
+1796097084.900  "stations": 2,
+1796097084.900  "films_done": 2,
+1796097084.900  "films_failed": 0,
+1796097084.901  "wall_seconds": 222.8,
+1796097084.901  "content_seconds": 928.2,
+1796097084.901  "content_minutes_per_wall_minute": 4.17
+1796097084.901 }

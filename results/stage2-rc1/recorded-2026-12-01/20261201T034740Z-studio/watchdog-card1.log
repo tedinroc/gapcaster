@@ -1,0 +1,5 @@
+2026-12-01T03:48:46Z [watchdog gc-demo-vllm-1] probe: ERR HTTP 000
+2026-12-01T03:49:07Z [watchdog gc-demo-vllm-1] container is exited
+2026-12-01T03:49:07Z [watchdog gc-demo-vllm-1] start #1
+2026-12-01T03:49:58Z [watchdog gc-demo-vllm-1] healthy again after 51 s
+2026-12-01T03:50:08Z [watchdog gc-demo-vllm-1] probe: OK

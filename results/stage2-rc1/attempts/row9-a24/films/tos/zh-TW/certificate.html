@@ -1,0 +1,34 @@
+<!doctype html><html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>GapCaster quality certificate</title><style>body{font:16px/1.5 system-ui,sans-serif;max-width:760px;margin:2em auto;padding:0 1em}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:.4em .6em;border-bottom:1px solid #ccc;vertical-align:top}
+th{font-weight:600;width:55%}pre{background:#f4f4f4;padding:1em;overflow:auto}</style></head><body>
+<h1>Quality certificate</h1>
+<p>tears_of_steel_720p.mov, 0–734 s (734.2 s of content). A draft for a human
+audio describer: every placed line was voiced and measured to fit its silence; flagged lines need a closer look.</p>
+<table><tr><th scope=row>Lines placed in silences</th><td>59/59 (100%) fit their silence</td></tr>
+<tr><th scope=row>Lines left to the describer (not placed)</th><td>1</td></tr>
+<tr><th scope=row>Lines flagged for a closer look</th><td>9</td></tr>
+<tr><th scope=row>…of which the verifier found unsupported</th><td>8</td></tr>
+<tr><th scope=row>Overlap with detected dialogue</th><td>0.0 s</td></tr>
+<tr><th scope=row>Overlap with reference subtitles</th><td>2.02 s</td></tr>
+<tr><th scope=row>Processing time</th><td>19.9 s per content minute</td></tr>
+<tr><th scope=row>Model server</th><td>0 replies rejected, 0 recoveries, 2 server(s)</td></tr></table>
+<h2>Configuration</h2><pre>{
+ &quot;narration&quot;: &quot;zh-TW&quot;,
+ &quot;dialogue_language&quot;: &quot;en&quot;,
+ &quot;model&quot;: &quot;qwen&quot;,
+ &quot;backend&quot;: &quot;openai&quot;,
+ &quot;concurrency&quot;: 16,
+ &quot;write_mode&quot;: &quot;parallel chains&quot;,
+ &quot;speech_recognition&quot;: &quot;openvino&quot;,
+ &quot;voice&quot;: {
+  &quot;runtime&quot;: &quot;kokoro&quot;,
+  &quot;calls&quot;: 97,
+  &quot;audio_seconds&quot;: 357.5,
+  &quot;device&quot;: &quot;cpu&quot;,
+  &quot;workers&quot;: 4
+ },
+ &quot;checkpoint&quot;: &quot;RedHatAI/Qwen3.8-27B-INT4@e45c27e8f463817db788d141a73a3c235a0a7c0c&quot;,
+ &quot;image&quot;: &quot;gapcaster-app:2 sha256:d2c39752fe72a0cb5c55b060af7657d566f3d93a153078e8e92a68833b0e7ff4&quot;,
+ &quot;code&quot;: &quot;32c5e5e47f4291a59aac31be0d79dc576dcfe611&quot;
+}</pre></body></html>

@@ -1,0 +1,17 @@
+id,mid_s,text,mark,reason
+AD001,1.13,White text on black background.,wrong,"wrong — The frame is plain black with no white text anywhere, so the line describes text that isn't on screen."
+AD002,13.52,"Bright, glowing flames shoot downward from the rocket engines as they ignite.",accurate,"accurate — The frame shows rocket engine nozzles from below, with bright, glowing columns of exhaust shooting downward, which matches engines igniting."
+AD003,20.025,A bright beam of light shoots vertically from the city center.,accurate,"accurate. A bright vertical shaft of light rises from the middle of the skyline, among the towers, which matches the line."
+AD004,46.36,A caption: Forty years later.,wrong,"wrong. The line describes an on-screen caption reading ""Forty years later,"" but this frame has no visible text, only orange and blue wireframe hologram figures in a dark industrial setting."
+AD005,56.105,A caption: Simulation ready. Celia looks down at a device on the table.,wrong,"wrong. ""Simulation ready"" does appear on screen, but the person looking down at the devices on the table looks like the dreadlocked man in the white coat (Barley in *Tears of Steel*, judging from memory), so calling them ""Celia"" names the wrong character and gender."
+AD006,63.345,A caption: Tears of Steel.,wrong,"wrong. The frame shows no caption or title text, only a man with a glowing eyepiece leaning over a brain, so the line describes something that is not on screen."
+AD007,70.97,Smoke rises over a dark city skyline.,accurate,"accurate. Dark smoke plumes rise above a gloomy, overcast city skyline in this frame. The line leaves out the large machine structure, but leaving something out does not make it wrong."
+AD008,76.52,A person lies in a bed in a dim room overlooking a foggy industrial landscape.,minor,"minor: The dim room overlooking a foggy industrial skyline of cranes and ships matches the frame, and a figure does lie on the floor, but there is no actual bed (only blankets or a sleeping bag on the floor), so ""in a bed"" is imprecise."
+AD009,80.73,[withheld],minor,[withheld]
+AD010,83.89,[withheld],accurate,[withheld]
+AD011,90.255,[withheld],minor,[withheld]
+AD012,96.8,[withheld],accurate,[withheld]
+AD013,100.23,[withheld],accurate,[withheld]
+AD014,105.13,[withheld],minor,[withheld]
+AD015,122.22,[withheld],accurate,[withheld]
+AD016,134.145,[withheld],minor,[withheld]

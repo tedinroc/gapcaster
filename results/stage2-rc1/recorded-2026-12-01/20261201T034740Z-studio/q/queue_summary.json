@@ -1,0 +1,30 @@
+{
+ "stations": 2,
+ "films_done": 2,
+ "films_failed": 0,
+ "wall_seconds": 222.8,
+ "content_seconds": 928.2,
+ "content_minutes_per_wall_minute": 4.17,
+ "films": [
+  {
+   "job": "1-spring_commons",
+   "card": 0,
+   "mode": "station",
+   "start": 1796096862.0854774,
+   "end": 1796097084.7347727,
+   "seconds": 222.6,
+   "exit": 0,
+   "clip_seconds": 464.1
+  },
+  {
+   "job": "2-spring_commons",
+   "card": 1,
+   "mode": "station",
+   "start": 1796096862.0884423,
+   "end": 1796097082.8918176,
+   "seconds": 220.8,
+   "exit": 0,
+   "clip_seconds": 464.1
+  }
+ ]
+}

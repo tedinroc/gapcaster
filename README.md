@@ -128,7 +128,8 @@ The whole portable path has also run end to end on a laptop: `--backend openai -
 Tests and checks:
 
 ```bash
-uv pip install -e ".[dev]" && pytest -q                 # unit tests; no models needed
+uv pip install -e ".[dev]" && pytest -q                 # unit tests; no models needed (tests that need
+                                                          # kokoro, mlx-audio or huggingface_hub are skipped)
 uv pip install -e ".[mac,intel]"                         # Apple Silicon, both runtimes
 python eval/parity.py runs/demo                          # MLX vs OpenVINO/PyTorch speech path
 ```

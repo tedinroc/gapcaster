@@ -224,6 +224,7 @@ def test_a_failure_beside_the_main_thread_is_raised():
 
 
 def test_a_missing_spacy_model_stops_before_kokoro_loads(monkeypatch):
+    pytest.importorskip("kokoro")   # [intel] or [zh] extra
     from gapcaster import prepare
     monkeypatch.setattr(prepare, "spacy_ready", lambda: False)
     from gapcaster.tts import TTS

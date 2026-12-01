@@ -184,7 +184,7 @@ def test_on_screen_text_belongs_to_the_first_chain_that_shows_it():
 
 @pytest.fixture
 def hub_calls(monkeypatch):
-    import huggingface_hub
+    huggingface_hub = pytest.importorskip("huggingface_hub")   # not in the [dev] extra
     from gapcaster.hub import _missing
     calls, cached = [], set()
 
@@ -277,7 +277,7 @@ def test_progress_is_logged_while_writing():
 
 def test_mlx_tts_still_gets_the_repo_id(monkeypatch):
     import types
-    from mlx_audio.tts import utils
+    utils = pytest.importorskip("mlx_audio.tts.utils")   # [mac] extra
     from gapcaster.tts import TTS
     seen = []
 

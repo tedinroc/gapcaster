@@ -329,7 +329,7 @@ def test_asr_language_is_the_dialogue_language():
 # --- the TTS --------------------------------------------------------------------------------------
 
 def test_mlx_backend_refuses_chinese_before_loading(monkeypatch):
-    from mlx_audio.tts import utils
+    utils = pytest.importorskip("mlx_audio.tts.utils")   # [mac] extra
     from gapcaster.tts import TTS
     monkeypatch.setattr(utils, "load_model", lambda path: pytest.fail("loaded a model"))
     with pytest.raises(ValueError, match="mlx-audio does not run Kokoro-82M-v1.1-zh"):
@@ -372,7 +372,7 @@ class FakeKPipeline:
 
 @pytest.fixture
 def fake_kokoro(monkeypatch):
-    import kokoro
+    kokoro = pytest.importorskip("kokoro")   # [intel] or [zh] extra
     from gapcaster import tts as tts_mod
     FakeKPipeline.made = []
     monkeypatch.setattr(kokoro, "KModel", FakeKModel)

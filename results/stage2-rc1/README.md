@@ -323,7 +323,7 @@ A departure from the protocol's publication text, decided on 1 December 2026, af
 To keep this folder small, row 13's per-film files are in one archive instead:
 
 - **File:** `stage2-rc1-row13-extra.tar.gz`, 23,790,638 bytes, SHA-256 `23a155380c0aeee494336b39301d75c2dd0e16c8cf440baac6fc996a6a1fb5b7`. Its files carry the text cut above. The archive before the cut is kept privately and is not published.
-- **Where:** RELEASE_URL_TBD
+- **Where:** the GitHub release [stage2-rc1](https://github.com/tedinroc/gapcaster/releases/tag/stage2-rc1), published on 4 December 2026 on the existing tag (the tag does not move): https://github.com/tedinroc/gapcaster/releases/download/stage2-rc1/stage2-rc1-row13-extra.tar.gz
 - **What:** 4,732 files, 162.4 MB unpacked: for each of the 676 film jobs, `script.json`, `facts.json`, `certificate.html`, `ad.srt`, `ad.vtt` and `ad_script.txt`; and the 676 raw `/metrics` reads (`tag-prefix-*.metrics`). Their parsed values (`tag-prefix-*.json`) and every film's `certificate.json` are in this folder.
 - **Use:** unpack it at the root of the repository. It adds files under `results/stage2-rc1/attempts/row13-*/` and replaces nothing. Then, in this folder, `shasum -a 256 -c release-row13-extra.sha256`.
 

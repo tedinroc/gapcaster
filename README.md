@@ -20,7 +20,7 @@ The Stage I prototype ran on a laptop; Stage II runs on the organizer-provided *
 
 **[Watch the demo video on YouTube](VIDEO_URL_TBD)**. The video shows GapCaster at work on the organizer's Arc Pro B70 host, on one card and on two, and the results of the tag runs.
 
-The video link is added on 3 December 2026, after the README and slide text freeze at 12:00 on 2 December (protocol section 8.5). Four changes to this text come after the freeze: round 2's end time, now 16:00 on 3 December ([Amendment 8](docs/eval-protocol.md#amendment-8-round-2-extended-to-1500-on-3-december-3-december-2026) and [Amendment 9](docs/eval-protocol.md#amendment-9-round-2-extended-to-1600-on-3-december-3-december-2026)); the video link ([Amendment 6](docs/eval-protocol.md#amendment-6-after-the-tag-1-december-2026)); the trial numbers, added on 3 December ([Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026), item 7); and, after 18:00 that day, the trial text revised for data quality, with a few clarity edits ([Amendment 10](docs/eval-protocol.md#amendment-10-data-quality-disclosure-after-round-2s-data-lock-3-december-2026), item 5).
+Changes to this text after the 2 December text freeze are listed at the end, in [Changes after the text freeze](#changes-after-the-text-freeze).
 
 **Try it without installing anything:** the [English demo page](https://tedinroc.github.io/gapcaster-trial/demo/) has the describer's review page and the described clip, both recorded on the B70: the first 82.08 seconds of *Tears of Steel*, drafted on 1 December 2026 by the video's Station take (one shot's picture, 74.08–79.38 s, is replaced by black because a weapon is on screen; the sound is unchanged). Its files are in [samples/tears-of-steel-0-82/](samples/tears-of-steel-0-82/), and the sample's own numbers are in [its README](samples/tears-of-steel-0-82/README.md). On github.com, `review.html` shows as source code; to open it from the repository, download that folder and open `review.html` in a browser.
 
@@ -179,6 +179,18 @@ A real case from the Stage I laptop run (`AD008`, at 1:19; silence of 2.75 s, bu
 And the style gate at work in the Stage I full-film run (`AD001`): *A caption: Blender Foundation Presents.* is blocked (credits) and redrafted as *White text on black background.* (1.66 s, fits).
 
 ## Models and hardware
+
+**The B70 integration at a glance** (tag `stage2-rc1`, except the voice and model-server rows, from development rounds; every tag value is in [results/stage2-rc1](results/stage2-rc1/README.md)):
+
+| On the B70 | Measured | Source |
+|---|---|---|
+| One card holds the pipeline | Qwen3.8-27B INT4 vision model, its KV cache and Whisper on one 32 GB card; peak 27.0 GB (25,726.6 MiB) | row 3, 5 runs |
+| A Station is a card and its socket | the model server on 16 cores of the card's own socket, the job on the rest of that socket | [Architecture](docs/ARCHITECTURE.md) |
+| Voice on the Xeon | a line in 0.24 s on 16 CPU threads, against 1.29 s on the card; 4 pipelines × 8 threads voice 8.6 lines a second | TTS bench, a development round, exploratory ([below](#earlier-rounds-superseded-by-the-tag-results)) |
+| Power while drafting | card 0 182.4 W, both CPU packages 235.1 W (medians over each whole run, planted-error test included); card 0 at idle, 97.0 W | row 3, 5 runs; row 1 ([energy.txt](results/stage2-rc1/energy.txt)) |
+| Two cards | two Stations: 2 × 3.224 × 0.989 scaling = 6.38 content minutes per wall minute (computed, protocol 3.7); one model split across both cards (TP=2) was no faster than Rush for one film | rows 3, 8, 10, 11 |
+| The model server | vLLM v0.33.0: vLLM on Intel XPU can silently answer with a run of `!` ([vllm-project/vllm#53480](https://github.com/vllm-project/vllm/issues/53480)); it hit 7 of 8 full films on v0.26 and 0 of 5 on v0.33.0. A content canary checks every reply and a watchdog watches each server | development rounds Full-1 to R5 ([below](#earlier-rounds-superseded-by-the-tag-results)) |
+| Not used | the cards' media engines (decoding ran on the Xeon); describer seats on SR-IOV (not built); graph mode, not tested: the model servers ran with `--enforce-eager` | [judges' guide](docs/JUDGES.md#what-is-not-measured-or-not-built) |
 
 The pipeline steps are the same on the laptop and on the B70. On the B70 the models run on the card, the voice runs on the Xeon, and several stages run side by side. The organizer-provided host has two Arc Pro B70 (32 GB) on two CPU sockets (card 0 on NUMA node 0, card 1 on NUMA node 2), two Xeon 6787P and 251 GiB of memory. What runs where is in [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) and its [diagram](docs/architecture.svg).
 
@@ -590,3 +602,7 @@ The Stage I sample outputs are replaced in this README by the [0–82 s sample r
 - *Sintel* © copyright Blender Foundation | durian.blender.org, licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). A second film not used in development. Its result files are published with every number, time and mark, but the narration, shot-fact and dialogue text in them is withheld ([Withheld text](results/stage2-rc1/README.md#withheld-text)). No Sintel frame or audio appears in the video, the slides or this repository.
 - Models: Qwen3.8-27B (Apache-2.0; on the B70, the RedHatAI INT4 W4A16 quantization), Whisper large-v3-turbo (MIT), Silero VAD (MIT), Kokoro-82M and Kokoro-82M-v1.1-zh (Apache-2.0). Voices are synthetic stock voices; no voice cloning. vLLM runs as a separate server and is not part of this repo.
 - Libraries include MLX, mlx-vlm, mlx-audio, OpenVINO GenAI, PyTorch (BSD-3-Clause), PySceneDetect and spaCy. Kokoro's English G2P falls back to espeak-ng (GPL-3.0) for out-of-vocabulary words; the library comes in the espeakng-loader wheel that misaki[en] installs, is loaded at runtime, and is not redistributed by this repo. ffmpeg is called as a subprocess.
+
+## Changes after the text freeze
+
+The video link is added on 3 December 2026, after the README and slide text freeze at 12:00 on 2 December (protocol section 8.5). Four changes to this text come after the freeze: round 2's end time, now 16:00 on 3 December ([Amendment 8](docs/eval-protocol.md#amendment-8-round-2-extended-to-1500-on-3-december-3-december-2026) and [Amendment 9](docs/eval-protocol.md#amendment-9-round-2-extended-to-1600-on-3-december-3-december-2026)); the video link ([Amendment 6](docs/eval-protocol.md#amendment-6-after-the-tag-1-december-2026)); the trial numbers, added on 3 December ([Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026), item 7); and, after 18:00 that day, the trial text revised for data quality, with clarity edits ([Amendment 10](docs/eval-protocol.md#amendment-10-data-quality-disclosure-after-round-2s-data-lock-3-december-2026), item 5).

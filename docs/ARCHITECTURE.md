@@ -1,6 +1,6 @@
 # GapCaster on the B70 host: architecture
 
-This page describes GapCaster as it is built and measured on the organizer-provided Intel Cloud B70 instance for Stage II of the ASUS UGen AI League 2026: what runs where, which stages run side by side, how the two cards work together, and why they are two Stations rather than one model split across both cards.
+This page describes GapCaster as it is built and measured on the organizer's ASUS UGen Intel Arc Pro B70 host, bare metal through Intel Cloud, for Stage II of the ASUS UGen AI League 2026: what runs where, which stages run side by side, how the two cards work together, and why they are two Stations rather than one model split across both cards.
 
 Every number names where it comes from. A *row* is a row of the runs on the frozen tag `stage2-rc1` (for example, row 3); these are the results. A *round* is development or rehearsal history (for example, R10), never pooled with the tag. Both are in [RESULTS-B70.md](RESULTS-B70.md). Where the tag measured the same thing as a round, the tag row is used here. Most numbers come from *Tears of Steel* (734.2 s, 12.24 content minutes), the development film, so they are in-sample. The tag also ran *Elephants Dream* (the held-out film), *Sintel* (a second film not used in development) and, in the 24-hour run, *Spring*. Anything that is built but has not run on the B70 says so.
 

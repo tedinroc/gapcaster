@@ -18,7 +18,7 @@ The Stage I prototype ran on a laptop; Stage II runs on the organizer-provided *
 
 **[Watch the demo video on YouTube](VIDEO_URL_TBD)**. The video shows GapCaster at work on the organizer's Arc Pro B70 host, on one card and on two, and the results of the tag runs.
 
-The video link is added on 3 December 2026, after the README and slide text freeze at 12:00 on 2 December (protocol section 8.5). Two changes to this text are planned after the freeze: the video link ([Amendment 6](docs/eval-protocol.md#amendment-6-after-the-tag-1-december-2026)), and the trial numbers, added by 18:00 on 3 December ([Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026), item 7).
+The video link is added on 3 December 2026, after the README and slide text freeze at 12:00 on 2 December (protocol section 8.5). Three changes to this text come after the freeze: round 2's end time, now 16:00 on 3 December ([Amendment 8](docs/eval-protocol.md#amendment-8-round-2-extended-to-1500-on-3-december-3-december-2026) and [Amendment 9](docs/eval-protocol.md#amendment-9-round-2-extended-to-1600-on-3-december-3-december-2026)); the video link ([Amendment 6](docs/eval-protocol.md#amendment-6-after-the-tag-1-december-2026)); and the trial numbers, added on 3 December ([Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026), item 7).
 
 **Try it without installing anything:** the [English demo page](https://tedinroc.github.io/gapcaster-trial/demo/) has the describer's review page and the described clip, both recorded on the B70: the first 82.08 seconds of *Tears of Steel*, drafted on 1 December 2026 by the video's Station take (one shot's picture, 74.08–79.38 s, is replaced by black because a weapon is on screen; the sound is unchanged). Its files are in [samples/tears-of-steel-0-82/](samples/tears-of-steel-0-82/), and the sample's own numbers are in [its README](samples/tears-of-steel-0-82/README.md). On github.com, `review.html` shows as source code; to open it from the repository, download that folder and open `review.html` in a browser.
 
@@ -85,10 +85,11 @@ Every number in this section comes from the runs on the git tag `stage2-rc1` (co
 - **Plausible planted errors, per run:** 1 of 3 *Elephants Dream* runs (32 of 40; row 5).
 - **Subtitle promise** (0.25 s per content minute): not met on *Sintel* (row 6, one card), as above.
 - **Subtitle promise on two cards:** over it in 1 of 27 full-film runs of rows 8–11, and in 7 of 169 *Tears of Steel* jobs of row 13.
+- **Describer edit-time target** (median at most 0.5, n ≥ 3; the human trial): not met, 1.02 (n = 5) ([Trials](#trials)).
+- **Listener rating target** (median at least 4 of 5, n ≥ 5; the human trial): not met, 3.50 of 5 (n = 11) ([Trials](#trials)).
 
 **Not measured, or not built.**
 
-- The results of the human trial, not reported yet: see [Trials](#trials).
 - Power outside the cards and the CPU packages (disks, network, fans, power-supply losses). No wall-socket meter was used.
 - Decoding on the cards' media engines. Decoding ran on the Xeon.
 - *Sintel*'s subtitle overlap in the 24-hour run: its queue passed no subtitle file. *Elephants Dream* has no official subtitles, so its timing check is internal only.
@@ -102,7 +103,7 @@ Every number in this section comes from the runs on the git tag `stage2-rc1` (co
 The human trial runs online on the trial site, [tedinroc.github.io/gapcaster-trial](https://tedinroc.github.io/gapcaster-trial/), in two rounds with the same clips, questions and rules (Taipei time):
 
 - **Round 1:** 00:00 on 25 November to 22:00 on 29 November 2026 ([Amendments 1–3](docs/eval-protocol.md#amendment-1-the-human-trials-run-as-one-round-2529-november-2026)). Its data were locked at 12:00 on 30 November.
-- **Round 2:** 12:00 on 2 December to 09:00 on 3 December 2026 ([Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026)). It adds participants. Its data are locked when it closes, at 09:00 on 3 December.
+- **Round 2:** 12:00 on 2 December to 16:00 on 3 December 2026 ([Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026); extended on 3 December by [Amendment 8](docs/eval-protocol.md#amendment-8-round-2-extended-to-1500-on-3-december-3-december-2026) and [Amendment 9](docs/eval-protocol.md#amendment-9-round-2-extended-to-1600-on-3-december-3-december-2026)). It adds participants. Its data are locked when it closes, at 16:00 on 3 December.
 
 Invitations went to five Taiwanese organisations, for describers and listeners they referred (the invited route). Anyone 18 or older, sighted people included, may also take part in either round, unpaid, through the open route on the trial site. The listener analysis counts only listeners who answered blind or low vision; listeners who answered sighted are counted as a separate group and never pooled with them. The describer analysis counts invited describers, and open describers who said they had written audio description or been trained in it ([Amendment 2](docs/eval-protocol.md#amendment-2-an-open-route-a-vision-status-question-and-answers-sent-by-the-trial-pages)).
 
@@ -113,7 +114,24 @@ Invitations went to five Taiwanese organisations, for describers and listeners t
 - The main numbers pool both rounds. Each round's n and counts are always given, and each round's own medians are shown for a role in which that round has at least 3 counted participants ([Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026), item 6).
 - Limitation: listeners who cannot use a web page with a screen reader cannot take part.
 
-**Results.** Not reported yet. The analysis is pre-registered in [eval-protocol section 8](docs/eval-protocol.md#8-human-trials). The results, with the actual n, are added by 18:00 on 3 December 2026 ([Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026), item 7). Round 1's numbers stay as frozen at 12:00 on 30 November.
+**Results** (pooled over both rounds and both routes, as frozen at round 2's data lock, 16:00 on 3 December 2026; each round on its own as well, round 1 as frozen at 12:00 on 30 November; [Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026), item 6, and Amendments [8](docs/eval-protocol.md#amendment-8-round-2-extended-to-1500-on-3-december-3-december-2026) and [9](docs/eval-protocol.md#amendment-9-round-2-extended-to-1600-on-3-december-3-december-2026)).
+
+**What worked** (the same trial and its pre-registered questions; every value is in [the trial report](docs/pilot-report-2026-12.md)):
+
+- **Blind and low-vision listeners understood more with the raw draft:** their understanding of *Spring* (clip B, no dialogue, chosen by a rule that favours the draft, [section 8.2](docs/eval-protocol.md#82-clips-and-narration)) rose from a median 1 to 4 of 5, and of *Tears of Steel* 0:00–1:22 (clip A) from 3 to 4 (n = 11). They heard each clip plain first, then with the draft, so the rise includes hearing it twice.
+- **They rated the draft's content and its voice's clarity 4 of 5 on both clips** (medians, 10–11 answers per clip and question).
+- **They would watch more films with audio description like this: 4 of 5 on both clips** (n = 10–11; "would watch again" in the trial report). The protocol reads this as interest in audio description in general, not as a rating of this draft.
+- **2 of 5 experienced describers edited in 4 % and 36 % of their from-scratch time.**
+- **Newcomers would use it:** 8 people with no audio-description experience (a separate group, never pooled into the targets) gave a median 4 of 5.
+
+**The pre-registered targets** (eval-protocol section 8.5):
+
+- **Describers' edit time.** The median over describers of each describer's editing time divided by their from-scratch time, per content minute, was **1.02** (n = 5 describers with both an edited and a from-scratch half timed; the target is at most 0.5 with n ≥ 3). No describer was marked as writing with their own tools and timing themselves. Counted: 5 describers, 0 invited and 5 open; 0 in round 1 and 5 in round 2. Round 1: no one counted; round 2 on its own: 1.02 (n = 5).
+- **Blind and low-vision listeners' overall rating.** The median over listeners of each listener's mean overall rating of the raw draft was **3.50 of 5** (n = 11; the target is at least 4 with n ≥ 5). Counted: 11 listeners, 0 invited and 11 open; 0 in round 1 and 11 in round 2. Round 1: no one counted; round 2 on its own: 3.50 of 5 (n = 11).
+- **The describers' accuracy marks** on the draft lines of their edited halves: 22 correct, 14 minor error, 19 wrong and 0 unmarked, of 55 lines.
+- **Separate groups, never pooled into the targets** (counts only): 7 listeners who answered sighted (7 counted), and 8 open describers who answered that they had not written or been trained in audio description (8 counted).
+- No clip was left out under the exposure rule ([Amendment 1](docs/eval-protocol.md#amendment-1-the-human-trials-run-as-one-round-2529-november-2026)).
+- Per-person values, under each code, and every count by round and route: [the trial report](docs/pilot-report-2026-12.md).
 
 **Dated note, 1 December 2026: the trial site stays online.** Amendment 1 said that the two described recordings and the describers' review pages would be removed from the public trial site after 22:00 on 29 November and before 12:00 on 30 November. The reason given was that they use a Chinese synthetic voice (Kokoro `zf_001`) and were trial material only, until the terms of that voice's training data were checked. On 1 December 2026 the owner decided to keep the whole trial site online, those recordings and pages included. This departs from Amendment 1, and from Amendment 2, which repeats it; [Amendment 6](docs/eval-protocol.md#amendment-6-after-the-tag-1-december-2026) records it. The trial inbox closed at the end of round 1. It accepts answers again only inside round 2's window, and refuses them outside it ([Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026)).
 
@@ -428,7 +446,7 @@ Every run folder holds `script.json` (all metrics; stage timings under `metrics.
 - **Subtitle overlap changes from run to run,** because writing is sampled. On one card, the Station row stayed within the promise in 5 of 5 runs (1.62–2.89 s on *Tears of Steel*, where the promise is 3.06 s). On two cards, 7 of 169 *Tears of Steel* jobs in the 24-hour run were over it, by up to 0.35 s. On *Sintel* the overlap was 1.379 s per content minute (row 6). Exploratory, after the run, not the pre-registered result: 15 of the 26 official cues could be matched by text to speech that Whisper found, and they start a median 1.25 s after it. With the cues shifted by that median, the overlap would be 0.615 s per content minute, still over 0.25 s, so the offset explains about half; the rest is narration that starts right after speech while a cue is still on screen ([offset check](results/stage2-rc1/exploratory/sintel-offset-check.txt)).
 - **The dialogue map depends on how the audio is encoded.** When a development build copied the film's MP3 audio instead of re-encoding it to AAC, it heard about 10 s less speech, and the narration over the official subtitles rose above the promise (R9). GapCaster now always re-encodes the audio to AAC. *Elephants Dream* (AC-3 audio) has no official subtitles, so its timing could be checked only against the dialogue map itself.
 - **Films without dialogue.** On *Spring*, a film with no dialogue, the dialogue map found 35.1 s of "speech" (sounds taken for speech) and left 20 silences (R15). Clip B of the trial (*Spring* 189.17–272.29 s) contains 5.5 s of this misdetected "speech" in R15's whole-film map; processed alone (the trial draft, R16), the map finds 7.3 s, all from speech recognition.
-- **Traditional Chinese** narration (`--lang zh-TW`, Kokoro-82M-v1.1-zh, voice `zf_001`) ran on the B70 in the Bilingual jobs (row 9 on the tag) and in the trial drafts (R16). The trial's results will be added with the actual n when complete ([Trials](#trials)). The injected-error test is English only.
+- **Traditional Chinese** narration (`--lang zh-TW`, Kokoro-82M-v1.1-zh, voice `zf_001`) ran on the B70 in the Bilingual jobs (row 9 on the tag) and in the trial drafts (R16). The trial's results are in [Trials](#trials). The injected-error test is English only.
 - **The verifier** is tested with planted errors that are easier to catch than real perception errors: the substitutes never appear in the shot facts. Its catch rates do not show how often it catches real errors; that is the describers' job in the trial.
 - **Text gate and credits.** The text gate forces one rewrite; a later shortening for time can still drop the text (two cases in the Stage I full film). End-credit rolls slipped through the credits pattern in the Stage I full-film run; the pattern has since been extended.
 - **Number of runs.** Rows 0, 4, 6 and 12 and row 5's baseline are single runs, labelled exploratory. The 24-hour run is one run, reported with its n (676 film jobs).

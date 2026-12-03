@@ -5,6 +5,7 @@ Computed by `stage2/pilot/analyze.py` under `gapcaster/docs/eval-protocol.md` se
 - Answer key `answer-keys.md` SHA-256 `680be9401b9cbdaf0a9894b9133d446b0656940dd8a8fc05273896b744bed6c4` matches the pre-registered value (EP:452).
 - Inbox export manifest time: 2026-12-03T08:47:33.275Z. Trial windows: round 1 2026-11-25 00:00:00 Taipei to 2026-11-29 22:00:00 Taipei (exclusive); round 2 2026-12-02 12:00:00 Taipei to 2026-12-03 16:00:00 Taipei (exclusive). Round 2's end was extended on 3 December from 09:00 to 15:00 (Amendment 8), then to 16:00 (Amendment 9).
 - Extras used: none.
+- Added by hand after the first publication, on 3 December 2026 (Amendment 10): the section "Data quality (Amendment 10)" and labels in place of codes. Neither changes any number computed here.
 
 ## Targets (EP:466-468, EP:659), pooled over both rounds (Amendment 7)
 
@@ -166,21 +167,21 @@ Counted listeners: 11. Medians with their n; ratings 1-5 (EP:451); comprehension
 
 Clip A by answer to the English-dialogue question (EP:453): analysed, but not published here, because the consent form (section 6) publishes only the number of each answer. Counted listeners: 大部分聽得懂 6, 聽得懂一部分 3, 幾乎聽不懂 2, unanswered 0.
 
-Per listener (EP:463, EP:481). U C V N O W = understanding, content, voice clarity, not talking over, overall, would watch again; '—' = no value shown.
+Per listener (EP:463, EP:481; labels in place of codes, Amendment 10). U C V N O W = understanding, content, voice clarity, not talking over, overall, would watch again; '—' = no value shown.
 
-| Code | route | round | mean overall | B plain | B ratings (U C V N O W) | B comp. | A plain | A ratings (U C V N O W) | A comp. |
+| Label | route | round | mean overall | B plain | B ratings (U C V N O W) | B comp. | A plain | A ratings (U C V N O W) | A comp. |
 |---|---|---|---|---|---|---|---|---|---|
-| OL-4E3M5 | open | 2 | 3.50 | 1 | 3 4 3 3 3 4 | not judged | 1 | 3 4 4 4 4 4 | not judged |
-| OL-9SJK4 | open | 2 | 4.50 | 2 | 4 5 4 4 5 4 | not judged | 3 | 4 4 5 4 4 5 | not judged |
-| OL-CDBUV | open | 2 | 3.50 | 1 | 3 3 4 4 3 3 | not judged | 2 | 4 4 4 5 4 4 | not judged |
-| OL-DEFEK | open | 2 | 3.50 | 1 | 4 4 4 2 3 4 | — | 3 | 4 4 4 4 4 4 | not judged |
-| OL-HPHUZ | open | 2 | 4.00 | 2 | 4 4 5 4 4 4 | not judged | 3 | 4 5 4 5 4 4 | not judged |
-| OL-HT3AB | open | 2 | 3.50 | 1 | 4 4 4 2 3 4 | — | 3 | 4 4 4 4 4 4 | not judged |
-| OL-QBSDU | open | 2 | 3.50 | 1 | 4 4 4 2 3 4 | — | 3 | 4 4 4 4 4 4 | not judged |
-| OL-SV7J8 | open | 2 | 4.00 | 1 | 4 4 — 2 — 4 | — | 3 | 4 — 4 4 4 — | not judged |
-| OL-X25AK | open | 2 | 4.00 | 1 | 5 4 4 5 4 5 | not judged | 2 | 4 5 4 5 4 5 | not judged |
-| OL-XERG3 | open | 2 | 5.00 | 1 | 5 5 4 5 5 5 | not judged | 2 | 5 5 4 4 5 5 | not judged |
-| OL-ZMB5W | open | 2 | 3.50 | 1 | 4 4 4 2 3 4 | — | 3 | 4 4 4 4 4 4 | not judged |
+| V01 | open | 2 | 3.50 | 1 | 3 4 3 3 3 4 | not judged | 1 | 3 4 4 4 4 4 | not judged |
+| V02 | open | 2 | 4.50 | 2 | 4 5 4 4 5 4 | not judged | 3 | 4 4 5 4 4 5 | not judged |
+| V03 | open | 2 | 3.50 | 1 | 3 3 4 4 3 3 | not judged | 2 | 4 4 4 5 4 4 | not judged |
+| V04 | open | 2 | 3.50 | 1 | 4 4 4 2 3 4 | — | 3 | 4 4 4 4 4 4 | not judged |
+| V05 | open | 2 | 4.00 | 2 | 4 4 5 4 4 4 | not judged | 3 | 4 5 4 5 4 4 | not judged |
+| V06 | open | 2 | 3.50 | 1 | 4 4 4 2 3 4 | — | 3 | 4 4 4 4 4 4 | not judged |
+| V07 | open | 2 | 3.50 | 1 | 4 4 4 2 3 4 | — | 3 | 4 4 4 4 4 4 | not judged |
+| V08 | open | 2 | 4.00 | 1 | 4 4 — 2 — 4 | — | 3 | 4 — 4 4 4 — | not judged |
+| V09 | open | 2 | 4.00 | 1 | 5 4 4 5 4 5 | not judged | 2 | 4 5 4 5 4 5 | not judged |
+| V10 | open | 2 | 5.00 | 1 | 5 5 4 5 5 5 | not judged | 2 | 5 5 4 4 5 5 | not judged |
+| V11 | open | 2 | 3.50 | 1 | 4 4 4 2 3 4 | — | 3 | 4 4 4 4 4 4 | not judged |
 
 ## Sighted listeners, a separate group (EP:636)
 
@@ -191,15 +192,15 @@ Listeners who answered 看得見: 7 (counted 7). Never pooled with the blind and
 | B | 7 | 1.00 (n=7) | 4.00 (n=7) | 4.00 (n=7) | 4.00 (n=7) | 5.00 (n=7) | 3.00 (n=7) | 4.00 (n=7) | 0 / 0 (1, 6) |
 | A | 7 | 2.00 (n=7) | 4.00 (n=7) | 4.00 (n=7) | 4.00 (n=7) | 5.00 (n=7) | 4.00 (n=7) | 4.00 (n=7) | 0 / 0 (0, 7) |
 
-| Code | route | round | mean overall | B plain | B ratings (U C V N O W) | B comp. | A plain | A ratings (U C V N O W) | A comp. |
+| Label | route | round | mean overall | B plain | B ratings (U C V N O W) | B comp. | A plain | A ratings (U C V N O W) | A comp. |
 |---|---|---|---|---|---|---|---|---|---|
-| OL-5T3U8 | open | 2 | 3.50 | 1 | 3 3 4 5 3 4 | not judged | 2 | 4 4 4 4 4 4 | not judged |
-| OL-7E83X | open | 2 | 3.50 | 1 | 3 3 4 5 3 4 | not judged | 2 | 4 4 4 4 4 4 | not judged |
-| OL-F8AM2 | open | 2 | 4.00 | 1 | 4 4 4 5 4 4 | not judged | 2 | 4 4 4 5 4 4 | not judged |
-| OL-H6JX3 | open | 2 | 3.50 | 1 | 4 4 4 2 3 4 | — | 3 | 4 4 4 4 4 4 | not judged |
-| OL-QVJW3 | open | 2 | 3.50 | 1 | 3 3 4 4 3 4 | not judged | 2 | 4 4 4 5 4 4 | not judged |
-| OL-R8KGH | open | 2 | 4.00 | 2 | 4 4 4 5 4 4 | not judged | 3 | 4 4 4 5 4 4 | not judged |
-| OL-XX8YT | open | 2 | 4.00 | 1 | 4 4 4 5 4 4 | not judged | 2 | 4 4 4 5 4 4 | not judged |
+| S01 | open | 2 | 3.50 | 1 | 3 3 4 5 3 4 | not judged | 2 | 4 4 4 4 4 4 | not judged |
+| S02 | open | 2 | 3.50 | 1 | 3 3 4 5 3 4 | not judged | 2 | 4 4 4 4 4 4 | not judged |
+| S03 | open | 2 | 4.00 | 1 | 4 4 4 5 4 4 | not judged | 2 | 4 4 4 5 4 4 | not judged |
+| S04 | open | 2 | 3.50 | 1 | 4 4 4 2 3 4 | — | 3 | 4 4 4 4 4 4 | not judged |
+| S05 | open | 2 | 3.50 | 1 | 3 3 4 4 3 4 | not judged | 2 | 4 4 4 5 4 4 | not judged |
+| S06 | open | 2 | 4.00 | 2 | 4 4 4 5 4 4 | not judged | 3 | 4 4 4 5 4 4 | not judged |
+| S07 | open | 2 | 4.00 | 1 | 4 4 4 5 4 4 | not judged | 2 | 4 4 4 5 4 4 | not judged |
 
 ## Describers (EP:457-462, EP:642-643)
 
@@ -226,15 +227,15 @@ Counted describers: 5. Describers marked as writing with their own tools: 0 (EP:
 
 Marks over all edited draft lines (55 lines): correct 22, minor error 14, wrong 19, unmarked 0.
 
-Per describer (EP:481). Halves: S = from scratch, E = edited. Ratings: effort saved, draft accuracy, would use.
+Per describer (EP:481; labels in place of codes, Amendment 10). Halves: S = from scratch, E = edited. Ratings: effort saved, draft accuracy, would use.
 
-| Code | route | round | row | own tools | halves (task: min per content min) | from scratch | editing | ratio | kept / edited / deleted | added | edit distance | marks C / M / W / unmarked | ratings E A U |
+| Label | route | round | row | own tools | halves (task: min per content min) | from scratch | editing | ratio | kept / edited / deleted | added | edit distance | marks C / M / W / unmarked | ratings E A U |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| OW-7AGSJ | open | 2 | 1 | no | A1 S: 13.92, A2 E: 38.52, B1 E: 14.96, B2 S: 9.96 | 12.07 | 25.89 | 2.14 | 0.09 / 0.91 / 0.00 | 2 | 185 | 3 / 3 / 5 / 0 | 3 2 3 |
-| OW-FXUAC | open | 2 | 1 | no | A1 S: 135.42, A2 E: 3.35, B1 E: 3.69, B2 S: 14.11 | 78.79 | 3.53 | 0.04 | 0.09 / 0.91 / 0.00 | 1 | 183 | 2 / 2 / 7 / 0 | 4 2 3 |
-| OW-JQYJ4 | open | 2 | 3 | no | A1 S: 1.71, A2 E: 2.31, B1 E: 1.90, B2 S: 1.79 | 1.75 | 2.09 | 1.19 | 0.00 / 1.00 / 0.00 | 4 | 215 | 8 / 2 / 1 / 0 | 4 4 4 |
-| OW-KJ6P3 | open | 2 | 3 | no | A1 S: 9.01, A2 E: 3.69, B1 E: 3.20, B2 S: 10.28 | 9.60 | 3.43 | 0.36 | 0.64 / 0.36 / 0.00 | 0 | 48 | 7 / 3 / 1 / 0 | 3 3 4 |
-| OW-W4DBW | open | 2 | 3 | no | A1 S: 25.88, A2 E: 41.21, B1 E: 20.24, B2 S: 33.57 | 29.47 | 29.97 | 1.02 | 0.00 / 1.00 / 0.00 | 1 | 198 | 2 / 4 / 5 / 0 | 3 2 3 |
+| D01 | open | 2 | 1 | no | A1 S: 13.92, A2 E: 38.52, B1 E: 14.96, B2 S: 9.96 | 12.07 | 25.89 | 2.14 | 0.09 / 0.91 / 0.00 | 2 | 185 | 3 / 3 / 5 / 0 | 3 2 3 |
+| D02 | open | 2 | 1 | no | A1 S: 135.42, A2 E: 3.35, B1 E: 3.69, B2 S: 14.11 | 78.79 | 3.53 | 0.04 | 0.09 / 0.91 / 0.00 | 1 | 183 | 2 / 2 / 7 / 0 | 4 2 3 |
+| D03 | open | 2 | 3 | no | A1 S: 1.71, A2 E: 2.31, B1 E: 1.90, B2 S: 1.79 | 1.75 | 2.09 | 1.19 | 0.00 / 1.00 / 0.00 | 4 | 215 | 8 / 2 / 1 / 0 | 4 4 4 |
+| D04 | open | 2 | 3 | no | A1 S: 9.01, A2 E: 3.69, B1 E: 3.20, B2 S: 10.28 | 9.60 | 3.43 | 0.36 | 0.64 / 0.36 / 0.00 | 0 | 48 | 7 / 3 / 1 / 0 | 3 3 4 |
+| D05 | open | 2 | 3 | no | A1 S: 25.88, A2 E: 41.21, B1 E: 20.24, B2 S: 33.57 | 29.47 | 29.97 | 1.02 | 0.00 / 1.00 / 0.00 | 1 | 198 | 2 / 4 / 5 / 0 | 3 2 3 |
 
 ## Open describers who answered 沒有, a separate group (EP:642)
 
@@ -261,16 +262,16 @@ Open describers who answered 沒有: 8 (counted 8). Never pooled with the descri
 
 Marks over all edited draft lines (82 lines): correct 37, minor error 23, wrong 22, unmarked 0.
 
-| Code | route | round | row | own tools | halves (task: min per content min) | from scratch | editing | ratio | kept / edited / deleted | added | edit distance | marks C / M / W / unmarked | ratings E A U |
+| Label | route | round | row | own tools | halves (task: min per content min) | from scratch | editing | ratio | kept / edited / deleted | added | edit distance | marks C / M / W / unmarked | ratings E A U |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| OW-9QR59 | open | 2 | 1 | no | A1 S: 6.32, A2 E: 2.45, B1 E: 8.74, B2 S: 9.04 | 7.59 | 5.82 | 0.77 | 0.18 / 0.82 / 0.00 | 2 | 203 | 3 / 4 / 4 / 0 | 4 3 4 |
-| OW-CNHCM | open | 2 | 3 | no | A1 S: 20.86, A2 E: 20.40, B1 E: 18.71, B2 S: 18.45 | 19.74 | 19.49 | 0.99 | 0.64 / 0.36 / 0.00 | 0 | 48 | 7 / 3 / 1 / 0 | 4 4 3 |
-| OW-D8Z8A | open | 2 | 2 | no | A1 E: 5.09, A2 S: 1.52, B1 S: 1.28, B2 E: 12.59 | 1.39 | 8.59 | 6.18 | 0.44 / 0.56 / 0.00 | 0 | 18 | 5 / 3 / 1 / 0 | 4 4 3 |
-| OW-M6DP5 | open | 2 | 1 | no | A1 S: 4.32, A2 E: 0.75, B1 E: 0.73, B2 S: 1.79 | 3.14 | 0.74 | 0.24 | 0.27 / 0.64 / 0.09 | 1 | 154 | 4 / 3 / 4 / 0 | 4 3 4 |
-| OW-WQRMY | open | 2 | 4 | no | A1 E: 34.44, A2 S: 19.82, B1 S: 17.38, B2 E: 88.98 | 18.51 | 59.91 | 3.24 | 0.22 / 0.78 / 0.00 | 1 | 128 | 3 / 3 / 3 / 0 | 4 3 4 |
-| OW-XZ4E4 | open | 2 | 3 | no | A1 S: 26.26, A2 E: 26.49, B1 E: 16.14, B2 S: 22.23 | 24.38 | 20.94 | 0.86 | 0.27 / 0.73 / 0.00 | 1 | 138 | 4 / 3 / 4 / 0 | 4 3 4 |
-| OW-YWETZ | open | 2 | 1 | no | A1 S: 0.02, A2 E: 2.91, B1 E: 0.01, B2 S: 0.24 | 0.13 | 1.35 | 10.69 | 0.27 / 0.64 / 0.09 | 2 | 120 | 5 / 3 / 3 / 0 | 4 3 4 |
-| OW-Z3PY5 | open | 2 | 4 | no | A1 E: 1.68, A2 S: 19.07, B1 S: 0.52, B2 E: 3.60 | 9.12 | 2.57 | 0.28 | 0.67 / 0.33 / 0.00 | 1 | 31 | 6 / 1 / 2 / 0 | 4 4 4 |
+| N01 | open | 2 | 1 | no | A1 S: 6.32, A2 E: 2.45, B1 E: 8.74, B2 S: 9.04 | 7.59 | 5.82 | 0.77 | 0.18 / 0.82 / 0.00 | 2 | 203 | 3 / 4 / 4 / 0 | 4 3 4 |
+| N02 | open | 2 | 3 | no | A1 S: 20.86, A2 E: 20.40, B1 E: 18.71, B2 S: 18.45 | 19.74 | 19.49 | 0.99 | 0.64 / 0.36 / 0.00 | 0 | 48 | 7 / 3 / 1 / 0 | 4 4 3 |
+| N03 | open | 2 | 2 | no | A1 E: 5.09, A2 S: 1.52, B1 S: 1.28, B2 E: 12.59 | 1.39 | 8.59 | 6.18 | 0.44 / 0.56 / 0.00 | 0 | 18 | 5 / 3 / 1 / 0 | 4 4 3 |
+| N04 | open | 2 | 1 | no | A1 S: 4.32, A2 E: 0.75, B1 E: 0.73, B2 S: 1.79 | 3.14 | 0.74 | 0.24 | 0.27 / 0.64 / 0.09 | 1 | 154 | 4 / 3 / 4 / 0 | 4 3 4 |
+| N05 | open | 2 | 4 | no | A1 E: 34.44, A2 S: 19.82, B1 S: 17.38, B2 E: 88.98 | 18.51 | 59.91 | 3.24 | 0.22 / 0.78 / 0.00 | 1 | 128 | 3 / 3 / 3 / 0 | 4 3 4 |
+| N06 | open | 2 | 3 | no | A1 S: 26.26, A2 E: 26.49, B1 E: 16.14, B2 S: 22.23 | 24.38 | 20.94 | 0.86 | 0.27 / 0.73 / 0.00 | 1 | 138 | 4 / 3 / 4 / 0 | 4 3 4 |
+| N07 | open | 2 | 1 | no | A1 S: 0.02, A2 E: 2.91, B1 E: 0.01, B2 S: 0.24 | 0.13 | 1.35 | 10.69 | 0.27 / 0.64 / 0.09 | 2 | 120 | 5 / 3 / 3 / 0 | 4 3 4 |
+| N08 | open | 2 | 4 | no | A1 E: 1.68, A2 S: 19.07, B1 S: 0.52, B2 E: 3.60 | 9.12 | 2.57 | 0.28 | 0.67 / 0.33 / 0.00 | 1 | 31 | 6 / 1 / 2 / 0 | 4 4 4 |
 
 ## Each route on its own (EP:661; only a route with at least 3 counted)
 
@@ -365,6 +366,84 @@ Device used, counted listeners (EP:474, EP:689): 電腦 6, 手機或平板 4, �
 - Round 2's participants used the redesigned trial site (v6), and some may have used its English interface, which is a translation; the clips and the narration are the same in both interfaces. The number of used submissions in each interface language is given by round (A7 items 2 and 8).
 - This qualifies the statement on EP:471 above. The writing page's timer keeps running while the page is closed until the describer presses pause, because a from-scratch describer may write in their own tools (EP:435); the review page leaves out time while the page was closed (over 30 s) or the computer was asleep (no tick for over 10 minutes). So a long unpaused break on a from-scratch half raises its time and favours GapCaster, and in that case the time comparison is not conservative. From-scratch halves in the time measures with one timed stretch over 60 minutes are counted under anomalies. (Added on 3 December 2026, during round 2 and before any round-2 value was read.)
 
+## Data quality (Amendment 10)
+
+Added by hand on 3 December 2026, after round 2's data lock and after this report was first published; not computed by `analyze.py`. Nothing above is changed. No counted submission is removed because of its answers (EP:667), and every number above stands as computed. The facts below come from the per-person tables above, from the names of the inbox's stored records (kind, code, time received; as in Amendments 8 and 9) and from the trial site's code. How these records arose has not been established.
+
+**Limitation, stated with the results** (Amendment 10, item 7; it adds to the list under "Stated with the results" above, which is computed by `analyze.py` and is not edited): "Some open submissions are identical across codes, and some describer halves have recorded times outside the task. They are counted as the rules say, and an exploratory side by side is shown next to the results (Amendment 10)."
+
+**Identical rows**
+
+- **Listeners.** 9 of the 18 counted listeners fall into 3 sets whose rows are identical in all 16 answers shown per listener (and so in mean overall):
+  - V04, V06, V07, V11 (blind or low vision) and S04 (sighted). Mean overall 3.50; clip B's comprehension is unanswered and clip A's is answered.
+  - S01 and S02 (sighted).
+  - S03 and S07 (sighted).
+- **A near match.** V08 agrees with the first set on every answer it gives and leaves four ratings blank (clip B voice clarity and overall; clip A content and would watch again), so its mean overall, 4.00, rests on one rating, against the set's 3.50. It is not identical, so it is not in a set. The 6 unanswered clip-B comprehension answers among the 18 counted listeners are those of V04, V06, V07, V08, V11 and S04.
+- **Other close rows.** Some rows differ from another row in 1 or 2 of the 16 answers: V03 and S05 in one; S01, S02 and S05 in two; S03, S07 and S06 in two. They are not treated as identical.
+- **Describers.** D04 (counted) and N02 (open, answered 沒有) have identical edited-half measures: shares kept, edited and deleted 0.64 / 0.36 / 0.00, 0 lines added, edit distance 48, marks 7 / 3 / 1 / 0. Both drew row 3, so both edited A2 and B1. Their times and ratings differ.
+
+**Timing**
+
+- **Listening.** Playing both clips plain and then described takes about 330 s (clip A 82.1 s and clip B 83.1 s, each the sum of its two half durations under Readings, each played twice). Checked for all 18 counted listener codes: for 6 of them (4 blind or low vision, 2 sighted), the listening result was received less than 330 s after the code's first consent record, between 6 s and about 4 minutes; 4 of these 6 are in the sets above. Which codes they are is not shown, because receive times per code are not among the values the consent form says are published. This alone does not show that the audio was not played:
+  - The listening page can be filled in before a code is given, and its answers move to the first code typed.
+  - A consent record that failed to send is sent again later, or with the answers.
+  - The page does not record whether a recording was played.
+- **D02.** Its from-scratch half A1 recorded 135.42 minutes per content minute, about 95 minutes for a 42-second half.
+  - This is the one from-scratch half with a timed stretch over 60 minutes under Anomalies and warnings.
+  - It is a case of the bias stated above: a long unpaused break raises from-scratch time and favours GapCaster.
+  - D02's ratio is 0.04 with this half and 0.25 without it.
+- **N07.** It recorded about 0.8 s (A1, from scratch), 0.5 s (B1, edited, every line marked) and 8.8 s (B2, from scratch). It also sent review and writing records after its final page. For each half the last record received in the window is used (EP:631).
+- **Halves shorter than the half itself.** 6 halves of 3 open describers who answered 沒有 recorded less active time than the half lasts: N04 A2 and B1, N07 A1, B1 and B2, and N08 B1. The pages allow this. The writing page's timer starts when its Start button is pressed, not when typing starts. The review page's timer starts at the first mark or edit. So watching, or typing before that point, is not timed.
+
+**What the trial site allows** (trial site commit 34defeb)
+
+- **Listening page.**
+  - A listening result can be sent with a code alone. The consent note never blocks a send.
+  - When one browser tab is pointed at another code, the page reloads, and it does not clear its form if the new code has nothing saved. In Firefox the browser can then restore the previous answers, except the comprehension boxes, under the new code. This was found in a local test that sent nothing. The rows above have clip A's comprehension answered and differ in the vision answer, so this alone does not produce them.
+- **Review pages.** They keep progress per browser and clip half, not per code. The code in the link is used only when nothing is saved, and the join page's 換另一個人 does not clear it. So a second person on the same browser starts from the first person's finished review, with the same marks and edits.
+- **Inbox and analysis.** The inbox keeps no IP address or other identifier. The analysis keeps the last record per code, kind and half, and does not compare codes (EP:631, EP:664).
+
+**Side by side (exploratory, not pre-registered)**
+
+The criteria were set after every result above, and the facts in this section, had been seen. They are applied to every code. Groups smaller than 3 are not shown (EP:476).
+
+- **(a) Identical records counted once.** Where listening results are identical across codes in every answer shown here, one row of each set is kept. The rows are identical, so the kept values are the same whichever row it is; only the group it counts in matters, and it counts in the group most of the set belongs to: the set of five counts once among the blind and low-vision listeners, and each sighted pair once among the sighted. Where a describer's edited halves, taken together, match another code's in every share, lines added, edit distance and mark count shown here (their times may differ), a counted describer's are kept and the other code's edited halves are left out of the time measures, so it has no time ratio; its ratings stay. This keeps D04's and leaves out N02's.
+- **(b) Times outside the task.** A half with under 10 s of active time, or with a single timed stretch over 60 minutes, is left out of the time measures: D02 A1, and N07 A1, B1 and B2.
+
+| Blind and low-vision listeners (median, n) | as published (pre-registered) | (a) counted once (exploratory) |
+|---|---|---|
+| mean overall rating: the target (median ≥ 4, n ≥ 5), judged on the first column only | **3.50 (11): not met** | 4.00 (8): exploratory, not a result against the target |
+| B plain: understanding | 1.00 (11) | 1.00 (8) |
+| B understanding | 4.00 (11) | 4.00 (8) |
+| B content | 4.00 (11) | 4.00 (8) |
+| B voice clarity | 4.00 (10) | 4.00 (7) |
+| B not talking over | 3.00 (11) | 4.00 (8) |
+| B overall | 3.00 (10) | 4.00 (7) |
+| B would watch again | 4.00 (11) | 4.00 (8) |
+| A plain: understanding | 3.00 (11) | 2.50 (8) |
+| A understanding | 4.00 (11) | 4.00 (8) |
+| A content | 4.00 (10) | 4.00 (7) |
+| A voice clarity | 4.00 (11) | 4.00 (8) |
+| A not talking over | 4.00 (11) | 4.00 (8) |
+| A overall | 4.00 (11) | 4.00 (8) |
+| A would watch again | 4.00 (10) | 4.00 (7) |
+
+- **Listener variants.**
+  - Leaving out every member of the sets gives a mean overall median of 4.00 (n = 7), and leaving out V08 as well gives 4.00 (n = 6). Leaving V08 out of (a) also gives 4.00 (n = 7).
+  - Sighted group under (a), n = 4: mean overall 3.75, B understanding 3.50, B content 3.50 and B overall 3.50, against 3.50 (worked out from the 7 rows above; this group has no target), 4.00, 4.00 and 3.00 with all 7. Every other median is unchanged. Leaving out every member would leave 2, which is not shown.
+- **Describer variants.**
+
+| Describers (median, n) | as published (pre-registered) | (a) (exploratory) | (a) and (b) (exploratory) |
+|---|---|---|---|
+| counted: time ratio, the target (median ≤ 0.5, n ≥ 3) | **1.02 (5): not met** | 1.02 (5) | 1.02 (5) |
+| counted: ratings effort, accuracy, would use | 3, 2, 3 (5) | 3, 2, 3 (5) | 3, 2, 3 (5) |
+| answered 沒有: time ratio | 0.92 (8) | 0.86 (7) | 0.81 (6) |
+| answered 沒有: would use | 4 (8) | 4 (8) | 4 (8) |
+
+- **Whole-describer cuts.** These are not among the criteria and are given only to show their direction. Leaving out D02 and D04 entirely would give 1.19 (n = 3). Leaving out instead D03, the counted describer with the least total time, would give 0.69 (n = 4). Cuts of whole describers can be chosen to move the median either way, which is why none is used.
+
+**Judging the targets.** The targets are judged only on the pre-registered analysis above: listeners 3.50 (n = 11) and describers 1.02 (n = 5), both not met. The values in this section are not results against the targets.
+
 ## Readings of the protocol where its text is open
 
 - Window end (EP:590, EP:630): 'to 22:00 on 29 November' is read as exclusive, as the inbox does (src/inbox.js: a request at or after 22:00:00.000 Taipei is closed). A fallback received at exactly 22:00 is outside the window. The same reading is used for the consent deadline 'by the end of the window' (EP:687). Round 2's window (A7, 12:00 on 2 December to 16:00 on 3 December, as extended on 3 December from 09:00 to 15:00 by Amendment 8 and to 16:00 by Amendment 9) and its consent deadline (16:00 on 3 December, Amendment 9) are read the same way: start inclusive, end exclusive.
@@ -394,6 +473,6 @@ Device used, counted listeners (EP:474, EP:689): 電腦 6, 手機或平板 4, �
 - Fallback result texts (EP:630): a text counts only when it is complete (its title line, the 代號 line and the closing 未答 N 題 line); lines wrapped by a mail client are joined back and consent items are compared ignoring spaces; the code inside a fallback file is cleaned the way the pages clean a typed code (common.js cleanCode) before it is compared with the listed code. A complete result with no answer at all still counts as the latest submission (EP:631, EP:667) and is counted and warned about.
 - Comprehension (EP:452, answer-keys.md): answers are judged by Ted, by meaning. The program only suggests a judgement from the key's words; an answer without Ted's judgement is reported as 'not judged', never as correct or wrong. Amendment 3 item 2 (EP:689: free-text answers are never published) overrides the key file's line about listing doubtful answers word for word: doubtful answers are reported as a count.
 - Recruitment answer of invited listeners (EP:413, EP:638): invited.csv must give 全盲 or 低視能 for every L code, since recruitment recorded only that self-description; a missing or other value stops the run (exit 2) rather than silently treating an unanswered vision question as 不想說.
-- Per-person values are listed under the full code (EP:481). An open code is the only thing a person needs to ask for deletion (consent.md section 5); publishing it lets anyone who reads the report ask for that code's deletion. The owner should decide before publishing.
+- Per-person values are listed under a label, not under the participant's code (EP:481: "per-person values under a code"; consent.md, the one-minute summary and section 10: results are published under 匿名代號, anonymous codes). V01–V11 are the blind and low-vision listeners, S01–S07 the sighted listeners, D01–D05 the counted describers and N01–N08 the open describers who answered 沒有, each in the order the codes sort in. An open code is the only thing a person needs to ask for deletion (consent.md section 5), so it is no longer listed here. A participant still asks for deletion by giving Ted their own code. No value changes. The first published version of this report (3 December 2026, commit 447399a) listed the full codes in the same rows and the same order. It remains in the repository's history, so each label can be matched to its code there. The labels keep the codes out of this version, not out of the record (Amendment 10).
 - Section-7 options (EP:688: whose text may go into the entry) are not part of the section 8.5 analysis and are not computed here.
 - The dot plot (EP:464, EP:600) is not drawn here; analysis.json holds one value per person for it, with the rounds its used submissions came from (A7).

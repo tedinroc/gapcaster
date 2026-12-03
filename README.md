@@ -8,6 +8,8 @@ GapCaster drafts an audio-description (AD) track for a finished video. It finds 
 
 **Start here:** [Watch the demo](#watch-the-demo) · [Try the review page (English demo page)](https://tedinroc.github.io/gapcaster-trial/demo/) · [0–82 s sample files, recorded on the B70](samples/tears-of-steel-0-82/) · [For judges](docs/JUDGES.md) · [Commercial case](docs/JUDGES.md#commercial-case) · [Tag results](results/stage2-rc1/README.md) · [B70 results](docs/RESULTS-B70.md#tag-results-stage2-rc1) · [Reproduce on a B70](#reproduce-on-a-b70)
 
+**At a glance:** One Arc Pro B70 card drafts at 18.5 s of processing per content minute (median of 5 runs; Stage I promise at most 60 s, met in 5 of 5). Two cards finished 676 of 676 film jobs in 24 hours. With the raw draft, blind and low-vision listeners' rated understanding of a no-dialogue clip rose from a median 1 to 4 of 5 (n = 11; with identical submissions counted once, exploratory, also 1 to 4, n = 8; the clip was chosen by a rule that favours the draft, and the described version was heard second; see Data quality under [Trials](#trials)). Details: [For judges](#for-judges).
+
 ![GapCaster review page of the 0–82 s B70 sample (this run): timing, evidence and describer approval](docs/review_top.png)
 
 *The review page of the 0–82 s sample, made on the B70 on 1 December 2026 with `scripts/demo.sh` on the tag: a demonstration, not a tag row, so its numbers are this run's (on an 82 s clip the fixed costs of each job weigh more, so its 35 s per content minute is not comparable with a full film). The tag numbers are in [For judges](#for-judges).*
@@ -18,7 +20,7 @@ The Stage I prototype ran on a laptop; Stage II runs on the organizer-provided *
 
 **[Watch the demo video on YouTube](VIDEO_URL_TBD)**. The video shows GapCaster at work on the organizer's Arc Pro B70 host, on one card and on two, and the results of the tag runs.
 
-The video link is added on 3 December 2026, after the README and slide text freeze at 12:00 on 2 December (protocol section 8.5). Four changes to this text come after the freeze: round 2's end time, now 16:00 on 3 December ([Amendment 8](docs/eval-protocol.md#amendment-8-round-2-extended-to-1500-on-3-december-3-december-2026) and [Amendment 9](docs/eval-protocol.md#amendment-9-round-2-extended-to-1600-on-3-december-3-december-2026)); the video link ([Amendment 6](docs/eval-protocol.md#amendment-6-after-the-tag-1-december-2026)); the trial numbers, added on 3 December ([Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026), item 7); and, after 18:00 that day, the trial text revised for data quality ([Amendment 10](docs/eval-protocol.md#amendment-10-data-quality-disclosure-after-round-2s-data-lock-3-december-2026)).
+The video link is added on 3 December 2026, after the README and slide text freeze at 12:00 on 2 December (protocol section 8.5). Four changes to this text come after the freeze: round 2's end time, now 16:00 on 3 December ([Amendment 8](docs/eval-protocol.md#amendment-8-round-2-extended-to-1500-on-3-december-3-december-2026) and [Amendment 9](docs/eval-protocol.md#amendment-9-round-2-extended-to-1600-on-3-december-3-december-2026)); the video link ([Amendment 6](docs/eval-protocol.md#amendment-6-after-the-tag-1-december-2026)); the trial numbers, added on 3 December ([Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026), item 7); and, after 18:00 that day, the trial text revised for data quality, with a few clarity edits ([Amendment 10](docs/eval-protocol.md#amendment-10-data-quality-disclosure-after-round-2s-data-lock-3-december-2026), item 5).
 
 **Try it without installing anything:** the [English demo page](https://tedinroc.github.io/gapcaster-trial/demo/) has the describer's review page and the described clip, both recorded on the B70: the first 82.08 seconds of *Tears of Steel*, drafted on 1 December 2026 by the video's Station take (one shot's picture, 74.08–79.38 s, is replaced by black because a weapon is on screen; the sound is unchanged). Its files are in [samples/tears-of-steel-0-82/](samples/tears-of-steel-0-82/), and the sample's own numbers are in [its README](samples/tears-of-steel-0-82/README.md). On github.com, `review.html` shows as source code; to open it from the repository, download that folder and open `review.html` in a browser.
 
@@ -97,6 +99,7 @@ Every number in this section comes from the runs on the git tag `stage2-rc1` (co
 - How the verifier does on real perception errors. The planted errors are easier to catch.
 - A Station rate for the 24-hour run's mix of films, which the Studio form would need.
 - Describer seats on SR-IOV virtual GPUs, a Stage I commitment (proposal p.7): SR-IOV was not enabled on the host, so they were not built.
+- The listeners' comprehension answers (section 8, judged by meaning against fixed keys): not judged, so understanding is reported only as a 1–5 rating.
 
 ## Trials
 
@@ -122,6 +125,7 @@ Invitations went to five Taiwanese organisations, for describers and listeners t
 - **They rated the draft's content and its voice's clarity 4 of 5 on both clips** (medians; content n = 11 and 10, voice clarity n = 10 and 11, for clips B and A; counted once, n = 7–8).
 - **They would watch more films with audio description like this: 4 of 5 on both clips** (n = 11 and 10; counted once, n = 8 and 7; "would watch again" in the trial report). The protocol reads this as interest in audio description in general, not as a rating of this draft.
 - **Newcomers would use it:** 8 people with no audio-description experience (a separate group, never pooled into the targets) gave a median 4 of 5 (n = 8; also 4 under the exploratory side by side in the trial report). On the same question, the 5 counted describers, who have written or been trained in audio description, gave a median 3 of 5 (n = 5).
+- **Two of the five counted describers edited the draft in under half the time they took to write from scratch:** time ratios 0.04 and 0.36 (each of the five: 0.04, 0.36, 1.02, 1.19 and 2.14; median 1.02, n = 5). Both records are among those in question under Data quality (Amendment 10); without its from-scratch half recorded at about 95 minutes, the first is 0.25.
 
 **The pre-registered targets** (eval-protocol section 8.5):
 

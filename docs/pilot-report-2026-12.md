@@ -392,7 +392,7 @@ Added by hand on 3 December 2026, after round 2's data lock and after this repor
   - This is the one from-scratch half with a timed stretch over 60 minutes under Anomalies and warnings.
   - It is a case of the bias stated above: a long unpaused break raises from-scratch time and favours GapCaster.
   - D02's ratio is 0.04 with this half and 0.25 without it.
-- **N07.** It recorded about 0.8 s (A1, from scratch), 0.5 s (B1, edited, every line marked) and 8.8 s (B2, from scratch). It also sent review and writing records after its final page. For each half the last record received in the window is used (EP:631).
+- **N07.** It recorded about 0.8 s (A1, from scratch), 0.5 s (B1, edited, every line marked) and 8.8 s (B2, from scratch). For each half the last record received in the window is used (EP:631).
 - **Halves shorter than the half itself.** 6 halves of 3 open describers who answered 沒有 recorded less active time than the half lasts: N04 A2 and B1, N07 A1, B1 and B2, and N08 B1. The pages allow this. The writing page's timer starts when its Start button is pressed, not when typing starts. The review page's timer starts at the first mark or edit. So watching, or typing before that point, is not timed.
 
 **What the trial site allows** (trial site commit 34defeb)

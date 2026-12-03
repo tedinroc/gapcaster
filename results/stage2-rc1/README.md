@@ -336,7 +336,7 @@ To keep this folder small, row 13's per-film files are in one archive instead:
 ## Related
 
 - **Sample:** a described sample of Tears of Steel 0–82.08 s (the picture of 74.08–79.38 s replaced by black: a weapon is on screen), recorded on the B70 on 1 Dec 2026 with `scripts/demo.sh station tears_of_steel_720p.mov --start 0 --end 82.08` on the tag, without `--inject`: [`samples/tears-of-steel-0-82/`](../../samples/tears-of-steel-0-82/). It is the video's Station take (start 03:42:53 UTC, folder `20261201T034253Z-station`), the third of three Station runs made that day with this command (the first two were a warm-up and an earlier take whose recording was cut off); the author chose it. It is a demonstration, not a row of the tag table. No number in this README comes from it. The takes' records are in [`recorded-2026-12-01/`](recorded-2026-12-01/).
-- **Video:** VIDEO_URL_TBD
+- **Video:** https://youtu.be/dTEe5pAoWVw
 - **Human trial:** it ran online in two rounds, 25–29 Nov and 12:00 on 2 Dec to 16:00 on 3 Dec 2026 (Taipei); both have ended. This folder holds no trial data, and this README gives no trial result. The anonymised trial report is [`docs/pilot-report-2026-12.md`](../../docs/pilot-report-2026-12.md); the results are under [Trials](../../README.md#trials) in the main README.
 - **Trial site:** <https://tedinroc.github.io/gapcaster-trial/> stays online after the trial. A dated departure (owner's decision, 1 Dec 2026): EP Amendment 1 (section 8.4) said the two described recordings and the describers' review pages, which use a Chinese synthetic voice, would be removed from the public trial page by 12:00 on 30 Nov 2026. They were not removed and stay online, as trial material.
 

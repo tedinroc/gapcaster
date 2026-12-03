@@ -18,7 +18,7 @@ The Stage I prototype ran on a laptop; Stage II runs on the organizer-provided *
 
 ## Watch the demo
 
-**[Watch the demo video on YouTube](VIDEO_URL_TBD)**. The video shows GapCaster at work on the organizer's Arc Pro B70 host, on one card and on two, and the results of the tag runs.
+**[Watch the demo video on YouTube](https://youtu.be/dTEe5pAoWVw)**. The video shows GapCaster at work on the organizer's Arc Pro B70 host, on one card and on two, and the results of the tag runs.
 
 Changes to this text after the 2 December text freeze are listed at the end, in [Changes after the text freeze](#changes-after-the-text-freeze).
 

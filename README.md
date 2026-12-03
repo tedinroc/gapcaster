@@ -6,7 +6,7 @@ GapCaster drafts an audio-description (AD) track for a finished video. It finds 
 
 **Finalist — ASUS UGen AI League 2026** · Creator AI · Battlefield Thunderstorm · Global Online track.
 
-**Start here:** [Watch the demo](#watch-the-demo) · [Try the review page (English demo page)](https://tedinroc.github.io/gapcaster-trial/demo/) · [0–82 s sample files, recorded on the B70](samples/tears-of-steel-0-82/) · [For judges](docs/JUDGES.md) · [Commercial case](docs/JUDGES.md#commercial-case) · [Tag results](results/stage2-rc1/README.md) · [B70 results](docs/RESULTS-B70.md#tag-results-stage2-rc1) · [Reproduce on a B70](#reproduce-on-a-b70)
+**Start here:** [Watch the demo](#watch-the-demo) · [Try the review page (English demo page)](https://tedinroc.github.io/gapcaster-trial/demo/) · [0–82 s sample files, recorded on the B70](samples/tears-of-steel-0-82/) · [Judges' guide](docs/JUDGES.md) · [Commercial case](docs/JUDGES.md#commercial-case) · [Tag results](results/stage2-rc1/README.md) · [B70 results](docs/RESULTS-B70.md#tag-results-stage2-rc1) · [Reproduce on a B70](#reproduce-on-a-b70) · [Architecture diagram](docs/ARCHITECTURE.md) · [Models and hardware](#models-and-hardware)
 
 **At a glance:** One Arc Pro B70 card drafts at 18.5 s of processing per content minute (median of 5 runs; Stage I promise at most 60 s, met in 5 of 5). Two cards finished 676 of 676 film jobs in 24 hours. With the raw draft, blind and low-vision listeners' rated understanding of a no-dialogue clip rose from a median 1 to 4 of 5 (n = 11; with identical submissions counted once, exploratory, also 1 to 4, n = 8; the clip was chosen by a rule that favours the draft, and the described version was heard second; see Data quality under [Trials](#trials)). Details: [For judges](#for-judges).
 
@@ -38,7 +38,7 @@ Every number in this section comes from the runs on the git tag `stage2-rc1` (co
 - Numbers are medians with the range in brackets. n is the number of runs; row 13 is one run, and its n is the number of film jobs in it.
 - Speed is processing time per content minute for one job, with the model server already running and without the planted-error test (protocol section 3.1).
 - One-card and two-card numbers are never in the same sentence (section 3.4), except the Studio form that section 3.7 requires (row 10).
-- A two-minute guide is in [docs/JUDGES.md](docs/JUDGES.md), with the [commercial case](docs/JUDGES.md#commercial-case) and the departures from the protocol.
+- A guide for judges is in [docs/JUDGES.md](docs/JUDGES.md) (its short version is the part above "More detail"), with the [commercial case](docs/JUDGES.md#commercial-case) and the departures from the protocol.
 - Some film text in the published result files is withheld: all of *Sintel*'s, *Tears of Steel*'s after 82.08 s, every planted error's, and any line, shot fact, check or cast entry that describes violence or a weapon; in the 0–82 s sample, one shot's picture (74.08–79.38 s) is black. Every time, mark and number is kept ([Withheld text](results/stage2-rc1/README.md#withheld-text)).
 
 **One card.** A Station is one Arc Pro B70 with its own CPU socket. Card 1's model server was stopped, and the containers could see only card 0's device nodes ([Amendment 4](docs/eval-protocol.md#amendment-4-the-tag-and-the-single-card-evidence-the-tag-runs-use)).
@@ -103,12 +103,12 @@ Every number in this section comes from the runs on the git tag `stage2-rc1` (co
 
 ## Trials
 
-The human trial runs online on the trial site, [tedinroc.github.io/gapcaster-trial](https://tedinroc.github.io/gapcaster-trial/), in two rounds with the same clips, questions and rules (Taipei time):
+The human trial ran online on the trial site, [tedinroc.github.io/gapcaster-trial](https://tedinroc.github.io/gapcaster-trial/), in two rounds with the same clips, questions and rules (Taipei time):
 
 - **Round 1:** 00:00 on 25 November to 22:00 on 29 November 2026 ([Amendments 1–3](docs/eval-protocol.md#amendment-1-the-human-trials-run-as-one-round-2529-november-2026)). Its data were locked at 12:00 on 30 November.
 - **Round 2:** 12:00 on 2 December to 16:00 on 3 December 2026 ([Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026); extended on 3 December by [Amendment 8](docs/eval-protocol.md#amendment-8-round-2-extended-to-1500-on-3-december-3-december-2026) and [Amendment 9](docs/eval-protocol.md#amendment-9-round-2-extended-to-1600-on-3-december-3-december-2026)). It adds participants. Its data are locked when it closes, at 16:00 on 3 December.
 
-Invitations went to five Taiwanese organisations, for describers and listeners they referred (the invited route). Anyone 18 or older, sighted people included, may also take part in either round, unpaid, through the open route on the trial site. The listener analysis counts only listeners who answered blind or low vision; listeners who answered sighted are counted as a separate group and never pooled with them. The describer analysis counts invited describers, and open describers who said they had written audio description or been trained in it ([Amendment 2](docs/eval-protocol.md#amendment-2-an-open-route-a-vision-status-question-and-answers-sent-by-the-trial-pages)).
+Invitations went to five Taiwanese organisations, for describers and listeners they referred (the invited route). Anyone 18 or older, sighted people included, could also take part in either round, unpaid, through the open route on the trial site. The listener analysis counts only listeners who answered blind or low vision; listeners who answered sighted are counted as a separate group and never pooled with them. The describer analysis counts invited describers, and open describers who said they had written audio description or been trained in it ([Amendment 2](docs/eval-protocol.md#amendment-2-an-open-route-a-vision-status-question-and-answers-sent-by-the-trial-pages)).
 
 - Every step is on the trial site: consent, listening, writing and editing. There are no calls or in-person sessions, and nothing is recorded on video or audio.
 - Listeners hear two clips, each first without and then with the GapCaster draft in Traditional Chinese: *Spring* 189.17–272.29 s, then *Tears of Steel* 0:00–1:22.
@@ -275,7 +275,7 @@ scripts/demo.sh station tears_of_steel_720p.mov --start 0 --end 82.08
 
 It starts card 0's model server (Qwen3.8-27B INT4 on vLLM v0.33.0, with its watchdog) if it is not running, then drafts the first 82.08 s of *Tears of Steel* with the tag runs' flags, the cast sheet and the official subtitles, without the planted-error test. Its container sees only card 0's device nodes, as in the tag. The output is in `~/runs/demo/<UTC time>-station/`: `review.html` (the review page: approve, edit or reject each line), `certificate.html` (the quality certificate), `clip_with_ad.mp4` (the described clip) and `demo.json` (commit, tag and image). This is the command of the 0–82 s sample in [samples/tears-of-steel-0-82/](samples/tears-of-steel-0-82/).
 
-On a fresh host this stops (`no image gapcaster-app:2`). There, `deploy/b70/up.sh tears_of_steel_720p.mov --start 0 --end 82.08` drafts the same span on card 0 with the same Station flags, on the reference image; its output is in `~/runs/up/<UTC time>-station/`, and it is not a tag run.
+On a fresh host this stops (`no image gapcaster-app:2`). There, from branch `stage2` (the tag has no `deploy/` folder; run `git checkout stage2` first), `deploy/b70/up.sh tears_of_steel_720p.mov --start 0 --end 82.08` drafts the same span on card 0 with the same Station flags, on the reference image; its output is in `~/runs/up/<UTC time>-station/`, and it is not a tag run.
 
 **5. Two cards.** This also needs the tag's app image; `deploy/b70/up.sh` has no two-card mode.
 
@@ -345,7 +345,8 @@ Tests and checks:
 
 ```bash
 uv pip install -e ".[dev]" && pytest -q                 # unit tests; no models needed (tests that need
-                                                          # kokoro, mlx-audio or huggingface_hub are skipped)
+                                                          # the [zh] extra (opencc), kokoro, mlx-audio or
+                                                          # huggingface_hub are skipped)
 uv pip install -e ".[mac,intel]"                         # Apple Silicon, both runtimes
 python eval/parity.py runs/demo                          # MLX vs OpenVINO/PyTorch speech path
 ```
@@ -483,7 +484,7 @@ gapcaster/      pipeline: media, scenes, gapmap (Whisper MLX/OpenVINO + VAD), ll
                 certificate, prepare, hub (cache-only model loading), privacy (switches off library
                 telemetry), config (settings), zh (Traditional Chinese), cli
 configs/        cast_tears_of_steel.yaml: the cast sheet for the demo film
-docs/           JUDGES.md (a two-minute guide); RESULTS-B70.md (round by round, and the tag);
+docs/           JUDGES.md (the judges' guide); RESULTS-B70.md (round by round, and the tag);
                 ARCHITECTURE.md and architecture.svg; eval-protocol.md and heldout-protocol.md
                 (set in advance, with their dated amendments); screenshots
 eval/           parity check for the portable speech path; local OpenAI-compatible test server;
@@ -605,4 +606,4 @@ The Stage I sample outputs are replaced in this README by the [0–82 s sample r
 
 ## Changes after the text freeze
 
-The video link is added on 3 December 2026, after the README and slide text freeze at 12:00 on 2 December (protocol section 8.5). Four changes to this text come after the freeze: round 2's end time, now 16:00 on 3 December ([Amendment 8](docs/eval-protocol.md#amendment-8-round-2-extended-to-1500-on-3-december-3-december-2026) and [Amendment 9](docs/eval-protocol.md#amendment-9-round-2-extended-to-1600-on-3-december-3-december-2026)); the video link ([Amendment 6](docs/eval-protocol.md#amendment-6-after-the-tag-1-december-2026)); the trial numbers, added on 3 December ([Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026), item 7); and, after 18:00 that day, the trial text revised for data quality, with clarity edits ([Amendment 10](docs/eval-protocol.md#amendment-10-data-quality-disclosure-after-round-2s-data-lock-3-december-2026), item 5).
+The video link is added on 3 December 2026, after the README and slide text freeze at 12:00 on 2 December (protocol section 8.5). Five changes to this text come after the freeze: round 2's end time, now 16:00 on 3 December ([Amendment 8](docs/eval-protocol.md#amendment-8-round-2-extended-to-1500-on-3-december-3-december-2026) and [Amendment 9](docs/eval-protocol.md#amendment-9-round-2-extended-to-1600-on-3-december-3-december-2026)); the video link ([Amendment 6](docs/eval-protocol.md#amendment-6-after-the-tag-1-december-2026)); the trial numbers, added on 3 December ([Amendment 7](docs/eval-protocol.md#amendment-7-a-second-trial-round-23-december-2026), item 7); after 18:00 that day, the trial text revised for data quality, with clarity edits ([Amendment 10](docs/eval-protocol.md#amendment-10-data-quality-disclosure-after-round-2s-data-lock-3-december-2026), item 5); and, on 4 December, corrections from a final check, with no number changed: two links under Start here, a reproduction command and a test comment, the judges' guide's name, the trial's tense, and three slide details ([Amendment 11](docs/eval-protocol.md#amendment-11-corrections-after-a-final-check-4-december-2026)).

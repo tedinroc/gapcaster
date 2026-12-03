@@ -2,7 +2,7 @@
 
 This page describes GapCaster as it is built and measured on the organizer's ASUS UGen Intel Arc Pro B70 host, bare metal through Intel Cloud, for Stage II of the ASUS UGen AI League 2026: what runs where, which stages run side by side, how the two cards work together, and why they are two Stations rather than one model split across both cards.
 
-Every number names where it comes from. A *row* is a row of the runs on the frozen tag `stage2-rc1` (for example, row 3); these are the results. A *round* is development or rehearsal history (for example, R10), never pooled with the tag. Both are in [RESULTS-B70.md](RESULTS-B70.md). Where the tag measured the same thing as a round, the tag row is used here. Most numbers come from *Tears of Steel* (734.2 s, 12.24 content minutes), the development film, so they are in-sample. The tag also ran *Elephants Dream* (the held-out film), *Sintel* (a second film not used in development) and, in the 24-hour run, *Spring*. Anything that is built but has not run on the B70 says so.
+Every number names where it comes from. A *row* is a row of the runs on the frozen tag `stage2-rc1` (for example, row 3); these are the results. A *round* is development or rehearsal history (for example, R10), never pooled with the tag. Both are in [RESULTS-B70.md](RESULTS-B70.md). The human trial is not part of the tag either: it ran online after the tag was made, in two rounds (25–29 November and 2–3 December 2026), and its results are in [RESULTS-B70.md](RESULTS-B70.md#the-human-trial). Where the tag measured the same thing as a round, the tag row is used here. Most numbers come from *Tears of Steel* (734.2 s, 12.24 content minutes), the development film, so they are in-sample. The tag also ran *Elephants Dream* (the held-out film), *Sintel* (a second film not used in development) and, in the 24-hour run, *Spring*. Anything that is built but has not run on the B70 says so.
 
 ![Hardware architecture of GapCaster on two Arc Pro B70 cards: one Station per card and CPU socket, the Studio queue, the Router and content canary, the stage timeline of one film, and the TP=2 control. Everything in the diagram is also written out in the text below.](architecture.svg)
 
@@ -155,7 +155,6 @@ Outside context, not our measurement: [vllm-project/vllm#54766](https://github.c
 ## Not measured yet (after the tag)
 
 - Decoding on the cards' media engines; today ffmpeg decodes and encodes on the Xeon.
-- The trials with describers and listeners ran online, 25–29 November 2026. Their results are reported separately (placeholder in [RESULTS-B70.md](RESULTS-B70.md#the-human-trial)).
 - Why model loading takes about 13 s in a fresh container (13.3–13.4 s in row 3) against 7.8 s in R14's long-lived one (R14's harness summary, read afterwards).
 - Whether the GPU compiler cache was read in each job (row 13 shows it kept and mounted, not read).
 - The current canary revision and the `--llm-restart-cmd` restart path on a breaking server (unit tests only).

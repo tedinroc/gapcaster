@@ -83,7 +83,7 @@ Stage 2 does not need the dialogue map or the models, and stage 8 needs the plac
 
 The largest stage is reading the shots: 92.7–94.0 s over the five runs of row 3. Writing and fitting varied the most, 33.1–49.1 s. Earlier builds spent most of their time elsewhere: writing and fitting took 148 s on average in R4, and the CPU stages (prepare, shots, mix) took 129 s, about 41% of the processing time, in R8.
 
-## Keeping the model server honest
+## Catching bad model replies
 
 vLLM on Intel XPU can silently start answering with a run of `!` ([vllm-project/vllm#53480](https://github.com/vllm-project/vllm/issues/53480)): HTTP 200, no error in the server log. We saw it two ways on this host: a single reply goes bad (3 in about 26,000 synthetic requests on v0.26.0, Soak 1–2), or the whole server goes bad until it is restarted (7 of 8 full films on v0.26.0, Full-1 to R5). Twice the Stage I code then finished a film with exit code 0 and no lines at all (R3).
 

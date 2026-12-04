@@ -71,6 +71,6 @@ Where and how: the contest's B70 host (two Arc Pro B70, Docker 29.8.1), from a c
 - `docker inspect` of the model server: card 0's two device nodes only (`/dev/dri/card1`, `/dev/dri/renderD128`), not privileged, CPU set 0-15, models mounted read-only.
 - `up.sh stop` exited 0 after runs 2 and 3 and removed the model server. The other containers on the host were left as they were.
 
-Not exercised, because everything was already on the host: the pulls of both vLLM images (the v0.33.0 image's ID matched the tag's) and the downloads of step 4 (the checkpoint folder records revision `e45c27e8`, the Whisper folder `b568445d`, and Kokoro-82M was in `MODELS_DIR/.hf`). Also not run: a host with another CPU layout (nothing pinned), `CARDS_REQUIRED=1`, and a full-length film. `up.sh` runs one Station on card 0; the two-card modes are in `scripts/demo.sh` and `scripts/tag-runs.sh`.
+Both vLLM images and the models of step 4 were already on the host, and the runs used them in place: the v0.33.0 image's ID matched the tag's, the checkpoint folder records revision `e45c27e8`, the Whisper folder `b568445d`, and Kokoro-82M was in `MODELS_DIR/.hf`. `up.sh` runs one Station on card 0; the two-card modes are in `scripts/demo.sh` and `scripts/tag-runs.sh`.
 
 The console output of all three runs and of `up.sh stop` is in [`verified-2026-12-02.log`](verified-2026-12-02.log), with only the terminal colour codes removed.

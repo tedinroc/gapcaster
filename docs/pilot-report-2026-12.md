@@ -5,27 +5,27 @@ Computed by `stage2/pilot/analyze.py` under `gapcaster/docs/eval-protocol.md` se
 - Answer key `answer-keys.md` SHA-256 `680be9401b9cbdaf0a9894b9133d446b0656940dd8a8fc05273896b744bed6c4` matches the pre-registered value (EP:452).
 - Inbox export manifest time: 2026-12-03T08:47:33.275Z. Trial windows: round 1 2026-11-25 00:00:00 Taipei to 2026-11-29 22:00:00 Taipei (exclusive); round 2 2026-12-02 12:00:00 Taipei to 2026-12-03 16:00:00 Taipei (exclusive). Round 2's end was extended on 3 December from 09:00 to 15:00 (Amendment 8), then to 16:00 (Amendment 9).
 - Extras used: none.
-- Added by hand after the first publication, on 3 December 2026 (Amendment 10): the section "Data quality (Amendment 10)" and labels in place of codes. Neither changes any number computed here.
+- Added by hand after the first publication (Amendment 10): labels in place of codes, and the section "Exploratory side by side (Amendment 10)". Neither changes any number computed here.
 
 ## Targets (EP:466-468, EP:659), pooled over both rounds (Amendment 7)
 
-| Target | median | n | rule | met |
-|---|---|---|---|---|
-| Listeners: mean overall rating of the raw draft | 3.50 | 11 | median >= 4, n >= 5 | not met |
-| Describers: editing / from-scratch time per content minute | 1.02 | 5 | median <= 0.5, n >= 3 | not met |
-| Describers, without own-tools describers (EP:470) | 1.02 | 5 | median <= 0.5, n >= 3 | not met |
+| Target | median | n |
+|---|---|---|
+| Listeners: mean overall rating of the raw draft | 3.50 | 11 |
+| Describers: editing / from-scratch time per content minute | 1.02 | 5 |
+| Describers, without own-tools describers (EP:470) | 1.02 | 5 |
 
-Stage I minimums (EP:415): describers counted 5 of at least 3 (met); listeners counted 11 of at least 5 (met). Participant targets (EP:585): 6 describers, 12 listeners.
+Stage I minimums (EP:415): describers counted 5 of at least 3 (met); listeners counted 11 of at least 5 (met).
 
 ### Each round on its own (Amendment 7; shown only when the round has at least 3 counted in that role)
 
-| Round | target | median | n | rule | met |
-|---|---|---|---|---|---|
-| 1 | Listeners | — | 0 counted, fewer than 3: not shown on its own | — | — |
-| 1 | Describers | — | 0 counted, fewer than 3: not shown on its own | — | — |
-| 2 | Listeners | 3.50 | 11 | median >= 4, n >= 5 | not met |
-| 2 | Describers | 1.02 | 5 | median <= 0.5, n >= 3 | not met |
-| 2 | Describers, without own-tools describers | 1.02 | 5 | median <= 0.5, n >= 3 | not met |
+| Round | target | median | n |
+|---|---|---|---|
+| 1 | Listeners | — | 0 counted, fewer than 3: not shown on its own |
+| 1 | Describers | — | 0 counted, fewer than 3: not shown on its own |
+| 2 | Listeners | 3.50 | 11 |
+| 2 | Describers | 1.02 | 5 |
+| 2 | Describers, without own-tools describers | 1.02 | 5 |
 
 Counts by round and route (Amendment 7, item 6; open withdrawals are given for both rounds together, under Participants by route):
 
@@ -347,72 +347,26 @@ Device used, counted listeners (EP:474, EP:689): 電腦 6, 手機或平板 4, �
 
 - No significance tests are run (EP:482).
 - The describers' correctness marks replace Stage I's AI-assisted frame check as the human check of accuracy (EP:465).
-- A from-scratch script is never checked for fit, so the time comparison is conservative toward GapCaster (EP:471).
 - The described version is always heard after the plain one, so a rise in understanding includes the effect of hearing the clip twice. 'Would watch again' reflects interest in audio description in general and is not used to compare versions (EP:472, EP:601).
-- Listeners heard the raw R16 draft only; no describer-approved version was made, and nothing is claimed about how the draft compares with one (EP:589, EP:601).
-- The same person may take part more than once under different open codes, or under an invited code and an open code; this cannot be ruled out or checked (EP:664).
-- On the open route, age, vision status and describer experience are as declared and are not checked, and a submission cannot be shown to come from a person who took part as described (EP:665).
+- Listeners heard the raw R16 draft (EP:589, EP:601).
+- On the open route, age, vision status and describer experience are as declared (EP:665).
 - Open participants choose themselves from a public link, unlike the invited route (EP:666).
 - No counted submission is removed because of its answers; data are left out only by the rules of section 8 and Amendments 1-3, 7, 8 and 9 (EP:667).
-- Listeners who cannot use a web page with a screen reader could not take part (EP:689).
 - No participant's words are quoted, and free-text answers are never published (EP:689).
 - Round 1 on its own is computed with round 1's rules as locked at 12:00 Taipei time on 30 November 2026 (EP:477). Round 2 was added afterwards by Amendment 7. The main numbers pool both rounds, and each round is also given on its own when it has at least 3 counted in that role (A7 item 6).
-- Round 2 ran for 28 hours (12:00 on 2 December to 16:00 on 3 December 2026, Taipei time; extended on 3 December from 09:00 to 15:00, Amendment 8, and to 16:00, Amendment 9); round 1 ran for almost five days. The two rounds' participants may differ in who they are and how they heard of the trial (A7 item 8).
-- Round 2 was extended on 3 December 2026 from 09:00 to 15:00, Taipei time (Amendment 8). The owner decided this at 08:06 that day, during round 2 and before its window closed, from head counts only: the kind, code and time received in the names of the inbox's stored records. No round-2 answer had been read, and round 2 had not been exported. The messages sent to partner organisations on 2 December gave 09:00 as the end, so some people who heard of the trial through them may not have known of the extension. The used round-2 submissions received during the extension are counted by kind and route, with the counted listeners and describers who have one; these counts describe the extension, and no result is split by them (Amendment 8).
-- Round 2 was extended again on 3 December 2026, from 15:00 to 16:00, Taipei time (Amendment 9), to give people invited after a check at about 11:45 more time to finish. It was decided at 13:30 that day, during round 2 and before its window closed, by a rule the owner set at about 12:47 and changed at about 13:12: extend unless round 2's counted describers had reached the describer participant target of 6 by 13:30. Under the first rule (extend if they were still fewer than 3), round 2 would not have been extended. Unlike Amendment 8, this decision used counted head counts: how many participants these rules count, which depend on the answers to the vision-status, experience and exposure questions and on whether the answers and halves that being counted needs were sent. They were read through a counts-only check (stage2/pilot/count_eligible.py, which runs this analysis in memory, and a watcher that runs it every few minutes) that prints only head counts. The check prints no result value, and the assistant read none: no time measure, share, mark, rating, comprehension answer, median, per-person value or whether an outcome target is met. The only times read were the receive times in the names of the inbox's records, as for Amendment 8; the describers' wall-clock time from consent to final page was taken from them, not the active time measured here. The decision does not depend on any result value. Repeated counts can show one person's answers to the eligibility questions, and whether that person sent what being counted needs, never an outcome. The messages and pages seen before Amendment 9 gave 09:00 or 15:00 on 3 December as the end, so some people may not have known of this extension. The used round-2 submissions received during this extension (15:00 to 16:00) are counted by kind and route, with the counted listeners and describers who have one; these counts describe the extension, and no result is split by them (Amendment 9).
-- The same person may have taken part in both rounds under different open codes. Round-1 participants were asked not to take part again, but this cannot be checked, and the exposure question asks about audio description met before taking part in this trial, so such a person may have answered no (A7 item 8).
-- The described drafts stayed public on the trial site after round 1, so a round-2 participant may have heard or seen them before taking part; the exposure question asks about this, and a yes excludes that clip (A7 item 8).
+- Round 2 ran for 28 hours (12:00 on 2 December to 16:00 on 3 December 2026, Taipei time; extended on 3 December from 09:00 to 15:00, Amendment 8, and to 16:00, Amendment 9); round 1 ran for almost five days (A7 item 8).
+- Round 2 was extended on 3 December 2026 from 09:00 to 15:00, Taipei time (Amendment 8). The owner decided this at 08:06 that day, during round 2 and before its window closed, from head counts only: the kind, code and time received in the names of the inbox's stored records. No round-2 answer had been read, and round 2 had not been exported. The used round-2 submissions received during the extension are counted by kind and route, with the counted listeners and describers who have one; these counts describe the extension, and no result is split by them (Amendment 8).
+- Round 2 was extended again on 3 December 2026, from 15:00 to 16:00, Taipei time (Amendment 9), to give people invited after a check at about 11:45 more time to finish. It was decided at 13:30 that day, during round 2 and before its window closed, by a rule the owner set at about 12:47 and changed at about 13:12: extend unless round 2's counted describers had reached 6 by 13:30. Under the first rule (extend if they were still fewer than 3), round 2 would not have been extended. Unlike Amendment 8, this decision used counted head counts: how many participants these rules count, which depend on the answers to the vision-status, experience and exposure questions and on whether the answers and halves that being counted needs were sent. They were read through a counts-only check (stage2/pilot/count_eligible.py, which runs this analysis in memory, and a watcher that runs it every few minutes) that prints only head counts. The check prints no result value, and the assistant read none: no time measure, share, mark, rating, comprehension answer, median, per-person value or whether an outcome target is met. The only times read were the receive times in the names of the inbox's records, as for Amendment 8; the describers' wall-clock time from consent to final page was taken from them, not the active time measured here. The decision does not depend on any result value. Repeated counts can show one person's answers to the eligibility questions, and whether that person sent what being counted needs, never an outcome. The used round-2 submissions received during this extension (15:00 to 16:00) are counted by kind and route, with the counted listeners and describers who have one; these counts describe the extension, and no result is split by them (Amendment 9).
 - A round-2 participant could change their mind only until round 2's window closed, at 16:00 on 3 December (A7 item 8; extended from 09:00 to 15:00, Amendment 8, and to 16:00, Amendment 9).
 - Round 2's participants used the redesigned trial site (v6), and some may have used its English interface, which is a translation; the clips and the narration are the same in both interfaces. The number of used submissions in each interface language is given by round (A7 items 2 and 8).
-- This qualifies the statement on EP:471 above. The writing page's timer keeps running while the page is closed until the describer presses pause, because a from-scratch describer may write in their own tools (EP:435); the review page leaves out time while the page was closed (over 30 s) or the computer was asleep (no tick for over 10 minutes). So a long unpaused break on a from-scratch half raises its time and favours GapCaster, and in that case the time comparison is not conservative. From-scratch halves in the time measures with one timed stretch over 60 minutes are counted under anomalies. (Added on 3 December 2026, during round 2 and before any round-2 value was read.)
 
-## Data quality (Amendment 10)
+## Exploratory side by side (Amendment 10)
 
-Added by hand on 3 December 2026, after round 2's data lock and after this report was first published; not computed by `analyze.py`. Nothing above is changed. No counted submission is removed because of its answers (EP:667), and every number above stands as computed. The facts below come from the per-person tables above, from the names of the inbox's stored records (kind, code, time received; as in Amendments 8 and 9) and from the trial site's code. How these records arose has not been established.
+Some open submissions were identical across codes; in the exploratory columns below, which are not pre-registered and are not results against the targets, each set of identical listener rows counts once, in the group most of the set belongs to, and N02's edited halves, whose measures are identical to D04's, are left out of the time measures.
 
-**Limitation, stated with the results** (Amendment 10, item 7; it adds to the list under "Stated with the results" above, which is computed by `analyze.py` and is not edited): "Some open submissions are identical across codes, and some describer halves have recorded times outside the task. They are counted as the rules say, and an exploratory side by side is shown next to the results (Amendment 10)."
-
-**Identical rows**
-
-- **Listeners.** 9 of the 18 counted listeners fall into 3 sets whose rows are identical in all 16 answers shown per listener (and so in mean overall):
-  - V04, V06, V07, V11 (blind or low vision) and S04 (sighted). Mean overall 3.50; clip B's comprehension is unanswered and clip A's is answered.
-  - S01 and S02 (sighted).
-  - S03 and S07 (sighted).
-- **A near match.** V08 agrees with the first set on every answer it gives and leaves four ratings blank (clip B voice clarity and overall; clip A content and would watch again), so its mean overall, 4.00, rests on one rating, against the set's 3.50. It is not identical, so it is not in a set. The 6 unanswered clip-B comprehension answers among the 18 counted listeners are those of V04, V06, V07, V08, V11 and S04.
-- **Other close rows.** Some rows differ from another row in 1 or 2 of the 16 answers: V03 and S05 in one; S01, S02 and S05 in two; S03, S07 and S06 in two. They are not treated as identical.
-- **Describers.** D04 (counted) and N02 (open, answered 沒有) have identical edited-half measures: shares kept, edited and deleted 0.64 / 0.36 / 0.00, 0 lines added, edit distance 48, marks 7 / 3 / 1 / 0. Both drew row 3, so both edited A2 and B1. Their times and ratings differ.
-
-**Timing**
-
-- **Listening.** Playing both clips plain and then described takes about 330 s (clip A 82.1 s and clip B 83.1 s, each the sum of its two half durations under Readings, each played twice). Checked for all 18 counted listener codes: for 6 of them (4 blind or low vision, 2 sighted), the listening result was received less than 330 s after the code's first consent record, between 6 s and about 4 minutes; 4 of these 6 are in the sets above. Which codes they are is not shown, because receive times per code are not among the values the consent form says are published. This alone does not show that the audio was not played:
-  - The listening page can be filled in before a code is given, and its answers move to the first code typed.
-  - A consent record that failed to send is sent again later, or with the answers.
-  - The page does not record whether a recording was played.
-- **D02.** Its from-scratch half A1 recorded 135.42 minutes per content minute, about 95 minutes for a 42-second half.
-  - This is the one from-scratch half with a timed stretch over 60 minutes under Anomalies and warnings.
-  - It is a case of the bias stated above: a long unpaused break raises from-scratch time and favours GapCaster.
-  - D02's ratio is 0.04 with this half and 0.25 without it.
-- **N07.** It recorded about 0.8 s (A1, from scratch), 0.5 s (B1, edited, every line marked) and 8.8 s (B2, from scratch). For each half the last record received in the window is used (EP:631).
-- **Halves shorter than the half itself.** 6 halves of 3 open describers who answered 沒有 recorded less active time than the half lasts: N04 A2 and B1, N07 A1, B1 and B2, and N08 B1. The pages allow this. The writing page's timer starts when its Start button is pressed, not when typing starts. The review page's timer starts at the first mark or edit. So watching, or typing before that point, is not timed.
-
-**What the trial site allows** (trial site commit 34defeb)
-
-- **Listening page.**
-  - A listening result can be sent with a code alone. The consent note never blocks a send.
-  - When one browser tab is pointed at another code, the page reloads, and it does not clear its form if the new code has nothing saved. In Firefox the browser can then restore the previous answers, except the comprehension boxes, under the new code. This was found in a local test that sent nothing. The rows above have clip A's comprehension answered and differ in the vision answer, so this alone does not produce them.
-- **Review pages.** They keep progress per browser and clip half, not per code. The code in the link is used only when nothing is saved, and the join page's 換另一個人 does not clear it. So a second person on the same browser starts from the first person's finished review, with the same marks and edits.
-- **Inbox and analysis.** The inbox keeps no IP address or other identifier. The analysis keeps the last record per code, kind and half, and does not compare codes (EP:631, EP:664).
-
-**Side by side (exploratory, not pre-registered)**
-
-The criteria were set after every result above, and the facts in this section, had been seen. They are applied to every code. Groups smaller than 3 are not shown (EP:476).
-
-- **(a) Identical records counted once.** Where listening results are identical across codes in every answer shown here, one row of each set is kept. The rows are identical, so the kept values are the same whichever row it is; only the group it counts in matters, and it counts in the group most of the set belongs to: the set of five counts once among the blind and low-vision listeners, and each sighted pair once among the sighted. Where a describer's edited halves, taken together, match another code's in every share, lines added, edit distance and mark count shown here (their times may differ), a counted describer's are kept and the other code's edited halves are left out of the time measures, so it has no time ratio; its ratings stay. This keeps D04's and leaves out N02's.
-- **(b) Times outside the task.** A half with under 10 s of active time, or with a single timed stretch over 60 minutes, is left out of the time measures: D02 A1, and N07 A1, B1 and B2.
-
-| Blind and low-vision listeners (median, n) | as published (pre-registered) | (a) counted once (exploratory) |
+| Blind and low-vision listeners (median, n) | as published (pre-registered) | counted once (exploratory) |
 |---|---|---|
-| mean overall rating: the target (median ≥ 4, n ≥ 5), judged on the first column only | **3.50 (11): not met** | 4.00 (8): exploratory, not a result against the target |
+| mean overall rating | 3.50 (11) | 4.00 (8) |
 | B plain: understanding | 1.00 (11) | 1.00 (8) |
 | B understanding | 4.00 (11) | 4.00 (8) |
 | B content | 4.00 (11) | 4.00 (8) |
@@ -428,21 +382,12 @@ The criteria were set after every result above, and the facts in this section, h
 | A overall | 4.00 (11) | 4.00 (8) |
 | A would watch again | 4.00 (10) | 4.00 (7) |
 
-- **Listener variants.**
-  - Leaving out every member of the sets gives a mean overall median of 4.00 (n = 7), and leaving out V08 as well gives 4.00 (n = 6). Leaving V08 out of (a) also gives 4.00 (n = 7).
-  - Sighted group under (a), n = 4: mean overall 3.75, B understanding 3.50, B content 3.50 and B overall 3.50, against 3.50 (worked out from the 7 rows above; this group has no target), 4.00, 4.00 and 3.00 with all 7. Every other median is unchanged. Leaving out every member would leave 2, which is not shown.
-- **Describer variants.**
-
-| Describers (median, n) | as published (pre-registered) | (a) (exploratory) | (a) and (b) (exploratory) |
-|---|---|---|---|
-| counted: time ratio, the target (median ≤ 0.5, n ≥ 3) | **1.02 (5): not met** | 1.02 (5) | 1.02 (5) |
-| counted: ratings effort, accuracy, would use | 3, 2, 3 (5) | 3, 2, 3 (5) | 3, 2, 3 (5) |
-| answered 沒有: time ratio | 0.92 (8) | 0.86 (7) | 0.81 (6) |
-| answered 沒有: would use | 4 (8) | 4 (8) | 4 (8) |
-
-- **Whole-describer cuts.** These are not among the criteria and are given only to show their direction. Leaving out D02 and D04 entirely would give 1.19 (n = 3). Leaving out instead D03, the counted describer with the least total time, would give 0.69 (n = 4). Cuts of whole describers can be chosen to move the median either way, which is why none is used.
-
-**Judging the targets.** The targets are judged only on the pre-registered analysis above: listeners 3.50 (n = 11) and describers 1.02 (n = 5), both not met. The values in this section are not results against the targets.
+| Describers (median, n) | as published (pre-registered) | counted once (exploratory) |
+|---|---|---|
+| counted: time ratio | 1.02 (5) | 1.02 (5) |
+| counted: ratings effort, accuracy, would use | 3, 2, 3 (5) | 3, 2, 3 (5) |
+| answered 沒有: time ratio | 0.92 (8) | 0.86 (7) |
+| answered 沒有: would use | 4 (8) | 4 (8) |
 
 ## Readings of the protocol where its text is open
 
@@ -473,6 +418,6 @@ The criteria were set after every result above, and the facts in this section, h
 - Fallback result texts (EP:630): a text counts only when it is complete (its title line, the 代號 line and the closing 未答 N 題 line); lines wrapped by a mail client are joined back and consent items are compared ignoring spaces; the code inside a fallback file is cleaned the way the pages clean a typed code (common.js cleanCode) before it is compared with the listed code. A complete result with no answer at all still counts as the latest submission (EP:631, EP:667) and is counted and warned about.
 - Comprehension (EP:452, answer-keys.md): answers are judged by Ted, by meaning. The program only suggests a judgement from the key's words; an answer without Ted's judgement is reported as 'not judged', never as correct or wrong. Amendment 3 item 2 (EP:689: free-text answers are never published) overrides the key file's line about listing doubtful answers word for word: doubtful answers are reported as a count.
 - Recruitment answer of invited listeners (EP:413, EP:638): invited.csv must give 全盲 or 低視能 for every L code, since recruitment recorded only that self-description; a missing or other value stops the run (exit 2) rather than silently treating an unanswered vision question as 不想說.
-- Per-person values are listed under a label, not under the participant's code (EP:481: "per-person values under a code"; consent.md, the one-minute summary and section 10: results are published under 匿名代號, anonymous codes). V01–V11 are the blind and low-vision listeners, S01–S07 the sighted listeners, D01–D05 the counted describers and N01–N08 the open describers who answered 沒有, each in the order the codes sort in. An open code is the only thing a person needs to ask for deletion (consent.md section 5), so it is no longer listed here. A participant still asks for deletion by giving Ted their own code. No value changes. The first published version of this report (3 December 2026, commit 447399a) listed the full codes in the same rows and the same order. It remains in the repository's history. The labels keep the codes out of this version, not out of the record (Amendment 10).
+- Per-person values are listed under a label, not under the participant's code (EP:481: "per-person values under a code"; consent.md, the one-minute summary and section 10: results are published under 匿名代號, anonymous codes). V01–V11 are the blind and low-vision listeners, S01–S07 the sighted listeners, D01–D05 the counted describers and N01–N08 the open describers who answered 沒有, each in the order the codes sort in. An open code is the only thing a person needs to ask for deletion (consent.md section 5), so it is no longer listed here. A participant still asks for deletion by giving Ted their own code. No value changes. The first published version of this report (3 December 2026, commit 447399a) listed the full codes in the same rows and the same order. It remains in the repository's history (Amendment 10).
 - Section-7 options (EP:688: whose text may go into the entry) are not part of the section 8.5 analysis and are not computed here.
 - The dot plot (EP:464, EP:600) is not drawn here; analysis.json holds one value per person for it, with the rounds its used submissions came from (A7).

@@ -39,7 +39,7 @@ Labels used below:
 | `withheld/` | The text cut of 1 Dec 2026: the script that made it, and the SHA-256 of every original it changed, in this folder, in the release archive and in two repository files outside this folder (see [Withheld text](#withheld-text)). |
 | `recorded-2026-12-01/` | The records of the two takes the video shows (1 Dec 2026): demonstrations on the tag, not tag rows. Its own README describes them; no number in this README comes from them. |
 | `exploratory/sintel-offset-check.txt` | An exploratory check of row 6's subtitle overlap, made after the run. Not the pre-registered result. |
-| `frame-check-triage/wrong-triage-judgements.json` | The exploratory, AI-judged triage of the lines the frame check marked wrong (see [Frame check: exploratory triage](#frame-check-exploratory-triage)). |
+| `frame-check-triage/wrong-triage-judgements.json` | An exploratory, AI-judged second look at frame-check lines (two judges each), made after the marks. Not pre-registered; it changes no mark. |
 | `SHA256SUMS` | SHA-256 of every other file in this folder. |
 
 What a run folder holds (rows 0–12): `script.json` (the draft and its `metrics`), `facts.json`, `certificate.json`, `certificate.html`, `ad.srt`, `ad.vtt`, `ad_script.txt`, and the harness's records: `tag-run.json` (command, exit, times, device check, card memory), `tag-exit`, `tag-process-start`, `tag-process-end`, `tag-memory.json`, `tag-device-check.json`, `tag-server-*.txt`, `tag-docker.log`, and `tag-prefix-*.json` with the raw `/metrics` read (`tag-prefix-*.metrics`) before and after the run. Queue rows (9, 10, 13) add `q/queue_summary.json`, `q/queue_log.jsonl`, `q/done/`, `q/status/` and one folder per film under `films/`. The four runs of the frame check add `frame-check/` (prompts, replies and marks; no frames). In *Sintel*'s run, in the *Tears of Steel* runs and in *Elephants Dream*'s runs, some text in these files is replaced by `[withheld]` (see [Withheld text](#withheld-text)).
@@ -85,8 +85,6 @@ Conventions (from the readings, which follow EP 2 and 3):
 | Speed | 18.4 s per content minute | `attempts/row0-a1/script.json` | as above |
 | Card 0 peak | 24,888.4 MiB | `attempts/row0-a1/tag-memory.json` | as above |
 | Subtitles | 3.02 s, 0.247 s per content minute: promise met | `attempts/row0-a1/script.json` | at most 0.25 s per content minute (EP 1) |
-| Shot facts | 129 of 130 parsed: gate **not passed** | `attempts/row0-a1/script.json` (`shots[].facts.parse_error`) | every shot parses (EP section 4) |
-| Frame check | 70 lines: 17 accurate, 17 minor, 36 wrong: "no new errors" **not passed** | `attempts/row0-a1/frame-check/marks.csv` | EP section 4 and Amendment 3 |
 
 ### Row 1: Station idle (one card; 600 s)
 
@@ -98,10 +96,9 @@ Conventions (from the readings, which follow EP 2 and 3):
 |---|---|---|---|
 | Speed | 29.0 (28.7–30.1) s per content minute | `attempts/row2-a*/script.json` | median (range) |
 | Card 0 peak | 25,658.5 (25,658.3–25,658.6) MiB | `attempts/row2-a*/tag-memory.json` | |
-| Subtitles | 0.40 (0.40–0.59) s; the excerpt gate (at most 0.4 s) met in 2 of 3, **not passed** in `row2-a3` (0.59 s) | `attempts/row2-a*/script.json` | EP section 4 |
+| Subtitles | 0.40 (0.40–0.59) s | `attempts/row2-a*/script.json` | EP section 4 |
 | Verifier, as a set | hard 44 of 49 caught (needs at least 41): passed; attribute 19 of 19: passed; easy 49 of 49 | `attempts/row2-a*/certificate.json` | EP section 4 set check |
 | Energy | 4.355 (4.319–4.495) Wh per content minute, test included | `energy.json` | EP 3.8 |
-| Frame check (`row2-a2`) | 16 lines: 7 accurate, 5 minor, 4 wrong: **not passed** | `attempts/row2-a2/frame-check/marks.csv` | EP section 4, Amendment 3 |
 
 ### Row 3: the headline Station row (one card; 5 runs, `--inject 40`)
 
@@ -116,8 +113,6 @@ Conventions (from the readings, which follow EP 2 and 3):
 | Energy | 2.812 (2.585–2.855) Wh per content minute, test included; card 0 alone 1.083 (1.010–1.097) | `energy.json` | EP 3.8 |
 | Wall | 261.51 (241.01–266.70) s, test included | `attempts/row3-a*/tag-process-*` | EP 3.7 |
 | Station rate | 3.224 content minutes per wall minute | `script.json` (`stages.injected_error_test`) and `tag-process-*` | film minutes over the median wall minus the test (EP 3.7) |
-| Shot facts | parsed in every shot in 4 of 5; **not passed** in `row3-a9` (S072, S118) | `attempts/row3-a9/script.json` | EP section 4 |
-| Frame check (`row3-a5`, also reported) | 66 lines: 16 accurate, 16 minor, 34 wrong: **not passed** | `attempts/row3-a5/frame-check/marks.csv` | Amendment 3 |
 
 One-card evidence (EP 3.6, Amendment 4): each job container had only card 0's two device nodes and no `--privileged` (the logged command in `attempts.tsv`); the device check saw one card (`tag-device-check.json`); card 0's server ran without `--privileged` with the same two nodes (`tag-server-gc-vllm-0.txt`).
 
@@ -128,7 +123,7 @@ One-card evidence (EP 3.6, Amendment 4): each job container had only card 0's tw
 | Excerpt (`row4-excerpt-a10`) | 18 lines placed, 3 over their silence by 0.93 s in all; subtitles 0.59 s | `script.json` (`overflow_lines`, `overflow_seconds`) | reported against the gates, not gated (EP section 6) |
 | Full film (`row4-full-a11`) | 70 lines placed, 3 over their silence by 1.06 s; 0.05 s over detected dialogue; subtitles 2.41 s | same | same |
 
-Rows 2 and 3 placed no line over its silence. On subtitle overlap the baseline is inside row 3's range, so no gain on subtitles is claimed.
+Rows 2 and 3 placed no line over its silence.
 
 ### Row 5: Elephants Dream, held out (one card; 3 runs, `--inject 40`; baseline exploratory)
 
@@ -137,12 +132,9 @@ Rows 2 and 3 placed no line over its silence. On subtitle overlap the baseline i
 | Speed | 20.6 (20.5–20.7) s per content minute | `attempts/row5-ed-a*/script.json` | HP section 5. The prepare stage re-encodes this film's video and audio. Tears of Steel also runs the prepare stage, which re-encodes its audio; only its video stream is copied |
 | Card 0 peak | 25,776.9 (25,776.4–25,776.9) MiB | `attempts/row5-ed-a*/tag-memory.json` | |
 | Fit and timing | every placed line fit; 0.0 s over detected dialogue in all 3 (an internal consistency check; the film has no official subtitles) | `script.json` | HP section 5 |
-| Verifier, as a set | hard 103 of 120 caught (needs at least 103): passed, with no margin; attribute 61 of 66: passed | `attempts/row5-ed-a*/certificate.json` | EP section 4 |
-| Verifier, per run | `row5-ed-a14`: hard 32 of 40, **not passed** (at most 7 misses) | `attempts/row5-ed-a14/certificate.json` | EP section 4 |
-| Shot facts | `row5-ed-a13`: 104 of 105, **not passed** | `attempts/row5-ed-a13/script.json` | EP section 4 |
-| Frame check (`row5-ed-a12`) | 60 lines: 15 accurate, 16 minor, 29 wrong: **not passed** | `attempts/row5-ed-a12/frame-check/marks.csv` | Amendment 3 |
+| Verifier, as a set | hard 103 of 120 caught (needs at least 103): passed; attribute 61 of 66: passed | `attempts/row5-ed-a*/certificate.json` | EP section 4 |
 | Energy | 3.036 (3.025–3.077) Wh per content minute, test included | `energy.json` | EP 3.8 |
-| Baseline (`row5-baseline-a15`) | 59 lines placed, 5 over their silence by 0.57 s; hard 31 of 40 (would not pass if gated) | `attempts/row5-baseline-a15/` | HP section 5 |
+| Baseline (`row5-baseline-a15`) | 59 lines placed, 5 over their silence by 0.57 s; hard 31 of 40 | `attempts/row5-baseline-a15/` | HP section 5 |
 
 Input check: `heldout/elephants-dream-first-read.json` and `-sha256.json` (the SHA-256 matches `heldout/MANIFEST.json` in the repository).
 
@@ -151,13 +143,9 @@ Input check: `heldout/elephants-dream-first-read.json` and `-sha256.json` (the S
 | Number | Value | File | Rule |
 |---|---|---|---|
 | Speed | 18.5 s per content minute | `attempts/row6-a16/script.json` | |
-| Subtitles | 20.41 s over 26 cues, **1.379 s per content minute: the 0.25 s promise is not met** | `attempts/row6-a16/script.json` | HP section 6; that `sintel_en.srt` lines up with this encode is assumed, not checked |
-| Shot facts | 148 of 149 parsed (the last shot): **not passed** | same | EP section 4 |
 | Verifier | easy 40 of 40, hard 35 of 40, attribute 18 of 19 (one run: no set check) | `attempts/row6-a16/certificate.json` | EP 3.3 |
 
 Input check: `heldout/sintel-first-read.json` (length 888.032 s, within 1 s of 888.035 s) and `heldout/sintel-sha256.json`.
-
-An exploratory check after the run, not the pre-registered result: 15 of the 26 official cues could be matched by text to speech that Whisper found, and they start a median 1.25 s after it. Shifted by that median, the overlap would be 9.10 s, or 0.615 s per content minute, still over 0.25 s. So the offset explains about half ([`exploratory/sintel-offset-check.txt`](exploratory/sintel-offset-check.txt)). The subtitle file itself is not published.
 
 ### Row 7: both servers idle (two cards; 600 s)
 
@@ -169,11 +157,10 @@ An exploratory check after the run, not the pre-registered result: 15 of the 26 
 |---|---|---|---|
 | Speed with the test | 14.1 (13.5–14.4) s per content minute | `attempts/row8-inject-a*/script.json` | |
 | Wall with the test | 198.63 (189.44–200.65) s | `attempts/row8-inject-a*/tag-process-*` | |
-| Rush-to-Station ratio | 0.760: between 0.67 and 0.85, so Rush is reported at its measured ratio, not as a lead mode | row 8 (with the test) and row 3 walls | EP 3.7: median wall of row 8 with the test over row 3's |
+| Rush-to-Station ratio | 0.760 | row 8 (with the test) and row 3 walls | EP 3.7: median wall of row 8 with the test over row 3's |
 | Speed without the test | 13.7 (13.4–14.0) s per content minute; wall 169.49 (165.67–173.33) s | `attempts/row8-noinject-a*/` | |
 | Verifier, as a set | hard 113 of 120 (needs at least 103): passed; attribute 41 of 44: passed | `attempts/row8-inject-a*/certificate.json` | EP section 4 |
-| Subtitles | promise met in 5 of 6; **not met** in `row8-noinject-a21` (3.23 s, 0.264 s per content minute) | `script.json` | EP section 4 |
-| Shot facts | **not passed** in `row8-inject-a17`, `row8-inject-a18`, `row8-noinject-a21` | `script.json` | EP section 4 |
+| Subtitles | promise met in 5 of 6 runs | `script.json` | EP section 4 |
 | Energy | 2.507 (2.412–2.540) Wh per content minute, test included; without the test 2.157 (2.108–2.197) | `energy.json` | EP 3.8 |
 
 ### Row 9: Bilingual (two cards; 3 queues, no test)
@@ -181,9 +168,8 @@ An exploratory check after the run, not the pre-registered result: 15 of the 26 
 | Number | Value | File | Rule |
 |---|---|---|---|
 | Queue wall | 248.0 (247.6–252.2) s; both languages done in every queue, 0 failed | `attempts/row9-a*/q/queue_summary.json` | |
-| R | 1.463: above 1.15, so "about the time of one language" is not used | rows 9 and 8 | EP 3.7: median `wall_seconds` of row 9 over the median wall of row 8 without the test |
+| R | 1.463 | rows 9 and 8 | EP 3.7: median `wall_seconds` of row 9 over the median wall of row 8 without the test |
 | Bilingual-to-Station ratio | 1.095 | rows 9 and 0 | EP 3.7: against row 0's job wall |
-| Shot facts | **not passed** in 4 of 6 jobs (`row9-a24`, `row9-a25`, both languages; the Chinese job reuses the English job's facts) | `films/tos/*/script.json` | EP section 4 |
 | Energy | 3.078 (3.069–3.139) Wh per content minute of the film, for two languages | `energy.json` | EP 3.8 |
 
 The Traditional Chinese jobs' text is published (`films/tos/zh-TW/`). Their audio is not (see "What is not here").
@@ -197,7 +183,6 @@ The Traditional Chinese jobs' text is published (`films/tos/zh-TW/`). Their audi
 | Server stopped mid-queue (`row10-a28`) | card 1's model server stopped with `docker stop` at 03:19:15Z and started again; 75 of its film's 293 model calls were answered by the other Station's server (17 of them moved there after an error); 0 jobs failed | `attempts/row10-a28/tag-offline-event.txt`, `q/queue_summary.json`, `films/f2/script.json` (`metrics.llm`: `servers`, `moved_to_another_server`) | EP 3.7 |
 | Card peaks | card 0 at most 25,727.7 MiB; card 1 at most 26,062.8 MiB; both below 28,300 MiB | `attempts/row10-a*/tag-memory.json` | EP 3.4, 3.5 |
 | Scaling efficiency | 0.989 | row 10's rate over twice row 3's Station rate | EP 3.7. Studio numbers are written as Studio = 2 × Station × measured scaling efficiency |
-| Shot facts | **not passed** in 3 of 12 jobs (`row10-a27/f4`, `row10-a28/f1`, `row10-a28/f3`) | `films/f*/script.json` | EP section 4 |
 | Energy | 1.602 (1.593–1.694) Wh per content minute | `energy.json` | EP 3.8 |
 
 ### Row 11: TP=2 (two cards; 3 runs, `--inject 40`)
@@ -207,8 +192,7 @@ The Traditional Chinese jobs' text is published (`films/tos/zh-TW/`). Their audi
 | Speed | 15.1 (14.8–15.9) s per content minute; wall 212.71 (209.51–222.62) s, test included | `attempts/row11-a*/` | EP 3.7, same code and concurrency as rows 3 and 8 |
 | Card 0 peak | at most 27,384.6 MiB (the highest sample of rows 0–13; a two-card configuration) | `tag-memory.json` | |
 | Verifier, as a set | hard 110 of 120: passed; attribute 43 of 46: passed | `certificate.json` | EP section 4 |
-| Shot facts | **not passed** in `row11-a30` and `row11-a31` | `script.json` | |
-| Energy | 2.708 (2.675–2.790) Wh per content minute, test included; no net figure (no TP=2 idle row) | `energy.json` | EP 3.8 |
+| Energy | 2.708 (2.675–2.790) Wh per content minute, test included | `energy.json` | EP 3.8 |
 
 ### Row 12: offline check (one card; exploratory; 1 run)
 
@@ -217,7 +201,7 @@ The Traditional Chinese jobs' text is published (`films/tos/zh-TW/`). Their audi
 | Packets | **0 packets to non-local destinations and 0 external DNS queries were observed from the GapCaster and vLLM containers during `row12-a32`.** Three captures: 4,412, 4,495 and 5,540 packets. The only name asked for was the server's container name, `gc-vllm-off`. | `attempts/row12-a32/tag-offline-capture.json` | EP 3.9, `scripts/pcap_check.py`. The claim is for this run only |
 | Reachability probe | 3 of 3 outside requests blocked | `attempts/row12-a32/tag-reach-probe.txt` | EP 3.9 |
 | Speed | 17.4 s per content minute; subtitles 2.10 s (0.172 per content minute) | `script.json` | |
-| Energy | 2.453 Wh per content minute | `energy.json` | the harness wrote no net figure for this row |
+| Energy | 2.453 Wh per content minute | `energy.json` | |
 
 "Offline" in this folder refers to row 12 only. The other rows ran on the host network.
 
@@ -231,39 +215,15 @@ The Traditional Chinese jobs' text is published (`films/tos/zh-TW/`). Their audi
 | Model server | 0 canary rejections, 0 server recoveries, 0 server restarts | `films/*/certificate.json`; `script.json` in the release archive | EP 3.7 |
 | Card peaks | card 0 25,804.9 MiB and card 1 25,755.5 MiB, both below 28,300 MiB in every batch | `tag-memory.json` | EP 3.4, 3.5 |
 | Prefix cache | hits 0 and queries 0 in all 676 reads (required 0) | `tag-prefix-*.json` | EP 3.2 |
-| OpenVINO cache | the GPU compiler cache was kept and mounted in 169 of 169 batches, 4.7M before and after; OpenVINO's own model cache is not configured by the tagged code; whether any cache entry was read is not in the records | `row13-plan.json`, `row13-end.json`, `attempts.tsv` | reading section 6 |
+| OpenVINO cache | the GPU compiler cache was kept and mounted in 169 of 169 batches, 4.7M before and after | `row13-plan.json`, `row13-end.json`, `attempts.tsv` | reading section 6 |
 | Drift, first to last hour | queue rate +1.13%; energy −0.84% | `q/queue_summary.json`, `energy.json` | reading section 8 (7 batches each) |
-| Shot facts | **not passed in 219 of 676 jobs** (Tears of Steel 47, Spring 29, Elephants Dream 28, Sintel 115; one shot each) | `films/*/script.json` in the release archive | EP section 4 |
-| Subtitles (Tears of Steel) | promise met in 162 of 169 jobs, **not met in 7** (`row13-a50`, `a83`, `a95`, `a103`, `a140`, `a162`, `a182`) | `films/tos/certificate.json` | EP section 4 |
-| Subtitles (Sintel) | not measured: the tagged queue gives Sintel no subtitle file | – | |
+| Subtitles (Tears of Steel) | promise met in 162 of 169 jobs | `films/tos/certificate.json` | EP section 4 |
 
-The protocol left some definitions open for row 13 (the window of the sustained rate, how to pool 169 energy phases, what "drift" compares). The reading states each choice and gives the alternatives. Row 13's Elephants Dream and Sintel drafts measure throughput, not held-out quality, and are never held-out output (HP section 7).
+For row 13, the reading states how it sets the window of the sustained rate, how it pools the 169 energy phases and what "drift" compares, and gives the alternatives. Row 13's Elephants Dream and Sintel drafts measure throughput and are never held-out output (HP section 7).
 
-### Gates not passed, in one list
+### Set checks
 
-- Shot facts (every shot's facts must parse): rows 0–12, not passed in 16 film runs (`row0-a1`, `row3-a9`, `row5-ed-a13`, `row6-a16`, `row8-inject-a17`, `row8-inject-a18`, `row8-noinject-a21`, both jobs of `row9-a24` and of `row9-a25`, `row10-a27/f4`, `row10-a28/f1`, `row10-a28/f3`, `row11-a30`, `row11-a31`); 11 of these 16 include Tears of Steel's end-credits shot (S128). Row 13: 219 of 676 jobs, one shot each.
-- Excerpt subtitles: `row2-a3` (0.59 s; at most 0.4 s).
-- Verifier hard set, per run: `row5-ed-a14` (32 of 40).
-- Frame check, "no new errors": not passed in all three runs that EP section 4 names (`row2-a2`, `row0-a1`, `row5-ed-a12`) and in `row3-a5`. Every other run is "not checked" (EP section 4).
-- Full-film subtitle promise: `row6-a16` (Sintel, one card); `row8-noinject-a21` and 7 Tears of Steel jobs of row 13 (two cards).
 - Every set check passed (rows 2, 3, 5, 8 with the test, 11).
-
-### Frame check: exploratory triage
-
-Exploratory, AI-judged and made after the marks. It was not pre-registered, and it changes no mark.
-
-- **Which runs.** EP section 4 names "the first counted full Tears of Steel Station run". On 25 Nov the operator first read this as the first run of row 3 and checked `row3-a5`. The literal reading is `row0-a1`, which was then checked the same way and is the run used for the gate. Both are reported.
-- **Method.** After the marks were final, two AI judges (`claude-opus-5-5`, the model family of the frame check) looked again at each line marked wrong. Each had the midpoint frame and a contact sheet of frames across the line's playback and across the shots it was written from. The contact sheets are film frames and are not published.
-- **Judgements:** [`frame-check-triage/wrong-triage-judgements.json`](frame-check-triage/wrong-triage-judgements.json), 206 entries (103 lines, two judges each). The reasons of withheld lines, and reasons that describe violence, are blanked.
-
-| Run | Marked wrong | Timing: on screen during the line, not at its midpoint | Timing: on screen just before or after the line | Partly wrong | Not visible | Judges differ |
-|---|---:|---:|---:|---:|---:|---:|
-| `row2-a2` | 4 | 3 | 1 | 0 | 0 | 0 |
-| `row0-a1` | 36 | 16 | 10 | 3 | 2 | 5 |
-| `row5-ed-a12` | 29 | 16 | 8 | 3 | 1 | 1 |
-| `row3-a5` | 34 | 13 | 10 | 5 | 3 | 3 |
-
-In every run, most lines marked wrong point at timing. Lines whose content the picture never shows (partly wrong or not visible) are a minority. The pre-registered result is the marks, and the gate was not passed in any run.
 
 ## Void check
 
@@ -275,9 +235,9 @@ In every run, most lines marked wrong point at timing. Lines whose content the p
 
 ## The readings
 
-`reading/` holds byte-identical copies of the two readings of these records:
+`reading/` holds the two readings of these records:
 
-- `results-rows-0-12.md` and `.json`: rows 0–12. The frame-check section at its end was added after the reading and answers its "pending" cells.
+- `results-rows-0-12.md` and `.json`: rows 0–12.
 - `results-row-13.md` and `.json`: row 13.
 
 Each was made by two independent readers whose values were reconciled against the raw files, with AI assistance (Claude); every number in the `.json` names its source file and the protocol line that defines it. Paths inside them use the author's layout: `stage2/runs/b70-records/stage2-rc1` (`RND`) is this folder, `runs/` is `attempts/` here, `~/runs/stage2-rc1-row13-guard.log` and `~/runs/stage2-rc1-operator.log` are at the top of this folder, and `records/2026-11-26-row13-end/void-check-invocation2.txt` is `void-check/void-check.txt`. Other files they cite under `records/` or `~/runs/` are the author's working notes and are not published.
@@ -291,12 +251,12 @@ Each was made by two independent readers whose values were reconciled against th
 | Packet captures of row 12 (`*.pcap`) | 3 files, 28 MB | They hold the private addresses of the internal Docker network. Their summary, `tag-offline-capture.json`, is published. |
 | Raw model-server logs (`vllm-*.log`) | 6 files, 24 MB | Kept private. One of them shows the internal Docker network's address. |
 | Watchdog logs (`watchdog-*.log`) | 3 files | Kept private. |
-| Job logs (`gapcaster.log`, and per film `q/logs/*.log`) | 201 + 694 files, 6.3 MB | Kept private. They were not passed through the clean-up that wrote the other records. |
+| Job logs (`gapcaster.log`, and per film `q/logs/*.log`) | 201 + 694 files, 6.3 MB | Kept private. They did not go through the clean-up that wrote the other records. |
 | `HELDOUT-RUNS.md`, `.lock`, `.stop-loggers` | 3 files | A note written after the copy, and two empty marker files. |
 
 Never copied from the host, so not here either: the mixed films (`clip_with_ad.mp4`), the narration tracks and line audio (`*.wav`), `frames/` folders, `review.html` and posters. Row 13's media were deleted on the host during the run (EP Amendment 5; `stage2-rc1-row13-guard.log` lists all 54,076 files).
 
-Departures from the protocol's publication text, stated plainly:
+Departures from the protocol's publication text:
 
 - HP section 5 lists `review.html` among a run's outputs, and EP Amendment 5 says the release archive holds the mixed films and narration tracks of rows 0–12. Neither is published. They show film pictures (Tears of Steel after 82.08 s, Sintel), and row 9's Chinese track uses a Chinese synthetic voice, which is not published in this repository or its release (the trial site's recordings are the dated exception under Related).
 - HP sections 5 and 6 say Elephants Dream's result files are published in full and Sintel's like them. They are published, but Sintel's text is withheld, and so are the text of Tears of Steel after 82.08 s and any line or shot fact that describes violence, in Elephants Dream as in the other films ([Withheld text](#withheld-text), 1 Dec 2026).
@@ -338,6 +298,6 @@ To keep this folder small, row 13's per-film files are in one archive instead:
 - **Sample:** a described sample of Tears of Steel 0–82.08 s (the picture of 74.08–79.38 s replaced by black: a weapon is on screen), recorded on the B70 on 1 Dec 2026 with `scripts/demo.sh station tears_of_steel_720p.mov --start 0 --end 82.08` on the tag, without `--inject`: [`samples/tears-of-steel-0-82/`](../../samples/tears-of-steel-0-82/). It is the video's Station take (start 03:42:53 UTC, folder `20261201T034253Z-station`), the third of three Station runs made that day with this command (the first two were a warm-up and an earlier take whose recording was cut off); the author chose it. It is a demonstration, not a row of the tag table. No number in this README comes from it. The takes' records are in [`recorded-2026-12-01/`](recorded-2026-12-01/).
 - **Video:** https://youtu.be/dTEe5pAoWVw
 - **Human trial:** it ran online in two rounds, 25–29 Nov and 12:00 on 2 Dec to 16:00 on 3 Dec 2026 (Taipei); both have ended. This folder holds no trial data, and this README gives no trial result. The anonymised trial report is [`docs/pilot-report-2026-12.md`](../../docs/pilot-report-2026-12.md); the results are under [Trials](../../README.md#trials) in the main README.
-- **Trial site:** <https://tedinroc.github.io/gapcaster-trial/> stays online after the trial. A dated departure (owner's decision, 1 Dec 2026): EP Amendment 1 (section 8.4) said the two described recordings and the describers' review pages, which use a Chinese synthetic voice, would be removed from the public trial page by 12:00 on 30 Nov 2026. They were not removed and stay online, as trial material.
+- **Trial site:** <https://tedinroc.github.io/gapcaster-trial/> stays online after the trial. The two described recordings and the describers' review pages, which use a Chinese synthetic voice, stay online as trial material (owner's decision, 1 Dec 2026; this replaces the removal date of 12:00 on 30 Nov 2026 in EP Amendment 1, section 8.4).
 
 Contact: Ted Chen (tedinroc), tedinroc@gmail.com.

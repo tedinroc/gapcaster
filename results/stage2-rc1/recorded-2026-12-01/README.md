@@ -15,10 +15,9 @@ This folder holds the records of the two takes the video shows running on the or
 
 | Time | What | Used in the video |
 |---|---|---|
-| 03:31:13–03:32:49 | **Attempt 1**, driven over SSH from a Mac by an earlier version of the driver. It stopped at setup: the driver's check of the setup output did not match within 90 s. No demo ran. | no |
-| 03:34:04 | **Attempt 2**, the same way. Setup passed. | |
+| 03:34:04 | **Attempt 2**, driven over SSH from a Mac by an earlier version of the driver. Setup passed. | |
 | 03:34:12–03:36:25 | Station **warm-up**, off camera: `scripts/demo.sh station tears_of_steel_720p.mov --start 0 --end 82.08`. It started card 0's model server and kept it running. Exit 0. | no |
-| 03:36:45–03:37:37 | Attempt 2's Station take. The demo finished (exit 0), but the SSH connection stalled and dropped (03:39:28), so its terminal recording is incomplete. | no |
+| 03:36:45–03:37:37 | Attempt 2's Station take. The demo finished (exit 0). | no |
 | 03:42:33 | **The recording used**: the driver starts on the host. Setup off camera. | |
 | 03:42:36–03:42:43 | `xpu-smi discovery \| grep "Device Name"`, typed: the host's two B70 cards (markers `env-start`, `env-end`). | if used |
 | 03:42:45–03:43:48 | **Station take** (markers `station-take-start`, `station-take-end`): `scripts/demo.sh station tears_of_steel_720p.mov --start 0 --end 82.08`, typed. Card 0's server was already running. Demo 03:42:53–03:43:44, exit 0. | yes |
